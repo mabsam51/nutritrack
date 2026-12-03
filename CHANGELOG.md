@@ -1,5 +1,10 @@
 # Änderungshistorie
 
+## 0.3.2 – Bilderverwaltung (Testversion)
+- Standardisierte Dateinamen, getrennte Bildversionen, Historie, Vorschau, Export, Wiederherstellung und Entfernen der Zuordnung.
+- Altbilder erhalten Metadaten beim nächsten Speichern des jeweiligen Produkts; Originale bleiben unverändert. Historische Dateinamen bleiben bei Produktumbenennung bestehen.
+- Export über Browser-Download; iOS-Verhalten und Offline-Funktion noch zu testen. Kein Backup oder OCR.
+
 ## 0.3.1 – Kamera und Dateiauswahl (iPhone-Abnahme bestanden)
 - Zwei optionale Bildfelder mit nativer Kamera/Dateiauswahl, Vorschau und Validierung.
 - Originalbilder lokal als Blob gespeichert, gemeinsam mit Lebensmittel in einer Transaktion; ersetzte Bilder bleiben erhalten.
