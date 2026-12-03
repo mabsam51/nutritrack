@@ -3,7 +3,7 @@
 ### 0.3.2 – Update 1
 - Safari meldet veraltete App-Version trotz Neustart; private Sitzung und Mac laden neue Version.
 - Service Worker lädt Shell ohne alten HTTP-Cache, aktiviert sich nach vollständigem Download und übernimmt Clients. Manuelle Updateprüfung im Menü; kein automatischer Seitenreload, IndexedDB unverändert.
-- Veröffentlichung und iPhone-Test offen.
+- Nutzer bestätigt am 03.12.2026, dass die Aktualisierung nun funktioniert. Getrennte Prüfung Safari/Home-Bildschirm und künftiger Versionswechsel noch nicht ausdrücklich bestätigt.
 
 ## 0.3.2 – Bilderverwaltung (Testversion)
 - Standardisierte Dateinamen, getrennte Bildversionen, Historie, Vorschau, Export, Wiederherstellung und Entfernen der Zuordnung.
