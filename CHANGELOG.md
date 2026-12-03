@@ -58,3 +58,6 @@
 
 ## 0.3.3.3 – Positionsbasierte OCR (Testversion)
 - Wortkoordinaten aus Tesseract 5, geometrische Zeilengruppierung nach medianer Worthöhe, einstellbare Spaltengrenze (65 %), Wortbox-Diagramm, zweispaltige Rohtexttabelle und Kopieren. Originaltext und Geometrie je Bild gespeichert. Keine numerische Korrektur oder automatische Nährwertzuordnung. Kontraststandard +60 nach sieben Tests eines Fotos. Laufzeit-, Offline- und Mehrproduktprüfung offen.
+
+## 0.3.4 – OCR-Nährwertübernahme (Testversion)
+- Vorschläge aus Rohtext und geometrischen Zeilen, grundlegende DE/EN/IT-Bezeichnungen, widersprüchliche oder mehrdeutige Grammwerte ausgelassen, keine automatische Ziffernkorrektur. Übernahme per Button nur in leere Felder, Basisbestätigung, farbige Prüfhinweise und Bestätigung vor Produktspeicherung. Bestehende Werte unverändert. OCR weiterhin auf gespeichertem Bild; bei Bildwechsel zuerst speichern. Geräteabnahme offen.
