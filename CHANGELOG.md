@@ -18,3 +18,6 @@
 - PWA-Grundgerüst, Navigation, Light-/Dark-Modus, IndexedDB und Service Worker implementiert.
 - iPhone-Abnahme durch Nutzer: 6/6 bestanden (Safari, Navigation, Designwechsel, persistente Designwahl, Home-Bildschirm, Offline-Neustart).
 - Android/Desktop, PDF-Pflichtenheft und weitere Fachfunktionen noch ausstehend.
+
+### Offener Speicherbefund zu 0.2.0
+- Nutzer meldet fehlende Datensätze nach Schließen sowie beim Wechsel von Safari zur Home-Bildschirm-PWA. Speichertrennung und Persistenz innerhalb desselben Kontexts getrennt prüfen. Offline-Test offen; Abnahme blockiert.
