@@ -1,0 +1,15 @@
+# Local data and exports
+*.zip
+*.csv
+*.sqlite
+*.sqlite3
+*.db
+backups/
+exports/
+private/
+user-data/
+.env
+.env.*
+!.env.example
+.DS_Store
+node_modules/
