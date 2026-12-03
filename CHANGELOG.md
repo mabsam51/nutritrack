@@ -86,3 +86,6 @@ Lokaler ZIP-Export mit JSZip 3.10.1, konsistentem IndexedDB-Lesesnapshot, JSON j
 
 ### Abnahme 0.3.4.5 – 03.12.2026, 14:11
 Nutzer bestätigt 15/15 Funktionstests einschließlich ZIP-Erstellung, externer Ablage, Entpacken, Manifest, Datenbankdateien, Produkt- und Nährwertbilder, Lesbarkeit der Originalbilder, Exportdatum, unveränderter Lebensmittel und Export im Flugmodus. Exportabnahme bestanden. Wiederherstellung und Belastungstest mit 50–200 Bildern weiterhin offen.
+
+## 0.3.4.6 – Wiederherstellung (Testversion)
+ZIP Format 1, CRC32, Größenlimit 512 MiB komprimiert und entpackt, Tabellen/IDs/Bildreferenzen/Nährwerte/Produktzähler prüfen. Vorschau ohne Schreibzugriff; Sicherheitsexport und Nutzerbestätigung vor vollständigem Ersetzen in einer IndexedDB-Transaktion (backups ausgenommen). Keine Zusammenführung. Andere Fenster schließen; externe Ablage nur durch Nutzer bestätigbar. Keine vollständige semantische Prüfung zukünftiger Tabellen, keine geräteübergreifende Sperre. Geräte- und Rollbacktests offen.
