@@ -110,3 +110,6 @@ Strukturierte farbige Vorschau, Konflikte vor Übernahme, Basis-Sperre, Prompt 1
 
 ### Abnahme 0.3.4.10 – 03.12.2026
 Nutzerabnahme: 18/18 Prüfpunkte bestanden, einschließlich Prompt 1.2, Gemini, farbiger Vorschau, Konflikt- und Plausibilitätsprüfung, Überschreibschutz, Portionsanzahl und Maßeinheit, Calcium, ältere JSON-Antworten, Speicherung, OCR und Offline-Import. Keine unabhängigen automatisierten Tests. Nächster Meilenstein 0.3.5.0: Gesamtabnahme der Nährwerterkennung; noch offene Einzelprüfungen früherer Versionen dabei berücksichtigen.
+
+### Abnahme 0.3.4.10 – 03.12.2026
+Nutzerabnahme: 18/18 bestanden. Prompt 1.2, Gemini, strukturierte Farbvorschau, Konflikte, Zuckerwarnung, Warnungsanzahl, Überschreibschutz, Portionsanzahl, Maßeinheit 25 g, Calcium, ältere JSON-Antworten, Speicherung und erneutes Öffnen, OCR und Offline-Import bestätigt. Keine unabhängigen automatisierten Laufzeittests. Nächster Schritt: Gesamtabnahme 0.3.5.0.
