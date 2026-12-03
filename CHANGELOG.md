@@ -89,3 +89,6 @@ Nutzer bestätigt 15/15 Funktionstests einschließlich ZIP-Erstellung, externer 
 
 ## 0.3.4.6 – Wiederherstellung (Testversion)
 ZIP Format 1, CRC32, Größenlimit 512 MiB komprimiert und entpackt, Tabellen/IDs/Bildreferenzen/Nährwerte/Produktzähler prüfen. Vorschau ohne Schreibzugriff; Sicherheitsexport und Nutzerbestätigung vor vollständigem Ersetzen in einer IndexedDB-Transaktion (backups ausgenommen). Keine Zusammenführung. Andere Fenster schließen; externe Ablage nur durch Nutzer bestätigbar. Keine vollständige semantische Prüfung zukünftiger Tabellen, keine geräteübergreifende Sperre. Geräte- und Rollbacktests offen.
+
+### Abnahme 0.3.4.6 – 03.12.2026
+Nutzer bestätigt erfolgreiche Wiederherstellung nach Erklärung der Sicherheitssicherung und erteilt die Funktionsabnahme. Keine Einzelbestätigung aller 23 Prüfpunkte. Benutzerführung und Bezeichnungen waren zunächst unklar; Verbesserung in 0.3.4.7 vorgeschlagen. Belastungstest mit 50–200 Bildern und gezielter Transaktions-Rollbacktest weiterhin offen.
