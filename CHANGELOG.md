@@ -55,3 +55,6 @@
 
 ## 0.3.3.2 – OCR-Bildoptimierung (Testversion)
 - Nutzer bestätigt gute Touch-Bedienung des Zuschnitts; vollständige Abnahme 0.3.3.1 offen. Farb-/Grau-/Otsu-/adaptive Filter, Helligkeit, Kontrast, OCR-Vorschau, PSM 6/3/4/11, geschätzte Konfidenz, bis 2-fache Skalierung (max. 2400 px). Standard Graustufen, Kontrast +20, Textblock. Original unverändert. Laufzeit- und Offline-Test offen.
+
+## 0.3.3.3 – Positionsbasierte OCR (Testversion)
+- Wortkoordinaten aus Tesseract 5, geometrische Zeilengruppierung nach medianer Worthöhe, einstellbare Spaltengrenze (65 %), Wortbox-Diagramm, zweispaltige Rohtexttabelle und Kopieren. Originaltext und Geometrie je Bild gespeichert. Keine numerische Korrektur oder automatische Nährwertzuordnung. Kontraststandard +60 nach sieben Tests eines Fotos. Laufzeit-, Offline- und Mehrproduktprüfung offen.
