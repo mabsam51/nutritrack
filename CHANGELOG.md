@@ -83,3 +83,6 @@ Nutzer verzichtet ausdrücklich auf den optionalen Test der manuellen Dezimalpun
 
 ## 0.3.4.5 – Manuelle Datensicherung (Testversion)
 Lokaler ZIP-Export mit JSZip 3.10.1, konsistentem IndexedDB-Lesesnapshot, JSON je Store außer backups, Original-Blobs mit Manifest-Zuordnung, Fortschritt, Download und optionalem nativen Teilen. Keine Verschlüsselung, kein Restore, keine automatische Sicherung. Exportzeit ist keine Bestätigung der externen Ablage. Speichergrenzen und Geräteabnahme offen. Massenimport: Modus C, gemischte Bilder, 50–200, Backup und Restore vor Echtimport.
+
+### Abnahme 0.3.4.5 – 03.12.2026, 14:11
+Nutzer bestätigt 15/15 Funktionstests einschließlich ZIP-Erstellung, externer Ablage, Entpacken, Manifest, Datenbankdateien, Produkt- und Nährwertbilder, Lesbarkeit der Originalbilder, Exportdatum, unveränderter Lebensmittel und Export im Flugmodus. Exportabnahme bestanden. Wiederherstellung und Belastungstest mit 50–200 Bildern weiterhin offen.
