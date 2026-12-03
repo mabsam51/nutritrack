@@ -1,6 +1,6 @@
 # Änderungshistorie
 
-## 0.2.0 – Lebensmitteldatenbank (Testversion)
+## 0.2.0 – Lebensmitteldatenbank (iPhone-Abnahme bestanden)
 - Manuelle Lebensmittelverwaltung, UUID und fortlaufende LM-ID, Nährwertversionen, Archivierung.
 - Suche, Einzelfilter, Favoriten, Sortierung, Duplikathinweise, zusätzliche Nährstoffe und eigene Einheiten.
 - Offline-App-Shell aktualisiert; bestehende IndexedDB-Struktur unverändert.
@@ -23,3 +23,5 @@
 - Nutzer meldet fehlende Datensätze nach Schließen sowie beim Wechsel von Safari zur Home-Bildschirm-PWA. Speichertrennung und Persistenz innerhalb desselben Kontexts getrennt prüfen. Offline-Test offen; Abnahme blockiert.
 
 - Ergänzender Nutzertest: Datensätze bleiben nach vollständigem Neustart sowohl in Safari als auch in der installierten PWA erhalten. Getrennte Speicherbereiche sind die plausible Erklärung für den Wechselbefund; technische Ursache nicht abschließend verifiziert. Abnahmestand 13/14, Offline-Test offen.
+
+- Abschließender Offline-Abnahmetest durch Nutzer bestanden. iPhone-Abnahme insgesamt 14/14 bestanden. Android/Desktop, kombinierte Filter, sichtbare Versionshistorie, erweiterte Kategorienverwaltung und Datensicherung bleiben offen.
