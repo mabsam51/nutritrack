@@ -1,5 +1,11 @@
 # Änderungshistorie
 
+## 0.2.0 – Lebensmitteldatenbank (Testversion)
+- Manuelle Lebensmittelverwaltung, UUID und fortlaufende LM-ID, Nährwertversionen, Archivierung.
+- Suche, Einzelfilter, Favoriten, Sortierung, Duplikathinweise, zusätzliche Nährstoffe und eigene Einheiten.
+- Offline-App-Shell aktualisiert; bestehende IndexedDB-Struktur unverändert.
+- Praxistest ausstehend; Bilder/OCR, kombinierte Filter und Backup folgen.
+
 ## 0.1.1 – App-Symbol
 - Neues vom Nutzer bestätigtes NutriTrack-Design als PNG (180, 192, 512 px).
 - Apple-Touch-Icon, Manifest und Offline-Cache aktualisiert.
