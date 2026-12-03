@@ -80,3 +80,6 @@ Alle 15 Prüfpunkte in der Checkliste markiert; Nutzer meldet grundsätzlich OK 
 
 ### Abschluss Abnahme 0.3.4.4
 Nutzer verzichtet ausdrücklich auf den optionalen Test der manuellen Dezimalpunkteingabe, da die Smartphone-Tastatur diesen nicht anbietet. Alle sieben relevanten Prüfpunkte bestanden; Version für den vorgesehenen Einsatz abgenommen.
+
+## 0.3.4.5 – Manuelle Datensicherung (Testversion)
+Lokaler ZIP-Export mit JSZip 3.10.1, konsistentem IndexedDB-Lesesnapshot, JSON je Store außer backups, Original-Blobs mit Manifest-Zuordnung, Fortschritt, Download und optionalem nativen Teilen. Keine Verschlüsselung, kein Restore, keine automatische Sicherung. Exportzeit ist keine Bestätigung der externen Ablage. Speichergrenzen und Geräteabnahme offen. Massenimport: Modus C, gemischte Bilder, 50–200, Backup und Restore vor Echtimport.
