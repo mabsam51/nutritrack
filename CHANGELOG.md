@@ -5,7 +5,7 @@
 - Service Worker lädt Shell ohne alten HTTP-Cache, aktiviert sich nach vollständigem Download und übernimmt Clients. Manuelle Updateprüfung im Menü; kein automatischer Seitenreload, IndexedDB unverändert.
 - Nutzer bestätigt am 03.12.2026, dass die Aktualisierung nun funktioniert. Getrennte Prüfung Safari/Home-Bildschirm und künftiger Versionswechsel noch nicht ausdrücklich bestätigt.
 
-## 0.3.2 – Bilderverwaltung (Testversion)
+## 0.3.2 – Bilderverwaltung (iPhone-Abnahme bestanden)
 - Standardisierte Dateinamen, getrennte Bildversionen, Historie, Vorschau, Export, Wiederherstellung und Entfernen der Zuordnung.
 - Altbilder erhalten Metadaten beim nächsten Speichern des jeweiligen Produkts; Originale bleiben unverändert. Historische Dateinamen bleiben bei Produktumbenennung bestehen.
 - Export über Browser-Download; iOS-Verhalten und Offline-Funktion noch zu testen. Kein Backup oder OCR.
@@ -41,3 +41,5 @@
 - Ergänzender Nutzertest: Datensätze bleiben nach vollständigem Neustart sowohl in Safari als auch in der installierten PWA erhalten. Getrennte Speicherbereiche sind die plausible Erklärung für den Wechselbefund; technische Ursache nicht abschließend verifiziert. Abnahmestand 13/14, Offline-Test offen.
 
 - Abschließender Offline-Abnahmetest durch Nutzer bestanden. iPhone-Abnahme insgesamt 14/14 bestanden. Android/Desktop, kombinierte Filter, sichtbare Versionshistorie, erweiterte Kategorienverwaltung und Datensicherung bleiben offen.
+
+- 03.12.2026: Nutzer bestätigt Abnahme 0.3.2 (Update 1), 16/16 bestanden: Versionsanzeige, Altbilder, Dateinamen, getrennte Versionierung, Ersatz, Historie, Vorschau, Wiederherstellung, nächste Versionsnummer, Originalname/Größe, Export, Entfernen und Erhalt historischer Bilder, Neustart und Offline-Betrieb. Künftige Versionswechsel, Android/Desktop und Datensicherung bleiben offen.
