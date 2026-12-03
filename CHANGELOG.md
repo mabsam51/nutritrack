@@ -4,7 +4,7 @@
 - Neues vom Nutzer bestätigtes NutriTrack-Design als PNG (180, 192, 512 px).
 - Apple-Touch-Icon, Manifest und Offline-Cache aktualisiert.
 - Versionsanzeige angepasst; Datenbank unverändert.
-- Erneuter iPhone-Installationstest ausstehend.
+- Neues App-Symbol auf dem iPhone durch Nutzer erfolgreich bestätigt.
 
 ## 0.1.0 – Grundgerüst
 - Pflichtenheft 1.0 und Projektverwaltung erstellt.
