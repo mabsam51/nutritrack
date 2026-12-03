@@ -1,0 +1,18 @@
+// Geometry only: no nutrient guessing or numeric correction.
+export function reconstruct(words,width,height){
+ const valid=(words||[]).filter(w=>w.text?.trim()&&w.bbox&&[w.bbox.x0,w.bbox.y0,w.bbox.x1,w.bbox.y1].every(Number.isFinite)).map(w=>({text:w.text.trim(),confidence:w.confidence,x0:w.bbox.x0,y0:w.bbox.y0,x1:w.bbox.x1,y1:w.bbox.y1})).filter(w=>w.x1>w.x0&&w.y1>w.y0);
+ const heights=valid.map(w=>w.y1-w.y0).sort((a,b)=>a-b),median=heights[Math.floor(heights.length/2)]||10;
+ const rows=[];for(const w of valid.sort((a,b)=>(a.y0+a.y1)-(b.y0+b.y1)||a.x0-b.x0)){const cy=(w.y0+w.y1)/2;let best=null,dist=Infinity;for(const r of rows){const d=Math.abs(cy-r.cy);if(d<=median*.65&&d<dist){best=r;dist=d}}if(!best){best={cy,words:[]};rows.push(best)}best.words.push(w);best.cy=best.words.reduce((s,v)=>s+(v.y0+v.y1)/2,0)/best.words.length;}
+ return {width,height,words:valid,rows:rows.sort((a,b)=>a.cy-b.cy).map(r=>({y:r.cy,words:r.words.sort((a,b)=>a.x0-b.x0)}))};
+}
+export function showGeometry(host,data){
+ host.replaceChildren();if(!data?.rows?.length){host.textContent='Keine Wortpositionen verfügbar. Rohtext bleibt erhalten.';return}
+ const make=(tag,parent,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;parent.append(e);return e};
+ make('p',host,'Rekonstruierte Zeilen – unveränderte OCR-Zeichen. Spaltengrenze bei Bedarf verschieben.');
+ const label=make('label',host,'Spaltengrenze: '),slider=make('input',label);slider.type='range';slider.min=10;slider.max=90;slider.value=65;const pct=make('span',label,'65 %');
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 '+data.width+' '+data.height);svg.style.cssText='width:100%;height:auto;max-height:420px;background:white;color:#111';host.append(svg);
+ const table=make('table',host);table.style.cssText='width:100%;table-layout:fixed;overflow-wrap:anywhere';const head=make('thead',table),tr=make('tr',head);make('th',tr,'Linker Bereich');make('th',tr,'Rechter Bereich');const body=make('tbody',table);
+ const copy=make('button',host,'Rekonstruierte Zeilen kopieren');copy.type='button';const feedback=make('p',host);let lines=[];
+ function render(){const split=data.width*Number(slider.value)/100;pct.textContent=slider.value+' %';svg.replaceChildren();body.replaceChildren();lines=[];for(const r of data.rows){const left=[],right=[];for(const w of r.words){const isLeft=(w.x0+w.x1)/2<split;(isLeft?left:right).push(w.text);const rect=document.createElementNS(svg.namespaceURI,'rect');for(const [k,v] of Object.entries({x:w.x0,y:w.y0,width:w.x1-w.x0,height:w.y1-w.y0,fill:isLeft?'#dceafa':'#d7f0df',stroke:isLeft?'#507eaa':'#31865a','stroke-width':Math.max(1,data.width/700)}))rect.setAttribute(k,v);svg.append(rect);const text=document.createElementNS(svg.namespaceURI,'text');text.setAttribute('x',w.x0);text.setAttribute('y',w.y1);text.setAttribute('font-size',Math.max(5,(w.y1-w.y0)*.8));text.setAttribute('fill','#111');text.textContent=w.text;svg.append(text)}const row=make('tr',body);make('td',row,left.join(' '));make('td',row,right.join(' '));lines.push(left.join(' ')+' | '+right.join(' '));}const line=document.createElementNS(svg.namespaceURI,'line');for(const [k,v] of Object.entries({x1:split,x2:split,y1:0,y2:data.height,stroke:'#e06a25','stroke-width':Math.max(2,data.width/300)}))line.setAttribute(k,v);svg.append(line);}
+ slider.oninput=render;copy.onclick=async()=>{try{await navigator.clipboard.writeText(lines.join('\n'));feedback.textContent='Zeilen kopiert.'}catch{feedback.textContent='Kopieren nicht verfügbar. Bitte Tabelle manuell markieren.'}};render();
+}
