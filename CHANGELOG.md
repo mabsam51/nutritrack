@@ -21,3 +21,5 @@
 
 ### Offener Speicherbefund zu 0.2.0
 - Nutzer meldet fehlende Datensätze nach Schließen sowie beim Wechsel von Safari zur Home-Bildschirm-PWA. Speichertrennung und Persistenz innerhalb desselben Kontexts getrennt prüfen. Offline-Test offen; Abnahme blockiert.
+
+- Ergänzender Nutzertest: Datensätze bleiben nach vollständigem Neustart sowohl in Safari als auch in der installierten PWA erhalten. Getrennte Speicherbereiche sind die plausible Erklärung für den Wechselbefund; technische Ursache nicht abschließend verifiziert. Abnahmestand 13/14, Offline-Test offen.
