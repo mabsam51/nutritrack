@@ -64,3 +64,6 @@
 
 ### Abnahme 0.3.4 – 03.12.2026
 Nutzer bestätigt 12/12 Funktionstests: Version, Produkt öffnen, Zuschnitt, OCR, Vorschläge, Übernahme in leere Felder, Basisbestätigung, Feldkontrolle, Korrektur, Ergänzung, Speicherung mit Prüfbestätigung, erneutes Öffnen und Wertekontrolle. Funktionsabnahme bestanden; keine Aussage über 100 % OCR-Genauigkeit. Separate Offline-, Mehrprodukt-, Sprach- und Überschreibschutztests bleiben offen.
+
+## 0.3.4.3 – Direkte OCR (Testversion)
+OCR auf neu ausgewähltem Nährwertbild vor Produktspeicherung; Wechsel und Verwerfen setzen OCR-Ansicht zurück, laufende OCR blockiert Bildwechsel und Speichern. Neue Bilddatei und OCR-Metadaten gemeinsam mit Produkt gespeichert. Bereits übernommene Formularwerte bleiben bei Bildwechsel erhalten und müssen geprüft werden. Geräteabnahme offen.
