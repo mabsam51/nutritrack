@@ -107,3 +107,6 @@ Vorschau, Plausibilitätswarnungen, Konflikthinweise, Ergänzung leerer Felder, 
 
 ## 0.3.4.10 – KI-Importvorschau
 Strukturierte farbige Vorschau, Konflikte vor Übernahme, Basis-Sperre, Prompt 1.2, optionale Portionsanzahl und Portionsgewicht, Maßeinheit Portion. Schema 1 bleibt rückwärtskompatibel. Nutzer bestätigte in 0.3.4.9 Gemini-Import inklusive Calcium, Zuckerwarnung und Überschreibschutz; Gesamtabnahme offen. Gerätetests für 0.3.4.10 offen.
+
+### Abnahme 0.3.4.10 – 03.12.2026
+Nutzerabnahme: 18/18 Prüfpunkte bestanden, einschließlich Prompt 1.2, Gemini, farbiger Vorschau, Konflikt- und Plausibilitätsprüfung, Überschreibschutz, Portionsanzahl und Maßeinheit, Calcium, ältere JSON-Antworten, Speicherung, OCR und Offline-Import. Keine unabhängigen automatisierten Tests. Nächster Meilenstein 0.3.5.0: Gesamtabnahme der Nährwerterkennung; noch offene Einzelprüfungen früherer Versionen dabei berücksichtigen.
