@@ -1,5 +1,11 @@
 # Änderungshistorie
 
+## 0.3.1 – Kamera und Dateiauswahl (Testversion)
+- Zwei optionale Bildfelder mit nativer Kamera/Dateiauswahl, Vorschau und Validierung.
+- Originalbilder lokal als Blob gespeichert, gemeinsam mit Lebensmittel in einer Transaktion; ersetzte Bilder bleiben erhalten.
+- Bildstatus in Produktliste und vorhandene Bildfilter angebunden.
+- 30 MB pro Bild als vorläufiges Limit; unterstützte Formate abhängig vom Browser. Dateinomenklatur, Bildhistorienansicht, OCR und Backup folgen. iPhone-Abnahme ausstehend.
+
 ## 0.2.0 – Lebensmitteldatenbank (iPhone-Abnahme bestanden)
 - Manuelle Lebensmittelverwaltung, UUID und fortlaufende LM-ID, Nährwertversionen, Archivierung.
 - Suche, Einzelfilter, Favoriten, Sortierung, Duplikathinweise, zusätzliche Nährstoffe und eigene Einheiten.
