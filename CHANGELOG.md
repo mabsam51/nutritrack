@@ -95,3 +95,6 @@ Nutzer bestätigt erfolgreiche Wiederherstellung nach Erklärung der Sicherheits
 
 ## 0.3.4.7 – Benutzerführung Wiederherstellung (Testversion)
 Drei nummerierte Schritte, kontextabhängige Sichtbarkeit, verständliche Hinweise, deutsche Tabellenbezeichnungen, Sicherheitsbackup mit eigenem Dateinamen, Fortschritts- und Bestätigungstexte. ZIP-Prüfung und transaktionales Ersetzen unverändert. Format 1 unverändert. Geräteabnahme offen.
+
+## 0.3.4.8 – Externe KI (Testversion)
+Englischer Prompt 1.1, Zwischenablage mit manuellem Fallback, JSON-Eingabe und strukturelle Validierung. Format 1 akzeptiert ältere Antworten ohne product_state und unit_weight_g. Keine automatische Übernahme, keine Speicherung der Antwort, keine API. Plausibilität und kontrollierte Übernahme folgen in 0.3.4.9. Abnahme 0.3.4.7 und Gerätetests offen.
