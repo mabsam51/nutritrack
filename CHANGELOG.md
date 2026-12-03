@@ -101,3 +101,6 @@ Englischer Prompt 1.1, Zwischenablage mit manuellem Fallback, JSON-Eingabe und s
 
 ### Abnahme 0.3.4.8 – 03.12.2026
 Nutzerabnahme: 16/16 Prüfpunkte bestanden. Version, Produkterfassung, Bildauswahl, OCR, KI-Bereich, Prompt-Kopie, externe KI, JSON-Rückgabe, Formatprüfung, Anzahl und Basis, Ablehnung ungültiger Texte und negativer Werte, unveränderte Bestandsdaten sowie lokale Prompt-/JSON-Funktion im Flugmodus bestätigt. Keine unabhängigen automatisierten Tests. Abnahme 0.3.4.7 weiterhin offen.
+
+## 0.3.4.9 – Kontrollierte KI-Übernahme (Testversion)
+Vorschau, Plausibilitätswarnungen, Konflikthinweise, Ergänzung leerer Felder, Zusatznährstoffe, optionale Produktdaten, Stückgewicht, Basisprüfung und Herkunft auf Nährwertversion. Volumenportionen nicht unterstützt. Keine automatische Speicherung. Geräteabnahme offen.
