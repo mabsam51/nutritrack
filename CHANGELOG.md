@@ -77,3 +77,6 @@ Alle 15 Prüfpunkte in der Checkliste markiert; Nutzer meldet grundsätzlich OK 
 
 ### Abnahme 0.3.4.4 – 03.12.2026
 7/8 Prüfpunkte bestanden: Version und Update auf Heute, Update im Menü, OCR mit Dezimalkomma, manuelle Kommaeingabe, Dezimaldarstellung nach erneutem Öffnen, Erhalt bisheriger Lebensmittel. Manuelle Punkteingabe noch offen, kein festgestellter Fehler. Nutzeranforderungen im getesteten Umfang erfüllt.
+
+### Abschluss Abnahme 0.3.4.4
+Nutzer verzichtet ausdrücklich auf den optionalen Test der manuellen Dezimalpunkteingabe, da die Smartphone-Tastatur diesen nicht anbietet. Alle sieben relevanten Prüfpunkte bestanden; Version für den vorgesehenen Einsatz abgenommen.
