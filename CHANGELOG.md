@@ -47,3 +47,5 @@
 ## 0.3.3 – OCR (Integration, Installation offen)
 - OCR-Oberfläche für gespeicherte Nährwertbilder, Deutsch/Englisch/Italienisch, Bildskalierung und Graustufen, Fortschritt, editierbarer Rohtext je Bildversion.
 - Lokale gepinnte OCR-Abhängigkeiten müssen über manuellen GitHub-Workflow installiert werden. Offline-Cache beim ersten Abruf; Offline-Test je Sprache offen. Keine automatische Nährwertzuordnung. Veröffentlichung und Geräteabnahme offen.
+
+- 03.12.2026: OCR-Installationsworkflow erfolgreich (17 Sekunden laut Nutzer-Screenshot); Commit 22385de2b976d2ac8b92e22f9cbcb34d69a2673d mit 15 Bibliotheks-, Sprachmodell- und Lizenzdateien verifiziert. Pages-Veröffentlichung und OCR-Laufzeittest offen.
