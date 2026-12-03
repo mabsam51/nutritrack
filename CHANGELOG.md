@@ -52,3 +52,6 @@
 
 ## 0.3.3.1 – Bildzuschnitt und Rotation (Testversion)
 - Touch-/Maus-Auswahlrahmen mit Verschieben und Eckgriffen, 90°-Rotation und Feindrehung ±15°, Reset; OCR verarbeitet nur Ausschnitt, Original bleibt unverändert. Rotation setzt Ausschnitt zurück. OCR-Cache wird beim Versionswechsel übernommen. Keine perspektivische Entzerrung oder neuen Filter. Geräteabnahme offen.
+
+## 0.3.3.2 – OCR-Bildoptimierung (Testversion)
+- Nutzer bestätigt gute Touch-Bedienung des Zuschnitts; vollständige Abnahme 0.3.3.1 offen. Farb-/Grau-/Otsu-/adaptive Filter, Helligkeit, Kontrast, OCR-Vorschau, PSM 6/3/4/11, geschätzte Konfidenz, bis 2-fache Skalierung (max. 2400 px). Standard Graustufen, Kontrast +20, Textblock. Original unverändert. Laufzeit- und Offline-Test offen.
