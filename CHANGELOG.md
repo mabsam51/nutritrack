@@ -67,3 +67,10 @@ Nutzer bestätigt 12/12 Funktionstests: Version, Produkt öffnen, Zuschnitt, OCR
 
 ## 0.3.4.3 – Direkte OCR (Testversion)
 OCR auf neu ausgewähltem Nährwertbild vor Produktspeicherung; Wechsel und Verwerfen setzen OCR-Ansicht zurück, laufende OCR blockiert Bildwechsel und Speichern. Neue Bilddatei und OCR-Metadaten gemeinsam mit Produkt gespeichert. Bereits übernommene Formularwerte bleiben bei Bildwechsel erhalten und müssen geprüft werden. Geräteabnahme offen.
+
+### Abnahme 0.3.4.3 – 03.12.2026
+Alle 15 Prüfpunkte in der Checkliste markiert; Nutzer meldet grundsätzlich OK mit zwei Bedienhinweisen.
+
+## 0.3.4.4 – Bedienkomfort und Dezimaldarstellung
+- Numerische Formularwerte und OCR-Vorschläge mit deutschem Dezimalkomma; vorhandener Parser akzeptiert Komma und Punkt, speichert Zahlen unverändert numerisch. Keine Datenmigration. Rohtext bleibt unverändert.
+- Versionsnummer und gemeinsamer Aktualisierungsknopf auf Heute und im Menü. Heute bleibt Startseite. Geräteabnahme offen.
