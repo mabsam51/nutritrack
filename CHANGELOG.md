@@ -104,3 +104,6 @@ Nutzerabnahme: 16/16 Prüfpunkte bestanden. Version, Produkterfassung, Bildauswa
 
 ## 0.3.4.9 – Kontrollierte KI-Übernahme (Testversion)
 Vorschau, Plausibilitätswarnungen, Konflikthinweise, Ergänzung leerer Felder, Zusatznährstoffe, optionale Produktdaten, Stückgewicht, Basisprüfung und Herkunft auf Nährwertversion. Volumenportionen nicht unterstützt. Keine automatische Speicherung. Geräteabnahme offen.
+
+## 0.3.4.10 – KI-Importvorschau
+Strukturierte farbige Vorschau, Konflikte vor Übernahme, Basis-Sperre, Prompt 1.2, optionale Portionsanzahl und Portionsgewicht, Maßeinheit Portion. Schema 1 bleibt rückwärtskompatibel. Nutzer bestätigte in 0.3.4.9 Gemini-Import inklusive Calcium, Zuckerwarnung und Überschreibschutz; Gesamtabnahme offen. Gerätetests für 0.3.4.10 offen.
