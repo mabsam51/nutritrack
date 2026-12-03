@@ -4,7 +4,8 @@
 - Manuelle Lebensmittelverwaltung, UUID und fortlaufende LM-ID, Nährwertversionen, Archivierung.
 - Suche, Einzelfilter, Favoriten, Sortierung, Duplikathinweise, zusätzliche Nährstoffe und eigene Einheiten.
 - Offline-App-Shell aktualisiert; bestehende IndexedDB-Struktur unverändert.
-- Praxistest ausstehend; Bilder/OCR, kombinierte Filter und Backup folgen.
+- iPhone-Praxistest durch Nutzer: 12 von 14 bestanden (Version, Anlegen, ID, Nährwerte, zusätzliche Nährstoffe, Einheiten, Bearbeiten, Suche, Favoriten, fehlende Informationen, Duplikathinweise, Archivierung/Wiederherstellung). Neustart-Persistenz und Offline-Lebensmittelverwaltung noch nicht bestätigt; kein gemeldeter Fehlschlag.
+- Bilder/OCR, kombinierte Filter und Backup folgen.
 
 ## 0.1.1 – App-Symbol
 - Neues vom Nutzer bestätigtes NutriTrack-Design als PNG (180, 192, 512 px).
