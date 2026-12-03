@@ -10,7 +10,7 @@ export function normalizeHistory(food,images){
  const result=[];for(const type of ['PROD','NW']){let max=0;const rows=images.filter(x=>x.foodId===food.id&&x.type===type).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt))||a.id.localeCompare(b.id));const used=new Set(rows.filter(x=>Number.isInteger(x.version)&&x.version>0).map(x=>x.version));for(const x of rows){let version=x.version;if(!Number.isInteger(version)||version<1){while(used.has(++max));version=max;used.add(version)}result.push({...x,version,filename:x.filename||imageFilename(food,x,version)});}}return result;
 }
 // Native camera and file selection; originals stay in IndexedDB.
-export function imagePicker(form,db,food){
+export function imagePicker(form,db,food,onSuggestions){
  const states={};const root=document.createElement('section');root.className='image-picker';form.append(root);
  const heading=document.createElement('h2');heading.textContent='Produkt- und Nährwertbilder';root.append(heading);
  const make=(tag,parent,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;parent.append(e);return e};
@@ -25,7 +25,7 @@ export function imagePicker(form,db,food){
    input.onchange=async()=>{const file=input.files?.[0];input.value='';if(!file)return;const token=++generation;state.busy=true;state.error=null;info.textContent='Bild wird geprüft …';try{if(!file.size||file.size>30*1024*1024)throw Error('Bild muss zwischen 1 Byte und 30 MB groß sein.');if(file.type&&!file.type.startsWith('image/'))throw Error('Bitte eine Bilddatei auswählen.');const probe=new Image();const temp=URL.createObjectURL(file);try{await new Promise((resolve,reject)=>{probe.onload=resolve;probe.onerror=()=>reject(Error('Bildformat kann nicht angezeigt werden. Bitte JPEG oder PNG verwenden.'));probe.src=temp;});}finally{URL.revokeObjectURL(temp)}if(token!==generation)return;state.file=file;state.selection=undefined;show(file,(file.name||label)+' · '+(file.size/1048576).toFixed(2)+' MB');}catch(e){if(token===generation){state.error=e.message;info.textContent=e.message;}}finally{if(token===generation)state.busy=false;}};
   }
   const cancel=make('button',box,'Neue Auswahl verwerfen');cancel.type='button';cancel.onclick=()=>{generation++;state.file=null;state.selection=undefined;state.error=null;state.busy=false;if(url)URL.revokeObjectURL(url);url=null;preview.removeAttribute('src');preview.hidden=true;info.textContent='Keine neue Auswahl';const x=rows.find(x=>x.id===food?.[key]);if(x)showRecord(x);};
-  if(type==='NW')attachOCR(box,db,food);
+  if(type==='NW')attachOCR(box,db,food,onSuggestions);
   state.type=type;
  }
  return ()=>{const result={};for(const [key,state] of Object.entries(states)){if(state.busy)throw Error('Bitte warten, bis die Bildprüfung abgeschlossen ist.');if(state.error)throw Error(state.error+' Oder Auswahl verwerfen.');if(state.selection!==undefined)result[key]={selection:state.selection,type:state.type};else if(state.file)result[key]={type:state.type,blob:state.file,originalName:state.file.name||'Bild',mime:state.file.type,size:state.file.size};}return result;};
