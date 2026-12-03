@@ -92,3 +92,6 @@ ZIP Format 1, CRC32, Größenlimit 512 MiB komprimiert und entpackt, Tabellen/ID
 
 ### Abnahme 0.3.4.6 – 03.12.2026
 Nutzer bestätigt erfolgreiche Wiederherstellung nach Erklärung der Sicherheitssicherung und erteilt die Funktionsabnahme. Keine Einzelbestätigung aller 23 Prüfpunkte. Benutzerführung und Bezeichnungen waren zunächst unklar; Verbesserung in 0.3.4.7 vorgeschlagen. Belastungstest mit 50–200 Bildern und gezielter Transaktions-Rollbacktest weiterhin offen.
+
+## 0.3.4.7 – Benutzerführung Wiederherstellung (Testversion)
+Drei nummerierte Schritte, kontextabhängige Sichtbarkeit, verständliche Hinweise, deutsche Tabellenbezeichnungen, Sicherheitsbackup mit eigenem Dateinamen, Fortschritts- und Bestätigungstexte. ZIP-Prüfung und transaktionales Ersetzen unverändert. Format 1 unverändert. Geräteabnahme offen.
