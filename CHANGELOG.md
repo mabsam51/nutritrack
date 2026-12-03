@@ -1,5 +1,10 @@
 # Änderungshistorie
 
+### 0.3.2 – Update 1
+- Safari meldet veraltete App-Version trotz Neustart; private Sitzung und Mac laden neue Version.
+- Service Worker lädt Shell ohne alten HTTP-Cache, aktiviert sich nach vollständigem Download und übernimmt Clients. Manuelle Updateprüfung im Menü; kein automatischer Seitenreload, IndexedDB unverändert.
+- Veröffentlichung und iPhone-Test offen.
+
 ## 0.3.2 – Bilderverwaltung (Testversion)
 - Standardisierte Dateinamen, getrennte Bildversionen, Historie, Vorschau, Export, Wiederherstellung und Entfernen der Zuordnung.
 - Altbilder erhalten Metadaten beim nächsten Speichern des jeweiligen Produkts; Originale bleiben unverändert. Historische Dateinamen bleiben bei Produktumbenennung bestehen.
