@@ -43,3 +43,7 @@
 - Abschließender Offline-Abnahmetest durch Nutzer bestanden. iPhone-Abnahme insgesamt 14/14 bestanden. Android/Desktop, kombinierte Filter, sichtbare Versionshistorie, erweiterte Kategorienverwaltung und Datensicherung bleiben offen.
 
 - 03.12.2026: Nutzer bestätigt Abnahme 0.3.2 (Update 1), 16/16 bestanden: Versionsanzeige, Altbilder, Dateinamen, getrennte Versionierung, Ersatz, Historie, Vorschau, Wiederherstellung, nächste Versionsnummer, Originalname/Größe, Export, Entfernen und Erhalt historischer Bilder, Neustart und Offline-Betrieb. Künftige Versionswechsel, Android/Desktop und Datensicherung bleiben offen.
+
+## 0.3.3 – OCR (Integration, Installation offen)
+- OCR-Oberfläche für gespeicherte Nährwertbilder, Deutsch/Englisch/Italienisch, Bildskalierung und Graustufen, Fortschritt, editierbarer Rohtext je Bildversion.
+- Lokale gepinnte OCR-Abhängigkeiten müssen über manuellen GitHub-Workflow installiert werden. Offline-Cache beim ersten Abruf; Offline-Test je Sprache offen. Keine automatische Nährwertzuordnung. Veröffentlichung und Geräteabnahme offen.
