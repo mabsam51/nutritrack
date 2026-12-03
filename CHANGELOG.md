@@ -61,3 +61,6 @@
 
 ## 0.3.4 – OCR-Nährwertübernahme (Testversion)
 - Vorschläge aus Rohtext und geometrischen Zeilen, grundlegende DE/EN/IT-Bezeichnungen, widersprüchliche oder mehrdeutige Grammwerte ausgelassen, keine automatische Ziffernkorrektur. Übernahme per Button nur in leere Felder, Basisbestätigung, farbige Prüfhinweise und Bestätigung vor Produktspeicherung. Bestehende Werte unverändert. OCR weiterhin auf gespeichertem Bild; bei Bildwechsel zuerst speichern. Geräteabnahme offen.
+
+### Abnahme 0.3.4 – 03.12.2026
+Nutzer bestätigt 12/12 Funktionstests: Version, Produkt öffnen, Zuschnitt, OCR, Vorschläge, Übernahme in leere Felder, Basisbestätigung, Feldkontrolle, Korrektur, Ergänzung, Speicherung mit Prüfbestätigung, erneutes Öffnen und Wertekontrolle. Funktionsabnahme bestanden; keine Aussage über 100 % OCR-Genauigkeit. Separate Offline-, Mehrprodukt-, Sprach- und Überschreibschutztests bleiben offen.
