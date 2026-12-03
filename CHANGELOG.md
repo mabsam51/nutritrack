@@ -98,3 +98,6 @@ Drei nummerierte Schritte, kontextabhängige Sichtbarkeit, verständliche Hinwei
 
 ## 0.3.4.8 – Externe KI (Testversion)
 Englischer Prompt 1.1, Zwischenablage mit manuellem Fallback, JSON-Eingabe und strukturelle Validierung. Format 1 akzeptiert ältere Antworten ohne product_state und unit_weight_g. Keine automatische Übernahme, keine Speicherung der Antwort, keine API. Plausibilität und kontrollierte Übernahme folgen in 0.3.4.9. Abnahme 0.3.4.7 und Gerätetests offen.
+
+### Abnahme 0.3.4.8 – 03.12.2026
+Nutzerabnahme: 16/16 Prüfpunkte bestanden. Version, Produkterfassung, Bildauswahl, OCR, KI-Bereich, Prompt-Kopie, externe KI, JSON-Rückgabe, Formatprüfung, Anzahl und Basis, Ablehnung ungültiger Texte und negativer Werte, unveränderte Bestandsdaten sowie lokale Prompt-/JSON-Funktion im Flugmodus bestätigt. Keine unabhängigen automatisierten Tests. Abnahme 0.3.4.7 weiterhin offen.
