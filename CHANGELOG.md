@@ -1,10 +1,10 @@
 # Änderungshistorie
 
-## 0.3.1 – Kamera und Dateiauswahl (Testversion)
+## 0.3.1 – Kamera und Dateiauswahl (iPhone-Abnahme bestanden)
 - Zwei optionale Bildfelder mit nativer Kamera/Dateiauswahl, Vorschau und Validierung.
 - Originalbilder lokal als Blob gespeichert, gemeinsam mit Lebensmittel in einer Transaktion; ersetzte Bilder bleiben erhalten.
 - Bildstatus in Produktliste und vorhandene Bildfilter angebunden.
-- 30 MB pro Bild als vorläufiges Limit; unterstützte Formate abhängig vom Browser. Dateinomenklatur, Bildhistorienansicht, OCR und Backup folgen. iPhone-Abnahme ausstehend.
+- 30 MB pro Bild als vorläufiges Limit; unterstützte Formate abhängig vom Browser. Dateinomenklatur, Bildhistorienansicht, OCR und Backup folgen. iPhone-Abnahme durch Nutzer: 14/14 bestanden, einschließlich Kamera, Fotomediathek, Dateien-App, Vorschau, Speicherung, Neustart, nachträglicher Bildzuordnung, Ersatz, Verwerfen, optionaler Bilder, Bildfilter und Offline-Bildaufnahme/-Speicherung.
 
 ## 0.2.0 – Lebensmitteldatenbank (iPhone-Abnahme bestanden)
 - Manuelle Lebensmittelverwaltung, UUID und fortlaufende LM-ID, Nährwertversionen, Archivierung.
