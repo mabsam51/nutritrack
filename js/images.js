@@ -1,3 +1,4 @@
+import {renderAI} from './ai-label.js';
 import {attachOCR} from './ocr.js';
 export function imageFilename(food,pic,version){
  const slug=(s,fallback)=>String(s||fallback).replace(/ä/gi,'AE').replace(/ö/gi,'OE').replace(/ü/gi,'UE').replace(/ß/g,'SS').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70)||fallback;
@@ -25,7 +26,7 @@ export function imagePicker(form,db,food,onSuggestions){
    input.onchange=async()=>{const file=input.files?.[0];input.value='';if(!file||!canChange())return;const token=++generation;state.busy=true;state.error=null;info.textContent='Bild wird geprüft …';try{if(!file.size||file.size>30*1024*1024)throw Error('Bild muss zwischen 1 Byte und 30 MB groß sein.');if(file.type&&!file.type.startsWith('image/'))throw Error('Bitte eine Bilddatei auswählen.');const probe=new Image();const temp=URL.createObjectURL(file);try{await new Promise((resolve,reject)=>{probe.onload=resolve;probe.onerror=()=>reject(Error('Bildformat kann nicht angezeigt werden. Bitte JPEG oder PNG verwenden.'));probe.src=temp;});}finally{URL.revokeObjectURL(temp)}if(token!==generation)return;state.file=file;state.selection=undefined;show(file,(file.name||label)+' · '+(file.size/1048576).toFixed(2)+' MB');mountOCR({blob:file});}catch(e){if(token===generation){state.error=e.message;info.textContent=e.message;}}finally{if(token===generation)state.busy=false;}};
   }
   const cancel=make('button',box,'Neue Auswahl verwerfen');cancel.type='button';cancel.onclick=()=>{if(!canChange())return;generation++;state.file=null;state.selection=undefined;state.error=null;state.busy=false;if(url)URL.revokeObjectURL(url);url=null;preview.removeAttribute('src');preview.hidden=true;info.textContent='Keine neue Auswahl';const x=rows.find(x=>x.id===food?.[key]);if(x)showRecord(x);mountOCR(x||null,!x);};
-  if(type==='NW'){ocrHost=make('div',box);mountOCR(null,true);}
+  if(type==='NW'){ocrHost=make('div',box);mountOCR(null,true);renderAI(make('section',box));}
   state.type=type;
  }
  return ()=>{const result={};for(const [key,state] of Object.entries(states)){if(state.ocrController?.busy())throw Error('Bitte laufende Texterkennung abwarten.');if(state.busy)throw Error('Bitte warten, bis die Bildprüfung abgeschlossen ist.');if(state.error)throw Error(state.error+' Oder Auswahl verwerfen.');if(state.selection!==undefined)result[key]={selection:state.selection,type:state.type};else if(state.file)result[key]={type:state.type,blob:state.file,originalName:state.file.name||'Bild',mime:state.file.type,size:state.file.size,...(state.ocrController?.snapshot()?{ocr:state.ocrController.snapshot()}:{})};}return result;};
