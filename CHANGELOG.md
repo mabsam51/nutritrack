@@ -49,3 +49,6 @@
 - Lokale gepinnte OCR-Abhängigkeiten müssen über manuellen GitHub-Workflow installiert werden. Offline-Cache beim ersten Abruf; Offline-Test je Sprache offen. Keine automatische Nährwertzuordnung. Veröffentlichung und Geräteabnahme offen.
 
 - 03.12.2026: OCR-Installationsworkflow erfolgreich (17 Sekunden laut Nutzer-Screenshot); Commit 22385de2b976d2ac8b92e22f9cbcb34d69a2673d mit 15 Bibliotheks-, Sprachmodell- und Lizenzdateien verifiziert. Pages-Veröffentlichung und OCR-Laufzeittest offen.
+
+## 0.3.3.1 – Bildzuschnitt und Rotation (Testversion)
+- Touch-/Maus-Auswahlrahmen mit Verschieben und Eckgriffen, 90°-Rotation und Feindrehung ±15°, Reset; OCR verarbeitet nur Ausschnitt, Original bleibt unverändert. Rotation setzt Ausschnitt zurück. OCR-Cache wird beim Versionswechsel übernommen. Keine perspektivische Entzerrung oder neuen Filter. Geräteabnahme offen.
