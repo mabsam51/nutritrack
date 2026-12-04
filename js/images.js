@@ -51,7 +51,18 @@ export function imagePicker(form,db,food,onAI,onInspect){
  for(const [type,label,key] of [['PROD','Produktbild','productImageId'],['NW','Nährwertbild','nutritionImageId']]){
   const state=states[key]={file:null,busy:false,error:null,selection:undefined};const box=make('div',root);box.className='image-slot';make('h3',box,label);const previewButton=make('button',box);previewButton.className='image-preview-button';previewButton.type='button';previewButton.hidden=true;previewButton.setAttribute('aria-label',label+' vergrößern');const preview=make('img',previewButton);preview.alt=label;let previewBlob;
  previewButton.onclick=()=>showImagePreview(previewBlob,label,previewButton);const info=make('p',box,'Kein Bild ausgewählt');info.setAttribute('role','status');
-  let generation=0,url=null;function canChange(){return !state.deleting;}const history=make('details',box);make('summary',history,'Bildhistorie');const historyList=make('div',history);let rows=[];function showRecord(x){show(x.blob,x.filename+' · '+((x.size||x.blob.size)/1024/1024).toFixed(2)+' MB');}function selectRecord(x){if(!canChange())return;generation++;state.file=null;state.error=null;state.busy=false;state.selection=x?.id??null;if(x)showRecord(x);else{clearPreview();info.textContent='Bildzuordnung entfernt (nach Speichern)';}}function action(p,t,fn){const b=make('button',p,t);b.type='button';b.onclick=fn;return b;}action(box,'Bildzuordnung entfernen',()=>selectRecord(null));let deleting=false;const bytes=x=>x.blob?.size||x.size||0;const mb=n=>(n/1048576).toFixed(2).replace('.',',')+' MB';const eligible=x=>x.id!==food?.[key]&&x.id!==state.selection;function drawHistory(){historyList.replaceChildren();if(!rows.length)make('p',historyList,'Keine gespeicherten Bilder');for(const x of rows){const item=make('div',historyList);item.className='image-history-row';make('p',item,x.filename+(x.id===food[key]?' · Aktuell':''));make('p',item,'Original: '+(x.originalName||'Unbekannt')+' · '+mb(bytes(x)));action(item,'Vorschau',e=>showImagePreview(x.blob,x.filename,e.currentTarget));action(item,'Als aktuelles Bild wählen',()=>{selectRecord(x);drawHistory()});action(item,'Exportieren',()=>{const u=URL.createObjectURL(x.blob);const a=document.createElement('a');a.href=u;a.download=x.filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)});if(eligible(x))action(item,'Dauerhaft löschen',()=>remove([x])).className='danger-action';}const old=rows.filter(eligible);make('p',historyList,'Bildhistorie: '+mb(rows.reduce((s,x)=>s+bytes(x),0))+' · Löschbar: '+mb(old.reduce((s,x)=>s+bytes(x),0)));if(old.length)action(historyList,'Alle veralteten Bilder löschen',()=>remove(rows.filter(eligible))).className='danger-action';}async function remove(items){if(deleting||state.busy||!canChange()||!items.length||items.some(x=>!eligible(x)))return;if(!confirm(items.length+' Bild(er) dauerhaft löschen? '+mb(items.reduce((s,x)=>s+bytes(x),0))+' Bilddaten. Dies kann nicht rückgängig gemacht werden.'))return;deleting=true;state.deleting=true;try{await deleteHistory(db,food,type,items.map(x=>x.id));rows=rows.filter(x=>!items.some(y=>y.id===x.id));if(!state.file){const x=rows.find(x=>x.id===(state.selection===undefined?food[key]:state.selection));if(x)showRecord(x);else clearPreview();}drawHistory();info.textContent+=' · Historische Bilder gelöscht';}catch(e){alert(e.message)}finally{deleting=false;state.deleting=false;}}if(food){const req=db.transaction('images').objectStore('images').getAll();req.onsuccess=()=>{rows=normalizeHistory(food,req.result).filter(x=>x.type===type).sort((a,b)=>b.version-a.version);drawHistory();if(generation===0){const x=rows.find(x=>x.id===food[key]);if(x)showRecord(x);}};req.onerror=()=>make('p',historyList,'Bildhistorie konnte nicht geladen werden');}
+  let generation=0,url=null,stopProbe;
+  function invalidateProbe(){
+   generation++;
+   const cancel=stopProbe;
+   stopProbe=null;
+   cancel?.();
+  }
+  state.dispose=()=>{
+   invalidateProbe();
+   clearPreview();
+  };
+  function canChange(){return form.isConnected&&!state.deleting;}const history=make('details',box);make('summary',history,'Bildhistorie');const historyList=make('div',history);let rows=[];function showRecord(x){show(x.blob,x.filename+' · '+((x.size||x.blob.size)/1024/1024).toFixed(2)+' MB');}function selectRecord(x){if(!canChange())return;invalidateProbe();state.file=null;state.error=null;state.busy=false;state.selection=x?.id??null;if(x)showRecord(x);else{clearPreview();info.textContent='Bildzuordnung entfernt (nach Speichern)';}}function action(p,t,fn){const b=make('button',p,t);b.type='button';b.onclick=fn;return b;}action(box,'Bildzuordnung entfernen',()=>selectRecord(null));let deleting=false;const bytes=x=>x.blob?.size||x.size||0;const mb=n=>(n/1048576).toFixed(2).replace('.',',')+' MB';const eligible=x=>x.id!==food?.[key]&&x.id!==state.selection;function drawHistory(){historyList.replaceChildren();if(!rows.length)make('p',historyList,'Keine gespeicherten Bilder');for(const x of rows){const item=make('div',historyList);item.className='image-history-row';make('p',item,x.filename+(x.id===food[key]?' · Aktuell':''));make('p',item,'Original: '+(x.originalName||'Unbekannt')+' · '+mb(bytes(x)));action(item,'Vorschau',e=>showImagePreview(x.blob,x.filename,e.currentTarget));action(item,'Als aktuelles Bild wählen',()=>{selectRecord(x);drawHistory()});action(item,'Exportieren',()=>{const u=URL.createObjectURL(x.blob);const a=document.createElement('a');a.href=u;a.download=x.filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)});if(eligible(x))action(item,'Dauerhaft löschen',()=>remove([x])).className='danger-action';}const old=rows.filter(eligible);make('p',historyList,'Bildhistorie: '+mb(rows.reduce((s,x)=>s+bytes(x),0))+' · Löschbar: '+mb(old.reduce((s,x)=>s+bytes(x),0)));if(old.length)action(historyList,'Alle veralteten Bilder löschen',()=>remove(rows.filter(eligible))).className='danger-action';}async function remove(items){if(deleting||state.busy||!canChange()||!items.length||items.some(x=>!eligible(x)))return;if(!confirm(items.length+' Bild(er) dauerhaft löschen? '+mb(items.reduce((s,x)=>s+bytes(x),0))+' Bilddaten. Dies kann nicht rückgängig gemacht werden.'))return;deleting=true;state.deleting=true;try{await deleteHistory(db,food,type,items.map(x=>x.id));rows=rows.filter(x=>!items.some(y=>y.id===x.id));if(!state.file){const x=rows.find(x=>x.id===(state.selection===undefined?food[key]:state.selection));if(x)showRecord(x);else clearPreview();}drawHistory();info.textContent+=' · Historische Bilder gelöscht';}catch(e){alert(e.message)}finally{deleting=false;state.deleting=false;}}if(food){const req=db.transaction('images').objectStore('images').getAll();req.onsuccess=()=>{rows=normalizeHistory(food,req.result).filter(x=>x.type===type).sort((a,b)=>b.version-a.version);drawHistory();if(generation===0){const x=rows.find(x=>x.id===food[key]);if(x)showRecord(x);}};req.onerror=()=>make('p',historyList,'Bildhistorie konnte nicht geladen werden');}
   function clearPreview(){
    if(url)URL.revokeObjectURL(url);
    url=null;
@@ -74,14 +85,53 @@ export function imagePicker(form,db,food,onAI,onInspect){
   for(const [caption,camera] of [['Foto aufnehmen',true],['Bild auswählen',false]]){
    const input=make('input',box);input.type='file';input.accept='image/*';if(camera)input.setAttribute('capture','environment');input.hidden=true;
    const b=make('button',box,caption);b.type='button';b.onclick=()=>{if(canChange())input.click()};
-   input.onchange=async()=>{const file=input.files?.[0];input.value='';if(!file||!canChange())return;const token=++generation;state.busy=true;state.error=null;info.textContent='Bild wird geprüft …';try{if(!file.size||file.size>30*1024*1024)throw Error('Bild muss zwischen 1 Byte und 30 MB groß sein.');if(file.type&&!file.type.startsWith('image/'))throw Error('Bitte eine Bilddatei auswählen.');const probe=new Image();const temp=URL.createObjectURL(file);try{await new Promise((resolve,reject)=>{probe.onload=resolve;probe.onerror=()=>reject(Error('Bildformat kann nicht angezeigt werden. Bitte JPEG oder PNG verwenden.'));probe.src=temp;});}finally{URL.revokeObjectURL(temp)}if(token!==generation)return;state.file=file;state.selection=undefined;show(file,(file.name||label)+' · '+(file.size/1048576).toFixed(2)+' MB');}catch(e){if(token===generation){state.error=e.message;info.textContent=e.message;}}finally{if(token===generation)state.busy=false;}};
+   input.onchange=async()=>{
+    const file=input.files?.[0];
+    input.value='';
+    if(!file||!canChange())return;
+    invalidateProbe();
+    const token=generation;
+    state.busy=true;
+    state.error=null;
+    info.textContent='Bild wird geprüft …';
+    try{
+     if(!file.size||file.size>30*1024*1024)throw Error('Bild muss zwischen 1 Byte und 30 MB groß sein.');
+     if(file.type&&!file.type.startsWith('image/'))throw Error('Bitte eine Bilddatei auswählen.');
+     const probe=new Image();
+     const temp=URL.createObjectURL(file);
+     try{
+      await new Promise((resolve,reject)=>{
+       stopProbe=()=>{
+        probe.onload=probe.onerror=null;
+        probe.removeAttribute('src');
+        resolve();
+       };
+       probe.onload=resolve;
+       probe.onerror=()=>reject(Error('Bildformat kann nicht angezeigt werden. Bitte JPEG oder PNG verwenden.'));
+       probe.src=temp;
+      });
+     }finally{
+      URL.revokeObjectURL(temp);
+      if(token===generation)stopProbe=null;
+     }
+     if(token!==generation)return;
+     state.file=file;
+     state.selection=undefined;
+     show(file,(file.name||label)+' · '+(file.size/1048576).toFixed(2)+' MB');
+    }catch(e){
+     if(token===generation){state.error=e.message;info.textContent=e.message;}
+    }finally{
+     if(token===generation)state.busy=false;
+    }
+   };
   }
-  const cancel=make('button',box,'Neue Auswahl verwerfen');cancel.type='button';cancel.onclick=()=>{if(!canChange())return;generation++;state.file=null;state.selection=undefined;state.error=null;state.busy=false;clearPreview();info.textContent='Keine neue Auswahl';const x=rows.find(x=>x.id===food?.[key]);if(x)showRecord(x);drawHistory();};
+  const cancel=make('button',box,'Neue Auswahl verwerfen');cancel.type='button';cancel.onclick=()=>{if(!canChange())return;invalidateProbe();state.file=null;state.selection=undefined;state.error=null;state.busy=false;clearPreview();info.textContent='Keine neue Auswahl';const x=rows.find(x=>x.id===food?.[key]);if(x)showRecord(x);drawHistory();};
   if(type==='NW'){pendingAI=renderAI(make('section',box),(v,host,complete)=>{if(state.busy||state.error)throw Error('Bitte Bildprüfung abwarten.');return onAI(v,host,complete);},onInspect);}
   state.type=type;
  }
  const collect=()=>{const result={};for(const [key,state] of Object.entries(states)){if(state.deleting)throw Error('Bitte Bildlöschung abwarten.');if(state.busy)throw Error('Bitte warten, bis die Bildprüfung abgeschlossen ist.');if(state.error)throw Error(state.error+' Oder Auswahl verwerfen.');if(state.selection!==undefined)result[key]={selection:state.selection,type:state.type};else if(state.file)result[key]={type:state.type,blob:state.file,originalName:state.file.name||'Bild',mime:state.file.type,size:state.file.size};}return result;};collect.dirty=()=>Object.entries(states).some(([key,state])=>state.file||state.busy||state.error||
   (state.selection!==undefined&&state.selection!==(food?.[key]??null)));
  collect.pendingAI=pendingAI;
+ collect.dispose=()=>Object.values(states).forEach(state=>state.dispose());
  return collect;
 }

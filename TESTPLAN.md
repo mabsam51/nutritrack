@@ -137,3 +137,30 @@ Playwright mit Chromium 156 unter Linux, Desktop-Viewport 1120 × 840 und mobile
 58 von 59 Fällen ausgeführt und bestanden, 0 fehlgeschlagen, 1 blockiert, 0 weitere nicht ausgeführt. Die manuelle Ausführung aller 59 Fälle steht aus.
 
 Zusätzlich geprüft wurden die Rücknahme einer Bildzuordnung zum ursprünglichen Bild ohne Rückfrage, fokussierte Felder und modale Dialoge bei sichtbarer Editorleiste, Originalvorschau eines noch ungespeicherten Nährwertbilds, Archivvorschau bei Größenwechsel, Escape als Abbruch des Schutzdialogs und unveränderte Daten bei erzwungenem IndexedDB-Schreibabbruch. Ein isolierter Versionswechsel von 0.3.4.18 auf 0.3.4.19 erhielt Produkte, Nährwerte, Herkunft, Portionsgewicht, Originalbilder, Bildversionen und Einstellungen. Offline-Neustart, Service-Worker-Cachewechsel, ZIP-Export und die Prüfung auf unerwartete JavaScript- und Konsolenfehler waren erfolgreich.
+
+### Korrekturprüfung P-01 und P-03 auf Basis von c1898e0
+
+Die Ergebnisse des ursprünglichen Durchlaufs bleiben oben dokumentiert. Die folgenden Ergebnisse gehören zum korrigierten lokalen Arbeitsstand von 0.3.4.19. Verwendet wurden Playwright und Chromium 156 unter Linux, Desktop und mobile Touch-Emulation, getrennte Browserkontexte sowie künstliche Produkte und Bilder. Verzögerte Reads, verspätete Bildprüfergebnisse und der Lesefehler wurden im Test kontrolliert erzeugt.
+
+| ID | Schritte und erwartetes Ergebnis | Desktop | Mobil emuliert |
+| --- | --- | --- | --- |
+| P01-01 | IndexedDB-Leseabschluss anhalten und endgültig zur Liste zurückkehren. Sofort erscheint der Ladezustand, das Formular ist aus dem DOM entfernt. | Bestanden | Bestanden |
+| P01-02 | Während des angehaltenen Listenabrufs „Heute“ wählen. „Heute“ bleibt aktiv, auch nachdem der Abruf fortgesetzt wurde. | Bestanden | Bestanden |
+| P01-03 | Den alten Abruf nach dem Wechsel abschließen. Die aktuelle Ansicht bleibt erhalten und der alte Editor erscheint nicht erneut. | Bestanden | Bestanden |
+| P01-04 | Die alte Zurück-Schaltfläche mehrfach betätigen. Es startet nur ein Listenabruf. | Bestanden | Bestanden |
+| P01-05 | Den ersten Listenabruf mit einem Lesefehler beenden. Die verständliche Fehlermeldung erscheint, der Editor bleibt geschlossen, die Hauptnavigation ist bedienbar. | Bestanden | Bestanden |
+| P01-06 | Notiz ändern, zum Formularende scrollen, Zurück und dann „Weiter bearbeiten“ wählen. Notiz und Scrollposition bleiben erhalten. | Bestanden | Bestanden |
+| P01-07 | Im Rückkehrdialog „Speichern“ doppelt betätigen und den Listenabruf anhalten. Die Liste öffnet genau einmal und die Notiz ist gespeichert. | Bestanden | Bestanden |
+| P03-01 | Bildprüfung anhalten, über die Hauptnavigation den Schutzdialog öffnen und „Weiter bearbeiten“ wählen. Nach Freigabe erscheint das ausgewählte Bild im offenen Editor. | Bestanden | Bestanden |
+| P03-02 | Bildprüfung anhalten, mit Ziel „Heute“ verwerfen und den alten Abschluss auslösen. Die Vorschau wird im verworfenen Editor nicht nachträglich aktualisiert. | Bestanden | Bestanden |
+| P03-03 | Bildprüfung und Listenabruf anhalten, Zurück und „Verwerfen“ wählen. Den alten Bildabschluss auslösen. Der Ladezustand bleibt sichtbar und die verworfenen Daten erscheinen nicht erneut. | Bestanden | Bestanden |
+| P03-04 | Im kombinierten Fall nach dem alten Abschluss die abgetrennte Speichern-Schaltfläche betätigen und das Produkt erneut öffnen. Das verworfene Bild fehlt, keine neue Bildversion wird gespeichert. | Bestanden | Bestanden |
+| P03-05 | Vor und nach den Verwerffällen die gespeicherten Produkte, Nährwertversionen, Bildzuordnungen und Bild-Blobs vergleichen und beide Historienstände öffnen. Der Bestand bleibt unverändert. | Bestanden | Bestanden |
+| P03-06 | Nach abgebrochenem Verlassen erneut eine Bilddatei auswählen und die Prüfung abschließen. Die neue Auswahl erscheint in der Vorschau. | Bestanden | Bestanden |
+| P03-07 | Objekt-URLs beim Prüfen, Anzeigen und Verwerfen protokollieren. Nach normalem Abschluss sind Prüf- und Vorschau-URL freigegeben. Nach Abbruch ist die Prüf-URL bereits vor dem simulierten verspäteten Abschluss freigegeben und es entsteht keine Vorschau-URL. | Bestanden | Bestanden |
+
+Erneuter regulärer Durchlauf in beiden Ansichten: A-01 bis A-33, B-01 bis B-14, C-01 bis C-06 und C-08 bis C-12 bestanden. Insgesamt 58 von 59 regulären Prüfpunkten bestanden, 0 fehlgeschlagen, C-07 wegen fehlender nativer iPhone-Tastatur weiterhin blockiert. Alle 14 Zusatzprüfpunkte bestanden. P-02 bestand erneut: Eine erneut geöffnete und geänderte Auswahl blieb geschützt, Speichern bei offener Auswahl war gesperrt und ausdrückliches Verwerfen der KI-Arbeitsdaten erhielt zuvor übernommene Formularwerte und deren Herkunft beim Speichern.
+
+ZIP-Export, Offline-Neustart nach Service-Worker-Aktivierung und der isolierte Versionswechsel von 0.3.4.18 auf den korrigierten Stand bestanden. Das IndexedDB-Schema blieb auf Version 1. Produkte, Nährwerte, Herkunft, Portionsgewicht, Originalbilder, Bildversionen und Einstellungen blieben beim Versionswechsel erhalten.
+
+Die manuelle Nutzerabnahme steht aus. F-004 bleibt offen. Für die spätere Geräteprüfung einen frischen Test-Browserkontext oder eine separate Test-Origin nutzen, wenn am Gerät bereits ein früherer Build mit derselben App- und Cache-Version installiert war.
