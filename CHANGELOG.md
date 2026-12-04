@@ -152,3 +152,6 @@ Nutzerabnahme 19/19 bestanden, keine offenen Testfälle dieser Version. F-003 ge
 
 ### Gemeinsame Regression 0.3.4.17 – 04.12.2026
 Nutzerabnahme 76/76 bestanden, keine Beanstandungen: OCR-Rückbau 5/5, KI-Datenübernahme 12/12, Zusammenfassung/Markierungen 12/12, Navigation 12/12, Archivierung 5/5, Produktlöschung 17/17, allgemeine Regression 13/13. Funktionale Abnahmen 0.3.4.15 und 0.3.4.16 abgeschlossen auf 0.3.4.17. Zusammen mit vorheriger Abnahme 95/95. Physische Entfernung verbliebener OCR-Ressourcen und Meilenstein 0.3.5.0 weiterhin offen. Historische Tagebuchintegrität erst nach Implementierung prüfbar. Keine Änderung am Anwendungscode.
+
+## 0.3.4.18 – Technische OCR-Bereinigung
+15 bekannte OCR-Ressourcen und Installationsworkflow entfernt (36141939 Bytes insgesamt im aktuellen Dateibaum). Aktive Shell ohne OCR-Abhängigkeiten; historische Herkunft und Bereinigung alter Arbeitsdaten bleiben erhalten. Versionswechsel ohne Datenmigration. Git-Historie unverändert; tatsächlicher Gerätespeicher und Laufzeitabnahme offen.
