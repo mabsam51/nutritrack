@@ -2,7 +2,7 @@
 Stand: 03.12.2026 | Entwicklungsgrundlage, noch nicht implementiert
 
 ## 1. Ziel und Umfang
-Installierbare, deutschsprachige, mobile-first PWA zur persönlichen Ernährungserfassung, insbesondere auf dem iPhone, außerdem Android und Desktop. Local First, Privacy First, offene Exportformate, modulare Architektur, keine laufenden obligatorischen API-Kosten. Manuell umschaltbarer heller/dunkler Modus. Offline nach vollständigem Download der App einschließlich benötigter OCR-Ressourcen. Keine Registrierung, kein eigener Datenbankserver.
+Installierbare, deutschsprachige, mobile-first PWA zur persönlichen Ernährungserfassung, insbesondere auf dem iPhone, außerdem Android und Desktop. Local First, Privacy First, offene Exportformate, modulare Architektur, keine laufenden obligatorischen API-Kosten. Manuell umschaltbarer heller/dunkler Modus. Offline nach vollständigem Download der App. Keine Registrierung, kein eigener Datenbankserver.
 
 ## 2. Lebensmittel
 - Eigene Datenbank; Anlegen, Bearbeiten, Archivieren/Löschen unter Erhalt historischer Referenzen.
@@ -10,11 +10,11 @@ Installierbare, deutschsprachige, mobile-first PWA zur persönlichen Ernährungs
 - Nährwertbasis je 100 g oder 100 ml, alternativ definierte Portion mit Umrechnungsfaktor. Energie kcal/kJ, Fett, gesättigte/einfach/mehrfach ungesättigte Fettsäuren, Kohlenhydrate, Zucker, Polyole, Ballaststoffe, Eiweiß, Salz, sämtliche weiteren deklarierten Vitamine, Mineralstoffe und Nährstoffe mit Einheit. Unbekannt = null, nicht 0.
 - Produktspezifische Umrechnungen für g, kg, ml, l, EL, TL, Stück, Prise, Packung, Portion, Scoop, Sprühstoß; keine pauschale Gleichsetzung von ml und g.
 - Suche nach Name, Hersteller, Kategorie, ID; Favoriten, Sortierung nach Nutzung, Alphabet und Aktualität.
-- Filter kombinierbar: fehlende Produkt-/Nährwertbilder, Hersteller, Kategorie, Pflichtwerte, OCR-Prüfung, offene Importe, mögliche Duplikate. Nicht deklarierte optionale Nährstoffe sind kein Fehler.
+- Filter kombinierbar: fehlende Produkt-/Nährwertbilder, Hersteller, Kategorie, Pflichtwerte, offene Importe, mögliche Duplikate. Nicht deklarierte optionale Nährstoffe sind kein Fehler.
 - Neue Nährwertversion bei Änderung der Werte; reine Bild- oder Metadatenänderung erzeugt keine Nährwertversion. Historische Tagebucheinträge unverändert.
 
-## 3. Bilder und OCR
-Kamera, Fotomediathek und native Dateiauswahl (Nextcloud/iCloud über iOS-Dateienanbieter, sofern eingerichtet). Einzelerfassung und Mehrfachimport. Lokale Kopie, Original unverändert. Produktfoto PROD und Nährwertfoto NW unabhängig optional, nachträglich ergänzbar, ersetzbar und erneut analysierbar. OCR lokal mittels Tesseract.js; Bild und erkannte Werte zur manuellen Kontrolle anzeigen. Keine automatische Übernahme ungeprüfter Werte.
+## 3. Bilder und KI-Erkennung
+Kamera, Fotomediathek und native Dateiauswahl (Nextcloud/iCloud über iOS-Dateienanbieter, sofern eingerichtet). Einzelerfassung und Mehrfachimport. Lokale Kopie, Original unverändert. Produktfoto PROD und Nährwertfoto NW unabhängig optional, nachträglich ergänzbar, ersetzbar und erneut analysierbar. Manuelle Eingabe oder externe KI mit JSON-Zwischenablage; Bild und erkannte Werte zur manuellen Kontrolle anzeigen. Keine automatische Übernahme ungeprüfter Werte.
 Stapelimport: Originaldateiname als Namensvorschlag, Hersteller nur bei eindeutiger Erkennung als Vorschlag; Warteschlange dauerhaft speichern, einzeln korrigieren, bestätigen oder verwerfen; bestehendem Produkt zuordnen oder neues anlegen. Ähnliche Nährwerte nur als Duplikathinweis, keine automatische Zusammenführung. Reine Nährwerttabellen identifizieren Produkte nicht zuverlässig.
 Dateinamen: PRODUKTID_HERSTELLER_PRODUKT_BILDTYP_YYYYMMDD_VNNN.jpg, z.B. LM000001_ARLA_SKYR-NATUR_NW_20261203_V001.jpg. Großbuchstaben, Umlaute transliterieren, Leerzeichen durch Bindestriche, sichere Zeichen; fehlender Hersteller OHNE-HERSTELLER. Originalname als Metadatum; Datum der Übernahme, Version pro Bildtyp. JPEG nur bei tatsächlicher JPEG-Konvertierung. Alte Bildversionen erhalten. Rezeptbilder RZ000001_VOLLKORN-PIZZA_PROD_20261203_V001.jpg, Tagebuchbilder TB000001_BURGER_MEAL_20261203_V001.jpg. Bildqualität vor Kompression schützen; HEIC-Unterstützung auf iOS testen.
 
@@ -72,13 +72,13 @@ Alle Entitäten mit UUID, Zeitstempeln und ggf. lesbarer ID; Verknüpfungen übe
 Berechnung: Wert = Basiswert × Menge / Basismenge; Summen mit unbekannten Anteilen als unvollständig markieren. Rundung nur bei Anzeige. Historische Snapshots unabhängig von Stammdaten erhalten.
 
 ## 10. Architektur und Entwicklung
-HTML/CSS/JavaScript ES-Module, GitHub Pages HTTPS, Manifest, Service Worker, IndexedDB, Tesseract.js, Canvas API, JSZip, jsPDF, Chart.js. Bibliotheken versioniert und lokal verfügbar machen, Lizenzen prüfen. Relative Pfade für GitHub-Pages-Unterverzeichnis. App-Updates dürfen Daten nicht löschen. Navigation: Heute, Produkte, Rezepte, Statistik, Menü. Deutsche Oberfläche/Fehler/PDF, englische Code- und Datenfeldnamen.
-Meilensteine: 0.1 Grundgerüst; 0.2 Lebensmittel; 0.3 OCR/Import; 0.4 Rezepte; 0.5 Tagebuch; 0.6 KI; 0.7 Berichte; 0.8 Backup; 0.9 Beta; 1.0 Abnahme.
+HTML/CSS/JavaScript ES-Module, GitHub Pages HTTPS, Manifest, Service Worker, IndexedDB, Canvas API, JSZip, jsPDF, Chart.js. Bibliotheken versioniert und lokal verfügbar machen, Lizenzen prüfen. Relative Pfade für GitHub-Pages-Unterverzeichnis. App-Updates dürfen Daten nicht löschen. Navigation: Heute, Produkte, Rezepte, Statistik, Menü. Deutsche Oberfläche/Fehler/PDF, englische Code- und Datenfeldnamen.
+Meilensteine: 0.1 Grundgerüst; 0.2 Lebensmittel; 0.3 Produkterfassung/Import; 0.4 Rezepte; 0.5 Tagebuch; 0.6 KI; 0.7 Berichte; 0.8 Backup; 0.9 Beta; 1.0 Abnahme.
 
 ## 11. Abnahmekriterien
 - Installation und Offline-Neustart auf iPhone; zusätzlich Android und Desktop testen.
 - Bildimport aus Dateien/Nextcloud, Einzel- und Mehrfachauswahl; Originale unverändert; nachträgliche Bilder und Filter korrekt.
-- OCR mit deutschen Nährwerttabellen, Dezimalkommas, 100-g/ml-Basis, fehlenden Werten; manuelle Korrektur möglich.
+- KI-Import deutscher Nährwerttabellen, Dezimalkommas, 100-g/ml-Basis, fehlenden Werten; manuelle Korrektur möglich.
 - 100 g mit 20 g Eiweiß ergeben bei 150 g exakt 30 g; unbekannte Werte bleiben unbekannt. Rezept-Skalierung, Endgewicht, verschachtelte Rezepte und Zyklusprüfung testen.
 - Verbrauch einer 1100-g-Zubereitung von 350 g und 250 g ergibt 500 g Rest; Änderungen konsistent.
 - Änderung eines Produkts lässt frühere Tagebucheinträge unverändert.
@@ -90,4 +90,7 @@ Meilensteine: 0.1 Grundgerüst; 0.2 Lebensmittel; 0.3 OCR/Import; 0.4 Rezepte; 0
 
 ## 12. Abgrenzung und offene technische Entscheidungen
 Nicht in v1: Barcode, externe Lebensmitteldatenbanken, Benutzerkonten, direkte KI-API, automatische Cloud-Synchronisation, Körpergewicht, Gewichtsverlauf, Sporttracking.
-Noch zu verifizieren: konkrete Bestandsdateinamen, iOS-Dateienanbieter/HEIC, OCR-Qualität, Speicherquoten, JSON-Kompatibilität. Sieben Backups, unverschlüsseltes ZIP, Bibliothekswahl und genaue interne Feldstruktur sind technische Vorschläge. Produkt-/Rezept-JSON-Schemas und detaillierte Testfälle folgen vor Implementierung. Dieses Dokument beschreibt Anforderungen, keine bereits funktionsfähige App.
+Noch zu verifizieren: konkrete Bestandsdateinamen, iOS-Dateienanbieter/HEIC, Speicherquoten, JSON-Kompatibilität. Sieben Backups, unverschlüsseltes ZIP, Bibliothekswahl und genaue interne Feldstruktur sind technische Vorschläge. Produkt-/Rezept-JSON-Schemas und detaillierte Testfälle folgen vor Implementierung. Dieses Dokument beschreibt Anforderungen, keine bereits funktionsfähige App.
+
+### Änderung 0.3.4.15
+Lokale OCR entfällt. KI-Wertauswahl direkt in der Vorschau, manuelle Alternative, Rückkehr zur Produktliste mit Such-/Filter-/Sortierzustand und Schutz ungespeicherter Änderungen. Massenimport weiterhin zurückgestellt; keine Batch-OCR.
