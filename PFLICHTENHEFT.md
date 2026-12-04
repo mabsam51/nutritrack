@@ -38,7 +38,7 @@ Rezept-ID RZ, Zutaten mit Mengen und Versionsreferenzen, Portionszahl, Rohgewich
 Tatsächliche Zubereitung ZB: Rezeptversion, angepasste Mengen, Endgewicht optional, Nährwertsnapshot, Restmengen in Portionen/Gramm soweit umrechenbar. Verbrauch über mehrere Tage, Korrektur für andere Mitesser ohne Tagebuchbuchung. Keine allgemeine Vorratsverwaltung. Änderungen und Löschungen von Verbrauchseinträgen korrigieren Restmengen konsistent.
 
 ## 5. Ernährungstagebuch
-Datum und frei definierbare Mahlzeiten mit Standard Frühstück, Mittagessen, Abendessen, Snacks. Manuell festgelegte Tagesziele für Energie und Nährstoffe, optionale Profile (z.B. Training/Ruhetag), historisch gültige Ziele. Tagesübersicht Ist/Ziel/Rest. Lebensmittel, Rezepte, Zubereitungen und Mahlzeitenvorlagen übernehmen; Mengen, Portionen oder Prozentanteile. Einträge bearbeiten/löschen, Mahlzeiten und Tage kopieren, Notizen. Jeder Eintrag enthält Nährwertsnapshot und Herkunft; spätere Produktänderungen wirken nicht rückwirkend.
+Datum und frei definierbare Mahlzeiten mit Standard Frühstück, Mittagessen, Abendessen, Snacks. Manuell festgelegte Tagesziele für Energie und Nährstoffe, optionale Profile (z.B. Training/Ruhetag), historisch gültige Ziele. Tagesübersicht Ist/Ziel/Rest. Lebensmittel, Rezepte, Zubereitungen und Mahlzeitenvorlagen übernehmen; Mengen, Portionen oder Prozentanteile. Einträge bearbeiten/löschen, Mahlzeiten und Tage kopieren, Notizen. Jeder Eintrag enthält einen eigenständigen Snapshot mit Produktname, Hersteller, ursprünglicher Produkt-ID, verzehrter Menge, Einheit, Nährwertbasis, sämtlichen Basis- und Verzehrnährwerten einschließlich zusätzlicher Nährstoffe sowie Herkunft. Änderungen, Archivierung oder Löschung von Produkten und Rezepten dürfen historische Einträge und Statistiken nicht verändern. Historische Bilder, soweit benötigt, unabhängig speichern. Historische Berechnungen dürfen keine aktuellen Stammdaten benötigen. Nur eine bewusste direkte Tagebuchbearbeitung darf den Eintrag ändern.
 Schnellerfassung unbekannter Gerichte: Name, Mahlzeit, Datum, Nährwerte der gesamten Portion, optional Gewicht und Foto, verzehrter Anteil; keine Pflicht zur Anlage in Lebensmitteldatenbank. Optional als wiederverwendbares Lebensmittel speichern (Basis klar definieren). Quellen: Herstellerangabe, Restaurantangabe, berechnet, KI-Schätzung, manuelle Schätzung. Berechnete Rezepte mit geschätzten Zutaten entsprechend kennzeichnen.
 
 ## 6. KI-Import
@@ -81,7 +81,7 @@ Meilensteine: 0.1 Grundgerüst; 0.2 Lebensmittel; 0.3 Produkterfassung/Import; 0
 - KI-Import deutscher Nährwerttabellen, Dezimalkommas, 100-g/ml-Basis, fehlenden Werten; manuelle Korrektur möglich.
 - 100 g mit 20 g Eiweiß ergeben bei 150 g exakt 30 g; unbekannte Werte bleiben unbekannt. Rezept-Skalierung, Endgewicht, verschachtelte Rezepte und Zyklusprüfung testen.
 - Verbrauch einer 1100-g-Zubereitung von 350 g und 250 g ergibt 500 g Rest; Änderungen konsistent.
-- Änderung eines Produkts lässt frühere Tagebucheinträge unverändert.
+- Änderung, Archivierung und vollständige Löschung eines Produkts oder Rezepts lassen frühere Tagebucheinträge und Statistiken unverändert; auch nach Neustart und Backup-Rundlauf prüfen.
 - KI-JSON gültig importieren, ungültige Daten ablehnen; 50 % einer 1000-kcal-Portion ergeben 500 kcal.
 - PDF/CSV mit korrektem Zeitraum, Summen, Zielen, Schätzkennzeichnung und Datenlücken.
 - ZIP-Rundlauf auf zweitem Gerät inklusive Bilder, Versionen, Einstellungen und offenen Importen; beschädigtes ZIP darf vorhandene Daten nicht zerstören.
@@ -94,3 +94,6 @@ Noch zu verifizieren: konkrete Bestandsdateinamen, iOS-Dateienanbieter/HEIC, Spe
 
 ### Änderung 0.3.4.15
 Lokale OCR entfällt. KI-Wertauswahl direkt in der Vorschau, manuelle Alternative, Rückkehr zur Produktliste mit Such-/Filter-/Sortierzustand und Schutz ungespeicherter Änderungen. Massenimport weiterhin zurückgestellt; keine Batch-OCR.
+
+### Änderung 0.3.4.16
+Dauerhaftes Löschen aktiver und archivierter Produkte mit Vorschau und Bestätigung; Stammdaten, Nährwertversionen, eigene Bilder und Bildzähler atomar löschen. Globalen Produktzähler nicht zurücksetzen. Gemeinsam genutzte Daten schützen. Aktive Rezept- und Vorlagenabhängigkeiten künftig gezielt blockieren. Bis zur Definition der abhängigen Datenmodelle konservative Sperre bei nichtleeren abhängigen Stores; später durch gezielte Referenzprüfung und Snapshot-Validierung ersetzen. Historische Tagebuchdaten niemals kaskadierend ändern oder löschen.
