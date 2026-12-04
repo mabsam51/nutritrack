@@ -97,3 +97,5 @@ Lokale OCR entfällt. KI-Wertauswahl direkt in der Vorschau, manuelle Alternativ
 
 ### Änderung 0.3.4.16
 Dauerhaftes Löschen aktiver und archivierter Produkte mit Vorschau und Bestätigung; Stammdaten, Nährwertversionen, eigene Bilder und Bildzähler atomar löschen. Globalen Produktzähler nicht zurücksetzen. Gemeinsam genutzte Daten schützen. Aktive Rezept- und Vorlagenabhängigkeiten künftig gezielt blockieren. Bis zur Definition der abhängigen Datenmodelle konservative Sperre bei nichtleeren abhängigen Stores; später durch gezielte Referenzprüfung und Snapshot-Validierung ersetzen. Historische Tagebuchdaten niemals kaskadierend ändern oder löschen.
+
+Technische Bereinigung 0.3.4.18: lokale OCR-Ressourcen und Installationsworkflow entfernt; historische Herkunftskennzeichnungen bleiben erhalten.
