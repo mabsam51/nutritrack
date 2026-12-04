@@ -14,6 +14,7 @@ export function previewAI(v){const n=v.nutrients,w=[];for(const [part,total] of 
 
 function drawPreview(host,v,inspection){
  host.replaceChildren();const add=(tag,t,parent=host)=>{const e=document.createElement(tag);e.textContent=t;parent.append(e);return e;};
+ const paint=(e,state)=>{const colors={ok:['#176b57','#e8f5ee'],conflict:['#805000','#fff1d6'],danger:['#a51d20','#fde8e7'],missing:['#505962','#edf0f2']};const [ink,bg]=colors[state];e.className='ai-row ai-'+state;Object.assign(e.style,{color:ink,backgroundColor:bg,border:'1px solid '+ink,borderLeft:'5px solid '+ink,borderRadius:'.5rem',padding:'.65rem',margin:'.4rem 0',overflowWrap:'anywhere'});for(const child of e.querySelectorAll('p,strong,small')){child.style.color=ink;if(child.tagName==='P')child.style.margin='.25rem 0';}return e;};
  const fmt=x=>x==null?'Nicht angegeben':String(x).replace('.',',');
  const n=v.nutrients, warnings={};const warn=(k,t)=>(warnings[k]??=[]).push(t);
  for(const [part,total] of [['sugar_g','carbohydrates_g'],['saturated_fat_g','fat_g'],['polyols_g','carbohydrates_g'],['monounsaturated_fat_g','fat_g'],['polyunsaturated_fat_g','fat_g']])if(n[part]!=null&&n[total]!=null&&n[part]>n[total])warn(part,labels[keys.indexOf(part)]+' größer als '+labels[keys.indexOf(total)]);
@@ -23,11 +24,11 @@ function drawPreview(host,v,inspection){
  add('h4','Importvorschau');add('p','Nährwertbasis: '+(v.basis.type||'Unbekannt')+(v.basis.type==='portion'?' · '+fmt(v.basis.grams)+' g':'')+' · '+Object.values(n).filter(x=>x!==null).length+' von 12 Standardwerten');
  if(v.basis.product_state)add('p','Bezugszustand: '+v.basis.product_state);
  const p=v.package;add('p','Verpackung: '+[p.weight_g!=null?fmt(p.weight_g)+' g':null,p.volume_ml!=null?fmt(p.volume_ml)+' ml':null,p.quantity!=null?fmt(p.quantity)+' Stück':null,p.servings_per_package!=null?fmt(p.servings_per_package)+' Portionen':null,p.serving_weight_g!=null?fmt(p.serving_weight_g)+' g je Portion':null].filter(Boolean).join(' · '));
- function row(k,label,value,unit){const w=warnings[k]||[],c=conflicts[k],e=add('div','');e.className='ai-row '+(w.length?'ai-danger':c?'ai-conflict':value==null?'ai-missing':'ai-ok');add('strong',label+': '+fmt(value)+(value==null?'':' '+unit),e);for(const t of w)add('p','⚠ Plausibilität: '+t,e);if(c)add('p','⚠ Konflikt: '+c+' – vorhandener Wert bleibt erhalten.',e);if(!w.length&&!c&&value!=null)add('small','Keine Auffälligkeit in der Prüfung',e);}
+ function row(k,label,value,unit){const w=warnings[k]||[],c=conflicts[k],e=add('div','');const state=w.length?'danger':c?'conflict':value==null?'missing':'ok';add('strong',label+': '+fmt(value)+(value==null?'':' '+unit),e);for(const t of w)add('p','⚠ Plausibilität: '+t,e);if(c)add('p','⚠ Konflikt: '+c+' – vorhandener Wert bleibt erhalten.',e);if(!w.length&&!c&&value!=null)add('small','Keine Auffälligkeit in der Prüfung',e);paint(e,state);}
  keys.forEach((k,i)=>row(k,labels[i],n[k],''));
  v.additional_nutrients.forEach((x,i)=>row('extra:'+i,x.name,x.value,x.unit));
- for(const x of v.qualified_values)add('p',x.nutrient+': '+x.declaration).className='ai-row ai-missing';
- for(const w of v.warnings)add('p','KI-Hinweis: '+w).className='ai-row ai-conflict';
- if(inspection.block)add('p',inspection.block).className='ai-row ai-danger';
+ for(const x of v.qualified_values)paint(add('p',x.nutrient+': '+x.declaration),'missing');
+ for(const w of v.warnings)paint(add('p','KI-Hinweis: '+w),'conflict');
+ if(inspection.block)paint(add('p',inspection.block),'danger');
  add('p',Object.values(warnings).flat().length+' Plausibilitätswarnungen · '+Object.keys(conflicts).length+' Wertkonflikte · '+v.warnings.length+' KI-Hinweise. Keine automatische Korrektur.');
 }
