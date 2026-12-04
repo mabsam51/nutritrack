@@ -140,3 +140,6 @@ OCR und KI: gemeinsame Auswahlmaske mit Radiobuttons über bisherigem und erkann
 
 ## 0.3.4.15
 0.3.4.14: Abnahme unterbrochen (12/47 bestanden laut übermittelter Liste), F-003 KI-Auswahl nach OCR. Nutzerentscheidung: lokale OCR entfällt. KI-Auswahl direkt in Vorschau, sichtbare Importblockade, Zurück-Navigation mit Listenstatus und Speichern/Verwerfen/Weiter bearbeiten. OCR-Cache nicht mehr übernommen. Historische Daten bleiben erhalten. Geräteabnahme offen.
+
+## 0.3.4.16
+Produktlöschung für aktive und archivierte Produkte, Vorschau mit Anzahl der Nährwertversionen und Bilder sowie Bildbytes, explizite Bestätigung, atomare Transaktion mit erneuter Prüfung, globaler Produktzähler bleibt erhalten. Abhängige Stores vorläufig konservativ geschützt. Historische Snapshot-Anforderungen verbindlich ergänzt. Abnahme offen; 0.3.4.15 noch nicht abgenommen.
