@@ -119,3 +119,6 @@ Gesamtabnahme 0.3.5.0 bei 12/18 unterbrochen: Nutzer meldet fehlende Hintergrün
 
 ### Abnahme 0.3.4.11 – 04.12.2026
 Nutzer meldet 11/11 Regressionstests bestanden: Version, Rahmen, alle vier Farben, Konflikt- und Plausibilitätsanzeige, helles/dunkles Design, Neustart, Offline-Darstellung und Überschreibschutz. F-001 geschlossen. Gesamtabnahme 0.3.5.0: 13/18 bestanden einschließlich nachgeprüfter Konflikt- und Plausibilitätsprüfung; fünf übrige Integrationsprüfungen offen. Keine unabhängigen automatisierten Laufzeittests; ursprüngliche Ursache nicht zweifelsfrei bestätigt.
+
+## Gesamtabnahme 0.3.5.0 – 04.12.2026
+Abgeschlossen auf Programmstand 0.3.4.11: 18/18 Prüfpunkte durch Nutzer bestanden. Manuelle Produkterfassung 3/3, Bildverwaltung 3/3, lokale OCR 3/3, KI-gestützte Erkennung 4/4, Datenintegrität und Betrieb 5/5. Restabnahme bestätigt unveränderte Bestandsprodukte, Neustart, Suche/Bearbeitung, Offline-Funktionalität und vollständige Datensicherung. F-001 geschlossen (11/11 Regressionstests). Keine Programmänderung oder Versionsanhebung durch diese Abnahme. Unabhängige automatisierte Laufzeittests und Massenimport-Lasttests stehen aus. Nächster Entwicklungsschritt: 0.3.5.1 Mehrfachauswahl und Dateiimport.
