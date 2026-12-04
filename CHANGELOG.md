@@ -137,3 +137,6 @@ Nutzerabnahme 35/35 bestanden (Allgemein 2/2, Bildverwaltung 11/11, OCR 7/7, KI 
 
 ## 0.3.4.14 – Kontrollierte Datenübernahme
 OCR und KI: gemeinsame Auswahlmaske mit Radiobuttons über bisherigem und erkanntem Wert, Checkboxen für neue Werte, Warnbestätigung, Schnellauswahl, Zusammenfassung und farbige Feldumrandung. KI-Vorschau bleibt vorgelagert. Nährwertbasis geschützt; Arbeitsdaten temporär. Geräteabnahme offen. Massenimport zurückgestellt.
+
+## 0.3.4.15
+0.3.4.14: Abnahme unterbrochen (12/47 bestanden laut übermittelter Liste), F-003 KI-Auswahl nach OCR. Nutzerentscheidung: lokale OCR entfällt. KI-Auswahl direkt in Vorschau, sichtbare Importblockade, Zurück-Navigation mit Listenstatus und Speichern/Verwerfen/Weiter bearbeiten. OCR-Cache nicht mehr übernommen. Historische Daten bleiben erhalten. Geräteabnahme offen.
