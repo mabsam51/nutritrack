@@ -116,3 +116,6 @@ Nutzerabnahme: 18/18 bestanden. Prompt 1.2, Gemini, strukturierte Farbvorschau, 
 
 ## 0.3.4.11 – F-001: KI-Vorschau ohne Farben und Rahmen
 Gesamtabnahme 0.3.5.0 bei 12/18 unterbrochen: Nutzer meldet fehlende Hintergründe und Rahmen trotz funktionierender Prüfungen. CSS-Spezifität korrigiert, Vorschau zusätzlich direkt formatiert, versionierte CSS-URL im Offline-Shell-Cache, Cache-Version erhöht. Keine Datenbankänderung. Genaue Ursache auf dem Gerät nicht bestätigt; Regressionstest offen.
+
+### Abnahme 0.3.4.11 – 04.12.2026
+Nutzer meldet 11/11 Regressionstests bestanden: Version, Rahmen, alle vier Farben, Konflikt- und Plausibilitätsanzeige, helles/dunkles Design, Neustart, Offline-Darstellung und Überschreibschutz. F-001 geschlossen. Gesamtabnahme 0.3.5.0: 13/18 bestanden einschließlich nachgeprüfter Konflikt- und Plausibilitätsprüfung; fünf übrige Integrationsprüfungen offen. Keine unabhängigen automatisierten Laufzeittests; ursprüngliche Ursache nicht zweifelsfrei bestätigt.
