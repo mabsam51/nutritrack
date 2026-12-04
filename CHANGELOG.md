@@ -146,3 +146,6 @@ Produktlöschung für aktive und archivierte Produkte, Vorschau mit Anzahl der N
 
 ## 0.3.4.17
 F-003: Nutzer bestätigt Basiskonflikt als Ursache. Abweichende Basis als Radio-Auswahl vor Nährwerten, bisherige Basis vorausgewählt, Übernahme erst nach Wahl der KI-Basis und ausdrücklicher Bestätigung. Keine Umrechnung; Basisänderung in Zusammenfassung und Feldmarkierung, Portionsbasis aktualisiert. Unbekannte Werte grau. Abnahme offen.
+
+### Abnahme 0.3.4.17 – 04.12.2026
+Nutzerabnahme 19/19 bestanden, keine offenen Testfälle dieser Version. F-003 geschlossen: Basis-Radiobuttons, Nährwertauswahl trotz Basiskonflikt, Sperre bis zur Wahl der KI-Basis, Sicherheitsbestätigung und Abbruch ohne Änderung, Basisübernahme und Markierung, Zusammenfassung, unbekannte Werte, identische Basis, Speicherung und Offline-JSON-Import bestätigt. Abnahmen 0.3.4.15 und 0.3.4.16 weiterhin separat offen. Keine Änderung am Anwendungscode.
