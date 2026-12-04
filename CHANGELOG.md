@@ -143,3 +143,6 @@ OCR und KI: gemeinsame Auswahlmaske mit Radiobuttons über bisherigem und erkann
 
 ## 0.3.4.16
 Produktlöschung für aktive und archivierte Produkte, Vorschau mit Anzahl der Nährwertversionen und Bilder sowie Bildbytes, explizite Bestätigung, atomare Transaktion mit erneuter Prüfung, globaler Produktzähler bleibt erhalten. Abhängige Stores vorläufig konservativ geschützt. Historische Snapshot-Anforderungen verbindlich ergänzt. Abnahme offen; 0.3.4.15 noch nicht abgenommen.
+
+## 0.3.4.17
+F-003: Nutzer bestätigt Basiskonflikt als Ursache. Abweichende Basis als Radio-Auswahl vor Nährwerten, bisherige Basis vorausgewählt, Übernahme erst nach Wahl der KI-Basis und ausdrücklicher Bestätigung. Keine Umrechnung; Basisänderung in Zusammenfassung und Feldmarkierung, Portionsbasis aktualisiert. Unbekannte Werte grau. Abnahme offen.
