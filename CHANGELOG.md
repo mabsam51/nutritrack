@@ -134,3 +134,6 @@ Einzel-/Sammellöschung historischer Bilder mit Bestätigung und Schutz aktuelle
 
 ### Abnahme 0.3.4.13
 Nutzerabnahme 35/35 bestanden (Allgemein 2/2, Bildverwaltung 11/11, OCR 7/7, KI 5/5, Speicherbereinigung 4/4, Regression 6/6). Neue Wünsche für 0.3.4.14: Zusammenfassung übernommener Werte, farbliche Feldumrandung, einzeln auswählbare Änderungen bei Konflikten für OCR und KI. Umsetzung noch nicht begonnen. Massenimport weiterhin zurückgestellt.
+
+## 0.3.4.14 – Kontrollierte Datenübernahme
+OCR und KI: gemeinsame Auswahlmaske mit Radiobuttons über bisherigem und erkanntem Wert, Checkboxen für neue Werte, Warnbestätigung, Schnellauswahl, Zusammenfassung und farbige Feldumrandung. KI-Vorschau bleibt vorgelagert. Nährwertbasis geschützt; Arbeitsdaten temporär. Geräteabnahme offen. Massenimport zurückgestellt.
