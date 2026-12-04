@@ -1,5 +1,7 @@
 # NutriTrack – Pflichtenheft 1.0
-Stand: 03.12.2026 | Entwicklungsgrundlage, noch nicht implementiert
+Ursprünglicher Stand: 03.12.2026
+
+Dieses Pflichtenheft ist die führende Quelle für fachliche und technische Anforderungen. Es beschreibt das Soll einschließlich noch nicht implementierter Anforderungen. Die [Roadmap](ROADMAP.md) führt die aktuelle Entwicklungsreihenfolge und Freigabegrenzen. Das [Changelog](CHANGELOG.md) dokumentiert Umsetzung und Abnahmen. Der [Testplan](TESTPLAN.md) beschreibt die Prüfabläufe.
 
 ## 1. Ziel und Umfang
 Installierbare, deutschsprachige, mobile-first PWA zur persönlichen Ernährungserfassung, insbesondere auf dem iPhone, außerdem Android und Desktop. Local First, Privacy First, offene Exportformate, modulare Architektur, keine laufenden obligatorischen API-Kosten. Manuell umschaltbarer heller/dunkler Modus. Offline nach vollständigem Download der App. Keine Registrierung, kein eigener Datenbankserver.
@@ -48,7 +50,9 @@ Verbindlicher Mahlzeiten-Austausch v1:
 {"schema_version":1,"name":"","source":"AI_ESTIMATE","basis":"whole_meal","weight_g":null,"nutrients":{"energy_kcal":null,"energy_kj":null,"protein_g":null,"carbohydrates_g":null,"sugar_g":null,"fat_g":null,"saturated_fat_g":null,"monounsaturated_fat_g":null,"polyunsaturated_fat_g":null,"fiber_g":null,"polyols_g":null,"salt_g":null},"additional_nutrients":[],"notes":""}
 ```
 Meal-Prompt: Analyze the attached meal image. Identify visible components and estimate edible portion weight and nutrients for the entire meal, including likely cooking fats, sauces and toppings. Avoid false precision; use null for unknown or unreliable values, never zero as a substitute. Return only valid JSON using the exact schema and units above. Use German for name and notes; describe assumptions and uncertainties in notes.
-Produkt- und Rezeptschemas werden vor Implementierung spezifiziert: Produktbasis 100 g/100 ml/Portion, Rezept mit Zutaten, Einheiten, Mengen und Portionszahl, manuelle Zuordnung zur lokalen Datenbank. Keine automatische Produktidentifikation durch KI. KI-Schätzungen sind keine Messwerte.
+Ursprünglicher Spezifikationsauftrag: Produkt- und Rezeptschemas werden vor Implementierung spezifiziert: Produktbasis 100 g/100 ml/Portion, Rezept mit Zutaten, Einheiten, Mengen und Portionszahl, manuelle Zuordnung zur lokalen Datenbank. Keine automatische Produktidentifikation durch KI. KI-Schätzungen sind keine Messwerte.
+
+Im aktuellen Produktcode existiert ein versioniertes Austauschschema. Die fachliche Festschreibung der offenen Punkte zu Herkunft und Portionsbasis steht noch aus.
 
 ## 7. Statistik und Berichte
 Tages-, Wochen-, Monats-, Jahres- und frei wählbare Zeiträume. Summen, Tagesdurchschnitte, Soll-Ist-Vergleich, Diagramme, häufige Lebensmittel/Rezepte, Energieverteilung nach Mahlzeiten, zusätzliche Nährstoffe. Fehlende Tage und unbekannte Werte nicht als bestätigte Nullwerte behandeln; Bezugsgröße der Durchschnitte ausweisen. Anteil geschätzter Energie und Datenvollständigkeit darstellen. PDF lokal erstellen, Zeitraum und Inhalte auswählbar: Zusammenfassung, Ziele, Diagramme, Tagesbilanzen, Mahlzeiten/Einzelprodukte, Vitamine/Mineralstoffe, Notizen. CSV-Export. Keine Körpergewichts- oder Aktivitätsdaten in v1.
@@ -57,6 +61,8 @@ Tages-, Wochen-, Monats-, Jahres- und frei wählbare Zeiträume. Summen, Tagesdu
 IndexedDB NutriTrackDB, Bilder als Blobs mit Metadaten. Keine persönlichen Daten im GitHub-Repository. Datenbankversion und Migrationen; Transaktionen für zusammenhängende Änderungen. Persistenten Speicher anfragen, Quota-Fehler behandeln.
 Tägliche interne ZIP-Sicherung bei aktiver App und Änderungen; Tagessicherung bei weiteren Änderungen aktualisieren, manuelle Sicherung jederzeit. Kein garantierter iOS-Hintergrundbetrieb oder automatisches Schreiben in externe Ordner. Export per Download/Teilen/Dateien, Nutzer wählt lokalen Speicher, Nextcloud, iCloud usw. Interne Backups schützen nicht vor Verlust der App-Daten. Externen Exportstatus getrennt anzeigen.
 ZIP: NutriTrack_Backup_YYYYMMDD_HHMMSS.zip; manifest.json mit Schema, Datum, App-Version und Dateiliste; data/ mit foods.json, nutrients.json, recipes.json, preparations.json, meal_templates.json, diary.json, targets.json, categories.json, settings.json sowie Bildmetadaten und offenen Importen; images/foods, images/recipes, images/diary, images/imports. Keine rekursiven Backups oder generierten PDFs. Vollständigkeit und Referenzen prüfen, beschädigte/inkompatible Archive ablehnen, vor Ersetzen Sicherheitsbackup, explizite Bestätigung und transaktionale Wiederherstellung. Vorgeschlagener Standard: sieben interne Sicherungen, konfigurierbar, keine ZIP-Verschlüsselung (Datenschutz-Hinweis). Speicherbedarf und Aufbewahrung praktisch testen.
+
+Der aktuelle Stand bietet einen manuellen ZIP-Export. Die Anforderungen an die tägliche interne Sicherung gelten weiterhin.
 
 ## 9. Logisches Datenmodell
 Alle Entitäten mit UUID, Zeitstempeln und ggf. lesbarer ID; Verknüpfungen über UUID.
@@ -73,6 +79,9 @@ Berechnung: Wert = Basiswert × Menge / Basismenge; Summen mit unbekannten Antei
 
 ## 10. Architektur und Entwicklung
 HTML/CSS/JavaScript ES-Module, GitHub Pages HTTPS, Manifest, Service Worker, IndexedDB, Canvas API, JSZip, jsPDF, Chart.js. Bibliotheken versioniert und lokal verfügbar machen, Lizenzen prüfen. Relative Pfade für GitHub-Pages-Unterverzeichnis. App-Updates dürfen Daten nicht löschen. Navigation: Heute, Produkte, Rezepte, Statistik, Menü. Deutsche Oberfläche/Fehler/PDF, englische Code- und Datenfeldnamen.
+
+Historisches Meilensteinraster der ursprünglichen Planung. Die aktuelle Entwicklungsreihenfolge steht in der [Roadmap](ROADMAP.md).
+
 Meilensteine: 0.1 Grundgerüst; 0.2 Lebensmittel; 0.3 Produkterfassung/Import; 0.4 Rezepte; 0.5 Tagebuch; 0.6 KI; 0.7 Berichte; 0.8 Backup; 0.9 Beta; 1.0 Abnahme.
 
 ## 11. Abnahmekriterien
@@ -90,12 +99,21 @@ Meilensteine: 0.1 Grundgerüst; 0.2 Lebensmittel; 0.3 Produkterfassung/Import; 0
 
 ## 12. Abgrenzung und offene technische Entscheidungen
 Nicht in v1: Barcode, externe Lebensmitteldatenbanken, Benutzerkonten, direkte KI-API, automatische Cloud-Synchronisation, Körpergewicht, Gewichtsverlauf, Sporttracking.
-Noch zu verifizieren: konkrete Bestandsdateinamen, iOS-Dateienanbieter/HEIC, Speicherquoten, JSON-Kompatibilität. Sieben Backups, unverschlüsseltes ZIP, Bibliothekswahl und genaue interne Feldstruktur sind technische Vorschläge. Produkt-/Rezept-JSON-Schemas und detaillierte Testfälle folgen vor Implementierung. Dieses Dokument beschreibt Anforderungen, keine bereits funktionsfähige App.
+
+Massenimport bleibt bis zur ausdrücklichen Freigabe durch den Auftraggeber gesperrt. Die Reihenfolge steht in der [Roadmap](ROADMAP.md).
+
+Noch zu verifizieren: konkrete Bestandsdateinamen, iOS-Dateienanbieter/HEIC, Speicherquoten, JSON-Kompatibilität. Sieben Backups, unverschlüsseltes ZIP, Bibliothekswahl und genaue interne Feldstruktur sind technische Vorschläge. Das Produkt-JSON-Schema ist implementiert. Die offenen fachlichen Festlegungen zum Produktschema gemäß Abschnitt 6 bleiben bestehen. Das Rezept-JSON-Schema ist vor der Implementierung zu spezifizieren. Erste detaillierte Testfälle stehen im [Testplan](TESTPLAN.md) und werden im Entwicklungsverlauf ergänzt. Dieses Dokument beschreibt Anforderungen, keine bereits funktionsfähige App.
 
 ### Änderung 0.3.4.15
-Lokale OCR entfällt. KI-Wertauswahl direkt in der Vorschau, manuelle Alternative, Rückkehr zur Produktliste mit Such-/Filter-/Sortierzustand und Schutz ungespeicherter Änderungen. Massenimport weiterhin zurückgestellt; keine Batch-OCR.
+
+Die früheren Anforderungen und Entscheidungen zur lokalen OCR gehören zur Entwicklungshistorie. Ihre Umsetzung und Abnahmen bleiben im [Changelog](CHANGELOG.md) dokumentiert.
+
+Auf lokale OCR wurde wegen unzureichender Erkennungsgenauigkeit bewusst verzichtet. Die weitere Nährwerterfassung erfolgt mittels externer KI oder manueller Eingabe. Der iPhone-Textscanner wurde zunächst zurückgestellt. Die KI-Wertauswahl erfolgt direkt in der Vorschau. Die Zurück-Navigation innerhalb der Produktbearbeitung wurde ausdrücklich gewünscht und freigegeben. Bei der Rückkehr zur Produktliste bleiben Such-, Filter- und Sortierzustand erhalten. Ungespeicherte Änderungen sind zu schützen. Der Massenimport blieb zurückgestellt. Batch-OCR entfiel.
 
 ### Änderung 0.3.4.16
+
+Für historische Tagebuchwerte gelten die eigenständigen Snapshots aus Abschnitt 5.
+
 Dauerhaftes Löschen aktiver und archivierter Produkte mit Vorschau und Bestätigung; Stammdaten, Nährwertversionen, eigene Bilder und Bildzähler atomar löschen. Globalen Produktzähler nicht zurücksetzen. Gemeinsam genutzte Daten schützen. Aktive Rezept- und Vorlagenabhängigkeiten künftig gezielt blockieren. Bis zur Definition der abhängigen Datenmodelle konservative Sperre bei nichtleeren abhängigen Stores; später durch gezielte Referenzprüfung und Snapshot-Validierung ersetzen. Historische Tagebuchdaten niemals kaskadierend ändern oder löschen.
 
 Technische Bereinigung 0.3.4.18: lokale OCR-Ressourcen und Installationsworkflow entfernt; historische Herkunftskennzeichnungen bleiben erhalten.

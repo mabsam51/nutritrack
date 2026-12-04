@@ -1,5 +1,7 @@
 # Änderungshistorie
 
+Die Einträge dokumentieren den jeweiligen historischen Stand. Frühere OCR-Entscheidungen, Funktionen und Prüfungen beziehen sich auf die damals genannten Versionen. Die aktuelle Entwicklungsreihenfolge steht in der [Roadmap](ROADMAP.md).
+
 ### 0.3.2 – Update 1
 - Safari meldet veraltete App-Version trotz Neustart; private Sitzung und Mac laden neue Version.
 - Service Worker lädt Shell ohne alten HTTP-Cache, aktiviert sich nach vollständigem Download und übernimmt Clients. Manuelle Updateprüfung im Menü; kein automatischer Seitenreload, IndexedDB unverändert.
@@ -109,10 +111,7 @@ Vorschau, Plausibilitätswarnungen, Konflikthinweise, Ergänzung leerer Felder, 
 Strukturierte farbige Vorschau, Konflikte vor Übernahme, Basis-Sperre, Prompt 1.2, optionale Portionsanzahl und Portionsgewicht, Maßeinheit Portion. Schema 1 bleibt rückwärtskompatibel. Nutzer bestätigte in 0.3.4.9 Gemini-Import inklusive Calcium, Zuckerwarnung und Überschreibschutz; Gesamtabnahme offen. Gerätetests für 0.3.4.10 offen.
 
 ### Abnahme 0.3.4.10 – 03.12.2026
-Nutzerabnahme: 18/18 Prüfpunkte bestanden, einschließlich Prompt 1.2, Gemini, farbiger Vorschau, Konflikt- und Plausibilitätsprüfung, Überschreibschutz, Portionsanzahl und Maßeinheit, Calcium, ältere JSON-Antworten, Speicherung, OCR und Offline-Import. Keine unabhängigen automatisierten Tests. Nächster Meilenstein 0.3.5.0: Gesamtabnahme der Nährwerterkennung; noch offene Einzelprüfungen früherer Versionen dabei berücksichtigen.
-
-### Abnahme 0.3.4.10 – 03.12.2026
-Nutzerabnahme: 18/18 bestanden. Prompt 1.2, Gemini, strukturierte Farbvorschau, Konflikte, Zuckerwarnung, Warnungsanzahl, Überschreibschutz, Portionsanzahl, Maßeinheit 25 g, Calcium, ältere JSON-Antworten, Speicherung und erneutes Öffnen, OCR und Offline-Import bestätigt. Keine unabhängigen automatisierten Laufzeittests. Nächster Schritt: Gesamtabnahme 0.3.5.0.
+Nutzerabnahme: 18/18 Prüfpunkte bestanden. Bestätigt wurden Prompt 1.2, Gemini, die strukturierte farbige Vorschau, Konflikt- und Plausibilitätsprüfung einschließlich Zuckerwarnung und Warnungsanzahl, Überschreibschutz, Portionsanzahl und Maßeinheit 25 g, Calcium, ältere JSON-Antworten, Speicherung und erneutes Öffnen, OCR und Offline-Import. Keine unabhängigen automatisierten Tests, einschließlich Laufzeittests. Nächster Meilenstein 0.3.5.0 ist die Gesamtabnahme der Nährwerterkennung. Dabei noch offene Einzelprüfungen früherer Versionen berücksichtigen.
 
 ## 0.3.4.11 – F-001: KI-Vorschau ohne Farben und Rahmen
 Gesamtabnahme 0.3.5.0 bei 12/18 unterbrochen: Nutzer meldet fehlende Hintergründe und Rahmen trotz funktionierender Prüfungen. CSS-Spezifität korrigiert, Vorschau zusätzlich direkt formatiert, versionierte CSS-URL im Offline-Shell-Cache, Cache-Version erhöht. Keine Datenbankänderung. Genaue Ursache auf dem Gerät nicht bestätigt; Regressionstest offen.
@@ -121,6 +120,9 @@ Gesamtabnahme 0.3.5.0 bei 12/18 unterbrochen: Nutzer meldet fehlende Hintergrün
 Nutzer meldet 11/11 Regressionstests bestanden: Version, Rahmen, alle vier Farben, Konflikt- und Plausibilitätsanzeige, helles/dunkles Design, Neustart, Offline-Darstellung und Überschreibschutz. F-001 geschlossen. Gesamtabnahme 0.3.5.0: 13/18 bestanden einschließlich nachgeprüfter Konflikt- und Plausibilitätsprüfung; fünf übrige Integrationsprüfungen offen. Keine unabhängigen automatisierten Laufzeittests; ursprüngliche Ursache nicht zweifelsfrei bestätigt.
 
 ## Gesamtabnahme 0.3.5.0 – 04.12.2026
+
+Historische Bezeichnung aus der damaligen Planung. Diese Prüfung auf Programmstand 0.3.4.11 einschließlich lokaler OCR und der aktuelle Release-Meilenstein 0.3.5.0 haben unterschiedliche Abnahmeumfänge.
+
 Abgeschlossen auf Programmstand 0.3.4.11: 18/18 Prüfpunkte durch Nutzer bestanden. Manuelle Produkterfassung 3/3, Bildverwaltung 3/3, lokale OCR 3/3, KI-gestützte Erkennung 4/4, Datenintegrität und Betrieb 5/5. Restabnahme bestätigt unveränderte Bestandsprodukte, Neustart, Suche/Bearbeitung, Offline-Funktionalität und vollständige Datensicherung. F-001 geschlossen (11/11 Regressionstests). Keine Programmänderung oder Versionsanhebung durch diese Abnahme. Unabhängige automatisierte Laufzeittests und Massenimport-Lasttests stehen aus. Nächster Entwicklungsschritt: 0.3.5.1 Mehrfachauswahl und Dateiimport.
 
 ## 0.3.4.12 – Bedienkomfort und F-002
@@ -154,4 +156,13 @@ Nutzerabnahme 19/19 bestanden, keine offenen Testfälle dieser Version. F-003 ge
 Nutzerabnahme 76/76 bestanden, keine Beanstandungen: OCR-Rückbau 5/5, KI-Datenübernahme 12/12, Zusammenfassung/Markierungen 12/12, Navigation 12/12, Archivierung 5/5, Produktlöschung 17/17, allgemeine Regression 13/13. Funktionale Abnahmen 0.3.4.15 und 0.3.4.16 abgeschlossen auf 0.3.4.17. Zusammen mit vorheriger Abnahme 95/95. Physische Entfernung verbliebener OCR-Ressourcen und Meilenstein 0.3.5.0 weiterhin offen. Historische Tagebuchintegrität erst nach Implementierung prüfbar. Keine Änderung am Anwendungscode.
 
 ## 0.3.4.18 – Technische OCR-Bereinigung
-15 bekannte OCR-Ressourcen und Installationsworkflow entfernt (36141939 Bytes insgesamt im aktuellen Dateibaum). Aktive Shell ohne OCR-Abhängigkeiten; historische Herkunft und Bereinigung alter Arbeitsdaten bleiben erhalten. Versionswechsel ohne Datenmigration. Git-Historie unverändert; tatsächlicher Gerätespeicher und Laufzeitabnahme offen.
+
+Stand der technischen Bereinigung vor der unten dokumentierten Nutzerabnahme.
+
+Aus dem versionierten Dateibaum wurden 16 Dateien entfernt. Die 15 OCR-Ressourcen und der Installationsworkflow umfassten zusammen 36.141.939 Byte (36,14 MB). Die aktive Shell enthält keine OCR-Abhängigkeiten. Bestehende Produktdaten, Bilder, Historien und Herkunftskennzeichnungen bleiben erhalten, ebenso die Möglichkeit zur Bereinigung alter Arbeitsdaten. Der Versionswechsel erfolgte ohne Datenmigration. Die Git-Historie blieb unverändert. Tatsächlicher Gerätespeicher und Laufzeitabnahme waren zu diesem Zeitpunkt offen.
+
+### Nutzerabnahme 0.3.4.18 – 04.12.2026
+
+Der Nutzer hat Version 0.3.4.18 im manuellen Abnahmetest erfolgreich abgenommen. Die genaue Zuordnung des praktisch getesteten Builds zu einem Git-Commit ist offen. Die oben genannte offene Laufzeitabnahme beschreibt den Stand vor der Nutzerabnahme. Messwerte zum tatsächlichen Gerätespeicher und das vollständige Einzelprotokoll sind im Repository weiterhin nicht dokumentiert.
+
+Die neuen Fälle im [Testplan](TESTPLAN.md) ergänzen die historischen Regressionstests. Dort sind auch die Lücken in den historischen Prüfnachweisen verzeichnet.
