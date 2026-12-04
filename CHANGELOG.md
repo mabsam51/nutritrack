@@ -128,3 +128,6 @@ Globaler Designschalter ohne Neurendern der Eingabemaske, lokale bedarfsgeladene
 
 ### Abnahme 0.3.4.12 – 04.12.2026
 Nutzerabnahme 23/23 bestanden: Allgemein 1/1, globaler Designschalter 5/5, Produkt-Thumbnails 6/6, Portionsgewicht 8/8, Regression 3/3. F-002 geschlossen. Alle drei Nährwertbasen, Dezimalwerte, Änderung/Löschung, KI-Ergänzung und Schutz vorhandener Portionsgewichte bestätigt. Offline-Thumbnails, unveränderte Bestandsprodukte und vollständige Datensicherung bestätigt. Keine offenen Punkte dieses Abnahmeprotokolls. Keine unabhängigen automatisierten Laufzeit- oder Lasttests. Massenimport auf Nutzerwunsch weiterhin zurückgestellt.
+
+## 0.3.4.13 – Bildhistorie und Erkennungsdaten
+Einzel-/Sammellöschung historischer Bilder mit Bestätigung und Schutz aktueller Zuordnungen; Bildgrößen und Versionszähler. OCR-Arbeitsdaten nicht mehr persistent; alte OCR-Daten und KI-Warnungen/qualifizierte Arbeitswerte beim Produktspeichern oder zentraler Bereinigung entfernt. Herkunft und numerische Nährwerte erhalten. Geräteabnahme offen; Massenimport zurückgestellt.
