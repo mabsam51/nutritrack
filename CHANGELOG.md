@@ -113,3 +113,6 @@ Nutzerabnahme: 18/18 Prüfpunkte bestanden, einschließlich Prompt 1.2, Gemini, 
 
 ### Abnahme 0.3.4.10 – 03.12.2026
 Nutzerabnahme: 18/18 bestanden. Prompt 1.2, Gemini, strukturierte Farbvorschau, Konflikte, Zuckerwarnung, Warnungsanzahl, Überschreibschutz, Portionsanzahl, Maßeinheit 25 g, Calcium, ältere JSON-Antworten, Speicherung und erneutes Öffnen, OCR und Offline-Import bestätigt. Keine unabhängigen automatisierten Laufzeittests. Nächster Schritt: Gesamtabnahme 0.3.5.0.
+
+## 0.3.4.11 – F-001: KI-Vorschau ohne Farben und Rahmen
+Gesamtabnahme 0.3.5.0 bei 12/18 unterbrochen: Nutzer meldet fehlende Hintergründe und Rahmen trotz funktionierender Prüfungen. CSS-Spezifität korrigiert, Vorschau zusätzlich direkt formatiert, versionierte CSS-URL im Offline-Shell-Cache, Cache-Version erhöht. Keine Datenbankänderung. Genaue Ursache auf dem Gerät nicht bestätigt; Regressionstest offen.
