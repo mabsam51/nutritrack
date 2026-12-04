@@ -11,3 +11,5 @@
 .danger-action{color:#b42328;border-color:#b42328}[data-theme=dark] .danger-action{color:#ffaaaa;border-color:#ffaaaa}
 
 .transfer-row{padding:.75rem;margin:.5rem 0;border:1px solid currentColor;border-left-width:5px;border-radius:.5rem}.transfer-new{color:#176b57;background:#e8f5ee}.transfer-change{color:#805000;background:#fff1d6}.transfer-warning{color:#a51d20;background:#fde8e7}.transfer-same{color:#505962;background:#edf0f2}.transfer-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.transfer-pair label{display:flex;flex-direction:column;align-items:center;text-align:center;padding:.5rem;border:1px solid currentColor;border-radius:.5rem;color:inherit;overflow-wrap:anywhere}.transfer-row input[type=radio],.transfer-row input[type=checkbox]{width:24px;height:24px;min-height:0;accent-color:#176b57}.transfer-row label,.transfer-row p,.transfer-row small,.transfer-row strong{color:inherit}
+
+.back-button{margin-bottom:1rem}dialog{max-width:90vw;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:.75rem;padding:1rem}dialog::backdrop{background:#0008}
