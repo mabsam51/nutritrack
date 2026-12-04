@@ -166,3 +166,17 @@ Aus dem versionierten Dateibaum wurden 16 Dateien entfernt. Die 15 OCR-Ressource
 Der Nutzer hat Version 0.3.4.18 im manuellen Abnahmetest erfolgreich abgenommen. Die genaue Zuordnung des praktisch getesteten Builds zu einem Git-Commit ist offen. Die oben genannte offene Laufzeitabnahme beschreibt den Stand vor der Nutzerabnahme. Messwerte zum tatsächlichen Gerätespeicher und das vollständige Einzelprotokoll sind im Repository weiterhin nicht dokumentiert.
 
 Die neuen Fälle im [Testplan](TESTPLAN.md) ergänzen die historischen Regressionstests. Dort sind auch die Lücken in den historischen Prüfnachweisen verzeichnet.
+
+## 0.3.4.19 – Testversion
+
+- F-004: Gemeinsamer Navigationsschutz für Hauptnavigation und Rückkehr zur Produktliste. Der bestehende Dialog schützt auch offene KI-Arbeitsdaten. Gespeichert wird über den vorhandenen validierten Produktpfad. Navigation folgt erst nach erfolgreicher Speicherung.
+- E-001: Modale Vorschau aus dem Originalbild für Listenthumbnails und Bildvorschauen in der Produktbearbeitung einschließlich Historie.
+- E-002: Die vorhandene Zurück-Schaltfläche bleibt beim Scrollen sichtbar und nutzt den gemeinsamen Navigationsschutz.
+- Technische Prüfung mit Playwright und Chromium unter Linux in getrennten Desktop- und mobilen Browserkontexten: 58 von 59 geplanten Prüfpunkten technisch bestanden, C-07 ohne native Bildschirmtastatur blockiert. Zusätzlich bestanden der Versionswechsel von 0.3.4.18 mit erhaltenem Testbestand, anschließender Offline-Neustart, erzwungener Schreibabbruch ohne Datenänderung und ZIP-Export. IndexedDB bleibt auf Schema 1.
+- Die manuelle Nutzerabnahme steht aus. F-004 bleibt bis dahin offen. Die mobile Emulation ersetzt keine Prüfung auf iPhone oder iOS Safari.
+
+### Lokale Korrekturprüfung zu 0.3.4.19
+
+- P-01: Der Editor wird beim endgültigen Verlassen synchron geschlossen. Während des asynchronen Listenabrufs bleibt die Hauptnavigation verfügbar. Ein verspäteter Abruf kann eine inzwischen verlassene Ansicht nicht überschreiben.
+- P-03: Laufende Bildprüfungen werden beim endgültigen Verlassen abgebrochen und ihre Ergebnisse durch die Prüfgeneration ungültig. Temporäre Bild-URLs werden freigegeben. „Weiter bearbeiten“ erhält die laufende Prüfung.
+- Erneute technische Prüfung in Desktop-Chromium und mobiler Emulation: 58 von 59 regulären Prüfpunkten bestanden, 0 fehlgeschlagen, C-07 blockiert. Alle 14 Zusatzprüfpunkte und P-02 bestanden. Datenintegrität, ZIP-Export und Offline-Neustart geprüft. App-Version 0.3.4.19 und IndexedDB-Schema 1 bleiben unverändert. Die manuelle Nutzerabnahme steht aus und F-004 bleibt offen.
