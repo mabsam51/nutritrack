@@ -131,3 +131,6 @@ Nutzerabnahme 23/23 bestanden: Allgemein 1/1, globaler Designschalter 5/5, Produ
 
 ## 0.3.4.13 – Bildhistorie und Erkennungsdaten
 Einzel-/Sammellöschung historischer Bilder mit Bestätigung und Schutz aktueller Zuordnungen; Bildgrößen und Versionszähler. OCR-Arbeitsdaten nicht mehr persistent; alte OCR-Daten und KI-Warnungen/qualifizierte Arbeitswerte beim Produktspeichern oder zentraler Bereinigung entfernt. Herkunft und numerische Nährwerte erhalten. Geräteabnahme offen; Massenimport zurückgestellt.
+
+### Abnahme 0.3.4.13
+Nutzerabnahme 35/35 bestanden (Allgemein 2/2, Bildverwaltung 11/11, OCR 7/7, KI 5/5, Speicherbereinigung 4/4, Regression 6/6). Neue Wünsche für 0.3.4.14: Zusammenfassung übernommener Werte, farbliche Feldumrandung, einzeln auswählbare Änderungen bei Konflikten für OCR und KI. Umsetzung noch nicht begonnen. Massenimport weiterhin zurückgestellt.
