@@ -122,3 +122,6 @@ Nutzer meldet 11/11 Regressionstests bestanden: Version, Rahmen, alle vier Farbe
 
 ## Gesamtabnahme 0.3.5.0 – 04.12.2026
 Abgeschlossen auf Programmstand 0.3.4.11: 18/18 Prüfpunkte durch Nutzer bestanden. Manuelle Produkterfassung 3/3, Bildverwaltung 3/3, lokale OCR 3/3, KI-gestützte Erkennung 4/4, Datenintegrität und Betrieb 5/5. Restabnahme bestätigt unveränderte Bestandsprodukte, Neustart, Suche/Bearbeitung, Offline-Funktionalität und vollständige Datensicherung. F-001 geschlossen (11/11 Regressionstests). Keine Programmänderung oder Versionsanhebung durch diese Abnahme. Unabhängige automatisierte Laufzeittests und Massenimport-Lasttests stehen aus. Nächster Entwicklungsschritt: 0.3.5.1 Mehrfachauswahl und Dateiimport.
+
+## 0.3.4.12 – Bedienkomfort und F-002
+Globaler Designschalter ohne Neurendern der Eingabemaske, lokale bedarfsgeladene Produktvorschaubilder (72 CSS-Pixel, 144 Pixel Canvas), Portionsgewicht separat als optionales food.portionWeightG gespeichert; Nährwertbasis bleibt unverändert. Alte Portionsbasis bzw. vorhandene Portionseinheit als Anzeige-Fallback, KI ergänzt nur leeres Portionsgewicht; abweichende Portionsbasis blockiert. Keine IndexedDB-Schemaanhebung. Massenimport zurückgestellt. Geräteabnahme offen.
