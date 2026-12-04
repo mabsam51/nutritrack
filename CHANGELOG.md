@@ -125,3 +125,6 @@ Abgeschlossen auf Programmstand 0.3.4.11: 18/18 Prüfpunkte durch Nutzer bestand
 
 ## 0.3.4.12 – Bedienkomfort und F-002
 Globaler Designschalter ohne Neurendern der Eingabemaske, lokale bedarfsgeladene Produktvorschaubilder (72 CSS-Pixel, 144 Pixel Canvas), Portionsgewicht separat als optionales food.portionWeightG gespeichert; Nährwertbasis bleibt unverändert. Alte Portionsbasis bzw. vorhandene Portionseinheit als Anzeige-Fallback, KI ergänzt nur leeres Portionsgewicht; abweichende Portionsbasis blockiert. Keine IndexedDB-Schemaanhebung. Massenimport zurückgestellt. Geräteabnahme offen.
+
+### Abnahme 0.3.4.12 – 04.12.2026
+Nutzerabnahme 23/23 bestanden: Allgemein 1/1, globaler Designschalter 5/5, Produkt-Thumbnails 6/6, Portionsgewicht 8/8, Regression 3/3. F-002 geschlossen. Alle drei Nährwertbasen, Dezimalwerte, Änderung/Löschung, KI-Ergänzung und Schutz vorhandener Portionsgewichte bestätigt. Offline-Thumbnails, unveränderte Bestandsprodukte und vollständige Datensicherung bestätigt. Keine offenen Punkte dieses Abnahmeprotokolls. Keine unabhängigen automatisierten Laufzeit- oder Lasttests. Massenimport auf Nutzerwunsch weiterhin zurückgestellt.
