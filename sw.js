@@ -1,5 +1,5 @@
-const CACHE='nutritrack-shell-0.3.4.15';
-const SHELL=['./','./index.html','./css/main.css','./css/main.css?v=0.3.4.15','./js/app.js','./js/backup.js','./js/restore.js','./vendor/zip/jszip.min.js','./js/database.js','./js/foods.js','./js/images.js','./js/ai-label.js','./manifest.json','./assets/icons/icon.svg','./assets/icons/icon-180.png','./assets/icons/icon-192.png','./assets/icons/icon-512.png'];
+const CACHE='nutritrack-shell-0.3.4.16';
+const SHELL=['./','./index.html','./css/main.css','./css/main.css?v=0.3.4.16','./js/app.js','./js/backup.js','./js/restore.js','./vendor/zip/jszip.min.js','./js/database.js','./js/foods.js','./js/images.js','./js/ai-label.js','./manifest.json','./assets/icons/icon.svg','./assets/icons/icon-180.png','./assets/icons/icon-192.png','./assets/icons/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(SHELL.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})));await self.skipWaiting();})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await Promise.all((await caches.keys()).filter(k=>k.startsWith('nutritrack-shell-')&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();})()));
 self.addEventListener('message',e=>{if(e.data==='ACTIVATE_UPDATE')e.waitUntil(self.skipWaiting())});
