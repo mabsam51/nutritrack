@@ -28,9 +28,9 @@ Im Repository fehlen die vollständigen historischen Einzelprotokolle mit Testsc
 | EP-07 – Mobile Bedienung | EP-01 und EP-02 auf dem iPhone durchführen und Kamera, Fotomediathek sowie Dateien-App getrennt protokollieren. Auf Android und Desktop die verfügbaren Einstiegswege separat prüfen. | Die unterstützten Eingabewege, Speichervorgänge und Vorschauen funktionieren im jeweils geprüften Kontext. Einschränkungen werden mit Gerät, Browser und Dateiformat festgehalten. |
 | TB-01 – Historische Tagebuchwerte | Nach Verfügbarkeit des Tagebuchs einen Eintrag mit einem Nährwert-Snapshot anlegen. Das verknüpfte Produkt ändern, archivieren und dauerhaft löschen. Die historische Auswertung nach Neustart und ZIP-Rundlauf erneut prüfen. | Tagebucheintrag, historische Nährwerte und darauf beruhende Statistik bleiben unverändert. Bis zur Tagebuchimplementierung ist der Fall blockiert. |
 
-## Offene Prüfpunkte aus der technischen Bestandsaufnahme
+## Prüfpunkte aus der technischen Bestandsaufnahme
 
-Alle sechs Prüfpunkte sind offen. Die Einordnung gibt den Stand der Bestandsaufnahme wieder. Für die Fehlerbehebung besteht keine Freigabe. Die bestätigten historischen Fehler F-001 bis F-003 und ihre Schließungen stehen im [Changelog](CHANGELOG.md).
+Die Einordnung gibt den Stand der Bestandsaufnahme wieder. F-004 ist seit der manuellen Abnahme am 05.12.2026 fachlich abgenommen. F-005 bis F-009 bleiben offen und sind nicht zur Bearbeitung freigegeben. Die bestätigten historischen Fehler F-001 bis F-003 und ihre Schließungen stehen im [Changelog](CHANGELOG.md).
 
 | ID und Gegenstand | Einordnung | Prüfung und gegebenenfalls offene Entscheidung |
 | --- | --- | --- |
@@ -40,3 +40,161 @@ Alle sechs Prüfpunkte sind offen. Die Einordnung gibt den Stand der Bestandsauf
 | F-007 – Sicherheitsbackup bei parallelen Änderungen | Technisches Risiko | Zwei Fenster im selben Testprofil öffnen. In A das Sicherheitsbackup erstellen, in B anschließend einen Datensatz ändern und in A den Restore fortsetzen. Prüfen, ob die Änderung erkannt wird und ob sie im Sicherheitsbackup enthalten ist. Den gewünschten Schutz bei Paralleländerungen festlegen. |
 | F-008 – Backup-Größenbegrenzung und Speicherbedarf | Technisches Risiko | Mit künstlichen Bildbeständen Archivgröße, entpackte Größe, Speicherbedarf sowie Export- und Restore-Ergebnis bei zunehmendem Umfang erfassen. Die aktuelle Restore-Grenze von jeweils 512 MiB für Archivgröße und entpackte Größe berücksichtigen. Gerätegrenzen und erwartetes Verhalten bei Überschreitung bleiben offen. |
 | F-009 – Konservative Löschsperre | Bewusst gewählte Übergangslösung, kein bestätigter Fehler | Mit isolierten Testdaten die Löschung bei leerem und bei nichtleerem abhängigen Store vergleichen. Die konservative Sperre bei nichtleerem Store entspricht der aktuellen Vorgabe. Die gezielte Referenzprüfung wird relevant, sobald die abhängigen Datenmodelle fachlich definiert sind. |
+
+## 0.3.4.19 – Manuelle Abnahme
+
+Die folgenden 59 Fälle halten die ursprünglichen Prüfkriterien fest. Das manuelle Abnahmeergebnis vom 05.12.2026 steht am Ende dieses Abschnitts. Die technischen Durchläufe dokumentieren den jeweiligen historischen Stand.
+
+### Vorbereitung
+
+In einem isolierten Browserprofil den freigegebenen Teststand öffnen. Zwei künstliche Produkte anlegen. Ein Produkt dient als unveränderter Kontrollbestand. Dem anderen Produkt ein Produktbild, ein Nährwertbild, eine frühere Bildversion, Basiswerte und ein Portionsgewicht zuordnen. Testbilder mit bekannter Originalauflösung im Hoch- und Querformat verwenden. Eine gültige Produkt-KI-Antwort gemäß dem vorhandenen Prompt mit einem neuen Wert vorbereiten. Für unabhängige Fälle den Editor frisch öffnen. Änderungen zwischen Fällen bewusst speichern oder verwerfen. Vor Offline-Fällen Service-Worker-Aktivierung und vollständige Shell-Installation abwarten. Persistenz und Historien bei Bedarf mit dem Ausgangsbestand oder einem ZIP-Export vergleichen.
+
+### A – F-004 Navigationsschutz
+
+| ID | Schritte und erwartetes Ergebnis |
+| --- | --- |
+| A-01 | Heute und Menü öffnen. Beide zeigen Version 0.3.4.19. |
+| A-02 | Bestehendes Produkt ohne Eingabe öffnen und verlassen. Kein Schutzdialog. |
+| A-03 | Neues Produkt ohne Eingabe öffnen und verlassen. Kein Schutzdialog. |
+| A-04 | Namen ändern, exakt zurücksetzen und verlassen. Kein Schutzdialog. Auch eine Bildzuordnung wegnehmen und auf das ursprünglich zugeordnete Bild zurückstellen. |
+| A-05 | Notiz ändern und Heute antippen. Der Schutzdialog erscheint. |
+| A-06 | Notiz ändern und Produkte antippen. Der Schutzdialog erscheint auch im bereits aktiven Bereich. |
+| A-07 | Notiz ändern und Rezepte antippen. Der Schutzdialog erscheint. |
+| A-08 | Notiz ändern und Statistik antippen. Der Schutzdialog erscheint. |
+| A-09 | Notiz ändern und Menü antippen. Der Schutzdialog erscheint. |
+| A-10 | Mit geänderter Notiz Rezepte wählen und „Speichern“ bestätigen. Nach erfolgreicher Speicherung öffnet Rezepte. |
+| A-11 | Produkt aus A-10 erneut öffnen. Die gespeicherte Notiz stimmt mit der Eingabe überein. |
+| A-12 | Eine weitere Notiz eingeben, Statistik wählen und „Verwerfen“ bestätigen. Statistik öffnet. |
+| A-13 | Produkt aus A-12 erneut öffnen. Die vor dem Verwerfen gespeicherte Notiz ist unverändert. |
+| A-14 | Mehrere Felder bearbeiten und beim Verlassen „Weiter bearbeiten“ wählen. Alle Eingaben bleiben erhalten. Dialogschließen bzw. Escape zusätzlich prüfen. |
+| A-15 | Neues Produkt ohne Namen und einmal mit ungültigem Portionsgewicht verlassen, „Speichern“ wählen. Editor und Eingaben bleiben erhalten. Einen Speicherausfall nur im isolierten technischen Test provozieren. |
+| A-16 | Zwei Hauptnavigationsziele schnell nacheinander antippen und die Dialogaktion „Speichern“ doppelt betätigen. Ein Dialog, ein Speichervorgang und das zuerst gewählte Ziel. |
+| A-17 | Produktbild auswählen, ohne zu speichern, und navigieren. Dialog erscheint. „Weiter bearbeiten“ erhält das Bild. |
+| A-18 | A-17 mit einem Nährwertbild wiederholen. |
+| A-19 | Einen KI-Wert bewusst ins Formular übernehmen, ohne das Produkt zu speichern. Navigation löst den Dialog aus. „Weiter bearbeiten“ erhält den Wert. |
+| A-20 | Portionsgewicht bearbeiten und navigieren. Der Dialog erscheint und der Wert bleibt bei Abbruch erhalten. |
+| A-21 | Zusatznährstoff bearbeiten und navigieren. Der Dialog erscheint und erhält die Eingaben bei Abbruch. |
+| A-22 | Neues Produkt teilweise ausfüllen und navigieren. Der Dialog erscheint. |
+| A-23 | Ausgangshistorie öffnen, Bildänderungen im Editor verwerfen und Historie erneut prüfen. Die gespeicherten Versionen bleiben unverändert. |
+| A-24 | Zurück-Schaltfläche bei unverändertem Produkt und nach einer Bearbeitung prüfen. Die Rückkehr und der Schutzdialog funktionieren wie vorgesehen. |
+| A-25 | Suchtext, Filter und Sortierung wählen, einen Treffer bearbeiten und zurückkehren. Die drei Einstellungen und die Trefferliste bleiben erhalten. |
+| A-26 | Eingaben ändern, Design umschalten und erneut prüfen. Editor und Eingaben bleiben erhalten und es erscheint keine Schutzabfrage. |
+| A-27 | Nach vollständiger Installation offline neu öffnen, Produkt bearbeiten und navigieren. Dialog und Rückkehr funktionieren offline. |
+| A-28 | Kontrollprodukt nach den Schreib- und Verwerffällen erneut öffnen und mit dem Ausgangsstand vergleichen. Es ist unverändert. |
+| A-29 | ZIP-Export aus dem Menü erstellen und herunterladen. Archiv lässt sich öffnen und enthält den Testbestand mit Originalbildern und Historien. |
+| A-30 | Gültiges KI-JSON einfügen, ohne es zu prüfen oder zu übernehmen. Navigieren. Dialog und „Weiter bearbeiten“ schützen den Text. |
+| A-31 | KI-Vorschau öffnen, Auswahl verändern und navigieren. Nach „Weiter bearbeiten“ bleiben Text, Vorschau und Auswahl erhalten. |
+| A-32 | Mit offener KI-Vorschau navigieren und „Speichern“ wählen. Hinweis erscheint, Editor bleibt und persistierte Produktdaten bleiben unverändert. |
+| A-33 | Mit offenen KI-Arbeitsdaten navigieren und „Verwerfen“ bestätigen. Beim erneuten Öffnen ist der Entwurf leer. Gespeicherte Produktdaten bleiben unverändert. |
+
+### B – E-001 Bildvorschau
+
+| ID | Schritte und erwartetes Ergebnis |
+| --- | --- |
+| B-01 | Ein Thumbnail in der Produktliste antippen, anklicken und per Tastatur aktivieren. Das Overlay öffnet. Archiv, Editor und die vorhandene Vorschauaktion der Historie zusätzlich prüfen. |
+| B-02 | Ein Original mit deutlich mehr als 144 Pixeln laden. Die Vorschau zeigt die Originalauflösung als Quelle. |
+| B-03 | Aktuelles Produktbild in Liste und Editor öffnen. Auch ein neu ausgewähltes, noch ungespeichertes Bild prüfen. Jeweils wird das passende Original dargestellt. |
+| B-04 | Aktuelles Nährwertbild und eine noch nicht gespeicherte Nährwertdatei im Editor öffnen. Jeweils wird das passende Bild dargestellt. |
+| B-05 | Ein Hochformat- und ein Querformatbild öffnen und das Fenster drehen. Das Seitenverhältnis bleibt erhalten. |
+| B-06 | Beide Formate bei schmalem und breitem Viewport öffnen. Das vollständige Bild ist initial ohne Beschnitt sichtbar. |
+| B-07 | Overlay über X schließen. Vorschau verschwindet, Ausgangsansicht und Scrollposition bleiben erhalten. |
+| B-08 | Außerhalb des Bilds antippen oder klicken. Das Overlay schließt. |
+| B-09 | Auf Desktop Escape drücken. Das Overlay schließt und die Bedienung kehrt zum Auslöser zurück. |
+| B-10 | Ein Listenthumbnail öffnen und schließen. Editor und Bildzuordnung werden dadurch nicht ausgelöst. |
+| B-11 | Historisches Bild öffnen und schließen. Bildhistorie, Versionen und Zuordnung mit dem Ausgangsstand vergleichen. Sie sind unverändert. |
+| B-12 | Jeweils mit leerem Änderungsstand und mit geändertem Formular eine Vorschau öffnen und schließen. Keine neue Änderung entsteht und die vorhandene Eingabe bleibt erhalten. |
+| B-13 | Jeweils in Hell und Dunkel ein Bild öffnen und schließen. Abdunklung und Schließen bleiben bedienbar. |
+| B-14 | Nach vollständiger Installation offline öffnen. Gespeicherte Bilder lassen sich weiterhin vergrößern und schließen. |
+
+### C – E-002 Zurück-Schaltfläche
+
+| ID | Schritte und erwartetes Ergebnis |
+| --- | --- |
+| C-01 | Editor öffnen. „Zurück zur Produktliste“ ist am Anfang sichtbar. |
+| C-02 | Zur Formularmitte scrollen. Die Schaltfläche bleibt sichtbar und bedienbar. |
+| C-03 | Zum Formularende scrollen. Die Schaltfläche bleibt sichtbar und bedienbar. |
+| C-04 | Ein ungespeichertes neues Produkt öffnen und scrollen. Es gibt eine dauerhaft sichtbare Zurück-Schaltfläche. |
+| C-05 | Ein gespeichertes Produkt öffnen und scrollen. Die Schaltfläche bleibt erreichbar. |
+| C-06 | Schmalen und breiten Bildschirm prüfen, Felder fokussieren und beide Dialogtypen öffnen. Felder bleiben durch Scrollen erreichbar, Dialoge liegen über der Zurück-Schaltfläche. |
+| C-07 | Auf einem echten Gerät ein Eingabefeld fokussieren und die Bildschirmtastatur einblenden. Die Schaltfläche und das fokussierte Feld bleiben durch Scrollen erreichbar. |
+| C-08 | Feld ändern oder offene KI-Daten einfügen, weit scrollen und Zurück wählen. Der gemeinsame Schutzdialog öffnet. |
+| C-09 | In C-08 „Weiter bearbeiten“ wählen. Scrollposition und Eingaben bleiben erhalten. |
+| C-10 | Suchtext, Filter und Sortierung setzen, einen Treffer bearbeiten, scrollen und Zurück wählen. Der vorherige Listenzustand wird wiederhergestellt. |
+| C-11 | In Hell und Dunkel durch den Editor scrollen. Die Schaltfläche bleibt lesbar und erreichbar. |
+| C-12 | Offline den Produkteditor öffnen und scrollen. Schaltfläche und Schutzdialog funktionieren. |
+
+### Automatisierter technischer Durchlauf zur Testversion
+
+Playwright mit Chromium 156 unter Linux, Desktop-Viewport 1120 × 840 und mobiler Viewport 390 × 700 mit Touch-Emulation. Getrennte Browserkontexte, künstliche Produkte und Bilder, lokaler HTTP-Server auf Port 3000. Die mobile Emulation stellt keinen iPhone- oder iOS-Safari-Test dar.
+
+| Prüfpunkte | Technischer Status |
+| --- | --- |
+| A-01 bis A-33 | Alle bestanden. |
+| B-01 bis B-14 | Alle bestanden. |
+| C-01 bis C-06, C-08 bis C-12 | Alle bestanden. |
+| C-07 | Blockiert. Native Bildschirmtastatur auf echtem Gerät erforderlich. |
+
+58 von 59 Fällen ausgeführt und bestanden, 0 fehlgeschlagen, 1 blockiert, 0 weitere nicht ausgeführt. Zum Zeitpunkt dieses technischen Durchlaufs stand die manuelle Ausführung aller 59 Fälle aus.
+
+Zusätzlich geprüft wurden die Rücknahme einer Bildzuordnung zum ursprünglichen Bild ohne Rückfrage, fokussierte Felder und modale Dialoge bei sichtbarer Editorleiste, Originalvorschau eines noch ungespeicherten Nährwertbilds, Archivvorschau bei Größenwechsel, Escape als Abbruch des Schutzdialogs und unveränderte Daten bei erzwungenem IndexedDB-Schreibabbruch. Ein isolierter Versionswechsel von 0.3.4.18 auf 0.3.4.19 erhielt Produkte, Nährwerte, Herkunft, Portionsgewicht, Originalbilder, Bildversionen und Einstellungen. Offline-Neustart, Service-Worker-Cachewechsel, ZIP-Export und die Prüfung auf unerwartete JavaScript- und Konsolenfehler waren erfolgreich.
+
+### Korrekturprüfung P-01 und P-03 auf Basis von c1898e0
+
+Die Ergebnisse des ursprünglichen Durchlaufs bleiben oben dokumentiert. Die folgenden Ergebnisse gehören zum korrigierten lokalen Arbeitsstand von 0.3.4.19. Verwendet wurden Playwright und Chromium 156 unter Linux, Desktop und mobile Touch-Emulation, getrennte Browserkontexte sowie künstliche Produkte und Bilder. Verzögerte Reads, verspätete Bildprüfergebnisse und der Lesefehler wurden im Test kontrolliert erzeugt.
+
+| ID | Schritte und erwartetes Ergebnis | Desktop | Mobil emuliert |
+| --- | --- | --- | --- |
+| P01-01 | IndexedDB-Leseabschluss anhalten und endgültig zur Liste zurückkehren. Sofort erscheint der Ladezustand, das Formular ist aus dem DOM entfernt. | Bestanden | Bestanden |
+| P01-02 | Während des angehaltenen Listenabrufs „Heute“ wählen. „Heute“ bleibt aktiv, auch nachdem der Abruf fortgesetzt wurde. | Bestanden | Bestanden |
+| P01-03 | Den alten Abruf nach dem Wechsel abschließen. Die aktuelle Ansicht bleibt erhalten und der alte Editor erscheint nicht erneut. | Bestanden | Bestanden |
+| P01-04 | Die alte Zurück-Schaltfläche mehrfach betätigen. Es startet nur ein Listenabruf. | Bestanden | Bestanden |
+| P01-05 | Den ersten Listenabruf mit einem Lesefehler beenden. Die verständliche Fehlermeldung erscheint, der Editor bleibt geschlossen, die Hauptnavigation ist bedienbar. | Bestanden | Bestanden |
+| P01-06 | Notiz ändern, zum Formularende scrollen, Zurück und dann „Weiter bearbeiten“ wählen. Notiz und Scrollposition bleiben erhalten. | Bestanden | Bestanden |
+| P01-07 | Im Rückkehrdialog „Speichern“ doppelt betätigen und den Listenabruf anhalten. Die Liste öffnet genau einmal und die Notiz ist gespeichert. | Bestanden | Bestanden |
+| P03-01 | Bildprüfung anhalten, über die Hauptnavigation den Schutzdialog öffnen und „Weiter bearbeiten“ wählen. Nach Freigabe erscheint das ausgewählte Bild im offenen Editor. | Bestanden | Bestanden |
+| P03-02 | Bildprüfung anhalten, mit Ziel „Heute“ verwerfen und den alten Abschluss auslösen. Die Vorschau wird im verworfenen Editor nicht nachträglich aktualisiert. | Bestanden | Bestanden |
+| P03-03 | Bildprüfung und Listenabruf anhalten, Zurück und „Verwerfen“ wählen. Den alten Bildabschluss auslösen. Der Ladezustand bleibt sichtbar und die verworfenen Daten erscheinen nicht erneut. | Bestanden | Bestanden |
+| P03-04 | Im kombinierten Fall nach dem alten Abschluss die abgetrennte Speichern-Schaltfläche betätigen und das Produkt erneut öffnen. Das verworfene Bild fehlt, keine neue Bildversion wird gespeichert. | Bestanden | Bestanden |
+| P03-05 | Vor und nach den Verwerffällen die gespeicherten Produkte, Nährwertversionen, Bildzuordnungen und Bild-Blobs vergleichen und beide Historienstände öffnen. Der Bestand bleibt unverändert. | Bestanden | Bestanden |
+| P03-06 | Nach abgebrochenem Verlassen erneut eine Bilddatei auswählen und die Prüfung abschließen. Die neue Auswahl erscheint in der Vorschau. | Bestanden | Bestanden |
+| P03-07 | Objekt-URLs beim Prüfen, Anzeigen und Verwerfen protokollieren. Nach normalem Abschluss sind Prüf- und Vorschau-URL freigegeben. Nach Abbruch ist die Prüf-URL bereits vor dem simulierten verspäteten Abschluss freigegeben und es entsteht keine Vorschau-URL. | Bestanden | Bestanden |
+
+Erneuter regulärer Durchlauf in beiden Ansichten: A-01 bis A-33, B-01 bis B-14, C-01 bis C-06 und C-08 bis C-12 bestanden. Insgesamt 58 von 59 regulären Prüfpunkten bestanden, 0 fehlgeschlagen, C-07 wegen fehlender nativer iPhone-Tastatur weiterhin blockiert. Alle 14 Zusatzprüfpunkte bestanden. P-02 bestand erneut: Eine erneut geöffnete und geänderte Auswahl blieb geschützt, Speichern bei offener Auswahl war gesperrt und ausdrückliches Verwerfen der KI-Arbeitsdaten erhielt zuvor übernommene Formularwerte und deren Herkunft beim Speichern.
+
+ZIP-Export, Offline-Neustart nach Service-Worker-Aktivierung und der isolierte Versionswechsel von 0.3.4.18 auf den korrigierten Stand bestanden. Das IndexedDB-Schema blieb auf Version 1. Produkte, Nährwerte, Herkunft, Portionsgewicht, Originalbilder, Bildversionen und Einstellungen blieben beim Versionswechsel erhalten.
+
+Zum Zeitpunkt der technischen Korrekturprüfung standen die manuelle Nutzerabnahme und die fachliche Abnahme von F-004 aus. Für eine erneute Geräteprüfung einen frischen Test-Browserkontext oder eine separate Test-Origin nutzen, wenn am Gerät bereits ein früherer Build mit derselben App- und Cache-Version installiert war.
+
+
+### Fachliche Gesamtabnahme am 05.12.2026
+
+Abgenommen wurde der Snapshot `9bfe0185505ab93deccd856acaefbea1bb0dbcde` aus `nutritrack-testing/nutritrack` mit dem Git-Tree `aca3a9a5f6b563e9a44e9baf5837661222f7cbd5`. Der zugehörige Quellcommit ist `1b5e4ad042b28df34110764e3f03f9f7bb2dd580`.
+
+| Gruppe | Zeitpunkt | Manuelles Ergebnis |
+| --- | --- | --- |
+| F-004 | 05.12.2026, 12:28 Uhr | A-01 bis A-33: 33/33 uneingeschränkt bestanden. Keine Feststellungen. Fachlich abgenommen. |
+| E-001 | 05.12.2026, 18:14 Uhr | B-01 bis B-14: 14/14 uneingeschränkt bestanden. Keine Feststellungen. Fachlich abgenommen. |
+| E-002 | 05.12.2026 | C-01 bis C-06 und C-10 bis C-12: 9 uneingeschränkt bestanden. C-07 bis C-09: 3 ausdrücklich akzeptierte Abweichungen. Fachlich abgenommen mit Abweichungen. |
+
+**Gesamtergebnis:** 59 bewertet, 56 uneingeschränkt bestanden, 3 Abweichungen ausdrücklich durch den Auftraggeber akzeptiert. Keine freigabeblockierenden Fehler. Fachliche Gesamtabnahme erteilt. Produktivfreigabe steht aus.
+
+| Kennung | Prüfpunkt | Akzeptierte Feststellung |
+| --- | --- | --- |
+| E-002-A01 | C-07 | Bei eingeblendeter nativer iPhone-Tastatur verschwindet die Zurück-Schaltfläche zeitweise beziehungsweise lässt sich beim Scrollen verschieben. Nach dem Schließen der Tastatur erscheint sie wieder. |
+| E-002-A02 | C-08 | Die Zurück-Schaltfläche ist erst nach dem Schließen der Tastatur wieder erreichbar. Anschließend erscheint der Schutzdialog ordnungsgemäß. |
+| E-002-A03 | C-09 | Nach dem Schließen der Tastatur und dem Navigationsablauf ist das zuvor verwendete Eingabefeld nicht mehr aktiv. Die ursprüngliche Schreibmarkenposition wird nicht wiederhergestellt. Das Feld muss erneut angewählt werden. Die Erhaltung der Scrollposition wurde hierbei nicht erneut ausdrücklich bestätigt. |
+
+Der Auftraggeber akzeptiert diese drei Abweichungen für 0.3.4.19. Eine Nachbesserung vor der Produktivfreigabe ist dafür nicht erforderlich. Die technische Ursache ist offen. Die Beobachtungen belegen keine allgemeine iOS-Eigenschaft. Die ursprünglichen Prüfkriterien oben gelten als Referenz für eine spätere optionale Optimierung.
+
+### Technische Nachweise zur Testbereitstellung
+
+Die historischen automatisierten Ergebnisse bleiben maßgeblich für den damaligen Prüflauf: 58/59 regulär und 14/14 Korrekturprüfungen P-01 und P-03, zusammen 72/73. P-02 bestand separat. C-07 war in der Automatisierung blockiert. Die spätere Prüfung auf einem echten iPhone ist im manuellen Ergebnis mit akzeptierter Abweichung dokumentiert.
+
+| Zusätzlicher Nachweis | Ergebnis |
+| --- | --- |
+| Snapshot-Funktionstests | 13/13 bestanden |
+| Datentrennung | 6/6 bestanden |
+| PWA-Installationsprüfung | 13/13 bestanden |
+| Abnahmevorbereitung | 10/10 abgeschlossen |
+
+Die getrennten lokalen Datenspeicher auf Produktiv- und Test-Origin wurden praktisch geprüft. Die separate Test-PWA wurde installiert. Offline-Nutzung und Persistenz wurden erfolgreich geprüft. Die Adressen der beiden Systeme stehen in der [README](README.md).
