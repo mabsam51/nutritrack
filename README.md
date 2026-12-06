@@ -15,6 +15,13 @@ Danach [http://127.0.0.1:3000/](http://127.0.0.1:3000/) öffnen. Falls Port 3000
 
 Für Service-Worker-Prüfungen einen sicheren Browserkontext verwenden. Der lokale Loopback-Aufruf ist für Prüfungen auf demselben Rechner vorgesehen. Backup-, Wiederherstellungs- und Löschtests mit isolierten Browserprofilen und Testdaten durchführen.
 
+## Produktiv- und Testsystem
+
+- [Produktivsystem](https://mabsam51.github.io/nutritrack/)
+- [Testsystem](https://nutritrack-testing.github.io/nutritrack/)
+
+Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für das Testsystem gibt es eine separat installierte PWA. Die praktischen Nachweise zur Datentrennung, Offline-Nutzung und Persistenz stehen im [Testplan](TESTPLAN.md#technische-nachweise-zur-testbereitstellung). Das genehmigte Verfahren zur Testbereitstellung steht in den [Arbeitsanweisungen](AGENTS.md#testbereitstellung-per-snapshot).
+
 ## Projektdokumente
 
 - [Pflichtenheft](PFLICHTENHEFT.md) für fachliche und technische Anforderungen
