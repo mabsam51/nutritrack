@@ -176,7 +176,7 @@ Abgenommen wurde der Snapshot `9bfe0185505ab93deccd856acaefbea1bb0dbcde` aus `nu
 | E-001 | 05.12.2026, 18:14 Uhr | B-01 bis B-14: 14/14 uneingeschränkt bestanden. Keine Feststellungen. Fachlich abgenommen. |
 | E-002 | 05.12.2026 | C-01 bis C-06 und C-10 bis C-12: 9 uneingeschränkt bestanden. C-07 bis C-09: 3 ausdrücklich akzeptierte Abweichungen. Fachlich abgenommen mit Abweichungen. |
 
-**Gesamtergebnis:** 59 bewertet, 56 uneingeschränkt bestanden, 3 Abweichungen ausdrücklich durch den Auftraggeber akzeptiert. Keine freigabeblockierenden Fehler. Fachliche Gesamtabnahme erteilt. Produktivfreigabe steht aus.
+**Gesamtergebnis:** 59 bewertet, 56 uneingeschränkt bestanden, 3 Abweichungen ausdrücklich durch den Auftraggeber akzeptiert. Keine freigabeblockierenden Fehler. Fachliche Gesamtabnahme erteilt. Die anschließende Produktivfreigabe und Veröffentlichung sind im [Changelog](CHANGELOG.md#produktivrelease-03419--07122026) dokumentiert.
 
 | Kennung | Prüfpunkt | Akzeptierte Feststellung |
 | --- | --- | --- |
@@ -198,3 +198,26 @@ Die historischen automatisierten Ergebnisse bleiben maßgeblich für den damalig
 | Abnahmevorbereitung | 10/10 abgeschlossen |
 
 Die getrennten lokalen Datenspeicher auf Produktiv- und Test-Origin wurden praktisch geprüft. Die separate Test-PWA wurde installiert. Offline-Nutzung und Persistenz wurden erfolgreich geprüft. Die Adressen der beiden Systeme stehen in der [README](README.md).
+
+### Produktive Funktionsprüfung am 07.12.2026
+
+Der Auftraggeber führte die Prüfung nach der erfolgreichen Aktualisierung der bestehenden Produktiv-PWA auf 0.3.4.19 manuell durch. Geprüfter Produktivstand war der veröffentlichte Merge-Commit `b77fa5f6a4cd881bb4c9bd68ab75ba7eef18d040`.
+
+| ID | Prüfgegenstand | Ergebnis |
+| --- | --- | --- |
+| PR-01 | Versionsnummer | Bestanden |
+| PR-02 | Lebensmitteldatenbank | Bestanden |
+| PR-03 | Stichprobenprüfung der Nährwerte | Bestanden |
+| PR-04 | Portionsgewichte | Bestanden |
+| PR-05 | Produkt- und Nährwertbilder | Bestanden |
+| PR-06 | Bild- und Nährwerthistorien | Bestanden |
+| PR-07 | Vergrößerte Bildvorschau | Bestanden |
+| PR-08 | Dauerhaft sichtbarer Zurück-Button ohne eingeblendete Tastatur | Bestanden |
+| PR-09 | Schutz ungespeicherter Eingaben | Bestanden |
+| PR-10 | Datenintegrität nach Verwerfen | Bestanden |
+| PR-11 | Suche, Filter, Sortierung und Favoriten | Bestanden |
+| PR-12 | Offline-Funktion | Bestanden |
+| PR-13 | Neue vollständige Datensicherung nach Aktualisierung erstellt und extern gespeichert | Bestanden |
+| PR-14 | Datentrennung zwischen Test- und Produktivsystem | Bestanden |
+
+**Ergebnis:** 14/14 bestanden. Keine Feststellungen. Der Release ist abgeschlossen. PR-08 bezog sich auf die Bedienung ohne eingeblendete Tastatur. Die akzeptierten Abweichungen E-002-A01 bis E-002-A03 und der historische automatisierte Status von C-07 bleiben bestehen.

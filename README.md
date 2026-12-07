@@ -17,7 +17,7 @@ Für Service-Worker-Prüfungen einen sicheren Browserkontext verwenden. Der loka
 
 ## Produktiv- und Testsystem
 
-- [Produktivsystem](https://mabsam51.github.io/nutritrack/)
+- [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Version 0.3.4.19, veröffentlicht am 07.12.2026. Der Release ist abgeschlossen. Details stehen im [Changelog](CHANGELOG.md#produktivrelease-03419--07122026).
 - [Testsystem](https://nutritrack-testing.github.io/nutritrack/)
 
 Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für das Testsystem gibt es eine separat installierte PWA. Die praktischen Nachweise zur Datentrennung, Offline-Nutzung und Persistenz stehen im [Testplan](TESTPLAN.md#technische-nachweise-zur-testbereitstellung). Das genehmigte Verfahren zur Testbereitstellung steht in den [Arbeitsanweisungen](AGENTS.md#testbereitstellung-per-snapshot).
