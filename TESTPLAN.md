@@ -221,3 +221,40 @@ Der Auftraggeber führte die Prüfung nach der erfolgreichen Aktualisierung der 
 | PR-14 | Datentrennung zwischen Test- und Produktivsystem | Bestanden |
 
 **Ergebnis:** 14/14 bestanden. Keine Feststellungen. Der Release ist abgeschlossen. PR-08 bezog sich auf die Bedienung ohne eingeblendete Tastatur. Die akzeptierten Abweichungen E-002-A01 bis E-002-A03 und der historische automatisierte Status von C-07 bleiben bestehen.
+
+## Kompakter Prüfplan für 0.3.4.20
+
+Nur isolierte Browserprofile und synthetische Lebensmittel, Bilder und ZIPs verwenden. Den alten Referenzstand für den Updatepfad auf derselben isolierten Origin starten, bevor auf den neuen Stand gewechselt wird. PRODs und TESTs Adressen in Browserautomation ausschließlich mit lokal ausgelieferten Dateien simulieren.
+
+| ID | Prüfung |
+| --- | --- |
+| T01 | Startseite mit Version, Build und Umgebung |
+| T02 | Kanonische PROD-Adresse |
+| T03 | Kanonische TEST-Adresse |
+| T04 | Loopback-DEV und UNKNOWN einschließlich falschem Host, Port oder Pfad |
+| T05 | PROD-Kopfbereich, App-Name und ursprüngliches Design |
+| T06 | TEST-Kennzeichnung auf allen fünf Hauptseiten |
+| T07 | TEST-Kennzeichnung und Zurück-Button im gescrollten Produkteditor |
+| T08 | Kennzeichnung im hellen und dunklen Design |
+| T09 | Manifest, App-Namen und Symbole. Native neue iPhone-Installation separat prüfen. |
+| T10 | ZIP-Namen je Umgebung, einschließlich erkennbarer Kollisionen |
+| T11 | Format-1-Manifest mit deklarativer Herkunft, Zeit, Version und Build |
+| T12 | Restore eines mit dem alten Programm erzeugten Format-1-ZIPs |
+| T13 | ZIP-Rundlauf mit dem neuen Stand |
+| T14 | Herkunftswarnungen und Zielumgebung |
+| T15 | Restore abbrechen und Bestand mit dem Ausgangszustand vergleichen |
+| T16 | Update von 0.3.4.19 mit vorhandenem Bestand |
+| T17 | Lebensmittel anlegen, bearbeiten und wiederfinden |
+| T18 | Synthetische KI-Antwort prüfen und ausgewählte Werte übernehmen |
+| T19 | Bildzuordnungen, Originalvorschau und Historien |
+| T20 | Navigationsschutz für ungespeicherte Eingaben |
+| T21 | Update, Offline-Start und Bildzugriff |
+| T22 | `NutriTrackDB`, Schema 1 und unveränderte 13 Stores |
+
+Der frühere genehmigte 100-Punkte-Plan zur umfangreicheren Konzeption ist historisch. Weder die damaligen Laborversuche noch der kompakte Prüfplan stellen eine vollständige Abnahme dieses historischen Plans dar. F-007 und F-008 bleiben offen. Die native iPhone-Prüfung und die manuelle Nutzerabnahme von 0.3.4.20 stehen aus.
+
+### Lokale technische Prüfung von Build b001
+
+Die Browserprüfungen T01–T15, T17–T20 und T22 liefen mit Chromium 156 und künstlichen Daten. PROD und TEST wurden für die Adressprüfungen mit lokal abgefangenen Anfragen nachgebildet. T16 und T21 liefen zusätzlich auf einer isolierten Loopback-Origin mit einem tatsächlichen Service-Worker-Wechsel von 0.3.4.19 auf b001. Vorläufe mit sofortigem Wiederöffnen trafen noch auf den alten Stand. Der gesonderte Lauf ließ den Worker-Wechsel nach dem Schließen ablaufen und prüfte den tatsächlich angezeigten Build, den erhaltenen Bestand und den Offline-Start mit Bild.
+
+Die Tests bestätigen die genannten Desktop-Szenarien. Safari-Installation, iPhone-Tastatur, Dateien-/Teilen-Dialog und Offline-Start auf dem nativen Gerät bleiben offen.

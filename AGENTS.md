@@ -7,6 +7,7 @@
 - Codex verantwortet technische Analyse, Implementierung, technische Tests und Dokumentation innerhalb des ausdrücklich freigegebenen Arbeitsumfangs. Codex darf technische Lösungswege innerhalb freigegebener Anforderungen selbstständig erarbeiten. Fachliche Entscheidungen, Änderungen bestehender Anforderungen und Erweiterungen des Arbeitsumfangs erfordern eine Freigabe durch den Auftraggeber.
 - Versionsänderungen, Datenmigrationen, Commits, Pull Requests, direkte Pushes auf `main`, Merges und Veröffentlichungen erfordern eine ausdrückliche Freigabe. Ein Roadmap-Eintrag oder eine Befundnummer erteilt keine Implementierungsfreigabe. Für Massenimport gilt die ausdrückliche Freigabe gemäß [Roadmap](ROADMAP.md).
 - Grundsätzlich auf Deutsch berichten.
+- Kann ChatGPT eine notwendige technische Prüfung nicht selbst durchführen, übernimmt Codex diese Prüfung und liefert nachvollziehbare Ergebnisse an die Projektleitung.
 
 ## Verbindlicher Entwicklungsprozess
 

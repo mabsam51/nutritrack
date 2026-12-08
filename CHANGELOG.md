@@ -1,5 +1,12 @@
 # Änderungshistorie
 
+## 0.3.4.20 · Lokaler Entwicklungsstand
+
+Build `0.3.4.20-b001`. Automatische Umgebungskennzeichnung, orange TEST-Kennzeichnung mit eigenen Installationssymbolen, Backup-Dateinamen und deklarative Herkunft im Format-1-Manifest sowie zentrale Versions- und Build-Angaben. Die vorhandene externe Ablagebestätigung und transaktionale Wiederherstellung bleiben bestehen. Der neue Service Worker wartet bei offenen App-Instanzen auf den regulären Wechsel. IndexedDB bleibt bei Schema 1.
+
+F-007 und F-008 bleiben offen. Nutzerabnahme, native iPhone-Prüfung, TEST-Snapshot und Produktivveröffentlichung stehen aus.
+
+
 Die Einträge dokumentieren den jeweiligen historischen Stand. Frühere OCR-Entscheidungen, Funktionen und Prüfungen beziehen sich auf die damals genannten Versionen. Die aktuelle Entwicklungsreihenfolge steht in der [Roadmap](ROADMAP.md).
 
 ### 0.3.2 – Update 1
