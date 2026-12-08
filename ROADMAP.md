@@ -6,10 +6,14 @@ Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenhef
 | --- | --- | --- |
 | 0.3.4.18 | Technische OCR-Bereinigung | Am 04.12.2026 durch den Nutzer abgenommen. Die Zuordnung des getesteten Builds zu einem Git-Commit ist offen. |
 | 0.3.4.19 | Navigationsschutz und Bedienkomfort | Am 05.12.2026 fachlich abgenommen. Drei Abweichungen zu E-002 akzeptiert. Am 07.12.2026 produktiv veröffentlicht und erfolgreich abgeschlossen. |
-| 0.3.5.0 | Stabile Einzelprodukterfassung | Nächster Meilenstein mit eigener Abnahme des vorgesehenen Release-Kandidaten. |
-| 0.3.5.1 | Massenimport | Bis zur ausdrücklichen Freigabe durch den Auftraggeber gesperrt. |
-| 0.3.6.x | Massenverarbeitung, persistente Importwarteschlange, Duplikaterkennung und KI-Stapelübernahme | Nach 0.3.5.1 vorgesehen. Die Freigabegrenze für Massenimport gilt auch hier. |
-| 0.4.x | Rezeptverwaltung | Nach der Entwicklungsreihe 0.3.6.x vorgesehen. |
+| 0.3.4.20 | Umgebungserkennung und sichtbare Trennung, Backup-Nomenklatur und Build-Kennung | Lokaler Entwicklungsstand. Abnahme und Veröffentlichung ausstehend. |
+| 0.3.5.x | Abschluss der Lebensmittelerfassung | Nächster fachlicher Meilenstein. |
+| Externer Arbeitsprozess | KI-gestützte Massenerfassung und kompatible Format-1-ZIPs einschließlich sämtlicher Nährwertbilder | Separat nachzuweisen. Extern erfasste Bilder sollen später auswählbar, vergrößert darstellbar und offline verfügbar sein. |
+| 0.4.x | Ernährungstagebuch und individuelle Nährwertziele | Vorrang vor dem Rezeptmanager. |
+| 0.5.x | Rezeptmanager | Nach dem Ernährungstagebuch. |
+| 0.6.x | Statistiken und Auswertungen | Nach dem Rezeptmanager. |
+| 0.7.x bis 0.9.x | Optimierungen | Nach Bedarf. |
+| 1.0.0 | Fertigstellung | Abschließende Abnahme. |
 
 Die historische „Gesamtabnahme 0.3.5.0“ im Changelog gehört zum damaligen Programmstand 0.3.4.11. Barcode-Erfassung bleibt gemäß Pflichtenheft für v1 ausgegrenzt.
 
@@ -19,6 +23,5 @@ Die historische „Gesamtabnahme 0.3.5.0“ im Changelog gehört zum damaligen P
 Die folgenden Punkte sind zur späteren Entscheidung erfasst. Eine technische Umsetzung ist noch nicht freigegeben.
 
 - **E-002-A01 bis E-002-A03:** [Akzeptierte Einschränkungen](TESTPLAN.md#fachliche-gesamtabnahme-am-05122026) bei geöffneter iPhone-Tastatur optional optimieren. Keine Zielversion festgelegt.
-- **E-003:** Datensicherungen eindeutig nach Umgebung kennzeichnen. Vorgeschlagen sind eine Herkunftskennzeichnung im Backup-Manifest und eine Warnung vor umgebungsübergreifender Wiederherstellung. 0.3.4.20 bleibt bis zur ausdrücklichen Genehmigung der Fachkonzeption eine vorgeschlagene Zielversion.
-- Eine sichtbare TEST-Kennzeichnung und ein optisch unterscheidbares App-Symbol für den Teststand prüfen.
-- Eindeutige Build- und Cache-Kennungen für zukünftige Entwicklungsstände prüfen.
+- Appinterner Massenimport und persistente Importwarteschlangen sind zurückgestellt. Ihre endgültige Streichung kann nach erfolgreichem Nachweis des externen Arbeitsprozesses entschieden werden.
+- F-005 bis F-009 behalten den in [TESTPLAN.md](TESTPLAN.md) dokumentierten Status. F-007 und F-008 bleiben offen.

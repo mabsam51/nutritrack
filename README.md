@@ -11,7 +11,7 @@ Die Anwendung verwendet statisches HTML, CSS und JavaScript-ES-Module. Ein Build
 python3 -m http.server 3000 --bind 127.0.0.1
 ```
 
-Danach [http://127.0.0.1:3000/](http://127.0.0.1:3000/) öffnen. Falls Port 3000 belegt ist, einen freien Entwicklungsport wählen und ihn für den Serverbefehl, alle Anwendungsaufrufe und sämtliche Prüfungen durchgängig verwenden. Ein Portwechsel wechselt auch den Browser-Origin und damit den zugehörigen lokalen Datenbestand.
+Danach [http://127.0.0.1:3000/](http://127.0.0.1:3000/) öffnen. Falls Port 3000 belegt ist, einen freien Entwicklungsport wählen und ihn für den Serverbefehl, alle Anwendungsaufrufe und sämtliche Prüfungen durchgängig verwenden. Ein Portwechsel wechselt den Browser-Origin und damit den zugehörigen lokalen Datenbestand. Ab 0.3.4.20 gilt DEV nur für HTTP auf Port 3000 mit `localhost`, `127.0.0.1` oder `[::1]` und dem Pfad `/` oder `/index.html`. Andere lokale Aufrufe werden als UNKNOWN angezeigt.
 
 Für Service-Worker-Prüfungen einen sicheren Browserkontext verwenden. Der lokale Loopback-Aufruf ist für Prüfungen auf demselben Rechner vorgesehen. Backup-, Wiederherstellungs- und Löschtests mit isolierten Browserprofilen und Testdaten durchführen.
 

@@ -82,7 +82,7 @@ HTML/CSS/JavaScript ES-Module, GitHub Pages HTTPS, Manifest, Service Worker, Ind
 
 Historisches Meilensteinraster der ursprünglichen Planung. Die aktuelle Entwicklungsreihenfolge steht in der [Roadmap](ROADMAP.md).
 
-Meilensteine: 0.1 Grundgerüst; 0.2 Lebensmittel; 0.3 Produkterfassung/Import; 0.4 Rezepte; 0.5 Tagebuch; 0.6 KI; 0.7 Berichte; 0.8 Backup; 0.9 Beta; 1.0 Abnahme.
+Die verbindliche Entwicklungsreihenfolge steht in der [Roadmap](ROADMAP.md). Das Ernährungstagebuch mit individuellen Nährwertzielen hat Vorrang vor dem Rezeptmanager.
 
 ## 11. Abnahmekriterien
 - Installation und Offline-Neustart auf iPhone; zusätzlich Android und Desktop testen.
@@ -130,3 +130,11 @@ Der vorhandene Dialog „Ungespeicherte Änderungen“ behält das ursprünglich
 
 
 Die ursprünglichen E-002-Anforderungen bleiben Referenz für spätere Optimierungen. Für die fachliche Abnahme von 0.3.4.19 am 05.12.2026 akzeptierte der Auftraggeber die Abweichungen E-002-A01 bis E-002-A03. Die Befunde und die Entscheidung sind im [Testplan](TESTPLAN.md#fachliche-gesamtabnahme-am-05122026) festgehalten.
+
+## Umgebung, Datensicherung und Build ab 0.3.4.20
+
+Die tatsächliche Anwendungsadresse bestimmt PROD, TEST, DEV oder UNKNOWN. TEST ist auch im gescrollten Produkteditor sichtbar und besitzt einen eigenen App-Namen und ein gekennzeichnetes Symbol. PROD behält seine PWA-Identität und das bestehende Design. Bereits installierte iPhone-PWAs dürfen den bisherigen Namen oder das bisherige Symbol behalten.
+
+Manuelle ZIP-Sicherungen verwenden `NutriTrack_<UMGEBUNG>_<JJJJMMTT>_<HHMMSS>.zip` mit lokalem Dateizeitstempel und bei erkennbaren Kollisionen einem Suffix. Zeitpunkt, Häufigkeit und externe Ablage liegen beim Anwender. Format 1 bleibt einlesbar. Die Herkunft ist eine deklarative Angabe. Der Restore warnt vor vollständiger Ersetzung und vor abweichender oder unbekannter Herkunft. Sicherheitsbackup, ausdrücklich bestätigte externe Ablage und transaktionale Ersetzung bleiben erhalten.
+
+Version und Build werden gemeinsam angezeigt. Identische Laufzeitdateien in TEST und PROD verwenden denselben Build. Rein dokumentarische Änderungen lassen die Build-Kennung unverändert. Abweichende Programmbuilds brauchen eine von der Projektleitung freigegebene neue Kennung. Die Datenbankidentität, Schema 1 und die 13 Stores bleiben erhalten.

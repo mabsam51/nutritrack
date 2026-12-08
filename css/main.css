@@ -53,3 +53,17 @@ dialog.image-lightbox {
   font-size: 24px;
   line-height: 1;
 }
+
+.environment-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--panel);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.environment-badge[hidden] { display: none; }
+[data-environment="TEST"] .environment-badge { background: #ff9e47; color: #281404; }
+.editor-environment { margin-inline-start: 8px; vertical-align: middle; }
