@@ -292,3 +292,27 @@ Für die beiden Piloten liegen hier bestätigte Gesamtergebnisse vor. Historisch
 - Die ChatGPT-Projektleitung hat die zuletzt erzeugte ZIP-Datei nicht unabhängig technisch geprüft. Der Anwender bestätigte die erfolgreiche praktische Wiederherstellung.
 - Die Restore-Grenze von 512 MiB gilt sowohl komprimiert als auch entpackt für das vollständige Archiv. Kleinere Importchargen umgehen die Gesamtgrenze nicht.
 - F-007 und F-008 bleiben bewusst zurückgestellt. Die aufgeführten Einschränkungen blockieren den fachlichen Abschluss von 0.3.5.1 nicht.
+
+## Technische Prüfung der Integration 0.3.5.2-b001
+
+Die Prüfpunkte A-01 bis A-15 beziehen sich auf die lokale Entwicklung mit synthetischen Testdaten. Die technische Prüfung ersetzt keine manuelle Nutzerabnahme. Bei der Geräteprüfung auf dem iPhone sind insbesondere native Zwischenablage, manuelles Markieren, Downloads und Teilen über „Dateien“, Bildschirmtastatur, Offline-Kaltstart der installierten PWA und der tatsächliche Update-Wechsel zu prüfen.
+
+| ID | Prüfgegenstand |
+| --- | --- |
+| A-01 | Konsistente Version, Build-ID und Cache |
+| A-02 | Einstieg unter Produkte und Wiederherstellung von Suche, Filter und Sortierung |
+| A-03 | Vollständiger Standardprompt und Gleichheit mit der Referenzdatei |
+| A-04 | Kopieren des aktiven Prompts und manuelle Auswahl bei verweigerter Zwischenablage |
+| A-05 | Bearbeiten, Speichern, Abbrechen, Leereingabe und Navigationsschutz |
+| A-06 | Prompt-Persistenz nach Neustart, Update sowie Restore mit und ohne gespeicherte Anpassung |
+| A-07 | Bestätigtes Zurücksetzen |
+| A-08 | ZIP-Export aus der Funktionsseite und Validierung des Format-1-Archivs |
+| A-09 | Sicherheitsbackup, Bestätigung, Abbruch und Wiederherstellung von der Funktionsseite |
+| A-10 | Feldbezeichnung „Marke / Hersteller“ |
+| A-11 | Auswahl und Vorauswahl bei neuen Lebensmitteln |
+| A-12 | Bestehender Wert sowie „Keine Übernahme“ und Schnellauswahl „Keine“ |
+| A-13 | Kompatibles KI-JSON, Warnung und selektive Nährwertübernahme |
+| A-14 | Datenerhalt und unveränderte Struktur beim Wechsel von 0.3.4.20 |
+| A-15 | Offline-Caching, Theme, Umgebungskennzeichnung und responsive Darstellung |
+
+Der lokale Playwright-Lauf in Chromium 156 mit synthetischen Daten bestand alle 15 Prüfpunkte. Das Update lief von 0.3.4.20 auf b001 über Service Worker auf derselben isolierten Origin. Für die Persistenzprobe wurde vor dem Wechsel der Settings-Schlüssel mit einem synthetischen Wert belegt. Ein separat vorab erzeugtes Format-1-Archiv ohne diesen Schlüssel prüfte den Standard-Fallback. Der Lauf erzeugte ein neues ZIP per UI, öffnete es mit dem vorhandenen Restore-Validator und spielte es zurück. TEST- und PROD-Adressprüfungen verwendeten lokal ausgelieferte Dateien unter den jeweils nachgebildeten Origins. Der Offline-Neustart und die schmale 320-Pixel-Ansicht wurden in Chromium geprüft. Native Geräteprüfungen und Veröffentlichung sind offen.

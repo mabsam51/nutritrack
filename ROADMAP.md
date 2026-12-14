@@ -7,8 +7,8 @@ Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenhef
 | 0.3.4.18 | Technische OCR-Bereinigung | Am 04.12.2026 durch den Nutzer abgenommen. Die Zuordnung des getesteten Builds zu einem Git-Commit ist offen. |
 | 0.3.4.19 | Navigationsschutz und Bedienkomfort | Am 05.12.2026 fachlich abgenommen. Drei Abweichungen zu E-002 akzeptiert. Am 07.12.2026 produktiv veröffentlicht und erfolgreich abgeschlossen. |
 | 0.3.4.20-b001 | Technische Grundlagen | Produktiv freigegeben. |
-| 0.3.5.1 | Externe KI-Massenerfassung | Am 14.12.2026 fachlich abgenommen. Abschlussdokumentation zur Freigabe vorgelegt. |
-| 0.3.5.2 | Integration des universellen KI-Prompts 1.1 | Neuer Bereich KI-Massenerfassung unter Produkte, kopier- und editierbarer Prompt, Wiederherstellung des Standardprompts, Bedienhinweise und Zugang zu Backup und Wiederherstellung. E-005 Marke / Hersteller. Keine Datenbankschemaänderung vorgesehen. Fachliche Detailkonzeption und Umsetzung bedürfen gesonderter Freigaben. |
+| 0.3.5.1 | Externe KI-Massenerfassung | Am 14.12.2026 fachlich abgenommen. Fachlich und dokumentarisch abgeschlossen. |
+| 0.3.5.2 | Integration des universellen KI-Prompts 1.1 | Neuer Bereich KI-Massenerfassung unter Produkte, kopier- und editierbarer Prompt, Wiederherstellung des Standardprompts, Bedienhinweise und Zugang zu Backup und Wiederherstellung. E-005 Marke / Hersteller. Keine Datenbankschemaänderung vorgesehen. E-005 bis E-008 in lokaler Entwicklung. Technische Abschlussprüfung, Nutzerabnahme und Produktivfreigabe stehen aus. |
 | 0.3.5.3 | Gesamtabnahme der Lebensmittelerfassung | Nach 0.3.5.2. |
 | 0.4.x | Ernährungstagebuch und individuelle Ernährungs- und Makroziele | Vorrang vor dem Rezeptmanager. |
 | 0.5.x | Rezeptmanager | Nach dem Ernährungstagebuch. |

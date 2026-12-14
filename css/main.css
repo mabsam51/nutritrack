@@ -67,3 +67,34 @@ dialog.image-lightbox {
 .environment-badge[hidden] { display: none; }
 [data-environment="TEST"] .environment-badge { background: #ff9e47; color: #281404; }
 .editor-environment { margin-inline-start: 8px; vertical-align: middle; }
+
+.batch-step {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+.batch-step textarea {
+  max-width: 100%;
+  width: 100%;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.batch-step button { margin: 4px 6px 4px 0; }
+
+@media (max-width: 400px) {
+  header:has(.environment-badge:not([hidden])) {
+    flex-wrap: wrap;
+  }
+  header:has(.environment-badge:not([hidden])) #status {
+    order: 1;
+    flex-basis: 100%;
+    margin-left: 0;
+    text-align: left;
+  }
+  header:has(.environment-badge:not([hidden])) #theme-toggle {
+    margin-left: auto;
+  }
+}

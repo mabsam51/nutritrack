@@ -1,8 +1,12 @@
 # Änderungshistorie
 
+## 0.3.5.2-b001 · Lokale Entwicklung
+
+E-005 bis E-008 lokal umgesetzt. Produkte bieten den Zugang zur KI-Massenerfassung mit bestehendem Backup und Restore, deutscher Anleitung und dem offline verfügbaren Standardprompt 1.1. Individuelle Fassungen liegen im bestehenden Settings-Store und werden in Format-1-Backups gesichert. Der Einzelimport bietet eine kontrollierte Auswahl für Marke und Hersteller und verwendet weiterhin KI-JSON-Schema 1. Datenbankversion und Store-Struktur bleiben unverändert. Technische Abschlussprüfung, Nutzerabnahme und Produktivfreigabe stehen aus.
+
 ## Fachliche Entwicklungsphase 0.3.5.1 · Externe KI-Massenerfassung
 
-Am 14.12.2026 fachlich abgenommen. Der universelle KI-Prompt 1.1 ist freigegeben. Der Anwender meldete insgesamt 38/38 bestandene manuelle Prüfpunkte, davon 13/13 im ChatGPT-Pilot, 16/16 im Claude-Pilot und 9/9 im Abschlusstest. Die Testphasen wiederholten teilweise Prüfinhalte. Im getesteten Umfang wurden keine Fehler oder offenen Abweichungen gemeldet. Die erfolgreiche Wiederherstellung wurde vom Anwender bestätigt. Die Abschlussdokumentation liegt zur Freigabe vor. Diese fachliche Abnahme führte zu keinem neuen Anwendungsrelease. [Testprotokoll](TESTPLAN.md#fachliche-abnahme-der-externen-ki-massenerfassung-0351)
+Am 14.12.2026 fachlich abgenommen. Der universelle KI-Prompt 1.1 ist freigegeben. Der Anwender meldete insgesamt 38/38 bestandene manuelle Prüfpunkte, davon 13/13 im ChatGPT-Pilot, 16/16 im Claude-Pilot und 9/9 im Abschlusstest. Die Testphasen wiederholten teilweise Prüfinhalte. Im getesteten Umfang wurden keine Fehler oder offenen Abweichungen gemeldet. Die erfolgreiche Wiederherstellung wurde vom Anwender bestätigt. Die Abschlussdokumentation ist abgeschlossen. Diese fachliche Abnahme führte zu keinem neuen Anwendungsrelease. [Testprotokoll](TESTPLAN.md#fachliche-abnahme-der-externen-ki-massenerfassung-0351)
 
 ## 0.3.4.20 · Produktivstand
 
