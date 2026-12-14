@@ -1,6 +1,14 @@
 # Änderungshistorie
 
-## 0.3.5.5-b001 – Lokale Umsetzung von E-011
+## 0.3.5.5-b001 – Produktiver Releaseabschluss am 14.12.2026
+
+- [PR #9](https://github.com/mabsam51/nutritrack/pull/9) wurde als `800cb135272d17ea68fa495b047ca7894cd3a6f5` gemergt. Der Entwicklungscommit `3c4888e99b684e944d47400ad6b028483a70b354`, der PROD-Commit und der TEST-Snapshot `dc3f853093a3dd7f41b4ba858487357a77535ad1` haben den identischen Git-Tree `127d605f802890fd25796fdc411870c1e482176a`.
+- GitHub führt [PR #8](https://github.com/mabsam51/nutritrack/pull/8) als geschlossen und gemergt und weist `f3723d95ae4d7297abc093c32fb2aef605424d60` als Merge-Commit aus. Der Entwicklungsstand 0.3.5.4-b004 ist vollständig im veröffentlichten Build 0.3.5.5-b001 enthalten.
+- E-009 bis E-014 sind vollständig abgenommen und produktiv verfügbar. F-010 bis F-015 sind abgeschlossen. Aus der Anwenderabnahme gingen keine neuen Fehlerbefunde hervor. E-011 schützt die Übernahme vor zwischenzeitlichen Datenänderungen. F-007 bleibt für den allgemeinen Restore offen, F-008 bleibt ebenfalls offen.
+- Die fünf Prüfphasen ergaben 58/58 erfolgreiche Prüfergebnisse, einschließlich wiederholter Funktionen und teilweise simulierter Browserprüfungen. Die Anwenderabnahme E-011 auf dem iPhone und die PROD-Funktionskontrolle P-01 wurden vollständig bestanden. Die PROD-Verfügbarkeit wurde durch die Anwenderprüfung bestätigt. Ein unabhängiger PROD-Pages-Workflow-Nachweis liegt bislang nicht vor. [Prüfbilanz](TESTPLAN.md#releaseabschluss-0355-b001)
+- Nächster Entwicklungsabschnitt ist 0.4.1 – Ernährungstagebuch.
+
+## 0.3.5.5-b001 – Historischer Stand der lokalen Umsetzung von E-011
 
 - Anwenderabnahme von 0.3.5.4-b004 am 14.12.2026 mit 15/15 bestandenen Prüfpunkten abgeschlossen (Auftraggeberangabe). Die Produktivveröffentlichung bleibt bis zum Abschluss von E-011 zurückgestellt.
 - Gespeicherte Bilder können nach vollständiger, validierter und extern bestätigter Sicherung in einer Backup-Arbeitskopie optimiert werden. Die Übernahme setzt einen atomaren Vergleich aller zwölf exportierten Stores voraus.

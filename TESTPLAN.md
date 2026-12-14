@@ -530,3 +530,23 @@ Ausgangsbasis war der am 14.12.2026 laut Auftraggeber mit 15/15 abgenommene Stan
 | E11-06 | Bestanden. Arbeitskopie erfolgreich atomar übernommen und neuen Format-1-Export validiert. Offline-Neustart, Buildanzeige und Worker-Ressource im Cache geprüft. |
 
 Native iPhone-Prüfungen und Lastmessungen mit großen Beständen stehen aus. F-007 bleibt für den allgemeinen Restore offen. F-008 bleibt offen.
+
+
+## Releaseabschluss 0.3.5.5-b001
+
+Veröffentlichung am 14.12.2026 auf PROD-Commit `800cb135272d17ea68fa495b047ca7894cd3a6f5` aus [PR #9](https://github.com/mabsam51/nutritrack/pull/9). Die PROD-Verfügbarkeit ist durch die Anwenderprüfung bestätigt. Ein unabhängiger PROD-Pages-Workflow-Nachweis liegt bislang nicht vor.
+
+| Prüfphase | Ergebnis |
+| --- | ---: |
+| Abschlussprüfungen 0.3.5.4 | 37/37 |
+| Technische Funktionsprüfung E-011 | 6/6 |
+| TEST-Bereitstellungsprüfung 0.3.5.5 | 5/5 |
+| Anwenderabnahme E-011 auf dem iPhone | 3/3 |
+| PROD-Funktionskontrolle P-01 | 7/7 |
+| Gesamt | **58/58** |
+
+Die Summe enthält wiederholte Funktionsprüfungen und teilweise simulierte Browserprüfungen. Bei der TEST-Bereitstellung wurden S-03 und S-04 mit identischem Snapshot unter lokal nachgebildeter TEST-Origin geprüft. Der direkte HTTPS-Zugriff war aus der Prüfumgebung blockiert, das erfolgreiche TEST-Deployment ist durch [Workflow 49367325225](https://github.com/nutritrack-testing/nutritrack/actions/runs/49367325225) belegt.
+
+Die separat ausgewiesene Anwenderabnahme von 0.3.5.4-b004 erreichte 15/15 und wird nicht zusätzlich zur Bilanz addiert. Die E-011-Anwenderabnahme und die Produktivkontrolle wurden vollständig bestanden. Aus der Anwenderabnahme gingen keine neuen Fehlerbefunde hervor. E-009 bis E-014 sind produktiv verfügbar und F-010 bis F-015 abgeschlossen.
+
+E-011 schützt die Übernahme vor zwischenzeitlichen Datenänderungen. F-007 bleibt für den allgemeinen Restore offen. F-008 bleibt offen. Android und extreme Speicherbelastungen wurden nicht praktisch geprüft. Die Reduktion der Bildbytes um 98,60 % bezieht sich ausschließlich auf synthetische Testbilder. Eine zahlenmäßige Protokollierung der tatsächlichen Ersparnis auf dem iPhone liegt nicht vor.
