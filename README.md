@@ -17,8 +17,8 @@ Für Service-Worker-Prüfungen einen sicheren Browserkontext verwenden. Der loka
 
 ## Produktiv- und Testsystem
 
-- [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Anwendung 0.3.5.2, Build `0.3.5.2-b001`. Produktiver Merge-Commit `0eb72de0a5d0d8a3d96c1eaa9207e1c8830f578b`.
-- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.3.5.2-b001`, Snapshot `e8c7a34a3604a8609a13397236bf5704d7d125eb`.
+- [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Anwendung 0.3.5.5, Build `0.3.5.5-b001`, veröffentlicht am 14.12.2026. Produktiver Merge-Commit `800cb135272d17ea68fa495b047ca7894cd3a6f5`.
+- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.3.5.5-b001`, Snapshot `dc3f853093a3dd7f41b4ba858487357a77535ad1`.
 
 Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für das Testsystem gibt es eine separat installierte PWA. Die praktischen Nachweise zur Datentrennung, Offline-Nutzung und Persistenz stehen im [Testplan](TESTPLAN.md#technische-nachweise-zur-testbereitstellung). Das genehmigte Verfahren zur Testbereitstellung steht in den [Arbeitsanweisungen](AGENTS.md#testbereitstellung-per-snapshot).
 
@@ -26,7 +26,7 @@ Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für d
 
 Die fachliche Phase **0.3.5.1** wurde am **14.12.2026** mit **38/38 vom Anwender gemeldeten manuellen Prüfpunkten** abgenommen. Freigegeben ist der universelle KI-Prompt 1.1 für den externen Ablauf mit vollständigen Format-1-Backups. Die Phase hat keine neue Anwendungsversion eingeführt. Die Phase ist fachlich und dokumentarisch abgeschlossen.
 
-- [Universeller KI-Prompt (lokaler Stand 1.2)](docs/KI_MASSENERFASSUNG_PROMPT.md)
+- [Universeller KI-Prompt 1.2](docs/KI_MASSENERFASSUNG_PROMPT.md)
 - [Technische Datenspezifikation](docs/KI_MASSENERFASSUNG_DATENSPEZIFIKATION.md)
 - [Manuelle Abnahme und Grenzen des Nachweises](TESTPLAN.md#fachliche-abnahme-der-externen-ki-massenerfassung-0351)
 
@@ -43,8 +43,8 @@ Build `0.3.5.2-b001` integriert unter **Produkte → KI-Massenerfassung** den ex
 - [Arbeitsanweisungen](AGENTS.md) für Zuständigkeiten und Entwicklungsprozess
 
 
-### Lokaler Entwicklungsstand 0.3.5.5-b001
+## Produktiver Releaseabschluss 0.3.5.5-b001
 
-Die Anwenderabnahme für 0.3.5.4-b004 wurde am 14.12.2026 mit 15/15 bestandenen Prüfpunkten abgeschlossen (Auftraggeberangabe). Die Produktivveröffentlichung bleibt bis zum Abschluss von E-011 zurückgestellt.
+Die Anwenderabnahme für 0.3.5.4-b004 wurde am 14.12.2026 mit 15/15 bestandenen Prüfpunkten abgeschlossen (Auftraggeberangabe). Der Stand ist vollständig in 0.3.5.5-b001 enthalten. Die E-011-Anwenderabnahme auf dem iPhone erreichte 3/3, die PROD-Funktionskontrolle 7/7. E-009 bis E-014 sind vollständig abgenommen und produktiv verfügbar. Nächster Entwicklungsabschnitt ist 0.4.1 – Ernährungstagebuch.
 
-Im neuen lokalen Build ist E-011 unter **Menü → Speicherverwaltung → Gespeicherte Bilder optimieren** verfügbar. Die Anwendung analysiert den Bestand, erstellt und validiert eine vollständige Sicherung und verlangt die Bestätigung der externen Ablage. Sie optimiert eine getrennte Arbeitskopie und übernimmt die kleineren Bildfassungen erst nach ausdrücklicher Bestätigung und atomarem Vergleich aller zwölf exportierten Stores. Die gespeicherten Profile gelten auch dann, wenn die automatische Optimierung neu ausgewählter Bilder ausgeschaltet ist. [Prüfbilanz](TESTPLAN.md#gezielte-prüfung-von-e-011)
+Im produktiven Build ist E-011 unter **Menü → Speicherverwaltung → Gespeicherte Bilder optimieren** verfügbar. Die Anwendung analysiert den Bestand, erstellt und validiert eine vollständige Sicherung und verlangt die Bestätigung der externen Ablage. Sie optimiert eine getrennte Arbeitskopie und übernimmt die kleineren Bildfassungen erst nach ausdrücklicher Bestätigung und atomarem Vergleich aller zwölf exportierten Stores. Die gespeicherten Profile gelten auch dann, wenn die automatische Optimierung neu ausgewählter Bilder ausgeschaltet ist. [Prüfbilanz](TESTPLAN.md#releaseabschluss-0355-b001)
