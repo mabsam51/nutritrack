@@ -1,8 +1,14 @@
 # Änderungshistorie
 
-## 0.3.5.2-b001 · Lokale Entwicklung
+## 0.3.5.2-b001 · Release-Abschluss am 14.12.2026
 
-E-005 bis E-008 lokal umgesetzt. Produkte bieten den Zugang zur KI-Massenerfassung mit bestehendem Backup und Restore, deutscher Anleitung und dem offline verfügbaren Standardprompt 1.1. Individuelle Fassungen liegen im bestehenden Settings-Store und werden in Format-1-Backups gesichert. Der Einzelimport bietet eine kontrollierte Auswahl für Marke und Hersteller und verwendet weiterhin KI-JSON-Schema 1. Datenbankversion und Store-Struktur bleiben unverändert. Technische Abschlussprüfung, Nutzerabnahme und Produktivfreigabe stehen aus.
+E-005 bis E-008 vollständig umgesetzt und am 14.12.2026 fachlich abgenommen. **E-005** ergänzt die kontrollierte Auswahl für Marke und Hersteller im Einzelimport. **E-006** eröffnet die KI-Massenerfassung unter Produkte und erhält bei der Rückkehr den Listenzustand. **E-007** bindet den Standardprompt 1.1 offline ein und sichert individuelle Fassungen in Format-1-Backups. **E-008** führt in vier Schritten durch Backup, Prompt, externe KI und Restore.
+
+Die Prüfbilanz beträgt **64/64** über sechs teils überlappende technische und praktische Prüfphasen. Der Anwender meldete die iPhone-Abnahme mit 15/15 und den produktiven Funktionstest mit 10/10 bestandenen Prüfpunkten. Keine bestätigten Fehler oder akzeptierten Abweichungen. [Testprotokoll](TESTPLAN.md#prüfbilanz-und-release-abnahme-0352-b001)
+
+Vor dem Merge bestätigte der Anwender die vollständige externe Sicherung von PROD 0.3.4.20-b001, deren Ablage und Prüfung sowie die ausdrückliche Freigabe für Merge und Produktivveröffentlichung. [PR #6](https://github.com/mabsam51/nutritrack/pull/6) wurde in `0eb72de0a5d0d8a3d96c1eaa9207e1c8830f578b` gemergt. Der Git-Tree stimmt mit dem Entwicklungsstand überein. [PROD-Pages-Workflow 49274409803](https://github.com/mabsam51/nutritrack/actions/runs/49274409803) wurde erfolgreich abgeschlossen. TEST blieb unverändert. Produktive Gesamtabnahme und Release-Abschluss erfolgten am 14.12.2026.
+
+**G-001** wurde separat bewertet: Gemini unterstützte Teile des Arbeitsablaufs, die konkrete Sitzung konnte aber kein ZIP erzeugen oder validieren. Daraus folgt keine vollständige Anbieterfreigabe. G-001 zählt nicht zur Prüfbilanz. F-007, F-008, native Android-Prüfungen und Lasttests großer Bildbestände bleiben offen oder zurückgestellt. Beide Restore-Größengrenzen von 512 MiB und die Abhängigkeit von geeigneten Datei- und Codewerkzeugen bleiben bestehen.
 
 ## Fachliche Entwicklungsphase 0.3.5.1 · Externe KI-Massenerfassung
 

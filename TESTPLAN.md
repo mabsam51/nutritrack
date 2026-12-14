@@ -316,3 +316,81 @@ Die Prüfpunkte A-01 bis A-15 beziehen sich auf die lokale Entwicklung mit synth
 | A-15 | Offline-Caching, Theme, Umgebungskennzeichnung und responsive Darstellung |
 
 Der lokale Playwright-Lauf in Chromium 156 mit synthetischen Daten bestand alle 15 Prüfpunkte. Das Update lief von 0.3.4.20 auf b001 über Service Worker auf derselben isolierten Origin. Für die Persistenzprobe wurde vor dem Wechsel der Settings-Schlüssel mit einem synthetischen Wert belegt. Ein separat vorab erzeugtes Format-1-Archiv ohne diesen Schlüssel prüfte den Standard-Fallback. Der Lauf erzeugte ein neues ZIP per UI, öffnete es mit dem vorhandenen Restore-Validator und spielte es zurück. TEST- und PROD-Adressprüfungen verwendeten lokal ausgelieferte Dateien unter den jeweils nachgebildeten Origins. Der Offline-Neustart und die schmale 320-Pixel-Ansicht wurden in Chromium geprüft. Native Geräteprüfungen und Veröffentlichung sind offen.
+
+## Prüfbilanz und Release-Abnahme 0.3.5.2-b001
+
+Fachliche Gesamtabnahme, Produktivfreigabe und produktiver Release-Abschluss erfolgten am **14.12.2026**.
+
+| Prüfphase | Ergebnis | Nachweis |
+| --- | --- | --- |
+| Automatisierte Chromium-Prüfung | 15/15 | Playwright in Chromium 156, synthetische Daten, darunter Update und Format-1-Rundlauf. |
+| Technische Abschlussprüfung | 10/10 | Lokaler Diff, Quellcode, Referenzintegrität und Aussagekraft des vorhandenen Browserlaufs. |
+| Gezielte Zusatzprüfungen | 2/2 | Vollständiger Offline-Prompt unter lokal nachgebildetem Pfad `/nutritrack/`. Entwurfserhalt bei abgelehnter Listenrückkehr, Backup-Erstellung und Öffnen des Restore-Bereichs. |
+| TEST-Bereitstellungsprüfung | 12/12 | Elf Browser-Funktionsprüfungen am tatsächlichen Pages-Artefakt und eine lesende GitHub-Repository-Kontrolle. |
+| Praktische iPhone-Abnahme | 15/15 | Vom Anwender gemeldete manuelle Prüfung auf dem Live-TEST-System. |
+| Produktiver Funktionstest | 10/10 | Vom Anwender gemeldete manuelle Prüfung der veröffentlichten PROD-Anwendung. |
+| **Gesamt** | **64/64** | Unterschiedliche Prüfverfahren mit teilweise überlappenden Prüfinhalten. |
+
+Keine bestätigten Fehler oder akzeptierten Abweichungen innerhalb dieser sechs Phasen. Die historischen technischen IDs und die unten aufgeführten IDs der manuellen Abnahmen gehören zu verschiedenen Prüfphasen. Die manuellen Ergebnisse stammen vom Anwender.
+
+### TEST-Bereitstellung
+
+- Entwicklungsbranch `develop/0.3.5.2`, Entwicklungscommit `92c9a5eec251f27ea28089089433f77573fe1a8f`. TEST-Snapshot `e8c7a34a3604a8609a13397236bf5704d7d125eb`. Beide haben Git-Tree `ca76e5189e90b51223aa6d7dc378a0c4c4a4d1d3`.
+- Datenschutzprüfung der 32 versionierten Dateien ohne Auffälligkeiten. Der Snapshot wurde mit der neutralen Rollenidentität NutriTrack Snapshot erstellt. Die Quellhistorie wurde nicht in das öffentliche TEST-Repository übertragen.
+- [Pages-Workflow 49270511448](https://github.com/nutritrack-testing/nutritrack/actions/runs/49270511448) erfolgreich. Pages-Artefakt `16741884697`, 25 Laufzeit- und Referenzdateien bytegleich zum freigegebenen Stand.
+- Direkter HTTPS-Zugriff aus der damaligen Codex-Sitzung war am Netzwerkproxy mit HTTP 403 blockiert. Die elf Funktionsprüfungen liefen deshalb mit dem tatsächlichen Pages-Artefakt unter lokal nachgebildeter TEST-Origin, einem isolierten Chromium-Profil und synthetischen Daten. Der nachfolgende praktische iPhone-Test bestätigte den Live-Betrieb.
+
+### Praktische iPhone-Abnahme am 14.12.2026
+
+| ID | Prüfgegenstand | Anwenderergebnis |
+| --- | --- | --- |
+| A-01 | Version und Umgebung | Bestanden |
+| A-02 | Datenerhalt | Bestanden |
+| A-03 | Zugang und Navigation | Bestanden |
+| A-04 | Standardprompt | Bestanden |
+| A-05 | Zwischenablage | Bestanden |
+| A-06 | Individuelle Promptbearbeitung | Bestanden |
+| A-07 | Navigationsschutz und Tastatur | Bestanden |
+| A-08 | Standardprompt wiederherstellen | Bestanden |
+| A-09 | Backup und externe Ablage | Bestanden |
+| A-10 | Wiederherstellung | Bestanden |
+| A-11 | Manuelle Markenerfassung | Bestanden |
+| A-12 | KI-Markenauswahl | Bestanden |
+| A-13 | Schutz bestehender Angaben | Bestanden |
+| A-14 | Offline und Darstellung | Bestanden |
+| A-15 | PROD-Kontrolle | Bestanden |
+
+15/15 bestanden. Keine Bemerkungen. Fachliche Gesamtabnahme am 14.12.2026 erteilt.
+
+### Produktiver Funktionstest am 14.12.2026
+
+Der Anwender bestätigte vor dem Merge die vollständige externe Sicherung von PROD 0.3.4.20-b001, deren Ablage und Überprüfung sowie seine ausdrückliche Genehmigung für den Merge von PR #6 und die produktive Veröffentlichung. Zielcommit `0eb72de0a5d0d8a3d96c1eaa9207e1c8830f578b` hat denselben Git-Tree wie der freigegebene Entwicklungsstand. Der zugehörige [Pages-Workflow 49274409803](https://github.com/mabsam51/nutritrack/actions/runs/49274409803) wurde erfolgreich abgeschlossen. TEST blieb unverändert.
+
+| ID | Prüfgegenstand | Anwenderergebnis |
+| --- | --- | --- |
+| P-01 | Version | Bestanden |
+| P-02 | PROD-Umgebung | Bestanden |
+| P-03 | Lebensmittelbestand | Bestanden |
+| P-04 | Bilder und Historien | Bestanden |
+| P-05 | KI-Massenerfassung | Bestanden |
+| P-06 | Zwischenablage | Bestanden |
+| P-07 | Marke / Hersteller | Bestanden |
+| P-08 | Datensicherung | Bestanden |
+| P-09 | Externe Ablage | Bestanden |
+| P-10 | Offline-Neustart | Bestanden |
+
+10/10 bestanden. Keine Bemerkungen. Eine erneute produktive Wiederherstellung wurde bewusst ausgelassen, da der Restore bereits in TEST erfolgreich abgenommen war. Produktive Gesamtabnahme und Release-Abschluss am 14.12.2026.
+
+### Zusatztest G-001 – Gemini
+
+**14.12.2026, teilweise erfolgreich und technisch eingeschränkt.** Grundlage ist der vorliegende Gemini-Bericht zur konkreten Sitzung mit dem universellen Prompt 1.1, einem Produktbild, einem Nährwertbild desselben Produkts und einem vorhandenen TEST-ZIP.
+
+- **Laut Bericht ausgeführt:** selbstständiger Ablaufstart, Prüfung der eigenen Fähigkeiten, Zuordnung der Bilder, Unterscheidung von Marke und Hersteller, strukturierte Extraktion einschließlich zusätzlicher Nährwerte und Portionsgröße, `null` für nicht deklarierte Werte, Plausibilitätsprüfung und kontrollierte Anwenderauswahl. Gemini legte die technischen Einschränkungen offen.
+- **In dieser Sitzung nicht ausführbar:** vollständiges Auslesen der ZIP-JSON-Dateien, formale Manifestprüfung, vollständige Duplikatprüfung, Prüfung der Originalbytes und SHA-256-Hashes, Konsistenzprüfung der Zähler, ZIP-Erstellungsskript sowie Erstellung und unabhängige Validierung eines neuen Backups. Eine Wiederherstellung eines Gemini-Archivs fand nicht statt.
+- **Fachlicher Hinweis:** Der deklarierte Salzwert auf 100-g-Basis bleibt maßgeblich. Eine qualifizierte Angabe von weniger als 0,01 g je Portion darf ihn nicht ersetzen. Eine unabhängige Prüfung der extrahierten Werte anhand der Originalbilder durch die Projektleitung fand nicht statt.
+
+Die Einschränkung gilt für die verwendete Sitzung. G-001 ergab keinen festgestellten NutriTrack-Programmfehler und keinen Freigabeblocker. Eine Änderung am universellen Prompt ist nicht erforderlich. Eine vollständige Anbieterfreigabe für Gemini wurde nicht erteilt. ChatGPT und Claude bleiben die praktisch erfolgreich geprüften Anbieter für den vollständigen ZIP-Arbeitsablauf. G-001 ist **nicht in 64/64 eingerechnet**.
+
+### Verbleibende Einschränkungen für 0.3.5.2
+
+F-007 und F-008 bleiben bewusst zurückgestellt. Native Android-Prüfungen und Lasttests mit sehr großen Bildbeständen stehen aus. Die Grenze von 512 MiB gilt sowohl für das komprimierte als auch für das entpackte Archiv. Die Verfügbarkeit geeigneter Datei- und Code-Ausführungswerkzeuge hängt vom Anbieter und der konkreten Sitzung ab. Diese Einschränkungen wurden für 0.3.5.2 nicht als Freigabeblocker bewertet.
