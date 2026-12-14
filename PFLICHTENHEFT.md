@@ -100,7 +100,7 @@ Die verbindliche Entwicklungsreihenfolge steht in der [Roadmap](ROADMAP.md). Das
 ## 12. Abgrenzung und offene technische Entscheidungen
 Nicht in v1: Barcode, externe Lebensmitteldatenbanken, Benutzerkonten, direkte KI-API, automatische Cloud-Synchronisation, Körpergewicht, Gewichtsverlauf, Sporttracking.
 
-Massenimport bleibt bis zur ausdrücklichen Freigabe durch den Auftraggeber gesperrt. Die Reihenfolge steht in der [Roadmap](ROADMAP.md).
+Appinterner Massenimport bleibt bis zur ausdrücklichen Freigabe durch den Auftraggeber zurückgestellt. Der fachlich freigegebene externe Ablauf ist unten dokumentiert. Die Reihenfolge steht in der [Roadmap](ROADMAP.md).
 
 Noch zu verifizieren: konkrete Bestandsdateinamen, iOS-Dateienanbieter/HEIC, Speicherquoten, JSON-Kompatibilität. Sieben Backups, unverschlüsseltes ZIP, Bibliothekswahl und genaue interne Feldstruktur sind technische Vorschläge. Das Produkt-JSON-Schema ist implementiert. Die offenen fachlichen Festlegungen zum Produktschema gemäß Abschnitt 6 bleiben bestehen. Das Rezept-JSON-Schema ist vor der Implementierung zu spezifizieren. Erste detaillierte Testfälle stehen im [Testplan](TESTPLAN.md) und werden im Entwicklungsverlauf ergänzt. Dieses Dokument beschreibt Anforderungen, keine bereits funktionsfähige App.
 
@@ -138,3 +138,15 @@ Die tatsächliche Anwendungsadresse bestimmt PROD, TEST, DEV oder UNKNOWN. TEST 
 Manuelle ZIP-Sicherungen verwenden `NutriTrack_<UMGEBUNG>_<JJJJMMTT>_<HHMMSS>.zip` mit lokalem Dateizeitstempel und bei erkennbaren Kollisionen einem Suffix. Zeitpunkt, Häufigkeit und externe Ablage liegen beim Anwender. Format 1 bleibt einlesbar. Die Herkunft ist eine deklarative Angabe. Der Restore warnt vor vollständiger Ersetzung und vor abweichender oder unbekannter Herkunft. Sicherheitsbackup, ausdrücklich bestätigte externe Ablage und transaktionale Ersetzung bleiben erhalten.
 
 Version und Build werden gemeinsam angezeigt. Identische Laufzeitdateien in TEST und PROD verwenden denselben Build. Rein dokumentarische Änderungen lassen die Build-Kennung unverändert. Abweichende Programmbuilds brauchen eine von der Projektleitung freigegebene neue Kennung. Die Datenbankidentität, Schema 1 und die 13 Stores bleiben erhalten.
+
+## Externe KI-Massenerfassung 0.3.5.1
+
+Die Massenerfassung erfolgt in einem anbieterunabhängigen externen KI-Arbeitsablauf. Der Anwender hat die praktische Funktion mit ChatGPT und Claude bestätigt. Eine direkte KI-API-Anbindung ist für den Ablauf nicht erforderlich. Der [universelle KI-Prompt 1.1](docs/KI_MASSENERFASSUNG_PROMPT.md) und die [technische Datenspezifikation](docs/KI_MASSENERFASSUNG_DATENSPEZIFIKATION.md) sind die Referenzen.
+
+- Grundlage ist ein aktuelles, vollständiges NutriTrack-Backup. Der bestehende Bestand wird erweitert. Lebensmittel, Bilder, Historien und Einstellungen bleiben erhalten. Mögliche Duplikate werden geprüft und vorhandene Lebensmittel werden nicht automatisch überschrieben.
+- Produktbilder und Nährwertbilder sind unabhängig voneinander optional. Originalbilder werden byte-identisch übernommen. Das Umbenennen hochgeladener Bilder ist nicht erforderlich. Barcode-Erfassung gehört nicht zum Ablauf.
+- Einzelne Produkte und Nährwerte sind auswählbar. Nährwerte können korrigiert oder ausgeschlossen werden. Nicht deklarierte Nährwerte werden als `null` erfasst.
+- Marke und Hersteller werden getrennt erkannt. Die Marke wird bevorzugt vorausgewählt und der Hersteller als Alternative angeboten. Eigene Eingabe oder Weglassen sind möglich. Ausschließlich der bestätigte Wert wird im vorhandenen Feld `brand` gespeichert. Abgewählte Herstellerinformationen gelangen nicht automatisch in die Notizen.
+- Deklarierte Portionsgrößen und produktspezifische Einheiten werden strukturiert abgelegt. Gramm und Milliliter werden nicht pauschal umgerechnet. Produktzustand und KI-Herkunft werden gemäß technischer Spezifikation gespeichert.
+- Die ZIP-Erstellung setzt die ausdrückliche Freigabe des Anwenders voraus. Das Ergebnis ist ein vollständiges kompatibles ZIP nach der bestehenden Dateinamenskonvention. Es wird technisch validiert. Komprimierte und entpackte Gesamtgröße sowie verbleibende Kapazität bis zur Restore-Grenze von 512 MiB werden ausgewiesen.
+- TEST und PROD bleiben getrennt. Die Wiederherstellung erfolgt über die bestehende NutriTrack-Funktion in der passenden Umgebung. Zeitpunkt und externe Ablage der Datensicherung bleiben in der Verantwortung des Anwenders.

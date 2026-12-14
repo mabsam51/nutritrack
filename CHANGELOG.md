@@ -1,10 +1,14 @@
 # Änderungshistorie
 
-## 0.3.4.20 · Lokaler Entwicklungsstand
+## Fachliche Entwicklungsphase 0.3.5.1 · Externe KI-Massenerfassung
+
+Am 14.12.2026 fachlich abgenommen. Der universelle KI-Prompt 1.1 ist freigegeben. Der Anwender meldete insgesamt 38/38 bestandene manuelle Prüfpunkte, davon 13/13 im ChatGPT-Pilot, 16/16 im Claude-Pilot und 9/9 im Abschlusstest. Die Testphasen wiederholten teilweise Prüfinhalte. Im getesteten Umfang wurden keine Fehler oder offenen Abweichungen gemeldet. Die erfolgreiche Wiederherstellung wurde vom Anwender bestätigt. Die Abschlussdokumentation liegt zur Freigabe vor. Diese fachliche Abnahme führte zu keinem neuen Anwendungsrelease. [Testprotokoll](TESTPLAN.md#fachliche-abnahme-der-externen-ki-massenerfassung-0351)
+
+## 0.3.4.20 · Produktivstand
 
 Build `0.3.4.20-b001`. Automatische Umgebungskennzeichnung, orange TEST-Kennzeichnung mit eigenen Installationssymbolen, Backup-Dateinamen und deklarative Herkunft im Format-1-Manifest sowie zentrale Versions- und Build-Angaben. Die vorhandene externe Ablagebestätigung und transaktionale Wiederherstellung bleiben bestehen. Der neue Service Worker wartet bei offenen App-Instanzen auf den regulären Wechsel. IndexedDB bleibt bei Schema 1.
 
-F-007 und F-008 bleiben offen. Nutzerabnahme, native iPhone-Prüfung, TEST-Snapshot und Produktivveröffentlichung stehen aus.
+Der Build `0.3.4.20-b001` ist produktiv freigegeben. Der Produktivstand ist dem Referenzcommit `c0fa19da091ad90f0304e04ca8f6987be1c05a96` zugeordnet. F-007 und F-008 bleiben bewusst zurückgestellt.
 
 
 Die Einträge dokumentieren den jeweiligen historischen Stand. Frühere OCR-Entscheidungen, Funktionen und Prüfungen beziehen sich auf die damals genannten Versionen. Die aktuelle Entwicklungsreihenfolge steht in der [Roadmap](ROADMAP.md).
