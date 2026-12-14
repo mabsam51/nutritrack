@@ -17,8 +17,8 @@ Für Service-Worker-Prüfungen einen sicheren Browserkontext verwenden. Der loka
 
 ## Produktiv- und Testsystem
 
-- [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Anwendungsversion 0.3.4.20, Build `0.3.4.20-b001`. Technischer Referenzcommit `c0fa19da091ad90f0304e04ca8f6987be1c05a96`.
-- [Testsystem](https://nutritrack-testing.github.io/nutritrack/)
+- [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Anwendung 0.3.5.2, Build `0.3.5.2-b001`. Produktiver Merge-Commit `0eb72de0a5d0d8a3d96c1eaa9207e1c8830f578b`.
+- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.3.5.2-b001`, Snapshot `e8c7a34a3604a8609a13397236bf5704d7d125eb`.
 
 Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für das Testsystem gibt es eine separat installierte PWA. Die praktischen Nachweise zur Datentrennung, Offline-Nutzung und Persistenz stehen im [Testplan](TESTPLAN.md#technische-nachweise-zur-testbereitstellung). Das genehmigte Verfahren zur Testbereitstellung steht in den [Arbeitsanweisungen](AGENTS.md#testbereitstellung-per-snapshot).
 
@@ -30,9 +30,9 @@ Die fachliche Phase **0.3.5.1** wurde am **14.12.2026** mit **38/38 vom Anwender
 - [Technische Datenspezifikation](docs/KI_MASSENERFASSUNG_DATENSPEZIFIKATION.md)
 - [Manuelle Abnahme und Grenzen des Nachweises](TESTPLAN.md#fachliche-abnahme-der-externen-ki-massenerfassung-0351)
 
-## Lokale Entwicklung 0.3.5.2
+## Abgeschlossene Entwicklungsphase 0.3.5.2
 
-Build `0.3.5.2-b001` integriert unter **Produkte → KI-Massenerfassung** den externen Ablauf mit Backup, Prompt, Anleitung und Wiederherstellung. Der Standardprompt 1.1 kommt direkt aus der freigegebenen Referenzdatei und ist nach Einrichtung des Offline-Caches verfügbar. Eine individuelle Fassung kann lokal bearbeitet, gespeichert, kopiert und auf Standard zurückgesetzt werden. Sie ist Bestandteil regulärer Format-1-Backups. Der KI-Einzelimport bietet eine eigene Auswahl für Marke und Hersteller. Produktiv bleibt `0.3.4.20-b001`.
+Build `0.3.5.2-b001` integriert unter **Produkte → KI-Massenerfassung** den externen Ablauf mit Backup, Prompt, Anleitung und Wiederherstellung. Der Standardprompt 1.1 kommt direkt aus der freigegebenen Referenzdatei und ist nach Einrichtung des Offline-Caches verfügbar. Eine individuelle Fassung kann lokal bearbeitet, gespeichert, kopiert und auf Standard zurückgesetzt werden. Sie ist Bestandteil regulärer Format-1-Backups. Der KI-Einzelimport bietet eine eigene Auswahl für Marke und Hersteller. Die fachliche iPhone-Abnahme und die produktive Gesamtabnahme wurden am 14.12.2026 abgeschlossen. Nächster Meilenstein ist die kompakte Gesamtabnahme der Lebensmittelerfassung 0.3.5.3. [Prüfbilanz](TESTPLAN.md#prüfbilanz-und-release-abnahme-0352-b001)
 
 ## Projektdokumente
 

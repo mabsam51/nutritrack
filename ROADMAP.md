@@ -7,14 +7,16 @@ Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenhef
 | 0.3.4.18 | Technische OCR-Bereinigung | Am 04.12.2026 durch den Nutzer abgenommen. Die Zuordnung des getesteten Builds zu einem Git-Commit ist offen. |
 | 0.3.4.19 | Navigationsschutz und Bedienkomfort | Am 05.12.2026 fachlich abgenommen. Drei Abweichungen zu E-002 akzeptiert. Am 07.12.2026 produktiv veröffentlicht und erfolgreich abgeschlossen. |
 | 0.3.4.20-b001 | Technische Grundlagen | Produktiv freigegeben. |
-| 0.3.5.1 | Externe KI-Massenerfassung | Am 14.12.2026 fachlich abgenommen. Fachlich und dokumentarisch abgeschlossen. |
-| 0.3.5.2 | Integration des universellen KI-Prompts 1.1 | Neuer Bereich KI-Massenerfassung unter Produkte, kopier- und editierbarer Prompt, Wiederherstellung des Standardprompts, Bedienhinweise und Zugang zu Backup und Wiederherstellung. E-005 Marke / Hersteller. Keine Datenbankschemaänderung vorgesehen. E-005 bis E-008 in lokaler Entwicklung. Technische Abschlussprüfung, Nutzerabnahme und Produktivfreigabe stehen aus. |
-| 0.3.5.3 | Gesamtabnahme der Lebensmittelerfassung | Nach 0.3.5.2. |
+| 0.3.5.1 | Externe KI-Massenerfassung | Fachlich und dokumentarisch abgeschlossen. |
+| 0.3.5.2 | Integration des universellen KI-Prompts 1.1 und Marke / Hersteller | E-005 bis E-008 am 14.12.2026 fachlich abgenommen und als 0.3.5.2-b001 produktiv abgeschlossen. |
+| 0.3.5.3 | Kompakte Gesamtabnahme der Lebensmittelerfassung | Nächster Meilenstein. Die Projektleitung konzipiert eine gezielte Prüfung des Zusammenspiels bereits abgenommener Funktionen. |
 | 0.4.x | Ernährungstagebuch und individuelle Ernährungs- und Makroziele | Vorrang vor dem Rezeptmanager. |
 | 0.5.x | Rezeptmanager | Nach dem Ernährungstagebuch. |
 | 0.6.x | Statistik und Auswertung | Nach dem Rezeptmanager. |
 | 0.7.x bis 0.9.x | Optimierung und Stabilisierung | Nach Bedarf. |
 | 1.0 | Erste vollständige Anwendung | Abschließende Abnahme. |
+
+0.3.5.3 sieht keine vollständige Wiederholung historischer Prüfungen und keine automatische Einführung neuer Funktionen vor. Eine neue Anwendungsversion oder Build-ID erfordert eine gesonderte Entscheidung. Die nächste große Entwicklungsphase ist 0.4.x Ernährungstagebuch.
 
 Extern erfasste Nährwertbilder sollen auswählbar, vergrößert darstellbar und offline verfügbar sein.
 
