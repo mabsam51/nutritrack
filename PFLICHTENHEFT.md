@@ -164,3 +164,45 @@ E-005 bis E-008 sind umgesetzt, am 14.12.2026 fachlich abgenommen und mit Build 
 E-005 speichert nur den bestätigten Wert in `foods.brand`. Eine automatische Überschreibung vorhandener Angaben oder Ablage abgewählter Herstellerinformationen in Notizen findet nicht statt. E-007 speichert individuelle Fassungen unter `aiBatchPrompt` im bestehenden Settings-Store und kennzeichnet diese sichtbar. E-008 verwendet die vorhandenen Sicherheitsabfragen und startet keine automatische Wiederherstellung.
 
 Der externe Arbeitsablauf ist anbieterunabhängig aufgebaut und setzt in der konkret genutzten Sitzung ausreichend Zugriff auf Dateien und Originalbytes, ausführbaren Code für ZIP-Erzeugung sowie die Möglichkeit zur anschließenden Archivprüfung voraus. Der vollständige Arbeitsablauf wurde praktisch mit ChatGPT und Claude bestätigt. [Zusatzprüfung Gemini](TESTPLAN.md#zusatztest-g-001--gemini)
+
+
+## Bildoptimierung und Speicherverwaltung 0.3.5.4
+
+Die Fachkonzeption E-009 bis E-014 ist genehmigt. Arbeitsschritt A umfasst E-009, E-010, E-012 und E-014. Arbeitsschritt B bedarf einer gesonderten Freigabe.
+
+- **E-009 – Neue Bilder.** Kamera, Mediathek und Dateiimport nutzen dieselbe lokale Bildprüfung und Optimierung. Die Einzelbildgrenze bleibt 30 MiB. JPEG-Standardprofile sind 1.000 px bei 75 % für Produktbilder und 2.000 px bei 90 % für Nährwertbilder. 50–150 KB beziehungsweise 150–500 KB sind Richtwerte. Auflösung und Lesbarkeit bestimmen die Eignung. Die Optimierung erhält das Seitenverhältnis, vergrößert kleine Bilder nicht und kodiert mit korrekter Ausrichtung. Neukodierte JPEGs enthalten keine eingebetteten Kamera- oder GPS-Daten aus dem Original. Die Ausgabe wird dekodiert und nur als Kandidat angeboten, wenn sie kleiner ist. Beurteilung und Originalwahl erfolgen vor dem Speichern über die Bildvorschau.
+- **E-010 – Einstellungen.** Die standardmäßig aktive Optimierung kann unter Menü → Speicherverwaltung abgeschaltet werden. Zulässige Produktkantenlängen sind 640, 800, 1.000, 1.200, 1.600 und 2.000 px, zulässige Nährwertkantenlängen 1.200, 1.600, 2.000, 2.400, 3.000 und 4.000 px. JPEG-Qualitäten werden in Schritten von fünf Prozent gewählt, bei Produktbildern von 50–100 %, bei Nährwertbildern von 70–100 %. Der Settings-Eintrag `imageOptimization` speichert `enabled` und je ein Profil `PROD` und `NW` mit `maxEdge` und `quality` in Prozent. Fehlende oder ungültige Werte fallen auf den jeweiligen Standard zurück. Änderungen wirken auf künftige Bildauswahlen.
+- **E-011 – Nachträgliche Optimierung.** Im Build b003 aus Sicherheitsgründen gesperrt. Durch den Auftraggeber für 0.3.5.4-b004 zurückgestellt. Eine irreversible Optimierung aktueller oder historischer Bilder setzt später eine aktuelle, extern gespeicherte und technisch validierte, regulär wiederherstellbare Datensicherung voraus. IDs, Verknüpfungen, Zuordnungen, Versionen, Zähler und ursprüngliche Dateinamen sind dabei zu erhalten. Abbruch und Fortschritt sollen je Bild möglich sein.
+- **E-012 – Speicherverwaltung.** Die schreibgeschützte, manuell aktualisierbare Analyse unterscheidet Lebensmittel, aktuelle Produkt- und Nährwertbilder, Historien sowie auffällige Datensätze und Verknüpfungen. Bildbytes werden aus den Blobs ermittelt und pro Datensatz einmal bilanziert. Sonstige Nutzdaten, Manifest, entpackter Umfang und Reserve werden anhand der Exportstruktur geschätzt. Die tatsächliche komprimierte ZIP-Größe entsteht erst beim Export.
+- **E-013 – Externe Erfassung.** Prompt 1.2 analysiert neue Bilder im Original und optimiert ausschließlich freigegebene neue Bilder nach den gültigen Profilen. Bestehende Bilddatensätze, Binärdaten, Pfade und Referenzen bleiben unverändert. Individuelle Anwenderprompts bleiben erhalten.
+- **E-014 – Kapazitätswarnung.** Die Schätzung des entpackten Umfangs zeigt ab 70 % (358,4 MiB) einen Hinweis, ab 90 % (460,8 MiB) eine deutliche Warnung und ab 100 % (512 MiB) die geschätzte Kapazitätsgrenze. Ab 70 % erscheint zusätzlich ein Hinweis im Backup-Bereich. Die tatsächliche komprimierte ZIP-Größe und die tatsächlich entpackte Gesamtgröße unterliegen jeweils weiterhin 512 MiB.
+
+Die vier genehmigten Entscheidungen konkretisieren den Ablauf:
+
+1. Ein gültiges Original darf bei ungeeigneter Optimierung oder nach Anwenderwahl übernommen werden. Eingebettete Kamerametadaten können dann erhalten bleiben.
+2. Neue Bilddatensätze dürfen `originalSha256` als hexadezimale SHA-256-Prüfsumme der tatsächlichen Originalbytes und optional `optimization` enthalten. `optimization` kennzeichnet nur eine übernommene Neukodierung und enthält `format`, `maxEdge`, `quality` in Prozent, `originalWidth`, `originalHeight` in darstellungsrichtiger Orientierung sowie `originalSize` in Byte. Kann der Original-Hash nicht berechnet werden, wird das in der Vorschau angezeigt und das Feld bleibt aus. Dauerhaft wird nur die ausgewählte Fassung gespeichert.
+3. Die Sicherungsvoraussetzung aus E-011 gilt vor jeder späteren irreversiblen Bestandsoptimierung.
+4. Die Bestandsoptimierung und die Anpassung des externen Ablaufs bleiben von Arbeitsschritt A getrennt.
+
+Die reguläre Bildersetzung erzeugt genau eine neue Version und erhält den bisherigen Bildbestand. IndexedDB-Version 1 und Backup-Format 1 bleiben erhalten. Backups transportieren Einstellungen, gespeicherte Bildbytes, Historien und optionale Bildmetadaten. Restore optimiert keine Bilder. F-007 und F-008 bleiben offen.
+
+
+### Präzisierungen zu Arbeitsschritt A in 0.3.5.4-b002
+
+- **F-010:** Die Bildauswahl prüft die tatsächliche Kodierung auch bei ausgeschalteter Optimierung. Bei Übernahme des Originals stimmen archivierter MIME-Typ und standardisierte Endung mit dessen Kodierung überein. Originalbytes und ursprünglicher Dateiname bleiben erhalten. Nicht eindeutig bestimmbare Formate werden mit einer Fehlermeldung abgewiesen.
+- **F-011:** Die lesende Speicheranalyse meldet Zyklen einschließlich der auf sie zulaufenden Ketten. Betroffene Historien müssen später von der Bestandsoptimierung ausgeschlossen werden. Der Restore-Validator und das Backup-Format bleiben unverändert.
+- **F-012:** Beim gemeinsamen Menüaufruf nutzen Speicheransicht und Backup-Hinweis dieselbe Analyse. Eine manuelle Aktualisierung liest den aktuellen Bestand erneut. Ergebnisse eines verlassenen Menüs werden verworfen.
+
+
+### Sicherheitsstand von Arbeitsschritt B
+
+Arbeitsschritt A einschließlich F-010 bis F-012 wurde im technisch geprüften Umfang akzeptiert. Der Auftraggeber genehmigte Arbeitsschritt B am 14.12.2026. Die Bestandsoptimierung bleibt im Produkt gesperrt, bis der Abgleich mit einer vollständigen, aktuellen, technisch validierten und ausdrücklich als extern gespeichert bestätigten Sicherung durchgängig praktisch nachgewiesen ist. Beide Restore-Limits bleiben bei jeweils 512 MiB. Bei fehlgeschlagener Sicherung, fehlender Bestätigung oder Abweichung vom Sicherungsstand bleibt die Sperre wirksam.
+
+Dekodierung und Neukodierung sollen außerhalb der Schreibtransaktion erfolgen. Im isolierten Chromium-Versuch konnte ein Dedicated Worker im IndexedDB-Request-Callback mittels `FileReaderSync` Bytes und Referenzen synchron prüfen und in derselben Transaktion ersetzen. Ein asynchroner Bytevergleich mit Übergang in einen späteren Task ließ die Transaktion vorzeitig enden. Der Worker-Versuch deckt noch keinen Vollbackup-Abgleich, die Unterscheidung eigener bereits übernommener Änderungen, Lastgrenzen oder native iPhone-Laufzeiten ab. Es gibt im Build keinen Schreibpfad oder Wiederaufnahme für die Bestandsoptimierung. Zyklusbetroffene und andere auffällige Historien müssen von einer späteren Verarbeitung ausgeschlossen werden. F-007 und F-008 bleiben offen.
+
+
+### Releaseumfang 0.3.5.4-b004
+
+Der Auftraggeber hat E-011 am 14.12.2026 aus dem Releaseumfang genommen. Die gesperrte Oberfläche entfällt. Die direkte Bestandsoptimierung wird nicht weiterverfolgt. Für einen späteren Auftrag ist B1b der bevorzugte Ansatz: ein vollständiges und validiertes Originalbackup extern sichern, eine getrennte Archivkopie optimieren, die Kopie validieren und nur mit einem atomaren Abgleich unmittelbar bei der Übernahme wiederherstellen. Der isolierte Versuch bestätigt Archivierung und Wiederherstellung. Der Abgleich über alle zwölf Export-Stores wurde experimentell erprobt, aber nicht integriert oder für größere Bestände und native Safari-/PWA-Laufzeiten geprüft. M-17 belegte das Überschreiben einer neueren Änderung durch den unveränderten Restore. Die spätere Übernahme ist gemeinsam mit F-007 zu beurteilen. F-008 bleibt offen. Der Prototyp gehört nicht zur Anwendung.
+
+E-009, E-010, E-012, E-013 und E-014 bilden den reduzierten Releaseumfang. F-013 bis F-015 präzisieren den noch unveröffentlichten Massenerfassungsprompt 1.2 und seine Datenspezifikation. Der Einzelprodukt-Prompt bleibt 1.3. Die praktische Anbieterprüfung, native iPhone-Prüfungen und Anwenderabnahme stehen aus. Das Ernährungstagebuch 0.4.1 folgt als nächster funktionaler Entwicklungsabschnitt.

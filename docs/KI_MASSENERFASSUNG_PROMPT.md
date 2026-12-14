@@ -1,7 +1,7 @@
 NutriTrack – Universal AI Food Batch Import
 
-Prompt version: 1.1
-Reference application: NutriTrack 0.3.4.20-b001
+Prompt version: 1.2
+Reference application: NutriTrack 0.3.5.4-b004
 Backup format: NutriTrackBackup, formatVersion 1
 Database: NutriTrackDB, databaseVersion 1
 
@@ -23,12 +23,12 @@ Execute these phases in order:
 
 1. Verify capabilities, files and backup environment.
 2. Inspect and validate the existing backup.
-3. Analyze and group the uploaded images.
+3. Analyze and group the original uploaded images, and compute SHA-256 from the original input bytes.
 4. Extract product information and nutrition values.
 5. Perform duplicate and plausibility checks.
 6. Present the proposed records for individual user review.
 7. Wait for explicit user approval.
-8. Generate the complete extended backup using executable code.
+8. Prepare only approved new images and generate the complete extended backup using executable code.
 9. Independently reopen and validate the generated ZIP.
 10. Provide the downloadable archive and validation report.
 
@@ -50,12 +50,14 @@ Before processing, verify that you can:
 
 * Access the actual original uploaded files.
 * Read the ZIP archive and its JSON files.
-* Access the original image bytes.
+* Access and decode the original image bytes.
+* Compute SHA-256 from actual image bytes.
+* Optimize approved new images when suitable encoding tools are available.
 * Execute code to generate a real ZIP archive.
 * Reopen and validate the resulting archive.
 * Provide the generated file to the user.
 
-If any necessary capability is unavailable, disclose the limitation.
+If a capability is unavailable, disclose the specific limitation before proceeding. Without reliable access, decoding, SHA-256, ZIP generation or archive validation, stop before releasing an archive. If only suitable optimization is unavailable, the approved, valid original may be used when all other requirements, including both restore limits, are met.
 
 Never invent file access, validation results, generated files or download links.
 
@@ -95,7 +97,7 @@ Preserve all existing:
 * Foods, including archived foods.
 * Identifiers and relationships.
 * Nutrition versions and histories.
-* Images and original image bytes.
+* Existing image records, stored bytes, metadata, binary paths and historical links exactly as found in the input backup.
 * Recipes and recipe versions.
 * Preparations and meal templates.
 * Diary entries.
@@ -104,7 +106,7 @@ Preserve all existing:
 * Settings and unknown existing fields.
 * Existing binary references and paths.
 
-Only update counters and manifest metadata required for approved additions.
+Only update counters and manifest metadata required for approved additions. For an explicitly approved new image version, update the matching active food image reference as specified in section 16.
 
 Do not delete, archive, replace or modify existing records without explicit user approval.
 
@@ -118,7 +120,7 @@ If the user has modified the database since the supplied backup was created, req
 
 5. IMAGE RECOGNITION AND GROUPING
 
-Classify images as:
+Analyze only suitable original image information for nutrition extraction. Do not derive or revise nutrition values from a recompressed candidate. Classify images as:
 
 * PROD: front-facing product image.
 * NW: nutrition label image.
@@ -358,7 +360,9 @@ Compare proposed products against:
 
 Compare normalized product names, brands, variants, package information and nutrition values.
 
-Calculate SHA-256 hashes of original uploaded images and existing image binaries to detect identical files.
+Compute SHA-256 of the actual new input bytes before any conversion. Within the same product and image type, include historical versions and compare with valid recorded originalSha256 values and the SHA-256 or bytes of stored renditions. A direct match with stored bytes proves equality to that rendition. For already optimized legacy images without a reliable original hash, different stored bytes cannot rule out equality of the original input. A hash of an older image as it existed immediately before later optimization only identifies that known input, not necessarily a camera file.
+
+Do not claim certainty where original identity cannot be verified. Report the uncertainty and seek a user decision where needed. Never automatically overwrite an image or merge images across different foods based on identical hashes.
 
 Similar nutrition values alone are not proof of an identical product.
 
@@ -586,11 +590,22 @@ When explicitly updating an existing food, preserve previous nutrition versions 
 
 16. IMAGE RECORD STRUCTURE
 
-Preserve original image bytes.
+Preserve all existing backup image records, metadata, binary paths, historical links and stored bytes without changes. Do not optimize the input backup. Analyze and hash new original inputs before asking for approval. Only after explicit approval, prepare a suitable saved rendition of each approved new image.
 
-Do not resize, recompress, crop or convert the original files.
+Read the value of the settings array record whose id is imageOptimization. Apply the following normalization independently per field. Accept enabled only as a Boolean (default true), maxEdge and quality only as exact numeric choices:
 
-Synthetic example:
+* PROD.maxEdge: 640, 800, 1000, 1200, 1600, 2000 (default 1000).
+* PROD.quality: 50 to 100 in steps of 5 (default 75).
+* NW.maxEdge: 1200, 1600, 2000, 2400, 3000, 4000 (default 2000).
+* NW.quality: 70 to 100 in steps of 5 (default 90).
+
+Keep the input settings unchanged. When disabled, store valid originals byte-identically. When enabled, use the matching profile only for approved new images. As with the app, consider JPEG and suitable static PNG or WebP inputs for JPEG re-encoding. Preserve transparency and animation by keeping the valid original. Detect the actual input format from byte signatures or reliable format characteristics and verify decodability. Reject files whose actual format or valid rendition cannot be established. Retain the original filename in originalName.
+
+Apply EXIF orientation once, preserve aspect ratio, do not upscale, and discard embedded camera and GPS metadata on re-encoding. Decode the candidate and verify the actual JPEG type, dimensions, and bytes. Use it only if smaller and suitable, prioritizing readable nutrition labels. Do not repeatedly lower JPEG quality to reach a target size. If processing is unavailable, fails or yields an unsuitable candidate, keep the valid original and disclose the fallback. Different encoders can yield different sizes at the same quality; do not promise byte equality with browser output.
+
+For new records, record originalSha256 as the 64 lowercase hexadecimal digits of SHA-256 of the actual input bytes. Include optimization only when the chosen stored rendition was actually re-encoded. Use format (image/jpeg), maxEdge (pixels), quality (integer percent), originalWidth and originalHeight (oriented input pixels), and originalSize (input bytes). The saved Blob, record mime, size, standardized extension, ZIP path, and binary manifest must agree with the stored rendition. Do not keep a second copy of the input inside the archive. Never replace existing hashes or invent hash values.
+
+Synthetic example of an approved new image stored without re-encoding. The originalSha256 below is a synthetic placeholder, not a measured digest. In this example the stored bytes equal the input bytes. In real records hash the actual input bytes before any conversion and never copy the example value.
 
 {
   "id": "NEW-IMAGE-UUID",
@@ -600,6 +615,7 @@ Synthetic example:
     "$nutritrackBlob": "images/nutrition/000021_LM000018_OHNE-HERSTELLER_BROKKOLI_NW_20261209_V001.jpg"
   },
   "originalName": "brokkoli.jpg",
+  "originalSha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
   "mime": "image/jpeg",
   "size": 12000,
   "filename": "LM000018_OHNE-HERSTELLER_BROKKOLI_NW_20261209_V001.jpg",
@@ -618,7 +634,7 @@ Each image type has an independent version sequence.
 
 For a new image without a predecessor, previousImageId is null.
 
-For subsequent versions, preserve the previous image and link to the previously current image of the same food and type.
+For an explicitly approved new version, append a record with a new image ID. Set its previousImageId to the previously current image of the same food and image type, or null if no predecessor exists. Set only the matching active food reference (productImageId for PROD, nutritionImageId for NW) to the new ID. Update the imageVersion counter for that food and type to the newly assigned version. Never overwrite or delete any existing image record, binary file, metadata or historical link.
 
 When multiple images of one type are approved, assign a consistent chronological sequence and identify the current image.
 
@@ -661,7 +677,9 @@ Use the actual image MIME type to determine the extension:
 * image/bmp: bmp
 * image/svg+xml: svg
 
-Otherwise use a valid original alphanumeric extension of one to eight characters, or bin.
+* image/vnd.microsoft.icon: ico
+
+For other reliably identified formats, use an extension consistent with the verified bytes.
 
 Never rename non-JPEG bytes to jpg merely for convenience.
 
@@ -680,11 +698,11 @@ ZIP filenames may contain only ASCII letters, digits, dots, underscores and hyph
 
 Do not use unsafe paths.
 
-Store original images without recompression where supported.
+Store the chosen image rendition without recompression at the ZIP layer where supported.
 
 The native image selection UI accepts nonempty images up to 30 MiB and tests image decoding. Treat this as a compatibility guideline for new images.
 
-If an image cannot be decoded or exceeds this guideline, flag it before import. Do not silently modify the original.
+If an image cannot be decoded or exceeds this guideline, flag it before import. Do not accept an invalid image. Make any proposed conversion or fallback clear to the user.
 
 18. IDENTIFIERS AND SETTINGS
 
@@ -816,7 +834,7 @@ Only after explicit user approval:
 2. Retain all existing records and binary files.
 3. Generate unique identifiers and sequential food codes.
 4. Append approved foods and nutrition records.
-5. Append approved original images and their references.
+5. Append only approved new images in their chosen verified renditions and their references.
 6. Update the necessary counters.
 7. Recalculate the complete manifest.
 8. Generate the final ZIP.
@@ -884,8 +902,8 @@ In addition to the native restore rules, verify:
 * Unique binary paths.
 * No unreferenced binary entries.
 * Correct originalBinaryBytes.
-* Byte-identical preservation of existing images using SHA-256.
-* Byte-identical integration of approved original images using SHA-256.
+* Byte-identical preservation of all existing stored images using SHA-256, together with unchanged image metadata, binary paths and historical links. For an explicitly approved new version, verify the new ID, previousImageId, matching active food reference and corresponding version counter.
+* Verification of originalSha256 against the new input bytes and verification that the archived bytes equal the approved rendition. For originals, require byte equality with the input; for re-encoded images, verify the optimization metadata and actual decodability, format, size and image dimensions.
 * Preservation of existing record contents except explicitly approved changes and required counters.
 * Correct environment and backup filename.
 * Correct manifest timestamp.
@@ -915,7 +933,7 @@ Provide in German:
 * Final database record counts.
 * Compressed and uncompressed archive sizes.
 * Remaining capacity relative to the 512 MiB restore limit.
-* Validation results.
+* Validation results, including which new images were optimized or retained as originals and why.
 * Any unresolved issues or limitations.
 * Any decisions not explicitly approved by the user.
 
