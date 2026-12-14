@@ -6,14 +6,17 @@ Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenhef
 | --- | --- | --- |
 | 0.3.4.18 | Technische OCR-Bereinigung | Am 04.12.2026 durch den Nutzer abgenommen. Die Zuordnung des getesteten Builds zu einem Git-Commit ist offen. |
 | 0.3.4.19 | Navigationsschutz und Bedienkomfort | Am 05.12.2026 fachlich abgenommen. Drei Abweichungen zu E-002 akzeptiert. Am 07.12.2026 produktiv veröffentlicht und erfolgreich abgeschlossen. |
-| 0.3.4.20 | Umgebungserkennung und sichtbare Trennung, Backup-Nomenklatur und Build-Kennung | Lokaler Entwicklungsstand. Abnahme und Veröffentlichung ausstehend. |
-| 0.3.5.x | Abschluss der Lebensmittelerfassung | Nächster fachlicher Meilenstein. |
-| Externer Arbeitsprozess | KI-gestützte Massenerfassung und kompatible Format-1-ZIPs einschließlich sämtlicher Nährwertbilder | Separat nachzuweisen. Extern erfasste Bilder sollen später auswählbar, vergrößert darstellbar und offline verfügbar sein. |
-| 0.4.x | Ernährungstagebuch und individuelle Nährwertziele | Vorrang vor dem Rezeptmanager. |
+| 0.3.4.20-b001 | Technische Grundlagen | Produktiv freigegeben. |
+| 0.3.5.1 | Externe KI-Massenerfassung | Am 14.12.2026 fachlich abgenommen. Abschlussdokumentation zur Freigabe vorgelegt. |
+| 0.3.5.2 | Integration des universellen KI-Prompts 1.1 | Neuer Bereich KI-Massenerfassung unter Produkte, kopier- und editierbarer Prompt, Wiederherstellung des Standardprompts, Bedienhinweise und Zugang zu Backup und Wiederherstellung. E-005 Marke / Hersteller. Keine Datenbankschemaänderung vorgesehen. Fachliche Detailkonzeption und Umsetzung bedürfen gesonderter Freigaben. |
+| 0.3.5.3 | Gesamtabnahme der Lebensmittelerfassung | Nach 0.3.5.2. |
+| 0.4.x | Ernährungstagebuch und individuelle Ernährungs- und Makroziele | Vorrang vor dem Rezeptmanager. |
 | 0.5.x | Rezeptmanager | Nach dem Ernährungstagebuch. |
-| 0.6.x | Statistiken und Auswertungen | Nach dem Rezeptmanager. |
-| 0.7.x bis 0.9.x | Optimierungen | Nach Bedarf. |
-| 1.0.0 | Fertigstellung | Abschließende Abnahme. |
+| 0.6.x | Statistik und Auswertung | Nach dem Rezeptmanager. |
+| 0.7.x bis 0.9.x | Optimierung und Stabilisierung | Nach Bedarf. |
+| 1.0 | Erste vollständige Anwendung | Abschließende Abnahme. |
+
+Extern erfasste Nährwertbilder sollen auswählbar, vergrößert darstellbar und offline verfügbar sein.
 
 Die historische „Gesamtabnahme 0.3.5.0“ im Changelog gehört zum damaligen Programmstand 0.3.4.11. Barcode-Erfassung bleibt gemäß Pflichtenheft für v1 ausgegrenzt.
 

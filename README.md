@@ -17,10 +17,18 @@ Für Service-Worker-Prüfungen einen sicheren Browserkontext verwenden. Der loka
 
 ## Produktiv- und Testsystem
 
-- [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Version 0.3.4.19, veröffentlicht am 07.12.2026. Der Release ist abgeschlossen. Details stehen im [Changelog](CHANGELOG.md#produktivrelease-03419--07122026).
+- [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Anwendungsversion 0.3.4.20, Build `0.3.4.20-b001`. Technischer Referenzcommit `c0fa19da091ad90f0304e04ca8f6987be1c05a96`.
 - [Testsystem](https://nutritrack-testing.github.io/nutritrack/)
 
 Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für das Testsystem gibt es eine separat installierte PWA. Die praktischen Nachweise zur Datentrennung, Offline-Nutzung und Persistenz stehen im [Testplan](TESTPLAN.md#technische-nachweise-zur-testbereitstellung). Das genehmigte Verfahren zur Testbereitstellung steht in den [Arbeitsanweisungen](AGENTS.md#testbereitstellung-per-snapshot).
+
+## Externe KI-Massenerfassung
+
+Die fachliche Phase **0.3.5.1** wurde am **14.12.2026** mit **38/38 vom Anwender gemeldeten manuellen Prüfpunkten** abgenommen. Freigegeben ist der universelle KI-Prompt 1.1 für den externen Ablauf mit vollständigen Format-1-Backups. Die Phase hat keine neue Anwendungsversion eingeführt. Ihre Abschlussdokumentation liegt zur Freigabe vor.
+
+- [Freigegebener universeller KI-Prompt 1.1](docs/KI_MASSENERFASSUNG_PROMPT.md)
+- [Technische Datenspezifikation](docs/KI_MASSENERFASSUNG_DATENSPEZIFIKATION.md)
+- [Manuelle Abnahme und Grenzen des Nachweises](TESTPLAN.md#fachliche-abnahme-der-externen-ki-massenerfassung-0351)
 
 ## Projektdokumente
 

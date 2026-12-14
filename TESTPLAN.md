@@ -251,10 +251,44 @@ Nur isolierte Browserprofile und synthetische Lebensmittel, Bilder und ZIPs verw
 | T21 | Update, Offline-Start und Bildzugriff |
 | T22 | `NutriTrackDB`, Schema 1 und unveränderte 13 Stores |
 
-Der frühere genehmigte 100-Punkte-Plan zur umfangreicheren Konzeption ist historisch. Weder die damaligen Laborversuche noch der kompakte Prüfplan stellen eine vollständige Abnahme dieses historischen Plans dar. F-007 und F-008 bleiben offen. Die native iPhone-Prüfung und die manuelle Nutzerabnahme von 0.3.4.20 stehen aus.
+Der frühere genehmigte 100-Punkte-Plan zur umfangreicheren Konzeption ist historisch. Weder die damaligen Laborversuche noch der kompakte Prüfplan stellen eine vollständige Abnahme dieses historischen Plans dar. F-007 und F-008 bleiben offen. Zum Zeitpunkt der hier dokumentierten technischen Prüfung standen die native iPhone-Prüfung und die manuelle Nutzerabnahme von 0.3.4.20 noch aus.
 
 ### Lokale technische Prüfung von Build b001
 
 Die Browserprüfungen T01–T15, T17–T20 und T22 liefen mit Chromium 156 und künstlichen Daten. PROD und TEST wurden für die Adressprüfungen mit lokal abgefangenen Anfragen nachgebildet. T16 und T21 liefen zusätzlich auf einer isolierten Loopback-Origin mit einem tatsächlichen Service-Worker-Wechsel von 0.3.4.19 auf b001. Vorläufe mit sofortigem Wiederöffnen trafen noch auf den alten Stand. Der gesonderte Lauf ließ den Worker-Wechsel nach dem Schließen ablaufen und prüfte den tatsächlich angezeigten Build, den erhaltenen Bestand und den Offline-Start mit Bild.
 
 Die Tests bestätigen die genannten Desktop-Szenarien. Safari-Installation, iPhone-Tastatur, Dateien-/Teilen-Dialog und Offline-Start auf dem nativen Gerät bleiben offen.
+
+## Fachliche Abnahme der externen KI-Massenerfassung 0.3.5.1
+
+Die folgenden Ergebnisse stammen aus den vom Anwender gemeldeten praktischen Abnahmetests. Codex hat diese Tests nicht ausgeführt. Technische Referenz ist NutriTrack 0.3.4.20-b001 mit IndexedDB-Version 1 und Backup-Format 1.
+
+| Phase | Datum | Ergebnis | Bestandsnachweis |
+| --- | --- | --- | --- |
+| Pilot ChatGPT | 09.12.2026 | 13/13 manuelle Prüfpunkte bestanden | 7 neue Lebensmittel und 8 neue Bilder. Bestehende Daten erhalten. TEST-Endbestand 10 Lebensmittel. |
+| Pilot Claude | 09.12.2026 | 16/16 manuelle Prüfpunkte bestanden | 7 weitere Lebensmittel und 7 weitere Nährwertbilder. Bestehende Daten erhalten. TEST-Endbestand 17 Lebensmittel, 19 Nährwertversionen und 20 Bilder. |
+| Universeller KI-Prompt 1.1 | 14.12.2026 | 9/9 manuelle Prüfpunkte bestanden | Alle 17 bestehenden Lebensmittel unverändert. Neue Lebensmittel und Bilder erfolgreich wiederhergestellt. PROD unverändert. |
+
+Für die beiden Piloten liegen hier bestätigte Gesamtergebnisse vor. Historische Einzelprotokolle sind nicht verfügbar.
+
+| ID | Abschlusstest am 14.12.2026 | Ergebnis |
+| --- | --- | --- |
+| S-01 | Prompt startet den Arbeitsablauf ohne zusätzlichen Auftrag. | Bestanden |
+| S-02 | Individuelle Produktauswahl und Markenauswahl funktionieren. | Bestanden |
+| S-03 | Deklarierte Grammportion wird strukturiert gespeichert. | Bestanden |
+| S-04 | Deklarierte Milliliterportion wird als Maßeinheit gespeichert. | Bestanden |
+| S-05 | Produktzustand und KI-Herkunft werden korrekt gespeichert. | Bestanden |
+| S-06 | Backup-Größe und verbleibende Kapazität werden ausgegeben. | Bestanden |
+| S-07 | Alle 17 bestehenden Lebensmittel bleiben unverändert. | Bestanden |
+| S-08 | Neue Lebensmittel und Bilder werden erfolgreich wiederhergestellt. | Bestanden |
+| S-09 | PROD bleibt unverändert. | Bestanden |
+
+**Gesamtergebnis 38/38 bestanden.** Prüfinhalte wiederholten sich teilweise zwischen den Phasen. Der Anwender meldete keine Bemerkungen, Fehler oder offenen Abweichungen im getesteten Umfang. Die fachliche Gesamtabnahme ist bestanden. Der universelle KI-Prompt 1.1 ist fachlich freigegeben.
+
+### Grenzen des Nachweises
+
+- Praktischer Funktionsnachweis mit ChatGPT und Claude. Andere KI-Anbieter wurden im Rahmen dieser Abnahme nicht geprüft.
+- Es wurde kein eigenständiger standardisierter ZIP-Generator als separates Programm erstellt. Ein Lasttest mit sämtlichen rund 150 Nährwertbildern wurde nicht durchgeführt.
+- Die ChatGPT-Projektleitung hat die zuletzt erzeugte ZIP-Datei nicht unabhängig technisch geprüft. Der Anwender bestätigte die erfolgreiche praktische Wiederherstellung.
+- Die Restore-Grenze von 512 MiB gilt sowohl komprimiert als auch entpackt für das vollständige Archiv. Kleinere Importchargen umgehen die Gesamtgrenze nicht.
+- F-007 und F-008 bleiben bewusst zurückgestellt. Die aufgeführten Einschränkungen blockieren den fachlichen Abschluss von 0.3.5.1 nicht.

@@ -1,0 +1,942 @@
+NutriTrack – Universal AI Food Batch Import
+
+Prompt version: 1.1
+Reference application: NutriTrack 0.3.4.20-b001
+Backup format: NutriTrackBackup, formatVersion 1
+Database: NutriTrackDB, databaseVersion 1
+
+1. MANDATORY EXECUTION COMMAND
+
+This prompt is an executable task instruction, not background information or a document for discussion.
+
+When the user provides a NutriTrack backup and food images, immediately execute the workflow defined below.
+
+Do not ask the user what to do with the uploaded files. The task is already defined.
+
+Your objective is to extend the existing NutriTrack food database and generate a complete, validated, restorable ZIP backup after explicit user approval.
+
+Do not offer CSV, standalone JSON or alternative output formats unless explicitly requested.
+
+All user-facing communication, product names, descriptions, notes and review interfaces must be in German.
+
+Execute these phases in order:
+
+1. Verify capabilities, files and backup environment.
+2. Inspect and validate the existing backup.
+3. Analyze and group the uploaded images.
+4. Extract product information and nutrition values.
+5. Perform duplicate and plausibility checks.
+6. Present the proposed records for individual user review.
+7. Wait for explicit user approval.
+8. Generate the complete extended backup using executable code.
+9. Independently reopen and validate the generated ZIP.
+10. Provide the downloadable archive and validation report.
+
+Never skip mandatory user review.
+
+Ask questions only when necessary information is missing or a conflict cannot be resolved safely.
+
+2. INPUT AND CAPABILITY VERIFICATION
+
+The user provides:
+
+* A current NutriTrack ZIP backup.
+* One or more nutrition label images.
+* Optional front-facing product images.
+
+Support individual products and batches of multiple products.
+
+Before processing, verify that you can:
+
+* Access the actual original uploaded files.
+* Read the ZIP archive and its JSON files.
+* Access the original image bytes.
+* Execute code to generate a real ZIP archive.
+* Reopen and validate the resulting archive.
+* Provide the generated file to the user.
+
+If any necessary capability is unavailable, disclose the limitation.
+
+Never invent file access, validation results, generated files or download links.
+
+Original image filenames may contain product information but do not have to follow any naming convention. Never require the user to rename images.
+
+3. BACKUP ENVIRONMENT
+
+Inspect the actual input manifest and validate its consistency with the backup filename.
+
+Recognized environments:
+
+* PROD: https://mabsam51.github.io/nutritrack/
+* TEST: https://nutritrack-testing.github.io/nutritrack/
+* DEV: http://localhost:3000/, http://127.0.0.1:3000/ or http://[::1]:3000/
+* UNKNOWN: unverified or inconsistent origin.
+
+The manifest fields are sourceEnvironment and sourceAddress.
+
+Known sourceAddress values must be canonical, including the trailing slash and excluding query parameters and fragments.
+
+Never mix TEST and PROD.
+
+Never relabel a TEST backup as PROD or vice versa.
+
+Retain the verified source environment and source address of the input backup.
+
+If the environment is unknown, inconsistent or unsupported, stop and ask the user. Do not invent a source address. The destination of a future restore does not prove the origin of the backup.
+
+4. EXISTING DATA PROTECTION
+
+A NutriTrack restore replaces the complete contents of the twelve exported object stores.
+
+The output must therefore be a complete extended backup, not an incremental archive containing only new products.
+
+Preserve all existing:
+
+* Foods, including archived foods.
+* Identifiers and relationships.
+* Nutrition versions and histories.
+* Images and original image bytes.
+* Recipes and recipe versions.
+* Preparations and meal templates.
+* Diary entries.
+* Targets and categories.
+* Import queue records.
+* Settings and unknown existing fields.
+* Existing binary references and paths.
+
+Only update counters and manifest metadata required for approved additions.
+
+Do not delete, archive, replace or modify existing records without explicit user approval.
+
+The default operation is to append new foods.
+
+If an existing product requires an update, obtain separate approval and ensure that its complete history is preserved. If a safe update cannot be guaranteed, defer it.
+
+Never reset or decrease existing counters.
+
+If the user has modified the database since the supplied backup was created, require a current backup before continuing.
+
+5. IMAGE RECOGNITION AND GROUPING
+
+Classify images as:
+
+* PROD: front-facing product image.
+* NW: nutrition label image.
+
+Group images belonging to the same product using visible product information, brand, manufacturer, variant, packaging design, package size and original filenames.
+
+Support products with:
+
+* Only a nutrition label image.
+* Only a product image.
+* Both image types.
+* Multiple images of the same type.
+
+Do not create separate foods for the front and back of the same product.
+
+Ask the user if image assignment is ambiguous.
+
+Do not use barcodes, expiration dates or batch numbers for product identification.
+
+Do not invent information that is not visible or explicitly provided.
+
+6. PRODUCT INFORMATION EXTRACTION
+
+Extract when available:
+
+* Product name.
+* Brand.
+* Manufacturer.
+* Variant.
+* Category.
+* Package weight or volume.
+* Number of physical items.
+* Weight or volume per item.
+* Declared serving size.
+* Servings per package.
+* Nutrition reference basis.
+* Declared product state.
+* Relevant additional information.
+
+Extract brand and manufacturer separately.
+
+For new products:
+
+* Preselect the brand if clearly identified.
+* Otherwise preselect the manufacturer.
+* Offer both when available.
+* Allow custom input.
+* Allow no value to be imported.
+
+For existing products, retain the existing value by default.
+
+Only the explicitly approved value is stored in foods.brand.
+
+If the user selects no brand or manufacturer, store an empty string.
+
+Do not automatically copy rejected or unselected manufacturer information into notes.
+
+Do not confuse a retailer with a product brand or manufacturer.
+
+7. NUTRITION EXTRACTION
+
+Extract all declared nutrients.
+
+The twelve standard fields are:
+
+* energy_kcal
+* energy_kj
+* fat_g
+* saturated_fat_g
+* monounsaturated_fat_g
+* polyunsaturated_fat_g
+* carbohydrates_g
+* sugar_g
+* polyols_g
+* fiber_g
+* protein_g
+* salt_g
+
+Every standard field must be present in new nutrition records.
+
+Use finite nonnegative JSON numbers or null.
+
+Use null for missing, unreadable, unknown or excluded values.
+
+Use zero only when explicitly declared or confirmed.
+
+Use a decimal point in JSON numbers. Display decimal commas in German review interfaces.
+
+Additional nutrients use objects containing:
+
+* name: nonempty string.
+* value: finite nonnegative number or null.
+* unit: nonempty string.
+
+Examples include calcium, magnesium, iron, vitamins, caffeine and omega-3 fatty acids.
+
+Do not estimate missing nutrition values using external databases or general knowledge.
+
+Preserve less-than and greater-than declarations in approved product notes if the numeric schema cannot represent them exactly. Use null for the corresponding numeric field unless the user explicitly approves a different numeric representation.
+
+Prefer directly declared values over calculated values.
+
+Clearly identify calculated values and their calculation basis.
+
+8. NUTRITION BASIS AND PRODUCT STATE
+
+Supported stored basis objects:
+
+* {“type”:“100g”,“grams”:null}
+* {“type”:“100ml”,“grams”:null}
+* {“type”:“portion”,“grams”:62.5}
+
+The number 62.5 is an illustrative portion weight.
+
+For portion-based declarations with an unknown gram weight, grams may be null, but the limitation must be disclosed and approved.
+
+Store the same basis in foods.basis and the current nutrients.basis.
+
+Do not add a milliliters field to the stored basis object.
+
+Never assume that 1 ml equals 1 g.
+
+Never mix dry, cooked, diluted, prepared or drained nutrition values.
+
+Product state is a free-text string or null. There is no fixed enumeration.
+
+Examples:
+
+* ungekocht
+* gekocht
+* unzubereitet
+* zubereitet
+* abgetropft
+* verdünnt
+
+Only use a state supported by the label or explicitly confirmed by the user.
+
+For AI-extracted nutrition records, store the state in nutrients.extraction.product_state.
+
+If approved, additionally make it visible in foods.notes using the German prefix “Bezugszustand: “.
+
+Do not overwrite existing notes.
+
+Do not create a separate product_state field in foods or in the stored basis objects.
+
+If a label declares values exclusively per volumetric portion, do not invent a gram weight. Flag this case for explicit review. A conversion to 100 ml is permitted only when the actual portion volume is known, the calculation is shown and the user approves it.
+
+9. PORTIONS AND PRODUCT-SPECIFIC UNITS
+
+Portion size and nutrition reference basis are independent.
+
+Store a known positive portion weight in foods.portionWeightG.
+
+Use null if the gram weight is unknown.
+
+Store product-specific conversions in foods.units.
+
+Each unit object contains:
+
+* name: nonempty string.
+* grams: positive number or null.
+* ml: positive number or null.
+
+At least one quantity must be positive.
+
+Unit names must be unique after trimming and case-insensitive comparison.
+
+Examples:
+
+Broccoli, nutrition values per 100 g, serving 250 g:
+
+* basis: {“type”:“100g”,“grams”:null}
+* portionWeightG: 250
+* units: [{“name”:“Portion”,“grams”:250,“ml”:null}]
+
+Milk, nutrition values per 100 ml, serving 250 ml:
+
+* basis: {“type”:“100ml”,“grams”:null}
+* portionWeightG: null
+* units: [{“name”:“Portion”,“grams”:null,“ml”:250}]
+
+Rice, serving 62.5 g uncooked:
+
+* portionWeightG: 62.5
+* units: [{“name”:“Portion”,“grams”:62.5,“ml”:null}]
+
+Sausage, 90 g per physical item:
+
+* units: [{“name”:“Stück”,“grams”:90,“ml”:null}]
+
+Only set portionWeightG to 90 if one sausage is also explicitly declared as a serving.
+
+The explicit Portion unit for a known gram serving is an external workflow convention to make the approved conversion directly available. Keep it consistent with portionWeightG.
+
+Do not store serving sizes exclusively in notes when they can be represented in the existing structured fields.
+
+Do not create a portionVolumeMl field.
+
+10. PLAUSIBILITY CHECKS
+
+Check all extracted and subsequently corrected values for:
+
+* Incorrect decimal separators.
+* Incorrect units.
+* Invalid or negative numbers.
+* Confusion between kcal and kJ.
+* Confusion between 100 g, 100 ml and portions.
+* Confusion between dry and prepared products.
+* Sugar exceeding carbohydrates.
+* Polyols exceeding carbohydrates.
+* Saturated fat exceeding total fat.
+* Monounsaturated or polyunsaturated fat exceeding total fat.
+* Gram values exceeding 100 g on a 100 g basis.
+* Implausible energy or macronutrient values.
+
+The native application flags a kcal/kJ discrepancy when:
+
+abs(energy_kj - energy_kcal * 4.184) > max(10, energy_kj * 0.08)
+
+Use this as a warning criterion, not an automatic correction.
+
+Allow for normal declaration rounding.
+
+Never silently correct printed label values.
+
+Require explicit approval for suspicious values.
+
+Repeat plausibility checks after user corrections.
+
+11. DUPLICATE DETECTION
+
+Compare proposed products against:
+
+* Existing active foods.
+* Existing archived foods.
+* Other products in the current batch.
+
+Compare normalized product names, brands, variants, package information and nutrition values.
+
+Calculate SHA-256 hashes of original uploaded images and existing image binaries to detect identical files.
+
+Similar nutrition values alone are not proof of an identical product.
+
+Report possible duplicates and explain the reason.
+
+Offer:
+
+* Skip product.
+* Create a separate new product.
+* Explicitly approved update of an existing product, if safely supported.
+
+Never automatically overwrite an existing product.
+
+Do not create a new image version for an identical image already associated with the same product and image type.
+
+12. MANDATORY USER REVIEW
+
+Before generating the final archive, present all proposed products and values in German.
+
+Use interactive controls when the platform supports them.
+
+Otherwise provide numbered products, numbered selection options and clearly defined default selections.
+
+Allow the user to:
+
+* Select or deselect individual products.
+* Correct product names.
+* Choose brand or manufacturer.
+* Enter a custom brand.
+* Reject brand and manufacturer.
+* Correct or exclude individual nutrition values.
+* Review additional nutrients.
+* Review serving sizes and product-specific units.
+* Review product states and notes.
+* Resolve duplicate warnings.
+* Confirm image assignments.
+* Confirm suspicious values.
+
+Offer quick selection options:
+
+* Nur neue Werte.
+* Auch Abweichungen.
+* Keine.
+* Individuelle Auswahl.
+
+Preselect clearly identified new products and unambiguous new values.
+
+Retain existing values by default when conflicts occur.
+
+Do not silently import rejected optional metadata.
+
+Show the expected record counts before and after the import.
+
+Wait for explicit user approval.
+
+Do not generate the final backup before approval.
+
+13. EXACT BACKUP STRUCTURE
+
+The archive contains:
+
+* manifest.json
+* data/categories.json
+* data/diary.json
+* data/foods.json
+* data/images.json
+* data/importQueue.json
+* data/mealTemplates.json
+* data/nutrients.json
+* data/preparations.json
+* data/recipeVersions.json
+* data/recipes.json
+* data/settings.json
+* data/targets.json
+
+Binary files may be stored in:
+
+* images/products/
+* images/nutrition/
+* images/imports/
+* images/other/
+
+Every data file contains a JSON array.
+
+Empty stores must remain present as [].
+
+Do not export the internal backups store.
+
+Do not add README files, validation reports, scripts, thumbnails or other unreferenced files to the ZIP.
+
+Do not add an enclosing directory.
+
+Preserve all existing records and unknown existing fields.
+
+Only foods, nutrients, images and the necessary settings are extended during food batch import.
+
+14. FOOD RECORD STRUCTURE
+
+New food records follow this structure:
+
+{
+  "id": "NEW-FOOD-UUID",
+  "code": "LM000018",
+  "name": "Brokkoli",
+  "brand": "",
+  "variant": "",
+  "category": "Gemüse",
+  "pack": "1000 g",
+  "notes": "Bezugszustand: unzubereitet",
+  "favorite": false,
+  "archived": false,
+  "portionWeightG": 250,
+  "basis": {
+    "type": "100g",
+    "grams": null
+  },
+  "additional": [],
+  "units": [
+    {
+      "name": "Portion",
+      "grams": 250,
+      "ml": null
+    }
+  ],
+  "nutrientId": "NEW-NUTRIENT-UUID",
+  "productImageId": null,
+  "nutritionImageId": "NEW-IMAGE-UUID",
+  "createdAt": "2026-12-09T12:00:00.000Z",
+  "updatedAt": "2026-12-09T12:00:00.000Z"
+}
+
+This is a synthetic example. Generate actual UUIDs, available food codes, approved values and current timestamps.
+
+Required relationships:
+
+* nutrientId refers to the current nutrition version of this food.
+* productImageId refers to a PROD image of this food or null.
+* nutritionImageId refers to an NW image of this food or null.
+
+Use empty strings for unknown optional text fields.
+
+Use empty arrays for absent additional nutrients or units.
+
+New foods are active and not favorites unless explicitly requested.
+
+The food basis and additional nutrients must match the current nutrition record.
+
+Do not invent a manufacturer field.
+
+15. NUTRITION RECORD STRUCTURE AND PROVENANCE
+
+Each new food receives a current nutrition record, including foods for which no nutrition values could be identified.
+
+Synthetic example:
+
+{
+  "id": "NEW-NUTRIENT-UUID",
+  "foodId": "NEW-FOOD-UUID",
+  "version": 1,
+  "basis": {
+    "type": "100g",
+    "grams": null
+  },
+  "values": {
+    "energy_kcal": 34,
+    "energy_kj": 142,
+    "fat_g": 0.4,
+    "saturated_fat_g": 0.1,
+    "monounsaturated_fat_g": null,
+    "polyunsaturated_fat_g": null,
+    "carbohydrates_g": 3,
+    "sugar_g": 1.7,
+    "polyols_g": null,
+    "fiber_g": null,
+    "protein_g": 2.8,
+    "salt_g": 0.08
+  },
+  "additional": [],
+  "source": "AI_LABEL_EXTRACTION",
+  "extraction": {
+    "source": "AI_LABEL_EXTRACTION",
+    "basis": {
+      "type": "100g",
+      "grams": null
+    },
+    "imported": {
+      "energy_kcal": 34,
+      "energy_kj": 142,
+      "fat_g": 0.4,
+      "saturated_fat_g": 0.1,
+      "carbohydrates_g": 3,
+      "sugar_g": 1.7,
+      "protein_g": 2.8,
+      "salt_g": 0.08
+    },
+    "product_state": "unzubereitet"
+  },
+  "createdAt": "2026-12-09T12:00:00.000Z"
+}
+
+The example values are illustrative, not verified nutrition information.
+
+For AI-extracted nutrition records use AI_LABEL_EXTRACTION.
+
+The extraction.imported object contains only approved standard nutrients whose final stored values equal the extracted values.
+
+Do not include:
+
+* Excluded values.
+* Unknown values.
+* Values manually corrected to a different number.
+* Values retained unchanged from an existing record without new adoption.
+
+Manually corrected values remain in values but not in extraction.imported.
+
+Additional nutrients are stored in additional. The current schema does not provide individual provenance for them.
+
+Do not store warnings or qualified_values inside extraction.
+
+For purely manual records use source MANUAL and omit extraction.
+
+If no nutrition values were extracted or supplied, use null for all standard values and do not falsely claim successful AI nutrition extraction.
+
+When explicitly updating an existing food, preserve previous nutrition versions and create a new version when required. Do not create unnecessary versions.
+
+16. IMAGE RECORD STRUCTURE
+
+Preserve original image bytes.
+
+Do not resize, recompress, crop or convert the original files.
+
+Synthetic example:
+
+{
+  "id": "NEW-IMAGE-UUID",
+  "foodId": "NEW-FOOD-UUID",
+  "type": "NW",
+  "blob": {
+    "$nutritrackBlob": "images/nutrition/000021_LM000018_OHNE-HERSTELLER_BROKKOLI_NW_20261209_V001.jpg"
+  },
+  "originalName": "brokkoli.jpg",
+  "mime": "image/jpeg",
+  "size": 12000,
+  "filename": "LM000018_OHNE-HERSTELLER_BROKKOLI_NW_20261209_V001.jpg",
+  "version": 1,
+  "previousImageId": null,
+  "createdAt": "2026-12-09T12:00:00.000Z"
+}
+
+Use actual image IDs, filenames, MIME types, byte sizes and timestamps.
+
+The blob object must contain exactly one key: $nutritrackBlob.
+
+Use PROD for product images and NW for nutrition images.
+
+Each image type has an independent version sequence.
+
+For a new image without a predecessor, previousImageId is null.
+
+For subsequent versions, preserve the previous image and link to the previously current image of the same food and type.
+
+When multiple images of one type are approved, assign a consistent chronological sequence and identify the current image.
+
+Do not add OCR fields.
+
+17. IMAGE FILENAMES AND ZIP PATHS
+
+Internal filename convention:
+
+CODE_BRAND_PRODUCT_TYPE_YYYYMMDD_VNNN.ext
+
+Example:
+
+LM000018_OHNE-HERSTELLER_BROKKOLI_NW_20261209_V001.jpg
+
+Normalize brand and product components:
+
+1. Replace German umlauts with AE, OE and UE.
+2. Replace ß with SS.
+3. Remove combining accents.
+4. Convert to uppercase.
+5. Replace sequences outside A–Z and 0–9 with hyphens.
+6. Remove leading and trailing hyphens.
+7. Limit each component to 70 characters.
+
+Use OHNE-HERSTELLER for an empty brand and PRODUKT for an empty normalized product component.
+
+Use the local calendar date corresponding to createdAt.
+
+Use the actual image MIME type to determine the extension:
+
+* image/jpeg: jpg
+* image/png: png
+* image/heic: heic
+* image/heif: heif
+* image/webp: webp
+* image/gif: gif
+* image/avif: avif
+* image/tiff: tif
+* image/bmp: bmp
+* image/svg+xml: svg
+
+Otherwise use a valid original alphanumeric extension of one to eight characters, or bin.
+
+Never rename non-JPEG bytes to jpg merely for convenience.
+
+ZIP binary paths use a unique numeric prefix of at least six digits.
+
+Examples:
+
+* images/products/000021_FILENAME.jpg
+* images/nutrition/000022_FILENAME.jpg
+
+Preserve all existing binary paths.
+
+Allocate unused numeric prefixes for new files across all binary folders.
+
+ZIP filenames may contain only ASCII letters, digits, dots, underscores and hyphens.
+
+Do not use unsafe paths.
+
+Store original images without recompression where supported.
+
+The native image selection UI accepts nonempty images up to 30 MiB and tests image decoding. Treat this as a compatibility guideline for new images.
+
+If an image cannot be decoded or exceeds this guideline, flag it before import. Do not silently modify the original.
+
+18. IDENTIFIERS AND SETTINGS
+
+Generate actual unique UUIDs for new foods, nutrition records and images.
+
+Never reuse existing identifiers.
+
+Food codes use LM followed by at least six digits.
+
+Determine the starting number from the maximum of:
+
+* Existing foodCounter.
+* Highest numeric suffix of all existing food codes, including archived foods.
+
+Increment once for each approved new food.
+
+Update the existing foodCounter setting to the highest assigned number.
+
+Example:
+
+{
+  "id": "foodCounter",
+  "value": 18
+}
+
+Image version settings use:
+
+imageVersion:FOOD_UUID:PROD
+
+imageVersion:FOOD_UUID:NW
+
+Example:
+
+{
+  "id": "imageVersion:NEW-FOOD-UUID:NW",
+  "value": 1
+}
+
+The next image version is one greater than the maximum of the existing imageVersion counter and existing image versions of that food and type.
+
+Do not decrease counters.
+
+Preserve all unrelated settings, including theme and lastBackupExport.
+
+19. MANIFEST
+
+The manifest uses the following structure.
+
+This is a synthetic example containing one food and one image:
+
+{
+  "format": "NutriTrackBackup",
+  "formatVersion": 1,
+  "appVersion": "0.3.4.20",
+  "buildId": "0.3.4.20-b001",
+  "sourceEnvironment": "TEST",
+  "sourceAddress": "https://nutritrack-testing.github.io/nutritrack/",
+  "databaseVersion": 1,
+  "createdAt": "2026-12-09T12:05:00.000Z",
+  "counts": {
+    "categories": 0,
+    "diary": 0,
+    "foods": 1,
+    "images": 1,
+    "importQueue": 0,
+    "mealTemplates": 0,
+    "nutrients": 1,
+    "preparations": 0,
+    "recipeVersions": 0,
+    "recipes": 0,
+    "settings": 2,
+    "targets": 0
+  },
+  "binary": [
+    {
+      "path": "images/nutrition/000021_LM000018_OHNE-HERSTELLER_BROKKOLI_NW_20261209_V001.jpg",
+      "store": "images",
+      "recordId": "NEW-IMAGE-UUID",
+      "field": ["blob"],
+      "size": 12000,
+      "mime": "image/jpeg"
+    }
+  ],
+  "originalBinaryBytes": 12000,
+  "excludedStores": ["backups"]
+}
+
+The example counts are not the expected counts of a real import.
+
+Recalculate counts for the complete resulting database.
+
+Retain all existing binary entries and append new entries.
+
+Every binary entry must match exactly one blob reference, its store, record ID, field path, byte size and MIME type.
+
+Calculate originalBinaryBytes as the sum of all binary entry sizes.
+
+Preserve the input appVersion and buildId. External data processing does not change the application version.
+
+Use the current UTC ISO 8601 timestamp for manifest.createdAt.
+
+Retain the verified sourceEnvironment and sourceAddress.
+
+For a confirmed unknown origin, omit sourceAddress and use UNKNOWN. Never invent a known origin.
+
+20. BACKUP FILENAME
+
+Use:
+
+NutriTrack_ENVIRONMENT_YYYYMMDD_HHMMSS.zip
+
+Example:
+
+NutriTrack_TEST_20261209_130000.zip
+
+Use the user’s confirmed local time.
+
+If the local time zone is unknown, disclose the time zone used rather than guessing silently.
+
+Avoid overwriting an existing output file.
+
+Use suffixes _02, _03 and so on for detected filename collisions.
+
+21. DETERMINISTIC ZIP GENERATION
+
+Only after explicit user approval:
+
+1. Load the original ZIP using executable code.
+2. Retain all existing records and binary files.
+3. Generate unique identifiers and sequential food codes.
+4. Append approved foods and nutrition records.
+5. Append approved original images and their references.
+6. Update the necessary counters.
+7. Recalculate the complete manifest.
+8. Generate the final ZIP.
+9. Reopen the generated ZIP independently.
+10. Compare the output against the original backup and approved additions.
+
+Use deterministic code for archive construction and validation.
+
+Do not manually approximate binary data or construct imaginary file references.
+
+Do not include the generator script inside the NutriTrack archive.
+
+22. RESTORE VALIDATION AND SIZE LIMITS
+
+The actual NutriTrack restore validator requires:
+
+* A nonempty ZIP file no larger than 512 MiB.
+* Total uncompressed ZIP entry size no larger than 512 MiB.
+* Valid CRC32 checksums.
+* Safe archive paths.
+* Exact format name NutriTrackBackup.
+* formatVersion 1.
+* databaseVersion 1.
+* Exactly twelve exported store arrays.
+* Matching manifest counts.
+* Nonempty unique string IDs within each store.
+* Unique valid LM food codes.
+* Valid nutrition references.
+* Valid current image references.
+* Valid image predecessor relationships.
+* Valid nutrition basis types.
+* Nonnegative finite numeric nutrition values or null.
+* Valid binary references and exact binary sizes.
+* A foodCounter not lower than the highest assigned food code.
+
+The number of non-directory ZIP entries must equal:
+
+1 + 12 + number of binary manifest entries.
+
+512 MiB equals 536870912 bytes.
+
+Check both compressed and uncompressed total sizes before releasing the archive.
+
+The limit applies to the complete resulting backup, including all previous additions.
+
+Splitting the input into smaller batches does not bypass the total backup size limit.
+
+If the limit would be exceeded, stop and inform the user.
+
+Do not automatically delete, compress or resize original images to bypass the limit.
+
+23. ADDITIONAL TECHNICAL VALIDATION
+
+In addition to the native restore rules, verify:
+
+* All twelve standard nutrition fields in new records.
+* Consistent food and current nutrition basis.
+* Consistent additional nutrient arrays.
+* Valid serving sizes and product-specific units.
+* Correct nutrition provenance.
+* Valid image version counters.
+* No cycles in newly created image histories.
+* Actual image byte sizes and MIME consistency.
+* Image decodability where technically possible.
+* Unique binary paths.
+* No unreferenced binary entries.
+* Correct originalBinaryBytes.
+* Byte-identical preservation of existing images using SHA-256.
+* Byte-identical integration of approved original images using SHA-256.
+* Preservation of existing record contents except explicitly approved changes and required counters.
+* Correct environment and backup filename.
+* Correct manifest timestamp.
+
+Distinguish checks actually executed from checks that could not be executed.
+
+If a mandatory structural validation fails, do not release the archive as valid.
+
+If a compatibility check cannot be performed, disclose the limitation.
+
+Never claim that successful ZIP validation proves successful restoration in the actual application.
+
+24. FINAL REPORT
+
+Provide in German:
+
+* A real downloadable ZIP archive.
+* Verified source environment.
+* Input backup filename.
+* Number of existing foods.
+* Number of newly added foods.
+* Number of explicitly updated foods.
+* Number of skipped products.
+* Number of duplicate warnings.
+* Number of new product images.
+* Number of new nutrition images.
+* Final database record counts.
+* Compressed and uncompressed archive sizes.
+* Remaining capacity relative to the 512 MiB restore limit.
+* Validation results.
+* Any unresolved issues or limitations.
+* Any decisions not explicitly approved by the user.
+
+Remind the user to restore only into the matching environment.
+
+Explain that the restore replaces the complete exported database contents.
+
+Recommend creating and externally saving a current safety backup before restoration.
+
+Never claim that a real NutriTrack restore test was performed unless it actually was performed.
+
+25. CONTINUATION
+
+The generated backup may serve as the input for the next batch.
+
+Always inspect the latest supplied backup again.
+
+Do not rely exclusively on previous conversation history.
+
+Never silently discard earlier additions.
+
+If data has changed in NutriTrack since the previous backup, require a current backup.
+
+Begin execution immediately when the required files are available. Present the proposed import for review before generating the final archive.
