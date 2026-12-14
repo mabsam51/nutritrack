@@ -9,14 +9,16 @@ Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenhef
 | 0.3.4.20-b001 | Technische Grundlagen | Produktiv freigegeben. |
 | 0.3.5.1 | Externe KI-Massenerfassung | Fachlich und dokumentarisch abgeschlossen. |
 | 0.3.5.2 | Integration des universellen KI-Prompts 1.1 und Marke / Hersteller | E-005 bis E-008 am 14.12.2026 fachlich abgenommen und als 0.3.5.2-b001 produktiv abgeschlossen. |
-| 0.3.5.3 | Kompakte Gesamtabnahme der Lebensmittelerfassung | Nächster Meilenstein. Die Projektleitung konzipiert eine gezielte Prüfung des Zusammenspiels bereits abgenommener Funktionen. |
-| 0.4.x | Ernährungstagebuch und individuelle Ernährungs- und Makroziele | Vorrang vor dem Rezeptmanager. |
+| 0.3.5.3 | Kompakte Gesamtabnahme der Lebensmittelerfassung | Am 14.12.2026 mit 6/6 Funktionsbereichen ohne Bemerkungen fachlich abgenommen (Auftraggeberangabe). |
+| 0.3.5.4 | Bildoptimierung und Speicherverwaltung | Lokaler Umfang b004: E-009, E-010, E-012, E-013 und E-014. F-010 bis F-015 korrigiert. E-011 durch den Auftraggeber zurückgestellt, bevorzugter späterer Ansatz B1b gemeinsam mit F-007. Prüfungen auf dem iPhone und mit einem tatsächlichen KI-Anbieter stehen aus. |
+| 0.3.5.5 | Bestandsoptimierung E-011 | Lokaler Build b001 auf dem mit 15/15 abgenommenen b004-Dateibaum. Produktivveröffentlichung bis zum Abschluss von E-011 zurückgestellt. |
+| 0.4.1 | Ernährungstagebuch und individuelle Ernährungs- und Makroziele | Vorrang vor dem Rezeptmanager. |
 | 0.5.x | Rezeptmanager | Nach dem Ernährungstagebuch. |
 | 0.6.x | Statistik und Auswertung | Nach dem Rezeptmanager. |
 | 0.7.x bis 0.9.x | Optimierung und Stabilisierung | Nach Bedarf. |
 | 1.0 | Erste vollständige Anwendung | Abschließende Abnahme. |
 
-0.3.5.3 sieht keine vollständige Wiederholung historischer Prüfungen und keine automatische Einführung neuer Funktionen vor. Eine neue Anwendungsversion oder Build-ID erfordert eine gesonderte Entscheidung. Die nächste große Entwicklungsphase ist 0.4.x Ernährungstagebuch.
+0.3.5.3 war auf das Zusammenspiel bereits abgenommener Funktionen begrenzt. Das Ernährungstagebuch 0.4.1 folgt nach Abschluss von 0.3.5.5.
 
 Extern erfasste Nährwertbilder sollen auswählbar, vergrößert darstellbar und offline verfügbar sein.
 

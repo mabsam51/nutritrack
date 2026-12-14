@@ -1,5 +1,44 @@
 # Änderungshistorie
 
+## 0.3.5.5-b001 – Lokale Umsetzung von E-011
+
+- Anwenderabnahme von 0.3.5.4-b004 am 14.12.2026 mit 15/15 bestandenen Prüfpunkten abgeschlossen (Auftraggeberangabe). Die Produktivveröffentlichung bleibt bis zum Abschluss von E-011 zurückgestellt.
+- Gespeicherte Bilder können nach vollständiger, validierter und extern bestätigter Sicherung in einer Backup-Arbeitskopie optimiert werden. Die Übernahme setzt einen atomaren Vergleich aller zwölf exportierten Stores voraus.
+- Das allgemeine Restore-Verfahren und beide 512-MiB-Grenzen bleiben unverändert. F-007 bleibt außerhalb des E-011-Übernahmewegs offen. F-008 bleibt offen.
+
+## 0.3.5.4-b004 – Reduzierter lokaler Releaseumfang
+
+- Der Auftraggeber hat E-011 am 14.12.2026 zurückgestellt. Die gesperrte Oberfläche wurde entfernt. E-009, E-010, E-012, E-013 und E-014 bleiben im Releaseumfang.
+- F-013 ergänzt einen ausdrücklich synthetischen Original-Hash im Bildbeispiel. F-014 trennt unveränderte Bildhistorien von der genehmigten Aktualisierung aktiver Referenzen und Zähler. F-015 stellt Einzelprodukt-Prompt 1.3 und Massenerfassungsprompt 1.2 klar.
+- Die isolierte Backup-Machbarkeitsprüfung belegt die Erstellung, Validierung und Wiederherstellung einer optimierten Archivkopie. Der Schutz des gesamten Bestands vor konkurrierenden Restore-Änderungen ist weiterhin offen. [Machbarkeitsbefunde und Abschlusskontrolle](TESTPLAN.md#abschlusskontrolle-0354-b004)
+- F-007 und F-008 bleiben offen. Native iPhone-Prüfungen, tatsächliche Anbieterprüfung, Anwenderabnahme und Veröffentlichung stehen aus.
+
+## 0.3.5.4-b003 – Lokaler Stand von Arbeitsschritt B
+
+- Arbeitsschritt A einschließlich F-010 bis F-012 im geprüften Umfang akzeptiert. Arbeitsschritt B am 14.12.2026 genehmigt.
+- Standardprompt 1.2 integriert. Neue freigegebene Bilder können nach Originalanalyse optimiert werden. Bestehende Archivbilder und individuell gespeicherte Prompts bleiben unverändert.
+- E-011 bleibt bis zum durchgängigen praktischen Nachweis des atomaren Abgleichs mit einer validierten und extern bestätigten Vollsicherung gesperrt. F-007 und F-008 bleiben offen.
+- Technische Gesamtabnahme, native iPhone-Prüfungen und Veröffentlichung stehen aus.
+
+## 0.3.5.4-b002 – Lokale Korrekturen zu Arbeitsschritt A
+
+- **F-010:** Bei Originalübernahme konnten deklarierter MIME-Typ, Dateiendung und Bildbytes voneinander abweichen. Die Auswahl erkennt das Format anhand der Bilddatei, verwendet den zugehörigen MIME-Typ und übernimmt die Originalbytes unverändert. Kann das Format nicht eindeutig bestimmt werden, wird die Auswahl abgewiesen.
+- **F-011:** Die Speicheranalyse erkannte Zyklen in den Vorgängerreferenzen nicht. Sie meldet nun Bilddatensätze im Zyklus und in Ketten, die dorthin führen. Betroffene Historien müssen von einer späteren Bestandsoptimierung ausgeschlossen werden. Die Analyse ändert keine Verknüpfungen.
+- **F-012:** Beim Menüaufbau wurden zwei vollständige Analysesnapshots gelesen. Speicheranzeige und Backup-Hinweis verwenden jetzt denselben Snapshot und werden gemeinsam aktualisiert. Nach Verlassen des Menüs werden verspätete Ergebnisse verworfen.
+
+Fachliche Abnahme, native iPhone-Prüfungen, insbesondere HEIC/HEIF, und Veröffentlichung stehen aus. F-007 und F-008 bleiben offen. Arbeitsschritt B bedarf einer gesonderten Freigabe. [Korrekturprüfungen](TESTPLAN.md#korrekturprüfungen-0354-b002)
+
+## 0.3.5.4-b001 – Arbeitsschritt A, lokaler Entwicklungsstand
+
+- E-009, E-010, E-012 und E-014 lokal umgesetzt. Neu erfasste Bilder können vor dem Speichern optimiert werden. Vorschau, Originalwahl, Einstellungen und Kapazitätsanalyse sind verfügbar.
+- Die technische Vorprüfung ergab vier bestandene und sechs mit Einschränkung bestandene Prüfpunkte. Native Geräteprüfungen stehen aus.
+- IndexedDB-Version 1, Backup-Format 1 und die Restore-Grenzen bleiben erhalten. E-011 und E-013 sowie F-007 und F-008 bleiben offen.
+- Fachliche Abnahme und Veröffentlichung von 0.3.5.4 stehen aus.
+
+## 0.3.5.3 – Gesamtabnahme der Lebensmittelerfassung
+
+Am 14.12.2026 wurden G-01 bis G-06 ohne Bemerkungen bestanden (Auftraggeberangabe). Die Gesamtabnahme führte zu keinem neuen Anwendungsbuild.
+
 ## 0.3.5.2-b001 · Release-Abschluss am 14.12.2026
 
 E-005 bis E-008 vollständig umgesetzt und am 14.12.2026 fachlich abgenommen. **E-005** ergänzt die kontrollierte Auswahl für Marke und Hersteller im Einzelimport. **E-006** eröffnet die KI-Massenerfassung unter Produkte und erhält bei der Rückkehr den Listenzustand. **E-007** bindet den Standardprompt 1.1 offline ein und sichert individuelle Fassungen in Format-1-Backups. **E-008** führt in vier Schritten durch Backup, Prompt, externe KI und Restore.

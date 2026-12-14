@@ -1,5 +1,6 @@
 // Backup format 1: JSON records plus original binary files, no recursive backups.
 import {getSetting,setSetting} from './database.js';
+import {formatBytes} from './image-optimization.js';
 let loading,busy=false;
 const {version,build,detectEnvironment}=NutriTrackBuild;
 const filenames=new Map();
@@ -12,16 +13,80 @@ function backupName(environment,date){
  return stem+(count>1?'_'+pad(count):'')+'.zip';
 }
 export function zipEngine(){return loading||(loading=new Promise((resolve,reject)=>{if(globalThis.JSZip)return resolve(globalThis.JSZip);const s=document.createElement('script');s.src=new URL('../vendor/zip/jszip.min.js',import.meta.url).href;s.onload=()=>globalThis.JSZip?resolve(globalThis.JSZip):reject(Error('ZIP-Bibliothek fehlt'));s.onerror=()=>{s.remove();reject(Error('ZIP-Bibliothek nicht verfügbar'))};document.head.append(s)}).catch(e=>{loading=null;throw e}));}
-function snapshot(db){return new Promise((resolve,reject)=>{const names=Array.from(db.objectStoreNames).filter(n=>n!=='backups'),tx=db.transaction(names,'readonly'),data={};for(const n of names){const req=tx.objectStore(n).getAll();req.onsuccess=()=>data[n]=req.result;}tx.oncomplete=()=>resolve(data);tx.onabort=()=>reject(tx.error||Error('Datenbank konnte nicht gelesen werden'));});}
+export function readBackupSnapshot(db){return new Promise((resolve,reject)=>{const names=Array.from(db.objectStoreNames).filter(n=>n!=='backups'),tx=db.transaction(names,'readonly'),data={};for(const n of names){const req=tx.objectStore(n).getAll();req.onsuccess=()=>data[n]=req.result;}tx.oncomplete=()=>resolve(data);tx.onabort=()=>reject(tx.error||Error('Datenbank konnte nicht gelesen werden'));});}
 const safe=s=>String(s).replace(/[^a-zA-Z0-9._-]/g,'_').replace(/^\.+/,'_')||'file';
-export async function buildBackup(db,progress=()=>{}){const Zip=await zipEngine(),zip=new Zip(),data=await snapshot(db),date=new Date(),createdAt=date.toISOString(),source=detectEnvironment(location.href),counts={},binary=[];let bytes=0;
-function encode(value,store,id,path=[]){if(value instanceof Blob){const folder=store==='images'?(id.type==='PROD'?'products':'nutrition'):store==='importQueue'?'imports':'other';const name='images/'+folder+'/'+String(binary.length+1).padStart(6,'0')+'_'+safe(id.filename||id.originalName||id.id||'file');zip.file(name,value,{compression:'STORE'});binary.push({path:name,store,recordId:id.id,field:path,size:value.size,mime:value.type});bytes+=value.size;return {$nutritrackBlob:name};}if(Array.isArray(value))return value.map((v,i)=>encode(v,store,id,[...path,i]));if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,encode(v,store,id,[...path,k])]));return value;}
-for(const [store,rows] of Object.entries(data)){counts[store]=rows.length;zip.file('data/'+store+'.json',JSON.stringify(rows.map(row=>encode(row,store,row)),null,2));}
-zip.file('manifest.json',JSON.stringify({format:'NutriTrackBackup',formatVersion:1,appVersion:version,buildId:build,sourceEnvironment:source.name,...(source.address?{sourceAddress:source.address}:{}),databaseVersion:db.version,createdAt,counts,binary,originalBinaryBytes:bytes,excludedStores:['backups']},null,2));
-const blob=await zip.generateAsync({type:'blob',mimeType:'application/zip',compression:'DEFLATE',compressionOptions:{level:3},streamFiles:true},m=>progress(m.percent));return {blob,name:backupName(source.name,date),counts};}
-export function renderBackup(panel,db,buttonLabel='Datensicherung erstellen'){const root=document.createElement('section');panel.append(root);const make=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;root.append(e);return e};make('h2','Datensicherung');make('p','ZIP mit Datenbank, Originalbildern und Historien. Nicht verschlüsselt. Sicher außerhalb der App ablegen.');const last=make('p','Letzter erstellter Export: –');const status=make('p','');status.setAttribute('role','status');const progress=make('progress','');progress.max=100;progress.hidden=true;const start=make('button',buttonLabel);start.type='button';start.disabled=!db||busy;const download=make('button','ZIP herunterladen');download.type='button';download.hidden=true;const share=make('button','ZIP teilen / in Dateien sichern');share.type='button';share.hidden=true;let result;
+function encodeBackup(data,databaseVersion,date,source,writeEntry){
+ const counts={},binary=[];
+ let originalBinaryBytes=0;
+ function encode(value,store,record,path=[]){
+  if(value instanceof Blob){
+   const folder=store==='images'?(record.type==='PROD'?'products':'nutrition'):store==='importQueue'?'imports':'other';
+   const name='images/'+folder+'/'+String(binary.length+1).padStart(6,'0')+'_'+safe(record.filename||record.originalName||record.id||'file');
+   writeEntry(name,value);
+   binary.push({path:name,store,recordId:record.id,field:path,size:value.size,mime:value.type});
+   originalBinaryBytes+=value.size;
+   return {$nutritrackBlob:name};
+  }
+  if(Array.isArray(value))return value.map((v,i)=>encode(v,store,record,[...path,i]));
+  if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,encode(v,store,record,[...path,k])]));
+  return value;
+ }
+ for(const [store,rows] of Object.entries(data)){
+  counts[store]=rows.length;
+  writeEntry('data/'+store+'.json',JSON.stringify(rows.map(row=>encode(row,store,row)),null,2));
+ }
+ writeEntry('manifest.json',JSON.stringify({format:'NutriTrackBackup',formatVersion:1,appVersion:version,buildId:build,
+  sourceEnvironment:source.name,...(source.address?{sourceAddress:source.address}:{}),databaseVersion,
+  createdAt:date.toISOString(),counts,binary,originalBinaryBytes,excludedStores:['backups']},null,2));
+ return counts;
+}
+
+export const backupLimit = 512*1024*1024;
+
+export function backupCapacity(bytes){
+ const ratio=bytes/backupLimit;
+ const message=ratio>=1?'Geschätzte Kapazitätsgrenze erreicht':ratio>=0.9?'Warnung: Backup-Grenze fast erreicht':
+  ratio>=0.7?'Hinweis: Erhöhte Backup-Auslastung':'Reguläre Backup-Auslastung';
+ return {ratio,message};
+}
+
+export async function estimateBackup(db){
+ const data=await readBackupSnapshot(db);
+ const encoder=new TextEncoder();
+ let bytes=0;
+ encodeBackup(data,db.version,new Date(),detectEnvironment(location.href),(_name,value)=>{
+  bytes+=value instanceof Blob?value.size:encoder.encode(value).byteLength;
+ });
+ return {foods:data.foods,images:data.images,bytes,...backupCapacity(bytes)};
+}
+
+export async function buildBackup(db,progress=()=>{}){
+ return buildBackupFromSnapshot(await readBackupSnapshot(db),db.version,progress);
+}
+
+export async function buildBackupFromSnapshot(data,databaseVersion,progress=()=>{}){
+ const Zip=await zipEngine(),zip=new Zip(),date=new Date(),source=detectEnvironment(location.href);
+ const counts=encodeBackup(data,databaseVersion,date,source,(name,value)=>{
+  if(value instanceof Blob)zip.file(name,value,{compression:'STORE'});
+  else zip.file(name,value);
+ });
+ const blob=await zip.generateAsync({type:'blob',mimeType:'application/zip',compression:'DEFLATE',
+  compressionOptions:{level:3},streamFiles:true},m=>progress(m.percent));
+ return {blob,name:backupName(source.name,date),counts};
+}
+export function renderBackup(panel,db,buttonLabel='Datensicherung erstellen',{sharedAnalysis=false}={}){const root=document.createElement('section');panel.append(root);const make=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;root.append(e);return e};make('h2','Datensicherung');make('p','ZIP mit Datenbank, gespeicherten Bildern und Historien. Nicht verschlüsselt. Sicher außerhalb der App ablegen.');const last=make('p','Letzter erstellter Export: –');const status=make('p','');status.setAttribute('role','status');const progress=make('progress','');progress.max=100;progress.hidden=true;const start=make('button',buttonLabel);start.type='button';start.disabled=!db||busy;const download=make('button','ZIP herunterladen');download.type='button';download.hidden=true;const share=make('button','ZIP teilen / in Dateien sichern');share.type='button';share.hidden=true;let result;
+const capacity=make('p','');
+capacity.hidden=true;
+const showCapacity=estimate=>{
+ if(!root.isConnected)return;
+ capacity.hidden=!estimate||estimate.ratio<0.7;
+ capacity.textContent=capacity.hidden?'':estimate.message+' · Geschätzter entpackter Umfang: '+formatBytes(estimate.bytes)+
+  '. Für die Wiederherstellung gelten 512 MiB jeweils für die tatsächliche ZIP-Größe und den entpackten Inhalt.';
+};
+if(db&&!sharedAnalysis)estimateBackup(db).then(showCapacity).catch(()=>{});
 if(db)getSetting(db,'lastBackupExport').then(v=>{if(v)last.textContent='Letzter erstellter Export: '+new Date(v).toLocaleString('de-DE')}).catch(()=>{});
-start.onclick=async()=>{if(busy)return;busy=true;start.disabled=true;download.hidden=share.hidden=true;result=null;progress.hidden=false;progress.value=0;status.textContent='Datensicherung wird erstellt. App geöffnet lassen.';try{result=await buildBackup(db,p=>progress.value=p);status.textContent='ZIP bereit: '+result.name+' · '+(result.blob.size/1048576).toFixed(2)+' MB. Bitte außerhalb der App sichern.';download.hidden=false;const file=new File([result.blob],result.name,{type:'application/zip'});share.hidden=!(navigator.share&&navigator.canShare?.({files:[file]}));const now=new Date().toISOString();try{await setSetting(db,'lastBackupExport',now);last.textContent='Letzter erstellter Export: '+new Date(now).toLocaleString('de-DE')}catch{} }catch(e){status.textContent='Datensicherung fehlgeschlagen: '+e.message;}finally{busy=false;start.disabled=false;progress.hidden=true;}};
+start.onclick=async()=>{if(busy)return;busy=true;start.disabled=true;download.hidden=share.hidden=true;result=null;progress.hidden=false;progress.value=0;status.textContent='Datensicherung wird erstellt. App geöffnet lassen.';try{result=await buildBackup(db,p=>progress.value=p);status.textContent='ZIP bereit: '+result.name+' · '+formatBytes(result.blob.size)+'. Bitte außerhalb der App sichern.';download.hidden=false;const file=new File([result.blob],result.name,{type:'application/zip'});share.hidden=!(navigator.share&&navigator.canShare?.({files:[file]}));const now=new Date().toISOString();try{await setSetting(db,'lastBackupExport',now);last.textContent='Letzter erstellter Export: '+new Date(now).toLocaleString('de-DE')}catch{} }catch(e){status.textContent='Datensicherung fehlgeschlagen: '+e.message;}finally{busy=false;start.disabled=false;progress.hidden=true;}};
 download.onclick=()=>{if(!result)return;const url=URL.createObjectURL(result.blob),a=document.createElement('a');a.href=url;a.download=result.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent='Download angefordert. Bitte prüfen, ob die ZIP-Datei gespeichert wurde.';};
 share.onclick=async()=>{if(!result)return;try{await navigator.share({files:[new File([result.blob],result.name,{type:'application/zip'})]});status.textContent='Teilen beendet. Bitte Zielordner prüfen.'}catch(e){status.textContent=e.name==='AbortError'?'Teilen abgebrochen. ZIP weiterhin bereit.':'Teilen fehlgeschlagen: '+e.message;}};
+return showCapacity;
 }

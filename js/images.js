@@ -1,3 +1,4 @@
+import {defaults, readOptimization, preparePicture, formatBytes, detectImageMime} from './image-optimization.js';
 import {renderAI} from './ai-label.js';
 export function showImagePreview(blob, label, trigger) {
  if (!(blob instanceof Blob) || document.querySelector('dialog[open]')) return;
@@ -35,14 +36,14 @@ export function showImagePreview(blob, label, trigger) {
 export function imageFilename(food,pic,version){
  const slug=(s,fallback)=>String(s||fallback).replace(/ä/gi,'AE').replace(/ö/gi,'OE').replace(/ü/gi,'UE').replace(/ß/g,'SS').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70)||fallback;
  const mime=(pic.mime||pic.blob?.type||'').toLowerCase();
- const ext=({'image/jpeg':'jpg','image/png':'png','image/heic':'heic','image/heif':'heif','image/webp':'webp','image/gif':'gif','image/avif':'avif','image/tiff':'tif','image/bmp':'bmp','image/svg+xml':'svg'})[mime]||(/^[a-z0-9]{1,8}$/i.test((pic.originalName||'').split('.').pop())&&(pic.originalName||'').includes('.')?(pic.originalName.split('.').pop().toLowerCase()):'bin');
+ const ext=({'image/jpeg':'jpg','image/png':'png','image/heic':'heic','image/heif':'heif','image/webp':'webp','image/gif':'gif','image/avif':'avif','image/tiff':'tif','image/bmp':'bmp','image/svg+xml':'svg','image/vnd.microsoft.icon':'ico'})[mime]||(/^[a-z0-9]{1,8}$/i.test((pic.originalName||'').split('.').pop())&&(pic.originalName||'').includes('.')?(pic.originalName.split('.').pop().toLowerCase()):'bin');
  const date=new Date(pic.createdAt);const day=Number.isNaN(date.getTime())?'UNDATIERT':String(date.getFullYear())+String(date.getMonth()+1).padStart(2,'0')+String(date.getDate()).padStart(2,'0');
  return [food.code,slug(food.brand,'OHNE-HERSTELLER'),slug(food.name,'PRODUKT'),pic.type,day,'V'+String(version).padStart(3,'0')].join('_')+'.'+ext;
 }
 export function normalizeHistory(food,images){
  const result=[];for(const type of ['PROD','NW']){let max=0;const rows=images.filter(x=>x.foodId===food.id&&x.type===type).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt))||a.id.localeCompare(b.id));const used=new Set(rows.filter(x=>Number.isInteger(x.version)&&x.version>0).map(x=>x.version));for(const x of rows){let version=x.version;if(!Number.isInteger(version)||version<1){while(used.has(++max));version=max;used.add(version)}result.push({...x,version,filename:x.filename||imageFilename(food,x,version)});}}return result;
 }
-// Native camera and file selection; originals stay in IndexedDB.
+// Native camera and file selection share a single draft and validation path.
 function deleteHistory(db,food,type,ids){return new Promise((resolve,reject)=>{const tx=db.transaction(['foods','images','settings'],'readwrite'),foods=tx.objectStore('foods'),store=tx.objectStore('images'),settings=tx.objectStore('settings');let error;tx.oncomplete=resolve;tx.onabort=()=>reject(error||tx.error||Error('Löschen fehlgeschlagen'));const fail=m=>{error=Error(m);tx.abort()};const req=foods.getAll();req.onsuccess=()=>{const current=req.result.find(f=>f.id===food.id);if(!current||current.updatedAt!==food.updatedAt)return fail('Produkt wurde geändert. Bitte neu öffnen.');const protectedIds=new Set(req.result.flatMap(f=>[f.productImageId,f.nutritionImageId]));if(ids.some(id=>protectedIds.has(id)))return fail('Aktuell zugeordnetes Bild darf nicht gelöscht werden.');const all=store.getAll();all.onsuccess=()=>{const history=normalizeHistory(current,all.result);if(ids.some(id=>!history.some(x=>x.id===id&&x.type===type)))return fail('Bildhistorie wurde geändert. Bitte neu öffnen.');const key='imageVersion:'+food.id+':'+type;const counter=settings.get(key);counter.onsuccess=()=>{settings.put({id:key,value:Math.max(counter.result?.value||0,...history.filter(x=>x.type===type).map(x=>x.version))});for(const x of history){if(ids.includes(x.id))store.delete(x.id);else if(ids.includes(x.previousImageId)||!all.result.find(y=>y.id===x.id)?.version)store.put({...x,previousImageId:ids.includes(x.previousImageId)?null:x.previousImageId});}};};};});}
 export function imagePicker(form,db,food,onAI,onInspect){
  const states={};let pendingAI=()=>false;const root=document.createElement('section');root.className='image-picker';form.append(root);
@@ -52,8 +53,26 @@ export function imagePicker(form,db,food,onAI,onInspect){
   const state=states[key]={file:null,busy:false,error:null,selection:undefined};const box=make('div',root);box.className='image-slot';make('h3',box,label);const previewButton=make('button',box);previewButton.className='image-preview-button';previewButton.type='button';previewButton.hidden=true;previewButton.setAttribute('aria-label',label+' vergrößern');const preview=make('img',previewButton);preview.alt=label;let previewBlob;
  previewButton.onclick=()=>showImagePreview(previewBlob,label,previewButton);const info=make('p',box,'Kein Bild ausgewählt');info.setAttribute('role','status');
   let generation=0,url=null,stopProbe;
+  const choice=make('label',box);
+  choice.hidden=true;
+  const original=make('input',choice);
+  original.type='checkbox';
+  choice.append(' Original verwenden');
+  function showDraft(){
+   const {file,prepared}=state;
+   const candidate=prepared.blob;
+   const saving=candidate ? ' · Original '+formatBytes(file.size)+' · Optimiert '+formatBytes(candidate.size)
+    +' · Ersparnis '+((1-candidate.size/file.size)*100).toLocaleString('de-DE',{maximumFractionDigits:1})+' %' : ' · '+formatBytes(file.size);
+   show(original.checked || !candidate ? state.source : candidate,(file.name||label)+saving
+    +(prepared.originalSha256?'':' · Original-Prüfsumme nicht verfügbar'));
+  }
+  original.onchange=showDraft;
   function invalidateProbe(){
    generation++;
+   choice.hidden=true;
+   original.checked=false;
+   state.prepared=null;
+   state.source=null;
    const cancel=stopProbe;
    stopProbe=null;
    cancel?.();
@@ -96,12 +115,16 @@ export function imagePicker(form,db,food,onAI,onInspect){
     info.textContent='Bild wird geprüft …';
     try{
      if(!file.size||file.size>30*1024*1024)throw Error('Bild muss zwischen 1 Byte und 30 MB groß sein.');
-     if(file.type&&!file.type.startsWith('image/'))throw Error('Bitte eine Bilddatei auswählen.');
+     const mime=await detectImageMime(file);
+     if(token!==generation||!canChange())return;
+     const source=file.type===mime?file:file.slice(0,file.size,mime);
      const probe=new Image();
-     const temp=URL.createObjectURL(file);
+     const temp=URL.createObjectURL(source);
+     const controller=new AbortController();
      try{
       await new Promise((resolve,reject)=>{
        stopProbe=()=>{
+        controller.abort();
         probe.onload=probe.onerror=null;
         probe.removeAttribute('src');
         resolve();
@@ -110,14 +133,25 @@ export function imagePicker(form,db,food,onAI,onInspect){
        probe.onerror=()=>reject(Error('Bildformat kann nicht angezeigt werden. Bitte JPEG oder PNG verwenden.'));
        probe.src=temp;
       });
+      if(token!==generation||!canChange())return;
+      info.textContent='Bild wird vorbereitet …';
+      const settings=await readOptimization(db).catch(()=>({...defaults,enabled:false}));
+      if(token!==generation||!canChange())return;
+      const prepared=await preparePicture(file,probe,settings,type,controller.signal);
+      if(token!==generation||!canChange())return;
+      state.file=file;
+      state.source=source;
+      state.prepared=prepared;
+      state.selection=undefined;
+      state.useOriginal=()=>original.checked;
+      choice.hidden=!prepared.blob;
+      showDraft();
      }finally{
+      probe.onload=probe.onerror=null;
+      probe.removeAttribute('src');
       URL.revokeObjectURL(temp);
       if(token===generation)stopProbe=null;
      }
-     if(token!==generation)return;
-     state.file=file;
-     state.selection=undefined;
-     show(file,(file.name||label)+' · '+(file.size/1048576).toFixed(2)+' MB');
     }catch(e){
      if(token===generation){state.error=e.message;info.textContent=e.message;}
     }finally{
@@ -129,7 +163,13 @@ export function imagePicker(form,db,food,onAI,onInspect){
   if(type==='NW'){pendingAI=renderAI(make('section',box),(v,host,complete)=>{if(state.busy||state.error)throw Error('Bitte Bildprüfung abwarten.');return onAI(v,host,complete);},onInspect);}
   state.type=type;
  }
- const collect=()=>{const result={};for(const [key,state] of Object.entries(states)){if(state.deleting)throw Error('Bitte Bildlöschung abwarten.');if(state.busy)throw Error('Bitte warten, bis die Bildprüfung abgeschlossen ist.');if(state.error)throw Error(state.error+' Oder Auswahl verwerfen.');if(state.selection!==undefined)result[key]={selection:state.selection,type:state.type};else if(state.file)result[key]={type:state.type,blob:state.file,originalName:state.file.name||'Bild',mime:state.file.type,size:state.file.size};}return result;};collect.dirty=()=>Object.entries(states).some(([key,state])=>state.file||state.busy||state.error||
+ const collect=()=>{const result={};for(const [key,state] of Object.entries(states)){if(state.deleting)throw Error('Bitte Bildlöschung abwarten.');if(state.busy)throw Error('Bitte warten, bis die Bildprüfung abgeschlossen ist.');if(state.error)throw Error(state.error+' Oder Auswahl verwerfen.');if(state.selection!==undefined)result[key]={selection:state.selection,type:state.type};else if(state.file){
+  const {blob:candidate,originalSha256,optimization}=state.prepared;
+  const optimized=candidate&&!state.useOriginal();
+  const blob=optimized?candidate:state.source;
+  result[key]={type:state.type,blob,originalName:state.file.name||'Bild',mime:blob.type,size:blob.size,
+   ...(originalSha256?{originalSha256}:{}),...(optimized?{optimization}:{})};
+ }}return result;};collect.dirty=()=>Object.entries(states).some(([key,state])=>state.file||state.busy||state.error||
   (state.selection!==undefined&&state.selection!==(food?.[key]??null)));
  collect.pendingAI=pendingAI;
  collect.dispose=()=>Object.values(states).forEach(state=>state.dispose());

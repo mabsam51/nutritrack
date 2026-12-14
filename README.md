@@ -26,13 +26,13 @@ Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für d
 
 Die fachliche Phase **0.3.5.1** wurde am **14.12.2026** mit **38/38 vom Anwender gemeldeten manuellen Prüfpunkten** abgenommen. Freigegeben ist der universelle KI-Prompt 1.1 für den externen Ablauf mit vollständigen Format-1-Backups. Die Phase hat keine neue Anwendungsversion eingeführt. Die Phase ist fachlich und dokumentarisch abgeschlossen.
 
-- [Freigegebener universeller KI-Prompt 1.1](docs/KI_MASSENERFASSUNG_PROMPT.md)
+- [Universeller KI-Prompt (lokaler Stand 1.2)](docs/KI_MASSENERFASSUNG_PROMPT.md)
 - [Technische Datenspezifikation](docs/KI_MASSENERFASSUNG_DATENSPEZIFIKATION.md)
 - [Manuelle Abnahme und Grenzen des Nachweises](TESTPLAN.md#fachliche-abnahme-der-externen-ki-massenerfassung-0351)
 
 ## Abgeschlossene Entwicklungsphase 0.3.5.2
 
-Build `0.3.5.2-b001` integriert unter **Produkte → KI-Massenerfassung** den externen Ablauf mit Backup, Prompt, Anleitung und Wiederherstellung. Der Standardprompt 1.1 kommt direkt aus der freigegebenen Referenzdatei und ist nach Einrichtung des Offline-Caches verfügbar. Eine individuelle Fassung kann lokal bearbeitet, gespeichert, kopiert und auf Standard zurückgesetzt werden. Sie ist Bestandteil regulärer Format-1-Backups. Der KI-Einzelimport bietet eine eigene Auswahl für Marke und Hersteller. Die fachliche iPhone-Abnahme und die produktive Gesamtabnahme wurden am 14.12.2026 abgeschlossen. Nächster Meilenstein ist die kompakte Gesamtabnahme der Lebensmittelerfassung 0.3.5.3. [Prüfbilanz](TESTPLAN.md#prüfbilanz-und-release-abnahme-0352-b001)
+Build `0.3.5.2-b001` integriert unter **Produkte → KI-Massenerfassung** den externen Ablauf mit Backup, Prompt, Anleitung und Wiederherstellung. Der Standardprompt 1.1 kommt direkt aus der freigegebenen Referenzdatei und ist nach Einrichtung des Offline-Caches verfügbar. Eine individuelle Fassung kann lokal bearbeitet, gespeichert, kopiert und auf Standard zurückgesetzt werden. Sie ist Bestandteil regulärer Format-1-Backups. Der KI-Einzelimport bietet eine eigene Auswahl für Marke und Hersteller. Die fachliche iPhone-Abnahme und die produktive Gesamtabnahme wurden am 14.12.2026 abgeschlossen. Die kompakte Gesamtabnahme der Lebensmittelerfassung 0.3.5.3 wurde am 14.12.2026 mit 6/6 bestandenen Funktionsbereichen abgeschlossen (Auftraggeberangabe). [Prüfbilanz](TESTPLAN.md#prüfbilanz-und-release-abnahme-0352-b001)
 
 ## Projektdokumente
 
@@ -41,3 +41,10 @@ Build `0.3.5.2-b001` integriert unter **Produkte → KI-Massenerfassung** den ex
 - [Changelog](CHANGELOG.md) für Entwicklungshistorie und Abnahmeergebnisse
 - [Testplan](TESTPLAN.md) für reproduzierbare Prüfungen und offene Prüfpunkte
 - [Arbeitsanweisungen](AGENTS.md) für Zuständigkeiten und Entwicklungsprozess
+
+
+### Lokaler Entwicklungsstand 0.3.5.5-b001
+
+Die Anwenderabnahme für 0.3.5.4-b004 wurde am 14.12.2026 mit 15/15 bestandenen Prüfpunkten abgeschlossen (Auftraggeberangabe). Die Produktivveröffentlichung bleibt bis zum Abschluss von E-011 zurückgestellt.
+
+Im neuen lokalen Build ist E-011 unter **Menü → Speicherverwaltung → Gespeicherte Bilder optimieren** verfügbar. Die Anwendung analysiert den Bestand, erstellt und validiert eine vollständige Sicherung und verlangt die Bestätigung der externen Ablage. Sie optimiert eine getrennte Arbeitskopie und übernimmt die kleineren Bildfassungen erst nach ausdrücklicher Bestätigung und atomarem Vergleich aller zwölf exportierten Stores. Die gespeicherten Profile gelten auch dann, wenn die automatische Optimierung neu ausgewählter Bilder ausgeschaltet ist. [Prüfbilanz](TESTPLAN.md#gezielte-prüfung-von-e-011)

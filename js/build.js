@@ -1,5 +1,5 @@
 (() => {
-  const version = '0.3.5.2';
+  const version = '0.3.5.5';
   const build = version + '-b001';
   const production = 'https://mabsam51.github.io';
   const testing = 'https://nutritrack-testing.github.io';
