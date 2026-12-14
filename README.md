@@ -24,11 +24,15 @@ Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für d
 
 ## Externe KI-Massenerfassung
 
-Die fachliche Phase **0.3.5.1** wurde am **14.12.2026** mit **38/38 vom Anwender gemeldeten manuellen Prüfpunkten** abgenommen. Freigegeben ist der universelle KI-Prompt 1.1 für den externen Ablauf mit vollständigen Format-1-Backups. Die Phase hat keine neue Anwendungsversion eingeführt. Ihre Abschlussdokumentation liegt zur Freigabe vor.
+Die fachliche Phase **0.3.5.1** wurde am **14.12.2026** mit **38/38 vom Anwender gemeldeten manuellen Prüfpunkten** abgenommen. Freigegeben ist der universelle KI-Prompt 1.1 für den externen Ablauf mit vollständigen Format-1-Backups. Die Phase hat keine neue Anwendungsversion eingeführt. Die Phase ist fachlich und dokumentarisch abgeschlossen.
 
 - [Freigegebener universeller KI-Prompt 1.1](docs/KI_MASSENERFASSUNG_PROMPT.md)
 - [Technische Datenspezifikation](docs/KI_MASSENERFASSUNG_DATENSPEZIFIKATION.md)
 - [Manuelle Abnahme und Grenzen des Nachweises](TESTPLAN.md#fachliche-abnahme-der-externen-ki-massenerfassung-0351)
+
+## Lokale Entwicklung 0.3.5.2
+
+Build `0.3.5.2-b001` integriert unter **Produkte → KI-Massenerfassung** den externen Ablauf mit Backup, Prompt, Anleitung und Wiederherstellung. Der Standardprompt 1.1 kommt direkt aus der freigegebenen Referenzdatei und ist nach Einrichtung des Offline-Caches verfügbar. Eine individuelle Fassung kann lokal bearbeitet, gespeichert, kopiert und auf Standard zurückgesetzt werden. Sie ist Bestandteil regulärer Format-1-Backups. Der KI-Einzelimport bietet eine eigene Auswahl für Marke und Hersteller. Produktiv bleibt `0.3.4.20-b001`.
 
 ## Projektdokumente
 
