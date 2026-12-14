@@ -1,5 +1,11 @@
 # Änderungshistorie
 
+## 0.3.5.5-b001 – Lokale Umsetzung von E-011
+
+- Anwenderabnahme von 0.3.5.4-b004 am 14.12.2026 mit 15/15 bestandenen Prüfpunkten abgeschlossen (Auftraggeberangabe). Die Produktivveröffentlichung bleibt bis zum Abschluss von E-011 zurückgestellt.
+- Gespeicherte Bilder können nach vollständiger, validierter und extern bestätigter Sicherung in einer Backup-Arbeitskopie optimiert werden. Die Übernahme setzt einen atomaren Vergleich aller zwölf exportierten Stores voraus.
+- Das allgemeine Restore-Verfahren und beide 512-MiB-Grenzen bleiben unverändert. F-007 bleibt außerhalb des E-011-Übernahmewegs offen. F-008 bleibt offen.
+
 ## 0.3.5.4-b004 – Reduzierter lokaler Releaseumfang
 
 - Der Auftraggeber hat E-011 am 14.12.2026 zurückgestellt. Die gesperrte Oberfläche wurde entfernt. E-009, E-010, E-012, E-013 und E-014 bleiben im Releaseumfang.

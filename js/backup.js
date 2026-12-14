@@ -13,7 +13,7 @@ function backupName(environment,date){
  return stem+(count>1?'_'+pad(count):'')+'.zip';
 }
 export function zipEngine(){return loading||(loading=new Promise((resolve,reject)=>{if(globalThis.JSZip)return resolve(globalThis.JSZip);const s=document.createElement('script');s.src=new URL('../vendor/zip/jszip.min.js',import.meta.url).href;s.onload=()=>globalThis.JSZip?resolve(globalThis.JSZip):reject(Error('ZIP-Bibliothek fehlt'));s.onerror=()=>{s.remove();reject(Error('ZIP-Bibliothek nicht verfügbar'))};document.head.append(s)}).catch(e=>{loading=null;throw e}));}
-function snapshot(db){return new Promise((resolve,reject)=>{const names=Array.from(db.objectStoreNames).filter(n=>n!=='backups'),tx=db.transaction(names,'readonly'),data={};for(const n of names){const req=tx.objectStore(n).getAll();req.onsuccess=()=>data[n]=req.result;}tx.oncomplete=()=>resolve(data);tx.onabort=()=>reject(tx.error||Error('Datenbank konnte nicht gelesen werden'));});}
+export function readBackupSnapshot(db){return new Promise((resolve,reject)=>{const names=Array.from(db.objectStoreNames).filter(n=>n!=='backups'),tx=db.transaction(names,'readonly'),data={};for(const n of names){const req=tx.objectStore(n).getAll();req.onsuccess=()=>data[n]=req.result;}tx.oncomplete=()=>resolve(data);tx.onabort=()=>reject(tx.error||Error('Datenbank konnte nicht gelesen werden'));});}
 const safe=s=>String(s).replace(/[^a-zA-Z0-9._-]/g,'_').replace(/^\.+/,'_')||'file';
 function encodeBackup(data,databaseVersion,date,source,writeEntry){
  const counts={},binary=[];
@@ -51,7 +51,7 @@ export function backupCapacity(bytes){
 }
 
 export async function estimateBackup(db){
- const data=await snapshot(db);
+ const data=await readBackupSnapshot(db);
  const encoder=new TextEncoder();
  let bytes=0;
  encodeBackup(data,db.version,new Date(),detectEnvironment(location.href),(_name,value)=>{
@@ -61,8 +61,12 @@ export async function estimateBackup(db){
 }
 
 export async function buildBackup(db,progress=()=>{}){
- const Zip=await zipEngine(),zip=new Zip(),data=await snapshot(db),date=new Date(),source=detectEnvironment(location.href);
- const counts=encodeBackup(data,db.version,date,source,(name,value)=>{
+ return buildBackupFromSnapshot(await readBackupSnapshot(db),db.version,progress);
+}
+
+export async function buildBackupFromSnapshot(data,databaseVersion,progress=()=>{}){
+ const Zip=await zipEngine(),zip=new Zip(),date=new Date(),source=detectEnvironment(location.href);
+ const counts=encodeBackup(data,databaseVersion,date,source,(name,value)=>{
   if(value instanceof Blob)zip.file(name,value,{compression:'STORE'});
   else zip.file(name,value);
  });

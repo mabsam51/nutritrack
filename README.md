@@ -43,9 +43,8 @@ Build `0.3.5.2-b001` integriert unter **Produkte → KI-Massenerfassung** den ex
 - [Arbeitsanweisungen](AGENTS.md) für Zuständigkeiten und Entwicklungsprozess
 
 
-### Lokaler Entwicklungsstand 0.3.5.4-b004
+### Lokaler Entwicklungsstand 0.3.5.5-b001
 
-Arbeitsschritt A ergänzt die lokale Optimierung neu ausgewählter Bilder und **Menü → Speicherverwaltung**. In der Produktbearbeitung lassen sich die optimierte Fassung vergrößern und das Original zur Speicherung auswählen. Die Speicherverwaltung zeigt Bildbytes, den geschätzten entpackten Backup-Umfang und Kapazitätswarnungen. Optimierung und Profile lassen sich für künftige Bildauswahlen einstellen. Die produktiv veröffentlichte Version bleibt 0.3.5.2-b001. [Anforderungen](PFLICHTENHEFT.md#bildoptimierung-und-speicherverwaltung-0354) · [Prüfplan](TESTPLAN.md#arbeitsschritt-a-0354-b001)
+Die Anwenderabnahme für 0.3.5.4-b004 wurde am 14.12.2026 mit 15/15 bestandenen Prüfpunkten abgeschlossen (Auftraggeberangabe). Die Produktivveröffentlichung bleibt bis zum Abschluss von E-011 zurückgestellt.
 
-
-Der lokale Releaseumfang 0.3.5.4 umfasst E-009, E-010, E-012, E-013 und E-014. Der Standardprompt 1.2 ist offline verfügbar. Individuelle Anwenderprompts behalten ihren Inhalt. F-013 bis F-015 korrigieren das Bildbeispiel, die Regeln für Bildversionen und die Versionsangabe zum Einzelprodukt-Prompt 1.3. Der Auftraggeber hat E-011 zurückgestellt. Die nachträgliche Bestandsoptimierung und ein entsprechender Menübereich entfallen aus diesem Release. Native iPhone-Prüfungen, praktische Anbieterprüfung, Anwenderabnahme und Veröffentlichung stehen aus. Das Ernährungstagebuch 0.4.1 bleibt der nächste funktionale Entwicklungsabschnitt. [Prüfbilanz](TESTPLAN.md#abschlusskontrolle-0354-b004)
+Im neuen lokalen Build ist E-011 unter **Menü → Speicherverwaltung → Gespeicherte Bilder optimieren** verfügbar. Die Anwendung analysiert den Bestand, erstellt und validiert eine vollständige Sicherung und verlangt die Bestätigung der externen Ablage. Sie optimiert eine getrennte Arbeitskopie und übernimmt die kleineren Bildfassungen erst nach ausdrücklicher Bestätigung und atomarem Vergleich aller zwölf exportierten Stores. Die gespeicherten Profile gelten auch dann, wenn die automatische Optimierung neu ausgewählter Bilder ausgeschaltet ist. [Prüfbilanz](TESTPLAN.md#gezielte-prüfung-von-e-011)

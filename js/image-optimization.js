@@ -55,7 +55,9 @@ export async function detectImageMime(file) {
   if(xml.documentElement.localName==='svg'&&xml.documentElement.namespaceURI==='http://www.w3.org/2000/svg'&&
    !xml.querySelector('parsererror'))return 'image/svg+xml';
  }
- throw Error('Das tatsächliche Bildformat konnte nicht eindeutig bestimmt werden. Bitte eine gültige Bilddatei auswählen.');
+ const error=Error('Das tatsächliche Bildformat konnte nicht eindeutig bestimmt werden. Bitte eine gültige Bilddatei auswählen.');
+ error.name='ImageFormatError';
+ throw error;
 }
 
 function reencodingType(buffer) {
@@ -78,9 +80,9 @@ function reencodingType(buffer) {
  return false;
 }
 
-export async function preparePicture(file, image, settings, type, signal) {
+export async function preparePicture(file, image, settings, type, signal, {strict=false, hashOriginal=true}={}) {
  let originalSha256,originalBytes;
- try {
+ if(hashOriginal)try {
   originalBytes = await file.arrayBuffer();
   const digest = await crypto.subtle.digest('SHA-256',originalBytes);
   originalSha256 = Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
@@ -125,13 +127,22 @@ export async function preparePicture(file, image, settings, type, signal) {
   }
   if (signal.aborted) return result;
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality/100));
-  if (signal.aborted || !blob || blob.type!=='image/jpeg' || !blob.size || blob.size>=file.size) return result;
+  if (signal.aborted) return result;
+  if (!blob || blob.type!=='image/jpeg' || !blob.size){
+   if(strict)throw Error('Das Bild konnte nicht sicher kodiert werden. Möglicherweise fehlt Arbeitsspeicher.');
+   return result;
+  }
+  if(blob.size>=file.size)return result;
   const check=new Image();
   const url=URL.createObjectURL(blob);
   try {
    check.src=url;
    await check.decode();
-   if (check.naturalWidth!==canvas.width || check.naturalHeight!==canvas.height || signal.aborted) return result;
+   if (signal.aborted) return result;
+   if(check.naturalWidth!==canvas.width||check.naturalHeight!==canvas.height){
+    if(strict)throw Error('Die kodierte Bildfassung hat ungültige Abmessungen.');
+    return result;
+   }
   } finally {
    check.removeAttribute('src');
    URL.revokeObjectURL(url);
@@ -139,7 +150,8 @@ export async function preparePicture(file, image, settings, type, signal) {
   return {...result,blob,optimization:{
    format:'image/jpeg',maxEdge,quality,originalWidth,originalHeight,originalSize:file.size
   }};
- } catch {
+ } catch(error) {
+  if(strict)throw error;
   return result;
  } finally {
   if (canvas) canvas.width=canvas.height=0;

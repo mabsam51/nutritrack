@@ -1,3 +1,4 @@
+import {renderImageMaintenance} from './image-maintenance.js';
 import {backupLimit, estimateBackup} from './backup.js';
 import {setSetting} from './database.js';
 import {defaults, edges, qualities, readOptimization, optimizationKey, formatBytes} from './image-optimization.js';
@@ -107,6 +108,7 @@ export function renderStorage(panel,db,showBackupCapacity=()=>{}){
  if(db)refresh.click();
  else status.textContent='Datenbank nicht verfügbar.';
  renderOptimization(section,db);
+ renderImageMaintenance(section,db,()=>refresh.click());
 
 }
 

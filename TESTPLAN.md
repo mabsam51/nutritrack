@@ -515,3 +515,18 @@ Chromium 156.0.8078.79, isoliertes lokales Browserprofil, synthetische Produkt- 
 | R-10 | Bestanden. Vollständigen Änderungsstand einschließlich unversionierter Module gegen b003 abgeglichen. Datenbankschema, Export- und Restorefunktionen, beide 512-MiB-Grenzen und die Einzelprodukt-KI sind unverändert. |
 
 Native iPhone-Prüfungen, reale Anbieterprüfung, Anwenderabnahme und Veröffentlichung stehen aus.
+
+## Gezielte Prüfung von E-011
+
+Ausgangsbasis war der am 14.12.2026 laut Auftraggeber mit 15/15 abgenommene Stand 0.3.5.4-b004. Der lokale Zielbuild 0.3.5.5-b001 wurde mit Chromium 156.0.8078.79, isoliertem Profil und synthetischen Testdaten geprüft.
+
+| ID | Ergebnis |
+|---|---|
+| E11-01 | Bestanden. Analyse und Verlusthinweis sichtbar. Start blieb bis zur Erstellung und Validierung des vollständigen Backups, dessen Download und der bestätigten externen Ablage gesperrt. |
+| E11-02 | Bestanden. Aktuelles Produktbild, historisches Produktbild und aktuelles Nährwertbild mit den gespeicherten Profilen optimiert. Bildbytes sanken von 12.084.691 auf 168.850 Byte. |
+| E11-03 | Bestanden. Alle übrigen Stores, Bild-IDs, Versionen, Verknüpfungen, Zähler und Original-Hashes verglichen. Die externe Sicherung blieb bytegleich. |
+| E11-04 | Bestanden. Während einer gezielt verzögerten Kodierung abgebrochen. Eine unvollständige Lebensmitteldatenbank mit fehlendem Nährwertverweis wurde bei der Archivvalidierung abgewiesen. In beiden Fällen blieb der jeweilige Ausgangsbestand unverändert. |
+| E11-05 | Bestanden. Eine zweite unabhängige Verbindung schrieb nach Erstellung der Arbeitskopie in den Settings-Store. Die Übernahme verweigerte den Schreibvorgang. Ein separat ausgelöster Schreibfehler nach Einreihen des ersten Schreibvorgangs führte zum vollständigen Abbruch. |
+| E11-06 | Bestanden. Arbeitskopie erfolgreich atomar übernommen und neuen Format-1-Export validiert. Offline-Neustart, Buildanzeige und Worker-Ressource im Cache geprüft. |
+
+Native iPhone-Prüfungen und Lastmessungen mit großen Beständen stehen aus. F-007 bleibt für den allgemeinen Restore offen. F-008 bleibt offen.
