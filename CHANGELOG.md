@@ -1,11 +1,20 @@
 # Änderungshistorie
 
-## 0.4.1-b001 – Lokaler Entwicklungsstand
+## 0.4.1-b002 – Lokaler Korrekturstand
+
+- F-017 verankert die Tagesansicht bei der betroffenen Mahlzeit. Auf- und Zuklappzustände bleiben beim erneuten Rendern erhalten.
+- F-018 ergänzt die Einheitenauswahl um explizit hinterlegte Portionsangaben und zugehörige Einheiten. Bestehende Einträge rechnen weiterhin aus ihrer Momentaufnahme.
+- E-016 sortiert befüllte Mahlzeiten mit gültiger Zeit chronologisch. Befüllte Mahlzeiten ohne gültige Zeit folgen in bisheriger Reihenfolge vor den manuell sortierbaren leeren Mahlzeiten. Innerhalb einer Mahlzeit stehen nicht zeitlich zuordenbare Einträge am Ende und zeigen „Keine gültige Uhrzeit“. Die Sortierung ändert gespeicherte Daten nicht.
+- K-01 bis K-06 einschließlich der gezielten Nachprüfungen Z-01 bis Z-03 in isoliertem Chromium bestanden. Der reguläre Service-Worker-Wechsel von b001 auf b002 wurde praktisch bestätigt. Anwenderabnahme und Produktivfreigabe stehen aus. [Prüfergebnisse](TESTPLAN.md#korrekturprüfung-041-b002)
+
+## 0.4.1-b001 – TEST-Stand
+
+- Am 15.12.2026 meldete der Anwender für die iPhone-Prüfrunde in TEST 10/10 durchgeführte Prüfbereiche und 95/95 bestandene Einzelprüfpunkte. Offen blieben F-017 und F-018. E-016 wurde fachlich genehmigt. Eine Produktivfreigabe wurde noch nicht erteilt.
 
 - ET-001 bis ET-008 ergänzen die Startseite um das offline nutzbare Ernährungstagebuch mit Mahlzeiten, Einträgen, unabhängigen Nährwertmomentaufnahmen und vollständiger Sicherung in Format 1.
 - F-009 ist für eindeutig eigenständige Tagebuchdaten adressiert. Für unbekannte Altbestände und andere abhängige Stores gilt der bisherige Löschschutz.
 - E-015 entfernt das historische Menüwerkzeug zur Erkennungsdatenbereinigung. Es gibt keine automatische Bereinigung durch Start, Update, Export oder Restore.
-- IndexedDB-Version 1, Backup-Format 1 und beide Größenlimits bleiben unverändert. Fachliche Abnahme und Veröffentlichung stehen aus.
+- IndexedDB-Version 1, Backup-Format 1 und beide Größenlimits bleiben unverändert. Die Produktivfreigabe steht aus.
 
 ## 0.3.5.5-b001 – Produktiver Releaseabschluss am 14.12.2026
 

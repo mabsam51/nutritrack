@@ -572,3 +572,31 @@ Chromium 156.0.8078.79 mit isolierten Browserprofilen, synthetischen Testdaten u
 | T-E15-03 | Bestanden. Plausibilitätswarnung und KI-Hinweis in der Oberfläche, kontrollierte Übernahme und dauerhaft gespeicherte KI-Herkunft geprüft. Speicherverwaltung, Bildoptimierungseinstellungen und E-011-Einstieg waren sichtbar. |
 
 Im separaten Versuch zum automatischen Service-Worker-Wechsel wurde weiterhin der alte Build angezeigt. Die Prüfung des Bestandserhalts beim Wechsel nutzte deshalb einen isolierten Origin mit manuell gewechselten Serverdateien und deaktiviertem Service Worker. Der Offline-Neustart von 0.4.1-b001 wurde mit aktivem Service Worker separat bestätigt. Native iPhone-, Safari- und Android-Prüfungen stehen aus.
+
+## Korrekturprüfung 0.4.1-b002
+
+Der Anwender meldete für b001 am 15.12.2026 auf einem iPhone in TEST 10/10 durchgeführte Prüfbereiche und 95/95 bestandene Einzelprüfpunkte. F-017 und F-018 blieben offen. Für b002 wurden folgende gezielte Prüfungen in isoliertem Chromium auf Port 3000 mit synthetischen Daten ausgeführt.
+
+| ID | Ergebnis und Methode |
+| --- | --- |
+| K-01 | Bestanden. Wiederholtes Verschieben einer leeren Mahlzeit in einer langen Tagesansicht. Position der Bedienelemente oberhalb der Fußnavigation, Aufklappzustände und automatische Neusortierung nach Zeitänderung geprüft. |
+| K-02 | Bestanden. Einheitenauswahl bei 100 g, 100 ml, direkter Portionsbasis und Portionsbasis mit explizitem Volumen geprüft. Portion, Stück, Packung und passende Volumeneinheiten erschienen. Nicht ableitbare Einheiten fehlten. |
+| K-03 | Bestanden. Dezimalkomma, Dezimalpunkt, halbe Portion und produktspezifische Dosierung geprüft. Nach Änderung und anschließender Löschung der synthetischen Produktquelle wurde ein Eintrag mit gespeicherten Faktoren und Nährwerten neu berechnet. |
+| K-04 | Bestanden nach Z-01 und Z-02. Die vorherige Einschränkung für ungültige historische Zeiten ist durch die genehmigte Dreigruppensortierung und den Format-1-Restoreversuch geschlossen. |
+| K-05 | Bestanden. Mit b001 gespeicherte Tagebuchdaten auf derselben lokalen Origin in b002 geöffnet. Tagesbilanz, Datensätze, individuelle Mahlzeiten, Bild-Hashes, Lebensmittel, Nährwertversionen und Einstellungen verglichen. Backups beider Builds im bestehenden Format 1 über den Restore-Dialog wiederhergestellt. Der Serverwechsel erfolgte für diese Prüfung mit deaktiviertem Service Worker. |
+| K-06 | Bestanden. In einem separaten Profil mit aktivem Service Worker b002 und zugehörigen Cache geprüft. Offline-Neustart, Hauptnavigation sowie abgelehnte und bestätigte Navigation bei einem ungespeicherten Entwurf geprüft. |
+
+Native Geräteprüfung und Anwenderabnahme von b002 stehen aus.
+
+
+### Gezielte Nachprüfung der Ergänzung E-016
+
+Chromium 156 mit frischem, isoliertem Profil und synthetischen Testdaten auf Port 3000.
+
+| ID | Ergebnis und Methode |
+| --- | --- |
+| Z-01 | Bestanden. Ein über den regulären Restore-Dialog akzeptiertes Format-1-Archiv enthielt gültige und gleiche Zeiten, einen ungültigen Zeitstring, leere Werte, einen Nullwert und ein fehlendes Zeitfeld. Reihenfolge der drei Mahlzeitengruppen, stabile Reihenfolge innerhalb der Mahlzeiten und die Kennzeichnung „Keine gültige Uhrzeit“ geprüft. Datenvergleich vor und nach Anzeige sowie nach erneutem Laden ohne Abweichung. Der Editor ließ das Zeitfeld leer und verlangte vor dem Speichern eine gültige Zeit. Die ausdrücklich gespeicherte Korrektur verschob Eintrag und Mahlzeit. Nährwertmomentaufnahme und berechnete Werte blieben gleich. |
+| Z-02 | Bestanden. Chronologie bei ausschließlich gültigen Zeiten, Wechsel zwischen den drei Gruppen, manuelles Verschieben leerer Mahlzeiten, Aufklappzustand und Sichtbarkeit der betroffenen Bedienelemente geprüft. Die Tagesbilanz blieb nach der reinen Zeitkorrektur gleich. |
+| Z-03 | Bestanden. Auf derselben lokalen Origin b001 mit aktivem Service Worker gestartet und synthetische Tagebucheinträge gespeichert. Die reguläre Aktualisierungsfunktion löste die Installation aus. b002 wartete, solange alte App-Seiten offen waren. Nach deren Schließen und regulärem Neustart war b002 aktiv und nur der Cache `nutritrack-shell-0.4.1-b002` vorhanden. Die gespeicherten Daten einschließlich synthetischer Lebensmittel, Tagebucheinträge und Bild-Hashes blieben erhalten. Der Offline-Neustart mit b002 war erfolgreich. |
+
+Die native iPhone-Anwenderabnahme von b002 steht aus.

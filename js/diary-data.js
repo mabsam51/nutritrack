@@ -34,7 +34,8 @@ const validValues=values=>record(values)&&Object.keys(standard).every(key=>Objec
 const validAdditional=rows=>Array.isArray(rows)&&rows.every(row=>record(row)&&text(row.name)&&text(row.unit)&&
  (row.value===null||known(row.value)));
 function validEntry(entry){
- if(!record(entry)||!['id','mealId','unitId','unitLabel','time','note','createdAt','updatedAt'].every(key=>text(entry[key]))||
+ if(!record(entry)||!['id','mealId','unitId','unitLabel','note','createdAt','updatedAt'].every(key=>text(entry[key]))||
+  !(entry.time==null||text(entry.time))||
   !positive(entry.amount))return false;
  const s=entry.snapshot,c=entry.calculated;
  return record(s)&&['foodId','nutrientId','name','brand','variant'].every(key=>text(s[key]))&&
@@ -55,7 +56,7 @@ export function isIndependentDiaryDay(row){
  return isDiaryDay(row)&&only(row,['id','kind','date','revision','meals','entries'])&&
   row.meals.every(m=>only(m,['id','name']))&&row.entries.every(e=>{
    const s=e.snapshot,c=e.calculated;
-   return only(e,entryKeys)&&only(s,snapshotKeys)&&only(s.basis,['type','grams'])&&only(c,['values','additional'])&&
+   return text(e.time)&&only(e,entryKeys)&&only(s,snapshotKeys)&&only(s.basis,['type','grams'])&&only(c,['values','additional'])&&
     s.units.every(u=>only(u,['name','grams','ml']))&&[...s.additional,...c.additional].every(a=>only(a,['name','value','unit']));
   });
 }
@@ -83,18 +84,31 @@ export function createSnapshot(food,nutrient){
 }
 export function diaryUnits(s){
  const {type,grams}=s.basis;
- const fromMass=type==='100g'?100:type==='portion'?grams:null;
+ const isPortion=unit=>unit.name.trim().toLowerCase()==='portion';
+ const portions=s.units.filter(isPortion);
+ const declared=portions.length===1?portions[0]:null;
+ const portionMass=[grams,s.portionWeightG,declared?.grams].find(positive);
+ const explicitVolume=declared?.ml;
+ const fromMass=type==='100g'?100:type==='portion'?portionMass:null;
+ const fromVolume=type==='100ml'?100:type==='portion'?explicitVolume:null;
  const units=[];
  const add=(id,label,factor)=>{if(positive(factor))units.push({id,label,factor});};
  if(fromMass){add('g','g',1/fromMass);add('kg','kg',1000/fromMass);}
- if(type==='100ml'){add('ml','ml',.01);add('l','l',10);}
+ if(fromVolume){add('ml','ml',1/fromVolume);add('l','l',1000/fromVolume);}
  if(type==='portion')add('portion','Portion',1);
- const portions=s.units.filter(u=>u.name.trim().toLowerCase()==='portion');
- if(type==='100g')add('portion','Portion',s.portionWeightG/100||(portions.length===1?portions[0].grams/100:0));
- if(type==='100ml'&&portions.length===1)add('portion','Portion',portions[0].ml/100);
+ if(type==='100g')add('portion','Portion',s.portionWeightG/100||(declared?declared.grams/100:0));
+ if(type==='100ml'&&declared)add('portion','Portion',declared.ml/100);
  s.units.forEach((unit,index)=>{
-  if(unit.name.trim().toLowerCase()==='portion'&&units.some(u=>u.id==='portion'))return;
-  add('defined-'+index,unit.name,fromMass?unit.grams/fromMass:type==='100ml'?unit.ml/100:0);
+  const byMass=fromMass&&unit.grams?unit.grams/fromMass:null;
+  const byVolume=fromVolume&&unit.ml?unit.ml/fromVolume:null;
+  // Prefer the mass conversion already used by b001 when both dimensions are defined.
+  const factor=byMass??byVolume;
+  const portion=units.find(item=>item.id==='portion');
+  if(isPortion(unit)&&portion?.factor===factor)return;
+  const label=isPortion(unit)&&portion
+   ? unit.name+' ('+(byMass?unit.grams+' g':unit.ml+' ml')+')'
+   : unit.name;
+  add('defined-'+index,label,factor);
  });
  return units;
 }
