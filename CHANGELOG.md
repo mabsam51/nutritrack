@@ -1,5 +1,12 @@
 # Änderungshistorie
 
+## 0.4.1-b001 – Lokaler Entwicklungsstand
+
+- ET-001 bis ET-008 ergänzen die Startseite um das offline nutzbare Ernährungstagebuch mit Mahlzeiten, Einträgen, unabhängigen Nährwertmomentaufnahmen und vollständiger Sicherung in Format 1.
+- F-009 ist für eindeutig eigenständige Tagebuchdaten adressiert. Für unbekannte Altbestände und andere abhängige Stores gilt der bisherige Löschschutz.
+- E-015 entfernt das historische Menüwerkzeug zur Erkennungsdatenbereinigung. Es gibt keine automatische Bereinigung durch Start, Update, Export oder Restore.
+- IndexedDB-Version 1, Backup-Format 1 und beide Größenlimits bleiben unverändert. Fachliche Abnahme und Veröffentlichung stehen aus.
+
 ## 0.3.5.5-b001 – Produktiver Releaseabschluss am 14.12.2026
 
 - [PR #9](https://github.com/mabsam51/nutritrack/pull/9) wurde als `800cb135272d17ea68fa495b047ca7894cd3a6f5` gemergt. Der Entwicklungscommit `3c4888e99b684e944d47400ad6b028483a70b354`, der PROD-Commit und der TEST-Snapshot `dc3f853093a3dd7f41b4ba858487357a77535ad1` haben den identischen Git-Tree `127d605f802890fd25796fdc411870c1e482176a`.

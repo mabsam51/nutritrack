@@ -1,0 +1,186 @@
+export const standard={
+ energy_kcal:'Energie (kcal)',energy_kj:'Energie (kJ)',protein_g:'Eiweiß (g)',carbohydrates_g:'Kohlenhydrate (g)',
+ fat_g:'Fett (g)',fiber_g:'Ballaststoffe (g)',sugar_g:'Zucker (g)',salt_g:'Salz (g)',polyols_g:'Polyole (g)',
+ saturated_fat_g:'Gesättigte Fettsäuren (g)',monounsaturated_fat_g:'Einfach ungesättigte Fettsäuren (g)',
+ polyunsaturated_fat_g:'Mehrfach ungesättigte Fettsäuren (g)'
+};
+const defaultNames=['Frühstück','Mittagessen','Abendessen','Snacks'];
+const dayId=date=>'diary-day:'+date;
+export const localDate=(date=new Date())=>[
+ String(date.getFullYear()).padStart(4,'0'),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')
+].join('-');
+export function calendarDate(value,shift=0){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;
+ const [year,month,day]=value.split('-').map(Number);
+ const date=new Date(2000,0,1,12);
+ date.setFullYear(year,month-1,day);
+ if(localDate(date)!==value)return null;
+ date.setDate(date.getDate()+shift);
+ return date;
+}
+export function emptyDay(date){
+ return {id:dayId(date),kind:'diary-day-v1',date,revision:null,
+  meals:defaultNames.map((name,index)=>({id:'default-'+index,name})),entries:[]};
+}
+const text=value=>typeof value==='string';
+const positive=value=>Number.isFinite(value)&&value>0;
+const known=value=>Number.isFinite(value)&&value>=0;
+const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+const only=(value,keys)=>Object.keys(value).every(key=>keys.includes(key));
+const snapshotKeys=['foodId','nutrientId','name','brand','variant','basis','portionWeightG','units','values','additional'];
+const entryKeys=['id','mealId','amount','unitId','unitLabel','time','note','snapshot','calculated','createdAt','updatedAt'];
+const validValues=values=>record(values)&&Object.keys(standard).every(key=>Object.hasOwn(values,key))&&
+ Object.values(values).every(value=>value===null||known(value));
+const validAdditional=rows=>Array.isArray(rows)&&rows.every(row=>record(row)&&text(row.name)&&text(row.unit)&&
+ (row.value===null||known(row.value)));
+function validEntry(entry){
+ if(!record(entry)||!['id','mealId','unitId','unitLabel','time','note','createdAt','updatedAt'].every(key=>text(entry[key]))||
+  !positive(entry.amount))return false;
+ const s=entry.snapshot,c=entry.calculated;
+ return record(s)&&['foodId','nutrientId','name','brand','variant'].every(key=>text(s[key]))&&
+  record(s.basis)&&['100g','100ml','portion'].includes(s.basis.type)&&Array.isArray(s.units)&&
+  s.units.every(u=>record(u)&&text(u.name)&&(u.grams===null||positive(u.grams))&&(u.ml===null||positive(u.ml)))&&
+  validValues(s.values)&&validAdditional(s.additional)&&record(c)&&validValues(c.values)&&validAdditional(c.additional);
+}
+export function isDiaryDay(row){
+ if(!record(row)||row.kind!=='diary-day-v1'||!calendarDate(row.date)||row.id!==dayId(row.date)||
+  !text(row.revision)||!Array.isArray(row.meals)||!Array.isArray(row.entries))return false;
+ if(!row.meals.every(m=>record(m)&&text(m.id)&&m.id&&text(m.name)&&m.name.trim()))return false;
+ const ids=new Set(row.meals.map(m=>m.id));
+ return ids.size===row.meals.length&&row.entries.every(e=>validEntry(e)&&ids.has(e.mealId))&&
+  new Set(row.entries.map(e=>e.id)).size===row.entries.length;
+}
+// Unknown schemas or fields can still encode product dependencies.
+export function isIndependentDiaryDay(row){
+ return isDiaryDay(row)&&only(row,['id','kind','date','revision','meals','entries'])&&
+  row.meals.every(m=>only(m,['id','name']))&&row.entries.every(e=>{
+   const s=e.snapshot,c=e.calculated;
+   return only(e,entryKeys)&&only(s,snapshotKeys)&&only(s.basis,['type','grams'])&&only(c,['values','additional'])&&
+    s.units.every(u=>only(u,['name','grams','ml']))&&[...s.additional,...c.additional].every(a=>only(a,['name','value','unit']));
+  });
+}
+const requiredDate=date=>{if(!calendarDate(date))throw Error('Bitte ein gültiges Datum wählen.');};
+export function getDiaryDay(rows,date){
+ requiredDate(date);
+ const row=rows.find(item=>item.id===dayId(date));
+ if(!row)return emptyDay(date);
+ if(!isDiaryDay(row))throw Error('Dieser Tag enthält ein unbekanntes Datenformat. Er bleibt unverändert.');
+ return row;
+}
+export function createSnapshot(food,nutrient){
+ if(!nutrient||nutrient.foodId!==food.id||!['100g','100ml','portion'].includes(nutrient.basis?.type)){
+  throw Error('Für dieses Lebensmittel fehlt eine gültige Nährwertbasis.');
+ }
+ const values=Object.fromEntries([...new Set([...Object.keys(standard),...Object.keys(nutrient.values||{})])].map(key=>
+  [key,known(nutrient.values?.[key])?nutrient.values[key]:null]));
+ const additional=(Array.isArray(nutrient.additional)?nutrient.additional:[]).filter(row=>text(row?.name)&&text(row.unit))
+  .map(({name,value,unit})=>({name,value:known(value)?value:null,unit}));
+ const units=(Array.isArray(food.units)?food.units:[]).filter(u=>text(u?.name)&&u.name.trim()&&(positive(u.grams)||positive(u.ml)))
+  .map(({name,grams,ml})=>({name,grams:positive(grams)?grams:null,ml:positive(ml)?ml:null}));
+ return {foodId:food.id,nutrientId:nutrient.id,name:food.name,brand:food.brand??'',variant:food.variant??'',
+  basis:{type:nutrient.basis.type,grams:positive(nutrient.basis.grams)?nutrient.basis.grams:null},
+  portionWeightG:positive(food.portionWeightG)?food.portionWeightG:null,units,values,additional};
+}
+export function diaryUnits(s){
+ const {type,grams}=s.basis;
+ const fromMass=type==='100g'?100:type==='portion'?grams:null;
+ const units=[];
+ const add=(id,label,factor)=>{if(positive(factor))units.push({id,label,factor});};
+ if(fromMass){add('g','g',1/fromMass);add('kg','kg',1000/fromMass);}
+ if(type==='100ml'){add('ml','ml',.01);add('l','l',10);}
+ if(type==='portion')add('portion','Portion',1);
+ const portions=s.units.filter(u=>u.name.trim().toLowerCase()==='portion');
+ if(type==='100g')add('portion','Portion',s.portionWeightG/100||(portions.length===1?portions[0].grams/100:0));
+ if(type==='100ml'&&portions.length===1)add('portion','Portion',portions[0].ml/100);
+ s.units.forEach((unit,index)=>{
+  if(unit.name.trim().toLowerCase()==='portion'&&units.some(u=>u.id==='portion'))return;
+  add('defined-'+index,unit.name,fromMass?unit.grams/fromMass:type==='100ml'?unit.ml/100:0);
+ });
+ return units;
+}
+export function parseQuantity(raw){
+ const value=String(raw).trim();
+ if(!/^(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(value)||!positive(Number(value.replace(',','.')))){
+  throw Error('Bitte eine gültige positive Menge eingeben.');
+ }
+ return Number(value.replace(',','.'));
+}
+export function calculate(snapshot,amount,unitId){
+ const unit=diaryUnits(snapshot).find(candidate=>candidate.id===unitId);
+ if(!unit||!positive(amount)||!positive(amount*unit.factor))throw Error('Diese Menge oder Einheit kann nicht umgerechnet werden.');
+ const scale=value=>{
+  if(value===null)return null;
+  const result=value*(amount*unit.factor);
+  if(!known(result))throw Error('Menge oder Nährwert ist zu groß.');
+  return result;
+ };
+ return {unitLabel:unit.label,calculated:{values:Object.fromEntries(Object.entries(snapshot.values).map(([k,v])=>[k,scale(v)])),
+  additional:snapshot.additional.map(row=>({...row,value:scale(row.value)}))}};
+}
+export function sumEntries(entries){
+ const sums=new Map();
+ function add(key,label,value){
+  if(!sums.has(key))sums.set(key,{label,total:0,count:0,missing:false,seen:new Set()});
+  const acc=sums.get(key);
+  acc.seen.add(index);
+  if(value!==null){acc.total+=value;acc.count++;}else acc.missing=true;
+ }
+ let index=0;
+ for(const entry of entries){
+  for(const [key,value] of Object.entries(entry.calculated.values))add(key,standard[key]??key,value);
+  for(const {name,unit,value} of entry.calculated.additional){
+   const key=JSON.stringify([name.trim().toLowerCase(),unit.trim()]);
+   add(key,name+' ('+unit+')',value);
+  }
+  index++;
+ }
+ return new Map([...sums].map(([key,{label,total,count,missing,seen}])=>[key,{label,
+  value:count&&Number.isFinite(total)?total:null,partial:count>0&&(seen.size<entries.length||!Number.isFinite(total)||missing)}]));
+}
+
+export function readDiaryStore(db,store){
+ return new Promise((resolve,reject)=>{
+  const request=db.transaction(store).objectStore(store).getAll();
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+ });
+}
+
+export function changeDiary(db,expected,mutate,{food,snapshot}={}){
+ return new Promise((resolve,reject)=>{
+  const stores=food?['diary','foods','nutrients']:['diary'];
+  const tx=db.transaction(stores,'readwrite'),store=tx.objectStore('diary');
+  const days=new Map();
+  let pending=expected.length+(food?2:0),error,currentFood,nutrient;
+  tx.oncomplete=resolve;
+  tx.onabort=()=>reject(error||tx.error||Error('Die Änderung konnte nicht gespeichert werden.'));
+  const ready=()=>{
+   if(--pending)return;
+   try{
+    if(food&&(!currentFood||currentFood.archived||currentFood.nutrientId!==snapshot.nutrientId||
+     JSON.stringify(createSnapshot(currentFood,nutrient))!==JSON.stringify(snapshot))){
+     throw Error('Das Lebensmittel wurde geändert. Bitte erneut auswählen.');
+    }
+    mutate(days);
+    for(const day of days.values())store.put({...day,revision:crypto.randomUUID()});
+   }catch(e){error=e;tx.abort();}
+  };
+  if(food){
+   const f=tx.objectStore('foods').get(food.id);
+   f.onsuccess=()=>{currentFood=f.result;ready();};
+   const n=tx.objectStore('nutrients').get(snapshot.nutrientId);
+   n.onsuccess=()=>{nutrient=n.result;ready();};
+  }
+  for(const expectedDay of expected){
+   const request=store.get(expectedDay.id);
+   request.onsuccess=()=>{
+    try{
+     const day=getDiaryDay(request.result?[request.result]:[],expectedDay.date);
+     if(day.revision!==expectedDay.revision)throw Error('Dieser Tag wurde inzwischen geändert. Bitte erneut öffnen.');
+     days.set(day.date,day);
+     ready();
+    }catch(e){error=e;tx.abort();}
+   };
+  }
+ });
+}

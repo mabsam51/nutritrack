@@ -48,3 +48,8 @@ Build `0.3.5.2-b001` integriert unter **Produkte → KI-Massenerfassung** den ex
 Die Anwenderabnahme für 0.3.5.4-b004 wurde am 14.12.2026 mit 15/15 bestandenen Prüfpunkten abgeschlossen (Auftraggeberangabe). Der Stand ist vollständig in 0.3.5.5-b001 enthalten. Die E-011-Anwenderabnahme auf dem iPhone erreichte 3/3, die PROD-Funktionskontrolle 7/7. E-009 bis E-014 sind vollständig abgenommen und produktiv verfügbar. Nächster Entwicklungsabschnitt ist 0.4.1 – Ernährungstagebuch.
 
 Im produktiven Build ist E-011 unter **Menü → Speicherverwaltung → Gespeicherte Bilder optimieren** verfügbar. Die Anwendung analysiert den Bestand, erstellt und validiert eine vollständige Sicherung und verlangt die Bestätigung der externen Ablage. Sie optimiert eine getrennte Arbeitskopie und übernimmt die kleineren Bildfassungen erst nach ausdrücklicher Bestätigung und atomarem Vergleich aller zwölf exportierten Stores. Die gespeicherten Profile gelten auch dann, wenn die automatische Optimierung neu ausgewählter Bilder ausgeschaltet ist. [Prüfbilanz](TESTPLAN.md#releaseabschluss-0355-b001)
+
+
+## Lokaler Entwicklungsstand 0.4.1-b001
+
+Die Startseite **Heute** enthält das Ernährungstagebuch mit lokaler Datumsauswahl, Tagesbilanz und individuell sortierbaren Mahlzeiten. Einträge verwenden gespeicherte Nährwertmomentaufnahmen und lassen sich auch nach Änderung, Archivierung oder zulässiger Löschung des Produkts anhand dieser Daten bearbeiten. Die Datensicherung enthält das Tagebuch im bestehenden Format 1. Der überholte Menüpunkt zur OCR-Speicherbereinigung wurde im Rahmen von E-015 entfernt. [Technische Beschreibung](PFLICHTENHEFT.md#ernährungstagebuch-et-001-bis-et-008) · [Prüfplan](TESTPLAN.md#technische-prüfungen-041-b001)

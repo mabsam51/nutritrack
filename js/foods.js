@@ -1,3 +1,4 @@
+import {isIndependentDiaryDay} from './diary-data.js';
 import {renderBatchImport} from './ai-batch.js';
 import {imagePicker,imageFilename,normalizeHistory,showImagePreview} from './images.js';
 const fields={energy_kcal:'Energie (kcal)',energy_kj:'Energie (kJ)',fat_g:'Fett (g)',saturated_fat_g:'Gesättigte Fettsäuren (g)',monounsaturated_fat_g:'Einfach ungesättigte Fettsäuren (g)',polyunsaturated_fat_g:'Mehrfach ungesättigte Fettsäuren (g)',carbohydrates_g:'Kohlenhydrate (g)',sugar_g:'Zucker (g)',polyols_g:'Polyole (g)',fiber_g:'Ballaststoffe (g)',protein_g:'Eiweiß (g)',salt_g:'Salz (g)'};
@@ -17,7 +18,8 @@ const deletionStores=['foods','nutrients','images','settings','recipes','recipeV
 function deletionPlan(data,f){
  const current=data.foods.find(x=>x.id===f.id);
  if(!current||current.updatedAt!==f.updatedAt)throw Error('Produkt wurde inzwischen geändert. Bitte Liste neu öffnen.');
- for(const store of ['recipes','recipeVersions','preparations','mealTemplates','diary','importQueue'])if(data[store].length)throw Error('Löschen derzeit gesperrt: '+store+' enthält Daten. Abhängigkeiten müssen zuerst geprüft werden.');
+ for(const store of ['recipes','recipeVersions','preparations','mealTemplates','importQueue'])if(data[store].length)throw Error('Löschen derzeit gesperrt: '+store+' enthält Daten. Abhängigkeiten müssen zuerst geprüft werden.');
+ if(data.diary.some(row=>!isIndependentDiaryDay(row)))throw Error('Löschen gesperrt: Das Tagebuch enthält Daten mit ungeklärten Abhängigkeiten.');
  const others=data.foods.filter(x=>x.id!==f.id);
  const protectedImages=new Set(others.flatMap(x=>[x.productImageId,x.nutritionImageId]));
  const protectedNutrients=new Set(others.map(x=>x.nutrientId));

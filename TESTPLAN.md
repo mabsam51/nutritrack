@@ -550,3 +550,25 @@ Die Summe enthält wiederholte Funktionsprüfungen und teilweise simulierte Brow
 Die separat ausgewiesene Anwenderabnahme von 0.3.5.4-b004 erreichte 15/15 und wird nicht zusätzlich zur Bilanz addiert. Die E-011-Anwenderabnahme und die Produktivkontrolle wurden vollständig bestanden. Aus der Anwenderabnahme gingen keine neuen Fehlerbefunde hervor. E-009 bis E-014 sind produktiv verfügbar und F-010 bis F-015 abgeschlossen.
 
 E-011 schützt die Übernahme vor zwischenzeitlichen Datenänderungen. F-007 bleibt für den allgemeinen Restore offen. F-008 bleibt offen. Android und extreme Speicherbelastungen wurden nicht praktisch geprüft. Die Reduktion der Bildbytes um 98,60 % bezieht sich ausschließlich auf synthetische Testbilder. Eine zahlenmäßige Protokollierung der tatsächlichen Ersparnis auf dem iPhone liegt nicht vor.
+
+## Technische Prüfungen 0.4.1-b001
+
+Chromium 156.0.8078.79 mit isolierten Browserprofilen, synthetischen Testdaten und lokalem Server auf Port 3000. Verwandte Sicherungs- und Bestandsschutzprüfungen teilen sich Testläufe.
+
+| ID | Ergebnis und Methode |
+| --- | --- |
+| T-ET-01 | Bestanden. Lokalen Starttag, Vor- und Rücknavigation, vergangenes und zukünftiges Datum und „Heute“ im Browser geprüft. |
+| T-ET-02 | Bestanden. Vier Standardmahlzeiten, Anlage, Umbenennung, Reihenfolge, Trennung der Tage und die sichtbare Löschsperre bei gefüllter Mahlzeit geprüft. |
+| T-ET-03 | Bestanden. Suchbegriffe für Marke und Variante, Favoriten, Ausschluss archivierter Lebensmittel und beide Speicheraktionen mit gleichem Tag und gleicher Mahlzeit geprüft. |
+| T-ET-04 | Bestanden. Grammbezogene Stückeinheit, Liter bei Basis 100 ml, Teilportion ohne Grammgewicht, Dezimalkomma/-punkt und Abweisung negativer Mengen sowie unzulässiger Massen-/Volumenumrechnung geprüft. |
+| T-ET-05 | Bestanden. Eintrag unter derselben ID in einen anderen Tag und eine andere Mahlzeit verschoben. Abbruch und bestätigte Löschung praktisch geprüft. |
+| T-ET-06 | Bestanden. Namen, Marke, Umrechnungsfaktoren und Nährwerte der Produktquelle geändert, Produkt archiviert und über die Oberfläche gelöscht. Der Eintrag blieb vollständig und wurde nach Löschung mit der ursprünglichen Stückbasis korrekt neu berechnet. Die Sperre für unbekannte Datensätze und andere Stores wurde am Diff geprüft. |
+| T-ET-07 | Bestanden. Tageswerte, Nullwert, Null mit fehlender Angabe, teilweise bekannte Summen, leere Bilanz und getrennte Zusatzeinheiten im Browser anhand der gespeicherten Werte und sichtbaren Kennzeichnung geprüft. |
+| T-ET-08 | Bestanden. Format-1-Rundlauf mit Tagebuchdaten über den vorhandenen Restore-Dialog. Ein synthetisches Archiv des tatsächlichen Altbuilds 0.3.5.5-b001 ohne Tagebuchdaten wurde ebenfalls wiederhergestellt. |
+| T-ET-09 | Bestanden im geprüften Umfang. Navigation mit abgelehntem und bestätigtem Verwerfen, Datenpersistenz, Offline-Neustart und Speicherung offline geprüft. |
+| T-ET-10 | Bestanden im geprüften Umfang. Lebensmittel, Nährwertversionen, Bildbytes und Einstellungen mit dem synthetischen Altstand verglichen. Hauptnavigation, Buildanzeige und DEV-Kennzeichnung im Browser geprüft. |
+| T-E15-01 | Bestanden. Menü ohne Speicherbereinigung und Schaltfläche geprüft. Diff-Kontrolle bestätigte die Entfernung des exklusiven Handlers und Cursor-Schreibpfads. |
+| T-E15-02 | Bestanden für den Bestandsschutz. Altbuild erzeugte ein synthetisches Format-1-Archiv mit `images.ocr`, `nutrients.extraction.warnings` und `qualified_values`. Beim simulierten Versionswechsel unter derselben Origin mit deaktivierten Service Workern sowie nach Start, tatsächlichem Restore und neuem Export blieben alle geprüften historischen Felder erhalten. |
+| T-E15-03 | Bestanden. Plausibilitätswarnung und KI-Hinweis in der Oberfläche, kontrollierte Übernahme und dauerhaft gespeicherte KI-Herkunft geprüft. Speicherverwaltung, Bildoptimierungseinstellungen und E-011-Einstieg waren sichtbar. |
+
+Im separaten Versuch zum automatischen Service-Worker-Wechsel wurde weiterhin der alte Build angezeigt. Die Prüfung des Bestandserhalts beim Wechsel nutzte deshalb einen isolierten Origin mit manuell gewechselten Serverdateien und deaktiviertem Service Worker. Der Offline-Neustart von 0.4.1-b001 wurde mit aktivem Service Worker separat bestätigt. Native iPhone-, Safari- und Android-Prüfungen stehen aus.
