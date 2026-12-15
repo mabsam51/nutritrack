@@ -39,11 +39,9 @@ function balances(parent,entries,keys){
  }
 }
 
-export function renderDiary(panel,db,setEditorGuard,renderUpdate){
+export function renderDiary(panel,db,setEditorGuard){
  if(!db){add(panel,'p','Lokale Datenbank noch nicht bereit.');return;}
  const content=add(panel,'div');
- const footer=add(panel,'section');
- renderUpdate(footer);
  let selected=localDate(),view=0;
  const collapsed=new Map();
 
@@ -159,10 +157,8 @@ export function renderDiary(panel,db,setEditorGuard,renderUpdate){
  }
  function guardForm(form,onDiscard,isDirty,isBusy){
   const unload=event=>{if(isDirty()||isBusy()){event.preventDefault();event.returnValue='';}};
-  footer.inert=true;
   window.addEventListener('beforeunload',unload);
   function clean(){
-   footer.inert=false;
    window.removeEventListener('beforeunload',unload);
    setEditorGuard(null);
   }

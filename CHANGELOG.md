@@ -1,6 +1,13 @@
 # Änderungshistorie
 
-## 0.4.1-b003 – Lokaler Entwicklungsstand
+## 0.4.1-b004 – Lokaler Entwicklungsstand
+
+- E-021 ist auf Wunsch und mit Freigabe des Anwenders umgesetzt. Der Aktualisierungsbutton steht rechts neben der Build-ID im gemeinsamen Kopfbereich, wo auch seine Meldungen erscheinen. Der bestehende Updateablauf und der Schutz vor dem Verlust von Entwürfen bleiben erhalten.
+- Anwenderabnahme und praktische externe Erprobung beider KI-Prompts stehen aus.
+
+## 0.4.1-b003 – TEST-Stand
+
+- TEST-Bereitstellung über GitHub Pages erfolgreich. U-B003-01 wurde nach 3/8 bestätigten Prüfpunkten unterbrochen. Die fünf übrigen Prüfpunkte wurden noch nicht geprüft.
 
 - E-017 zeigt die zentrale Build-ID unter dem Schriftzug auf allen Hauptseiten. Aktualisierung und Statusanzeigen bleiben erhalten.
 - E-018 verwendet im Produkteditor und im Tagebuch dieselbe Prüfung der Berechenbarkeit. Gültige Einheiten können auch bei fehlender Berechnungsgrundlage gespeichert werden.

@@ -614,3 +614,15 @@ Die iPhone-Anwenderabnahme von b002 erreichte laut Auftraggeber am 15.12.2026 4/
 | T-B003-05 | Bestanden. Regulärer Service-Worker-Wechsel b002 → b003 auf derselben lokalen Origin, einschließlich Waiting-Zustand und Neustart nach Schließen alter App-Seiten. Cache und Offline-Neustart nachgewiesen. Synthetische Lebensmittel, Bild-Hashes und Tagebuchmomentaufnahmen unverändert. JavaScript-Syntaxprüfung sowie Diff-Prüfung ohne Befund. |
 
 Externe KI-Erfassung und native iPhone-Anwenderabnahme von b003 wurden nicht durchgeführt.
+
+## Technische Prüfungen 0.4.1-b004
+
+b003 wurde erfolgreich in TEST bereitgestellt. Die Anwenderabnahme U-B003-01 wurde bei 3/8 bestätigten Prüfpunkten unterbrochen. Die übrigen fünf Punkte bleiben ungeprüft. Der Anwender hat die Verlagerung der Aktualisierungsaktion als E-021 genehmigt.
+
+| ID | Ergebnis und Methode |
+| --- | --- |
+| T-B004-01 | Bestanden. Isoliertes Chromium mit lokal nachgebildeter TEST-Origin. Build-ID, Button rechts daneben, TEST-Kennzeichnung und Datenbankstatus auf allen fünf Hauptseiten im hellen Design bei 320 px und im dunklen Design bei 375 px geprüft. Keine doppelten Buttons, Überlappungen oder horizontales Scrollen beobachtet. |
+| T-B004-02 | Bestanden. Nach geänderter Tagebuchmenge blieb der Kopfbutton deaktiviert. Abgelehnte Navigation erhielt den Entwurf, bestätigte Navigation gab den Button wieder frei. Gegen einen ausschließlich lokalen Nachfolger zeigte der Kopfbereich bei wartendem Service Worker die Bereitschaft an. Die Meldung blieb beim Seitenwechsel sichtbar. Reguläre Aktivierung nach Schließen der App-Seite bestätigt. Die Status- und Fehlerzweige wurden am Diff geprüft. |
+| T-B004-03 | Bestanden. Tatsächlicher Service-Worker-Wechsel von b003 auf b004 auf derselben lokal nachgebildeten TEST-Origin. Reguläre Aktivierung nach Schließen der alten App-Seiten, Cache b004 und Offline-Neustart nachgewiesen. Synthetische Produktdaten, Einheiten samt Herkunft, Bilddatensätze und -Hashes sowie Tagebuchdaten blieben erhalten. JavaScript-Syntaxprüfung und `git diff --check` ohne Befund. |
+
+Die native iPhone-Anwenderabnahme und die praktische externe Erprobung beider KI-Prompts stehen aus.

@@ -14,10 +14,35 @@ if(environment!=='PROD'){
 }
 const main=document.querySelector('#main'),status=document.querySelector('#status');let db,theme='light',page='today';const labels={today:'Heute',foods:'Produkte',recipes:'Rezepte',stats:'Statistik',menu:'Menü'};const descriptions={foods:'Lebensmitteldatenbank, Bilder und KI-Erkennung.',recipes:'Rezeptverwaltung und Zubereitungen folgen.',stats:'Ernährungsberichte und Auswertungen folgen.'};
 const toggle=document.querySelector('#theme-toggle');function syncTheme(){document.documentElement.dataset.theme=theme;toggle.textContent=theme==='dark'?'☀':'☾';toggle.setAttribute('aria-label',theme==='dark'?'Helles Design aktivieren':'Dunkles Design aktivieren');toggle.title=toggle.getAttribute('aria-label');toggle.disabled=!db;}toggle.onclick=async()=>{toggle.disabled=true;try{const next=theme==='dark'?'light':'dark';await setSetting(db,'theme',next);theme=next;}catch{status.textContent='Einstellung konnte nicht gespeichert werden'}finally{syncTheme()}};syncTheme();
-function renderUpdate(panel){const update=document.createElement('button');update.textContent='Auf Aktualisierung prüfen';update.onclick=async()=>{try{const reg=await navigator.serviceWorker.getRegistration();if(!reg)throw Error('Offline-Dienst nicht verfügbar');await reg.update();if(reg.installing){status.textContent='Update wird vorbereitet. Bitte kurz warten und erneut prüfen.';return}if(reg.waiting){status.textContent='Update bereit. Bitte Änderungen speichern, alle NutriTrack-Fenster schließen und die App erneut öffnen.';return}location.reload()}catch(e){status.textContent='Updateprüfung fehlgeschlagen: '+e.message}};panel.append(update)}
+const update = document.querySelector('#check-update');
+const updateStatus = document.querySelector('#update-status');
 let leaveEditor = null;
-function setEditorGuard(guard) { leaveEditor = guard; }
-function render(){document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});main.replaceChildren();const h=document.createElement('h1');h.textContent=labels[page];main.append(h);const panel=document.createElement('section');panel.className='panel';main.append(panel);if(page==='foods'){renderFoods(panel,db,{},setEditorGuard)}else if(page==='today'){renderDiary(panel,db,setEditorGuard,renderUpdate)}else if(page==='menu'){const showBackupCapacity=renderBackup(panel,db,undefined,{sharedAnalysis:true});renderRestore(panel,db);renderStorage(panel,db,showBackupCapacity);renderUpdate(panel)}else{panel.textContent=descriptions[page]}}
+
+function setEditorGuard(guard) {
+ leaveEditor = guard;
+ update.disabled = Boolean(guard);
+}
+
+update.onclick = async () => {
+ if (leaveEditor) return;
+ try {
+  const reg = await navigator.serviceWorker.getRegistration();
+  if (!reg) throw Error('Offline-Dienst nicht verfügbar');
+  await reg.update();
+  if (reg.installing) {
+   updateStatus.textContent = 'Update wird vorbereitet. Bitte kurz warten und erneut prüfen.';
+   return;
+  }
+  if (reg.waiting) {
+   updateStatus.textContent = 'Update bereit. Bitte Änderungen speichern, alle NutriTrack-Fenster schließen und die App erneut öffnen.';
+   return;
+  }
+  if (!leaveEditor) location.reload();
+ } catch (e) {
+  updateStatus.textContent = 'Updateprüfung fehlgeschlagen: ' + e.message;
+ }
+};
+function render(){document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});main.replaceChildren();const h=document.createElement('h1');h.textContent=labels[page];main.append(h);const panel=document.createElement('section');panel.className='panel';main.append(panel);if(page==='foods'){renderFoods(panel,db,{},setEditorGuard)}else if(page==='today'){renderDiary(panel,db,setEditorGuard)}else if(page==='menu'){const showBackupCapacity=renderBackup(panel,db,undefined,{sharedAnalysis:true});renderRestore(panel,db);renderStorage(panel,db,showBackupCapacity)}else{panel.textContent=descriptions[page]}}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  const target=b.dataset.page;
  const navigate=()=>{setEditorGuard(null);page=target;render();};
