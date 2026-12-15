@@ -600,3 +600,17 @@ Chromium 156 mit frischem, isoliertem Profil und synthetischen Testdaten auf Por
 | Z-03 | Bestanden. Auf derselben lokalen Origin b001 mit aktivem Service Worker gestartet und synthetische Tagebucheinträge gespeichert. Die reguläre Aktualisierungsfunktion löste die Installation aus. b002 wartete, solange alte App-Seiten offen waren. Nach deren Schließen und regulärem Neustart war b002 aktiv und nur der Cache `nutritrack-shell-0.4.1-b002` vorhanden. Die gespeicherten Daten einschließlich synthetischer Lebensmittel, Tagebucheinträge und Bild-Hashes blieben erhalten. Der Offline-Neustart mit b002 war erfolgreich. |
 
 Die native iPhone-Anwenderabnahme von b002 steht aus.
+
+## Technische Prüfungen 0.4.1-b003
+
+Die iPhone-Anwenderabnahme von b002 erreichte laut Auftraggeber am 15.12.2026 4/4 Prüfbereiche und 32/32 Einzelprüfpunkte. F-017, F-018 und E-016 sind abgenommen. b003 wurde in isoliertem Chromium mit synthetischen Daten geprüft.
+
+| ID | Ergebnis und Methode |
+| --- | --- |
+| T-B003-01 | Bestanden. Buildanzeige im Kopf aller fünf Hauptseiten im hellen und dunklen Design bei 375 px geprüft. Keine zweite Buildnummer. DEV-Kennzeichnung und Updateaktion sichtbar. Die Updateaktion wurde in T-B003-05 ausgelöst. |
+| T-B003-02 | Bestanden. Milch je 100 ml mit Gramm-EL gespeichert. Editorwarnung und Tagebuchhinweis geprüft. Nach Eintragen von 15 ml war EL verfügbar und lieferte die erwartete Nährwertmenge. Ergänzend Massenbasis und direkte Portionsbasis mit hinterlegter Volumenportion und nicht verrechenbarer Stückeinheit geprüft. |
+| T-B003-03 | Bestanden. Vorbereitete JSON-Daten einschließlich altem Schema ohne `units`, doppeltem Namen, ungültiger Menge und Herkunft geprüft. Konfliktschutz, „Keine“, Abwahl, Quellkennzeichnung, unbekannte Mengen, Speicherung und manuelle Quellenkorrektur sowie Tagebuchauswahl geprüft. |
+| T-B003-04 | Bestanden. Ein vorhandenes und ein neues synthetisches Produkt mit Einheiten in ein Format-1-Archiv geschrieben und über den bestehenden Dialog wiederhergestellt. Einheitenherkunft, unveränderte Nährwertversionen, IDs, Bild-Hashes, Bildhistorien und Tagebuchdaten geprüft. Ein Archiv mit Einheiten ohne Quellenangabe war weiterhin wiederherstellbar. Individueller Massenprompt blieb erhalten. Bestätigtes Zurücksetzen stellte den vollständigen Standard 1.3 her. |
+| T-B003-05 | Bestanden. Regulärer Service-Worker-Wechsel b002 → b003 auf derselben lokalen Origin, einschließlich Waiting-Zustand und Neustart nach Schließen alter App-Seiten. Cache und Offline-Neustart nachgewiesen. Synthetische Lebensmittel, Bild-Hashes und Tagebuchmomentaufnahmen unverändert. JavaScript-Syntaxprüfung sowie Diff-Prüfung ohne Befund. |
+
+Externe KI-Erfassung und native iPhone-Anwenderabnahme von b003 wurden nicht durchgeführt.

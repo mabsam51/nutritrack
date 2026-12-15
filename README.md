@@ -50,8 +50,10 @@ Die Anwenderabnahme für 0.3.5.4-b004 wurde am 14.12.2026 mit 15/15 bestandenen 
 Im produktiven Build ist E-011 unter **Menü → Speicherverwaltung → Gespeicherte Bilder optimieren** verfügbar. Die Anwendung analysiert den Bestand, erstellt und validiert eine vollständige Sicherung und verlangt die Bestätigung der externen Ablage. Sie optimiert eine getrennte Arbeitskopie und übernimmt die kleineren Bildfassungen erst nach ausdrücklicher Bestätigung und atomarem Vergleich aller zwölf exportierten Stores. Die gespeicherten Profile gelten auch dann, wenn die automatische Optimierung neu ausgewählter Bilder ausgeschaltet ist. [Prüfbilanz](TESTPLAN.md#releaseabschluss-0355-b001)
 
 
-## Lokaler Entwicklungsstand 0.4.1-b002
+## Lokaler Entwicklungsstand 0.4.1-b003
 
 Die Startseite **Heute** enthält das Ernährungstagebuch mit lokaler Datumsauswahl und Tagesbilanz. Befüllte Mahlzeiten werden nach ihrer frühesten gültigen Verzehrzeit angezeigt. Befüllte Mahlzeiten ohne gültige Uhrzeit folgen vor den leeren Mahlzeiten. Nur leere Mahlzeiten bleiben manuell sortierbar. Einträge verwenden gespeicherte Nährwertmomentaufnahmen und lassen sich auch nach Änderung, Archivierung oder zulässiger Löschung des Produkts anhand dieser Daten bearbeiten. Die Datensicherung enthält das Tagebuch im bestehenden Format 1. Der überholte Menüpunkt zur OCR-Speicherbereinigung wurde im Rahmen von E-015 entfernt. [Technische Beschreibung](PFLICHTENHEFT.md#ernährungstagebuch-et-001-bis-et-008) · [Korrekturprüfung](TESTPLAN.md#korrekturprüfung-041-b002)
 
 Die iPhone-Prüfrunde für b001 in TEST umfasste laut Anwender am 15.12.2026 10/10 durchgeführte Prüfbereiche und 95/95 bestandene Einzelprüfpunkte. F-017 und F-018 führten zu diesem lokalen Korrekturstand. Die Anwenderabnahme von b002 und die Produktivfreigabe stehen aus.
+
+Die iPhone-Anwenderabnahme von b002 am 15.12.2026 bestätigte laut Auftraggeber 4/4 Prüfbereiche und 32/32 Einzelprüfpunkte. F-017 und F-018 sind geschlossen, E-016 wurde abgenommen. b003 zeigt den Build im Kopfbereich, weist auf nicht berechenbare Produkteinheiten hin und ergänzt beide KI-Prompts um konkrete Mengen mit Herkunft je Dimension. E-019 wurde verworfen. Die Anwenderabnahme und Produktivfreigabe von b003 stehen aus. [Technische Prüfungen](TESTPLAN.md#technische-prüfungen-041-b003)

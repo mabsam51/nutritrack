@@ -256,7 +256,13 @@ export function renderDiary(panel,db,setEditorGuard,renderUpdate){
   const form=add(content,'form');
   const amount=field(form,'Menge');amount.inputMode='decimal';amount.value=entry?String(entry.amount).replace('.',','):'1';
   const unit=field(form,'Einheit','select');
-  for(const item of diaryUnits(snapshot))option(unit,item.id,item.label);
+  const unavailable=[];
+  for(const item of diaryUnits(snapshot,unavailable))option(unit,item.id,item.label);
+  if(unavailable.length){
+   const names=unavailable.map(index=>'„'+snapshot.units[index].name+'“').join(', ');
+   add(form,'p','Ohne passende Berechnungsgrundlage nicht verfügbar: '+names+
+    '. Bitte prüfe die Gramm- und Milliliterangaben in den Produktdaten.').className='muted';
+  }
   if(entry)unit.value=entry.unitId;
   const clock=field(form,'Uhrzeit','input','time');
   const now=new Date();

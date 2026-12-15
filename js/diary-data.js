@@ -82,7 +82,7 @@ export function createSnapshot(food,nutrient){
   basis:{type:nutrient.basis.type,grams:positive(nutrient.basis.grams)?nutrient.basis.grams:null},
   portionWeightG:positive(food.portionWeightG)?food.portionWeightG:null,units,values,additional};
 }
-export function diaryUnits(s){
+export function diaryUnits(s,unavailable=[]){
  const {type,grams}=s.basis;
  const isPortion=unit=>unit.name.trim().toLowerCase()==='portion';
  const portions=s.units.filter(isPortion);
@@ -105,6 +105,7 @@ export function diaryUnits(s){
   const factor=byMass??byVolume;
   const portion=units.find(item=>item.id==='portion');
   if(isPortion(unit)&&portion?.factor===factor)return;
+  if(!positive(factor)){unavailable.push(index);return;}
   const label=isPortion(unit)&&portion
    ? unit.name+' ('+(byMass?unit.grams+' g':unit.ml+' ml')+')'
    : unit.name;

@@ -1,11 +1,20 @@
 # Änderungshistorie
 
-## 0.4.1-b002 – Lokaler Korrekturstand
+## 0.4.1-b003 – Lokaler Entwicklungsstand
+
+- E-017 zeigt die zentrale Build-ID unter dem Schriftzug auf allen Hauptseiten. Aktualisierung und Statusanzeigen bleiben erhalten.
+- E-018 verwendet im Produkteditor und im Tagebuch dieselbe Prüfung der Berechenbarkeit. Gültige Einheiten können auch bei fehlender Berechnungsgrundlage gespeichert werden.
+- E-020 ergänzt konkrete produktspezifische Mengen und getrennte Herkunftsangaben für Gramm und Milliliter. Einzelprompt 1.4 und Massenerfassungsprompt 1.3. Einzelprodukt-JSON und ZIP-Backup bleiben in Version beziehungsweise Format 1. E-019 wurde verworfen.
+- Fünf gezielte technische Prüfbereiche mit synthetischen Daten bestanden. Anwenderabnahme und Produktivfreigabe stehen aus. [Prüfergebnisse](TESTPLAN.md#technische-prüfungen-041-b003)
+
+## 0.4.1-b002 – TEST-Stand
+
+- Laut Auftraggeber am 15.12.2026 auf dem iPhone mit 4/4 Prüfbereichen und 32/32 Einzelprüfpunkten abgenommen. F-017 und F-018 geschlossen, E-016 abgenommen.
 
 - F-017 verankert die Tagesansicht bei der betroffenen Mahlzeit. Auf- und Zuklappzustände bleiben beim erneuten Rendern erhalten.
 - F-018 ergänzt die Einheitenauswahl um explizit hinterlegte Portionsangaben und zugehörige Einheiten. Bestehende Einträge rechnen weiterhin aus ihrer Momentaufnahme.
 - E-016 sortiert befüllte Mahlzeiten mit gültiger Zeit chronologisch. Befüllte Mahlzeiten ohne gültige Zeit folgen in bisheriger Reihenfolge vor den manuell sortierbaren leeren Mahlzeiten. Innerhalb einer Mahlzeit stehen nicht zeitlich zuordenbare Einträge am Ende und zeigen „Keine gültige Uhrzeit“. Die Sortierung ändert gespeicherte Daten nicht.
-- K-01 bis K-06 einschließlich der gezielten Nachprüfungen Z-01 bis Z-03 in isoliertem Chromium bestanden. Der reguläre Service-Worker-Wechsel von b001 auf b002 wurde praktisch bestätigt. Anwenderabnahme und Produktivfreigabe stehen aus. [Prüfergebnisse](TESTPLAN.md#korrekturprüfung-041-b002)
+- K-01 bis K-06 einschließlich der gezielten Nachprüfungen Z-01 bis Z-03 in isoliertem Chromium bestanden. Der reguläre Service-Worker-Wechsel von b001 auf b002 wurde praktisch bestätigt. Eine Produktivfreigabe wurde noch nicht erteilt. [Prüfergebnisse](TESTPLAN.md#korrekturprüfung-041-b002)
 
 ## 0.4.1-b001 – TEST-Stand
 

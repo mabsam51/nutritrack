@@ -1,7 +1,7 @@
 NutriTrack – Universal AI Food Batch Import
 
-Prompt version: 1.2
-Reference application: NutriTrack 0.3.5.4-b004
+Prompt version: 1.3
+Reference application: NutriTrack 0.4.1-b003
 Backup format: NutriTrackBackup, formatVersion 1
 Database: NutriTrackDB, databaseVersion 1
 
@@ -140,7 +140,7 @@ Ask the user if image assignment is ambiguous.
 
 Do not use barcodes, expiration dates or batch numbers for product identification.
 
-Do not invent information that is not visible or explicitly provided.
+Do not invent information that is not visible or explicitly provided. Section 9 separately permits clearly marked measurement estimates for confidently identified foods.
 
 6. PRODUCT INFORMATION EXTRACTION
 
@@ -288,6 +288,13 @@ At least one quantity must be positive.
 
 Unit names must be unique after trimming and case-insensitive comparison.
 
+For each new or changed quantity add its own source: gramsSource or mlSource. Use "manufacturer" for a manufacturer declaration or clear package information and "ai_estimate" for a typical estimate. Use null for an unknown quantity and its source. Preserve existing source fields, including "manual" for user-entered values and absent fields for legacy values of unknown origin. Never relabel unchanged existing values.
+
+Suggest only useful product-specific units, such as EL, TL, Stück, Scheibe, Portion, Packung, Scoop, Sprühstoß or other relevant units. Prefer manufacturer and clear package declarations. For confidently identified foods only, use typical estimates and clearly mark them as estimates. Interpret EL and TL as level measuring spoons of 15 ml and 5 ml unless the product defines otherwise. Mark conventional volumes ai_estimate. Account for grain size and fill level for dry goods. Do not assign a generic weight to a product-specific scoop. Leave uncertain quantities null. Never convert grams to milliliters or invent density or an extra conversion factor. Keep estimates separate from label-only nutrition and package declarations.
+
+Example synthetic unit: {"name":"EL","grams":null,"ml":15,"gramsSource":null,"mlSource":"ai_estimate"}.
+
+
 Examples:
 
 Broccoli, nutrition values per 100 g, serving 250 g:
@@ -395,7 +402,7 @@ Allow the user to:
 * Reject brand and manufacturer.
 * Correct or exclude individual nutrition values.
 * Review additional nutrients.
-* Review serving sizes and product-specific units.
+* Review serving sizes and product-specific units for each affected food. Show new and competing quantities separately, include their source, and allow each quantity to be rejected. Default to keeping existing values. "Keine" accepts no proposed unit changes.
 * Review product states and notes.
 * Resolve duplicate warnings.
 * Confirm image assignments.
@@ -484,7 +491,9 @@ New food records follow this structure:
     {
       "name": "Portion",
       "grams": 250,
-      "ml": null
+      "ml": null,
+      "gramsSource": "manufacturer",
+      "mlSource": null
     }
   ],
   "nutrientId": "NEW-NUTRIENT-UUID",
@@ -587,6 +596,8 @@ For purely manual records use source MANUAL and omit extraction.
 If no nutrition values were extracted or supplied, use null for all standard values and do not falsely claim successful AI nutrition extraction.
 
 When explicitly updating an existing food, preserve previous nutrition versions and create a new version when required. Do not create unnecessary versions.
+
+Offer units-only updates for individually identified existing foods. Require explicit approval of each change to existing units; leave unapproved quantities, source fields and unknown unit fields unchanged. Match units by trimmed, case-insensitive name. When only units are approved, modify only foods.units and the food's updatedAt revision timestamp. Preserve the food ID, nutrientId, nutrition records, images, histories and all other data. Do not add a nutrient version. Include both new and updated units in the final integrity check, and verify that no rejected change entered the archive.
 
 16. IMAGE RECORD STRUCTURE
 
@@ -831,7 +842,7 @@ Use suffixes _02, _03 and so on for detected filename collisions.
 Only after explicit user approval:
 
 1. Load the original ZIP using executable code.
-2. Retain all existing records and binary files.
+2. Retain all existing records and binary files, applying only separately approved product field changes under sections 12 and 15.
 3. Generate unique identifiers and sequential food codes.
 4. Append approved foods and nutrition records.
 5. Append only approved new images in their chosen verified renditions and their references.

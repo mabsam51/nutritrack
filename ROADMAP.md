@@ -12,7 +12,7 @@ Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenhef
 | 0.3.5.3 | Kompakte Gesamtabnahme der Lebensmittelerfassung | Am 14.12.2026 mit 6/6 Funktionsbereichen ohne Bemerkungen fachlich abgenommen (Auftraggeberangabe). |
 | 0.3.5.4 | Bildoptimierung und Speicherverwaltung | Build b004 am 14.12.2026 mit 15/15 abgenommen und vollständig in 0.3.5.5-b001 enthalten. |
 | 0.3.5.5 | Bestandsoptimierung E-011 | Build b001 am 14.12.2026 produktiv veröffentlicht. E-009 bis E-014 abgenommen, F-010 bis F-015 abgeschlossen. F-007 für den allgemeinen Restore und F-008 bleiben offen. |
-| 0.4.1 | Grundfunktionen Ernährungstagebuch einschließlich E-015 und chronologischer Anzeige E-016 | b001 in TEST durch den Anwender geprüft. b002 lokal, Anwenderabnahme und Produktivfreigabe ausstehend. |
+| 0.4.1 | Grundfunktionen Ernährungstagebuch einschließlich E-015 und chronologischer Anzeige E-016 | b002 am 15.12.2026 durch den Anwender in TEST abgenommen. b003 mit E-017, E-018 und E-020 lokal umgesetzt. Anwenderabnahme und Produktivfreigabe von b003 ausstehend. |
 | 0.4.2 | Individuelle Ernährungs- und Makroziele | Folgeschritt. |
 | 0.4.3 | Bedienungskomfort | Folgeschritt. |
 | 0.4.4 | KI-Mahlzeitenerfassung | Folgeschritt. |
