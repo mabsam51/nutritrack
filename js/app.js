@@ -17,29 +17,89 @@ const toggle=document.querySelector('#theme-toggle');function syncTheme(){docume
 const update = document.querySelector('#check-update');
 const updateStatus = document.querySelector('#update-status');
 let leaveEditor = null;
+let checkingUpdate = false;
+let updateStatusTimer;
+let stopWatchingUpdate;
 
 function setEditorGuard(guard) {
  leaveEditor = guard;
- update.disabled = Boolean(guard);
+ update.disabled = Boolean(guard) || checkingUpdate;
+}
+
+function showUpdateStatus(message, duration) {
+ clearTimeout(updateStatusTimer);
+ updateStatus.textContent = message;
+ if (duration) {
+  updateStatusTimer = setTimeout(() => { updateStatus.textContent = ''; }, duration);
+ }
+}
+
+function showUpdateFailure() {
+ showUpdateStatus(navigator.onLine ? 'Aktualisierung konnte nicht geprüft werden.' : 'Keine Internetverbindung.', 10000);
+}
+
+function watchUpdate(worker) {
+ function showState() {
+  switch (worker.state) {
+   case 'installing':
+    showUpdateStatus('Update wird vorbereitet. Bitte kurz warten und erneut prüfen.');
+    break;
+   case 'installed':
+    showUpdateStatus('Eine neue Version ist verfügbar. Bitte Änderungen speichern, alle NutriTrack-Fenster schließen und die App erneut öffnen.');
+    break;
+   case 'redundant':
+    stopWatchingUpdate();
+    showUpdateFailure();
+    break;
+   case 'activating':
+   case 'activated':
+    stopWatchingUpdate();
+    showUpdateStatus('');
+    break;
+  }
+ }
+ stopWatchingUpdate = () => {
+  worker.removeEventListener('statechange', showState);
+  stopWatchingUpdate = undefined;
+ };
+ worker.addEventListener('statechange', showState);
+ showState();
 }
 
 update.onclick = async () => {
- if (leaveEditor) return;
+ if (leaveEditor || checkingUpdate) return;
+ checkingUpdate = update.disabled = true;
+ stopWatchingUpdate?.();
+ showUpdateStatus('Auf Aktualisierung wird geprüft …');
  try {
+  if (!navigator.onLine) { showUpdateFailure(); return; }
   const reg = await navigator.serviceWorker.getRegistration();
   if (!reg) throw Error('Offline-Dienst nicht verfügbar');
-  await reg.update();
-  if (reg.installing) {
-   updateStatus.textContent = 'Update wird vorbereitet. Bitte kurz warten und erneut prüfen.';
-   return;
+  const pending = reg.installing || reg.waiting;
+  if (pending) { watchUpdate(pending); return; }
+
+  const active = reg.active;
+  let found = false;
+  let discovered;
+  const capture = () => {
+   found = true;
+   discovered = reg.installing;
+  };
+  reg.addEventListener('updatefound', capture);
+  try {
+   await reg.update();
+  } finally {
+   reg.removeEventListener('updatefound', capture);
   }
-  if (reg.waiting) {
-   updateStatus.textContent = 'Update bereit. Bitte Änderungen speichern, alle NutriTrack-Fenster schließen und die App erneut öffnen.';
-   return;
-  }
-  if (!leaveEditor) location.reload();
- } catch (e) {
-  updateStatus.textContent = 'Updateprüfung fehlgeschlagen: ' + e.message;
+  const worker = reg.installing || reg.waiting || discovered;
+  if (worker) watchUpdate(worker);
+  else if (!navigator.onLine || found || !active || reg.active !== active) showUpdateFailure();
+  else showUpdateStatus('Deine Version ist auf dem neuesten Stand.', 5000);
+ } catch {
+  showUpdateFailure();
+ } finally {
+  checkingUpdate = false;
+  update.disabled = Boolean(leaveEditor);
  }
 };
 function render(){document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});main.replaceChildren();const h=document.createElement('h1');h.textContent=labels[page];main.append(h);const panel=document.createElement('section');panel.className='panel';main.append(panel);if(page==='foods'){renderFoods(panel,db,{},setEditorGuard)}else if(page==='today'){renderDiary(panel,db,setEditorGuard)}else if(page==='menu'){const showBackupCapacity=renderBackup(panel,db,undefined,{sharedAnalysis:true});renderRestore(panel,db);renderStorage(panel,db,showBackupCapacity)}else{panel.textContent=descriptions[page]}}

@@ -1,6 +1,13 @@
 # Änderungshistorie
 
-## 0.4.1-b004 – Lokaler Entwicklungsstand
+## 0.4.1-b005 – Lokaler Entwicklungsstand
+
+- E-021-A01 wurde genehmigt und umgesetzt. Der Kopfbereich zeigt die laufende Prüfung, wartende Updates sowie Fehler und Offline-Zustand. Eine erfolgreiche Prüfung ohne Update bestätigt den aktuellen Stand für fünf Sekunden. Fehler und Offline-Meldungen bleiben zehn Sekunden sichtbar.
+- Die unterbrochene b003-Anwenderabnahme soll mit b005 fortgesetzt werden. Die praktische externe Erprobung beider KI-Prompts steht aus.
+
+## 0.4.1-b004 – TEST-Stand
+
+- TEST-Bereitstellung mit 5/5 bestandenen Bereitstellungsprüfungen. Zwei Browserprüfungen liefen wegen HTTP 403 am Netzwerkproxy unter nachgebildeter TEST-Origin.
 
 - E-021 ist auf Wunsch und mit Freigabe des Anwenders umgesetzt. Der Aktualisierungsbutton steht rechts neben der Build-ID im gemeinsamen Kopfbereich, wo auch seine Meldungen erscheinen. Der bestehende Updateablauf und der Schutz vor dem Verlust von Entwürfen bleiben erhalten.
 - Anwenderabnahme und praktische externe Erprobung beider KI-Prompts stehen aus.

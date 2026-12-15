@@ -249,3 +249,7 @@ Das manuelle Werkzeug `renderCleanup` in `js/app.js` löschte `images.ocr` sowie
 ### E-021 in 0.4.1-b004
 
 Auf Wunsch und mit Freigabe des Anwenders steht die Aktualisierungsaktion auf allen fünf Hauptseiten im gemeinsamen, scrollenden Kopfbereich rechts neben der Build-ID. Ihre Status- und Fehlermeldungen erscheinen dort getrennt vom Datenbankstatus. Der vorhandene Service-Worker-Ablauf bleibt erhalten. Bei aktivem Navigationsschutz ist der Button deaktiviert. Wenn während einer laufenden Prüfung ein geschützter Editor geöffnet wird, unterbleibt das automatische Neuladen.
+
+### E-021-A01 in 0.4.1-b005
+
+Die genehmigte Ergänzung zeigt im Kopfbereich „Auf Aktualisierung wird geprüft …“ bis zum Abschluss. Nach einer erfolgreichen Prüfung ohne neues Update bleibt „Deine Version ist auf dem neuesten Stand.“ fünf Sekunden sichtbar. Bei einem wartenden Update bleibt „Eine neue Version ist verfügbar.“ mit dem bisherigen Hinweis zur Aktivierung bis zum Wechsel des Zustands sichtbar. Während der Installation bleibt der bisherige Vorbereitungshinweis erhalten. „Aktualisierung konnte nicht geprüft werden.“ und „Keine Internetverbindung.“ verschwinden nach jeweils zehn Sekunden. Neue Meldungen heben alte Ausblendetimer auf. Der Button bleibt während der Prüfung und bei aktivem Navigationsschutz deaktiviert. Der Datenbankstatus ist davon unabhängig.

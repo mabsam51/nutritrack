@@ -626,3 +626,14 @@ b003 wurde erfolgreich in TEST bereitgestellt. Die Anwenderabnahme U-B003-01 wur
 | T-B004-03 | Bestanden. Tatsächlicher Service-Worker-Wechsel von b003 auf b004 auf derselben lokal nachgebildeten TEST-Origin. Reguläre Aktivierung nach Schließen der alten App-Seiten, Cache b004 und Offline-Neustart nachgewiesen. Synthetische Produktdaten, Einheiten samt Herkunft, Bilddatensätze und -Hashes sowie Tagebuchdaten blieben erhalten. JavaScript-Syntaxprüfung und `git diff --check` ohne Befund. |
 
 Die native iPhone-Anwenderabnahme und die praktische externe Erprobung beider KI-Prompts stehen aus.
+
+## Technische Prüfungen 0.4.1-b005
+
+b004 wurde erfolgreich in TEST bereitgestellt. S-B004-01 bis S-B004-05 bestanden. S-B004-03 und S-B004-04 liefen wegen HTTP 403 am Netzwerkproxy unter nachgebildeter TEST-Origin. Die Anwenderabnahme U-B003-01 wurde nach 3/8 bestätigten Prüfpunkten unterbrochen. Die übrigen fünf Punkte bleiben ungeprüft. Die Fortsetzung ist mit b005 geplant.
+
+| ID | Ergebnis und Methode |
+| --- | --- |
+| T-B005-01 | Bestanden. Isoliertes Chromium bei 375 px im Light- und Dark-Modus. Laufende Prüfung, erfolgreiche echte Service-Worker-Prüfung ohne Update, HTTP-503-Fehler, Offline-Zustand und wartenden lokalen Test-Nachfolger geprüft. Die im Browser gemessenen Ausblendezeiten betrugen 5.000 ms für Erfolg und jeweils 10.000 ms für Fehler und Offline. Wiederholtes Antippen während einer laufenden Prüfung löste nur einen Aufruf von `registration.update()` aus. Alte Timer blendeten neue Meldungen nicht aus. Der Datenbankstatus blieb erhalten. |
+| T-B005-02 | Bestanden. Regulärer Service-Worker-Wechsel b004 → b005 auf derselben lokal nachgebildeten TEST-Origin, Wartezustand und anschließende Aktivierung nach Schließen der alten App-Seiten. Cache und Offline-Neustart mit b005 bestätigt. Synthetische Lebensmittel, Bilddatensätze und -Hashes, Maßeinheiten samt Herkunft sowie Tagebuchdaten blieben erhalten. Ein geschützter Entwurf sperrte den Updatebutton und blieb nach abgelehnter Navigation erhalten. JavaScript-Syntaxprüfung und vollständige Diff-Prüfung einschließlich `git diff --check` ohne Befund. |
+
+Native iPhone-Anwenderabnahme und praktische externe Erprobung beider KI-Prompts stehen aus.
