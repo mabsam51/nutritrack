@@ -331,7 +331,7 @@ Die Verbesserungsvorschläge sind eigenständige Erweiterungen. Sie ändern wede
 
 ### 0.4.2-b002
 
-Auf die grundsätzliche Genehmigung folgte die ausdrückliche Freigabe der abschließenden Fachkonzeption und lokalen Umsetzung durch Projektleitung und Anwender. Die 34 Anforderungen sind lokal umgesetzt. TEST-Bereitstellung und Anwenderabnahme für b002 stehen aus. [Prüfzuordnung](TESTPLAN.md#lokale-prüfungen-042-b002)
+Auf die grundsätzliche Genehmigung folgte die ausdrückliche Freigabe der abschließenden Fachkonzeption und lokalen Umsetzung durch Projektleitung und Anwender. Alle 34 Anforderungen sind umgesetzt und technisch abgenommen. Nach erfolgreicher TEST-Bereitstellung schloss der Anwender am 16.12.2026 die iPhone-Abnahme ab. 47/49 Prüfpunkte bestanden. Die zwei Abweichungen akzeptierte der Anwender nachträglich. Es gibt keine blockierenden Fehler. [Prüfzuordnung](TESTPLAN.md#lokale-prüfungen-042-b002) · [Abnahme und Bilanz](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b002)
 
 | ID | Umfang |
 |---|---|
@@ -348,7 +348,7 @@ Auf die grundsätzliche Genehmigung folgte die ausdrückliche Freigabe der absch
 | E022-02 | Jeder Bereich öffnet eine eigene Unterseite. |
 | E022-03 | Alle bisherigen Verwaltungsfunktionen bleiben erreichbar und behalten ihre fachliche Funktionsweise. |
 | E022-04 | Bereiche und Unterseiten folgen einer einheitlichen Gestaltung in beiden Designs. |
-| E022-05 | Die Hauptnavigation behält Heute, Produkte, Rezepte, Statistik und Menü. |
+| E022-05 | Die untere Hauptnavigation mit Heute, Produkte, Rezepte, Statistik und Menü bleibt dauerhaft am Bildschirmrand fixiert (F-019). |
 | E022-06 | Versionsanzeige, Aktualisierungsbutton und Umgebungskennzeichnung bleiben erhalten. |
 
 | Bereich | Untermenü |
@@ -375,6 +375,12 @@ Der Sicherungsstatus zeigt den letzten vermerkten Export und die geschätzte Aus
 | E023-08 | Der Inhalt bleibt scrollbar. Leiste, Hauptnavigation, Eingabefelder und Bedienflächen müssen auch in Hoch- und Querformat mit Safe Areas und Bildschirmtastatur erreichbar bleiben. |
 
 Der Verlauf enthält Ansichtsparameter und IDs. Beim Öffnen liest die App die aktuellen Datensätze neu. Navigation macht gespeicherte Änderungen niemals rückgängig. Der Verlauf wechselt erst nach Zustimmung des jeweiligen Editors. Es gibt keine Kopplung der App-Ansichten an Browser-History-Einträge. Für das Verlassen des Dokuments wird bei geschützten Änderungen der browserseitige Schutz angefordert.
+
+**Entscheidungen zur iPhone-Abnahme vom 16.12.2026**
+
+- **F-019 – Durch Anwenderentscheidung geschlossen.** Der Anwender hat die Beanstandung der fixierten unteren Hauptnavigation ausdrücklich zurückgenommen. Die Fixierung gehört zum gewünschten Bedienkonzept. Es gab keine technische Fehlerbehebung.
+- **E-023-A01 – Native iPhone-Navigationsgesten.** Seitliche Wischgesten zum Wechsel zwischen Ansichten stehen dem Anwender in der installierten PWA nicht zur Verfügung. Er akzeptiert die vorhandenen Schaltflächen „Zurück“ und „Vor“. Eine zusätzliche Gestensteuerung ist ausgeschlossen. Der Schutz ungespeicherter Änderungen gemäß E023-04 bleibt verpflichtend.
+- **F-020 – Flackern bei Texteingaben.** Beim erneuten iPhone-Test trat das Flackern kaum noch auf. Der Anwender meldete den Prüfpunkt als bestanden. Die technische Ursache ist unbestätigt. Der Befund bleibt unter Beobachtung und blockiert die Abnahme nicht. Eine Korrektur ist nicht beauftragt. Bei erneutem Auftreten bedarf eine gezielte Untersuchung gesonderter Freigabe.
 
 #### E-024 – Abschluss der Bildoptimierung
 
@@ -412,7 +418,7 @@ Erst nach erfolgreichem Transaktionsabschluss ergibt sich der Nachher-Wert aus d
 
 Die gemeinsame Oberfläche verwendet je Datensatzart eigene Lese- und Aktionsfunktionen auf den vorhandenen Archivierungszuständen. Es gibt keinen zusätzlichen Archiv-Store und keine Rezeptverwaltung.
 
-**E-025-A01 – Beide Löschwege für Lebensmittel.** Die Anwenderentscheidung hebt die im ersten lokalen b002-Stand eingeführte Archivpflicht für Lebensmittel auf. Aktive Lebensmittel lassen sich wie in b001 direkt in der Produktliste löschen. Archivierte Lebensmittel können weiterhin über die zentrale Archivverwaltung gelöscht werden.
+**E-025-A01 – Beide Löschwege für Lebensmittel.** Die Anwenderentscheidung hebt die im ersten lokalen b002-Stand eingeführte Archivpflicht für Lebensmittel auf. Aktive Lebensmittel lassen sich wie in b001 direkt in der Produktliste löschen. Archivierte Lebensmittel können weiterhin über die zentrale Archivverwaltung gelöscht werden. Beide Wege wurden mit U-B002-04 vollständig abgenommen. Sicherheitsabfrage, Abhängigkeitsprüfungen und Bestandsschutz bleiben verbindlich.
 
 Beide Wege verwenden dieselbe Vorschau mit Name, LM-Code und Umfang der Löschung. Abbrechen lässt die Daten unverändert. Nach ausdrücklicher Bestätigung prüft die Schreibtransaktion den Produktstand einschließlich Archivstatus, die Abhängigkeiten und den Umfang erneut. Alle bisherigen Sperren bleiben wirksam. Die atomare Löschung umfasst nur das gewählte Lebensmittel mit seinen eigenen Nährwertversionen, Bildern einschließlich Bildhistorie und Bildzählern. Der globale Produktzähler und historische Tagebucheinträge bleiben erhalten. Erst nach erfolgreichem Transaktionsabschluss erscheinen die Erfolgsmeldung und die aktualisierte Übersicht.
 
@@ -420,6 +426,10 @@ Für Zielprofile prüft die Schreibtransaktion ID, Datensatzart, Archivstatus, S
 
 ### 0.4.2-b003
 
-**E-026** sieht eine vom Ernährungsziel abhängige Nährstoffbewertung vor. Geplant sind vordefinierte und individuelle Toleranzmatrizen, asymmetrische Toleranzgrenzen und ein dreistufiges Bewertungssystem. Die fachliche und die ernährungswissenschaftliche Prüfung stehen aus. Es liegt weder eine fachliche Freigabe noch eine Implementierungsfreigabe vor.
+Der Zwischenbuild `0.4.2-b002.1` entfällt auf ausdrückliche Entscheidung des Anwenders. E-026 und E-027 sind in b002 nicht umgesetzt.
+
+**E-026 – Ziel- und Toleranzbereiche.** Für b003 ist eine vom Ernährungsziel abhängige Nährstoffbewertung vorgesehen. Geplant sind vordefinierte und individuelle Toleranzmatrizen, asymmetrische Toleranzgrenzen und ein dreistufiges Bewertungssystem. Die farbliche Darstellung der Ziel- und Toleranzzonen gehört zur weiteren Fachkonzeption. Die fachliche Ausarbeitung, die konkreten Toleranzgrenzen und die endgültige grafische Darstellung bedürfen gesonderter Genehmigung. Die ernährungswissenschaftliche Prüfung und die Freigabe zur Implementierung stehen aus.
 
 Die persönlichen Nährstoffziele werden weiterhin manuell festgelegt. Eine automatische Zielberechnung und die zusätzliche Erfassung von Körper- oder Aktivitätsdaten sind ausgeschlossen. Wochenbewertung und zusätzliche nährstoffspezifische Bewertungslogik sind gesondert zu spezifizieren.
+
+**E-027 – Kopfzeile optimieren.** Der Anwender hat für b003 genehmigt, den Hell-/Dunkelumschalter aus der Kopfzeile zu entfernen. Unter **Menü → Einstellungen** bleibt der Umschalter verfügbar. Die App speichert das gewählte Erscheinungsbild weiterhin dauerhaft. Alle übrigen Funktionen der Kopfzeile bleiben unverändert.

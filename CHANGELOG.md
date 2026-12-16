@@ -1,13 +1,24 @@
 # Änderungshistorie
 
-## 0.4.2-b002 – Lokaler Entwicklungsstand
+## 0.4.2-b002 – TEST-Bereitstellung und Anwenderabnahme am 16.12.2026
 
 - **E-022** strukturiert die Menüseite in fünf Bereiche mit eigenständigen Unterseiten. Die fünf Hauptziele und die Bedienelemente im Kopfbereich bleiben erhalten.
 - **E-023** ergänzt die feste Leiste „Zurück“ und „Vor“. Der flüchtige Verlauf stellt Ansichten mit ihren Parametern wieder her und durchläuft denselben Navigationsschutz wie die Hauptnavigation.
 - **E-024** weist bei der Bildoptimierung Vorschau, Speicherung, Abbruch und Fehler getrennt aus. Die Ergebnisübersicht nennt Bildzahlen, Speicherbedarf und tatsächlich erzielte Ersparnis.
 - **E-025** bündelt archivierte Lebensmittel und Zielprofile. Der erste lokale b002-Stand erlaubte das endgültige Löschen nur für einzelne archivierte Datensätze. Gespeicherte Tagebucheinträge und Tagesziele bleiben erhalten.
 - **E-025-A01** stellt auf Anwenderentscheidung das direkte Löschen aktiver Lebensmittel in der Produktliste wieder her. Der Löschweg im Archiv bleibt erhalten. Beide Wege nutzen dieselbe Sicherheitsabfrage und dieselben Löschsperren. Die Regeln für Zielprofile bleiben unverändert. [Korrekturprüfung B002-T04-A01](TESTPLAN.md#b002-t04-a01--beide-lebensmittellöschwege) lokal mit 6/6 bestanden.
-- Die drei neuen Module sind im Offline-Cache enthalten. Keine Datenmigration. [Vier lokale Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b002) bestanden. Keine TEST-Bereitstellung, Anwenderabnahme oder PROD-Freigabe für b002.
+- Die drei neuen Module sind im Offline-Cache enthalten. Keine Datenmigration. 34/34 Anforderungen umgesetzt, [vier lokale Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b002) und 3/3 TEST-Bereitstellungsprüfbereiche bestanden. Die PROD-Freigabe für 0.4.2 steht aus.
+
+### Abnahme in der installierten TEST-PWA auf dem iPhone
+
+Menüstruktur 9/9, Vor- und Zurücknavigation 13/15, Bildoptimierungsabschluss 9/9 und Archivverwaltung einschließlich E-025-A01 16/16. **47/49 Anwenderprüfpunkte bestanden.** Der Anwender akzeptierte die zwei Abweichungen bei der Navigation nachträglich. Keine blockierenden Fehler. Insgesamt wurden 62 Prüfpunkte bzw. Prüfbereiche bewertet, davon 60 bestanden und zwei akzeptiert. [Prüfbilanz und Nachweise](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b002)
+
+- **F-019** ist durch Rücknahme der Beanstandung geschlossen. Die dauerhaft fixierte untere Hauptnavigation ist ausdrücklich gewünscht. Es gab keine technische Korrektur.
+- **E-023-A01** ist akzeptiert. Seitliche Wischgesten stehen in der installierten iPhone-PWA nicht zur Verfügung. Die Bedienung über „Zurück“ und „Vor“ mit Navigationsschutz bleibt bestehen. Keine zusätzliche Gestensteuerung.
+- **F-020** bleibt unter Beobachtung. Beim erneuten iPhone-Test trat das Flackern bei Texteingaben kaum noch auf. Der Prüfpunkt wurde als bestanden gemeldet. Die Ursache ist ungeklärt. Eine Untersuchung bei erneutem Auftreten setzt eine gesonderte Freigabe voraus.
+- **E-025-A01** ist vollständig abgenommen. Die Sicherheitsabfragen, Abhängigkeitsprüfungen und der Schutz historischer Daten bleiben für beide Löschwege verbindlich.
+
+Der Anwender hat den Zwischenbuild `0.4.2-b002.1` gestrichen. Für [b003](PFLICHTENHEFT.md#042-b003) ist E-027 zur Optimierung der Kopfzeile genehmigt. E-026 einschließlich der farblichen Darstellung der Ziel- und Toleranzzonen bleibt in der Fachkonzeption. Beide Erweiterungen sind noch nicht umgesetzt.
 
 ## 0.4.2-b001 – TEST-Bereitstellung und Anwenderabnahme am 16.12.2026
 

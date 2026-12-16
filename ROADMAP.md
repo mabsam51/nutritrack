@@ -13,7 +13,7 @@ Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenhef
 | 0.3.5.4 | Bildoptimierung und Speicherverwaltung | Build b004 am 14.12.2026 mit 15/15 abgenommen und vollständig in 0.3.5.5-b001 enthalten. |
 | 0.3.5.5 | Bestandsoptimierung E-011 | Build b001 am 14.12.2026 produktiv veröffentlicht. E-009 bis E-014 abgenommen, F-010 bis F-015 abgeschlossen. F-007 für den allgemeinen Restore und F-008 bleiben offen. |
 | 0.4.1 | Ernährungstagebuch, chronologische Anzeige, Maßeinheiten, KI-Import und Aktualisierungsanzeige | In PROD veröffentlicht und fachlich wie technisch abgeschlossen. [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041) |
-| 0.4.2 | Individuelle Nährwertziele | NZ-001 bis NZ-016 in `0.4.2-b001` umgesetzt und in TEST abgenommen (16/16). E-022 bis E-025 sind in b002 lokal umgesetzt. [Prüfbilanz](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b001) · [Weitere Reihenfolge](#entwicklungsreihenfolge-042) |
+| 0.4.2 | Individuelle Nährwertziele und Bedienungsoptimierungen | NZ-001 bis NZ-016 in `0.4.2-b001` umgesetzt und in TEST abgenommen (16/16). Die iPhone-Abnahme von b002 ist mit zwei akzeptierten Abweichungen abgeschlossen. [Prüfbilanz b001](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b001) · [Prüfbilanz b002](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b002) · [Weitere Reihenfolge](#entwicklungsreihenfolge-042) |
 | 0.4.3 | Bedienungskomfort | Folgeschritt. |
 | 0.4.4 | KI-Mahlzeitenerfassung | Folgeschritt. |
 | 0.4.5 | Gesamtabnahme Ernährungstagebuch | Nach den vorangehenden Schritten. |
@@ -36,8 +36,10 @@ Die historische „Gesamtabnahme 0.3.5.0“ im Changelog gehört zum damaligen P
 Der Anwender hat folgende Reihenfolge genehmigt. Die [Erweiterungen und ihre Freigabegrenzen](PFLICHTENHEFT.md#geplante-erweiterungen-nach-042-b001) sind im Pflichtenheft erfasst.
 
 1. **0.4.2-b001** – Dokumentarischer Abschluss nach erfolgreicher iPhone-Abnahme am 16.12.2026 (58/58).
-2. **0.4.2-b002** – E-022 bis E-025 zu Untermenüs, appweiter Vor- und Zurücknavigation, Ergebnisübersicht der Bildoptimierung und Archivverwaltung wurden nach Freigabe der abschließenden Fachkonzeption durch Projektleitung und Anwender lokal umgesetzt. [Vier gezielte technische Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b002) bestanden. TEST-Bereitstellung und Anwenderabnahme stehen aus.
-3. **0.4.2-b003** – E-026 zur ernährungszielabhängigen Nährstoffbewertung fachlich und ernährungswissenschaftlich prüfen. Fachliche Freigabe und Implementierungsfreigabe stehen aus. Die Umsetzung ist erst danach vorgesehen.
+2. **0.4.2-b002** – E-022 bis E-025 einschließlich beider Lebensmittellöschwege (E-025-A01) in TEST bereitgestellt. Am 16.12.2026 schloss der Anwender die iPhone-Abnahme mit 47/49 bestandenen Prüfpunkten und zwei akzeptierten Abweichungen ab. Die untere Hauptnavigation bleibt fixiert und die Bedienung über „Zurück“ und „Vor“ ist akzeptiert. F-020 bleibt unter Beobachtung. **Der Zwischenbuild 0.4.2-b002.1 entfällt auf ausdrückliche Anwenderentscheidung.**
+3. **0.4.2-b003** – Als nächster Build vorgesehen. Beide Erweiterungen sind noch nicht umgesetzt.
+   - **E-026 – Ziel- und Toleranzbereiche.** Die ernährungszielabhängige Nährstoffbewertung einschließlich farbiger Ziel- und Toleranzzonen fachlich ausarbeiten und ernährungswissenschaftlich prüfen. Konzept, konkrete Toleranzgrenzen und endgültige grafische Darstellung bedürfen gesonderter Genehmigung. Die Implementierungsfreigabe steht aus.
+   - **E-027 – Kopfzeile optimieren.** Für b003 genehmigt. Den Hell-/Dunkelumschalter nur aus der Kopfzeile entfernen. Der Umschalter unter **Menü → Einstellungen**, die Speicherung des gewählten Erscheinungsbilds und alle übrigen Kopfzeilenfunktionen bleiben erhalten.
 4. **0.4.2** – Release abschließen und PROD-Freigabe gesondert einholen.
 5. **Ab 0.4.3** – Die bisherige Roadmap mit dem Bedienungskomfort fortsetzen.
 

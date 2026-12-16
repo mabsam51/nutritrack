@@ -3,17 +3,20 @@ Local-first nutrition tracker and nutritional label scanner PWA
 
 NutriTrack ist eine deutschsprachige, lokal arbeitende PWA zur Erfassung und Verwaltung von Lebensmitteln und Nährwerten. Produktdaten und Bilder werden im Browser in IndexedDB gespeichert. Die Produkterfassung unterstützt manuelle Eingabe und den kontrollierten Import von JSON-Antworten einer externen KI.
 
-## Lokale Entwicklung 0.4.2-b002
+## TEST-Stand 0.4.2-b002
 
-Der Build ist lokal umgesetzt. TEST bleibt auf `0.4.2-b001`, PROD auf `0.4.1-b005`. Für b002 stehen TEST-Bereitstellung und Anwenderabnahme aus.
+Am 16.12.2026 schloss der Anwender die Abnahme in der installierten TEST-PWA auf dem iPhone ab. **47/49 Prüfpunkte bestanden.** Die beiden Abweichungen bei der Navigation hat der Anwender ausdrücklich akzeptiert. Es gibt keine blockierenden Fehler. PROD bleibt auf `0.4.1-b005`.
 
 - **Menü** öffnet Nährwertziele, Datensicherung, Speicherverwaltung, Archiv oder Einstellungen jeweils auf einer eigenen Seite.
-- **Zurück** und **Vor** wechseln zwischen besuchten Ansichten. Der Verlauf endet beim vollständigen Neustart. Gespeicherte Änderungen bleiben bestehen.
+- Die untere Hauptnavigation mit **Heute, Produkte, Rezepte, Statistik und Menü** bleibt beim Scrollen dauerhaft fixiert.
+- **Zurück** und **Vor** wechseln zwischen besuchten Ansichten. Seitliche Wischgesten stehen dafür in der installierten iPhone-PWA nicht zur Verfügung. Ungespeicherte Änderungen bleiben geschützt. Der Verlauf endet beim vollständigen Neustart. Gespeicherte Änderungen bleiben bestehen.
 - **Menü → Speicherverwaltung → Bildoptimierung → Gespeicherte Bilder optimieren** trennt die Vorschau von der tatsächlichen Übernahme. Die Abschlussübersicht bleibt bis zur Bestätigung sichtbar.
 - **Menü → Archiv** zeigt archivierte Lebensmittel und Zielprofile. Nach Auswahl eines Datensatzes sind Reaktivierung oder endgültiges Löschen möglich.
 - **Produkte → Löschen** entfernt ein aktives Lebensmittel ohne vorherige Archivierung (E-025-A01). Auch unter **Menü → Archiv → Archivierte Lebensmittel** prüft die App dieselben Löschsperren. Beide Wege zeigen Name und LM-Code zur Bestätigung an. Historische Tagebucheinträge bleiben erhalten.
 
-[34 Anforderungen](PFLICHTENHEFT.md#042-b002) · [Gezielte Prüfungen und Geräteprüfungen](TESTPLAN.md#lokale-prüfungen-042-b002)
+Das bei Texteingaben gemeldete Flackern trat beim erneuten iPhone-Test kaum noch auf. Der Prüfpunkt wurde als bestanden gemeldet. Die Ursache ist ungeklärt und F-020 bleibt unter Beobachtung.
+
+[34 Anforderungen](PFLICHTENHEFT.md#042-b002) · [Lokale Prüfungen](TESTPLAN.md#lokale-prüfungen-042-b002) · [TEST-Bereitstellung, Abnahme und Gesamtbilanz](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b002)
 
 ## Abgenommener TEST-Stand 0.4.2-b001
 
@@ -40,7 +43,7 @@ Für Service-Worker-Prüfungen einen sicheren Browserkontext verwenden. Der loka
 ## Produktiv- und Testsystem
 
 - [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Build `0.4.1-b005`, PROD-main `d87e2f39bf84e31123aadb99826e16cec056d8fc`. Der Release-Merge war `75d4112939699670420a4aed8d469b894d2b916b`.
-- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.2-b001`, Snapshot `cbc88fae546a58625a8bfb1f8115750dcd7b024b`.
+- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.2-b002`, Snapshot `ee14701aedcf0e6e1a7dd6bf84a688e7b34aab30`.
 
 Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für das Testsystem gibt es eine separat installierte PWA. Die praktischen Nachweise zur Datentrennung, Offline-Nutzung und Persistenz stehen im [Testplan](TESTPLAN.md#technische-nachweise-zur-testbereitstellung). Das genehmigte Verfahren zur Testbereitstellung steht in den [Arbeitsanweisungen](AGENTS.md#testbereitstellung-per-snapshot).
 

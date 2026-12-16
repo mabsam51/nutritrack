@@ -810,14 +810,14 @@ Es wurden keine neuen Programmfehler gemeldet. Alle Abnahmekriterien für b001 s
 
 ## Lokale Prüfungen 0.4.2-b002
 
-Basis ist der reine Dokumentationscommit `157d8fde6cc64285ee9d3a9203b6bcfa164f21a2` auf `develop/0.4.2`. Die Abnahme von b001 mit 58/58 Anwenderprüfpunkten und insgesamt 71/71 bleibt gültig. Für b002 gibt es noch keine TEST-Bereitstellung oder Anwenderabnahme.
+Basis der lokalen Entwicklung war der reine Dokumentationscommit `157d8fde6cc64285ee9d3a9203b6bcfa164f21a2` auf `develop/0.4.2`. Die Abnahme von b001 mit 58/58 Anwenderprüfpunkten und insgesamt 71/71 bleibt gültig. Die anschließende [TEST-Bereitstellung und iPhone-Abnahme von b002](#test-bereitstellung-und-abnahme-042-b002) sind getrennt dokumentiert.
 
 Gemäß der [änderungsbezogenen Prüfstrategie](#änderungsbezogene-prüf--und-teststrategie) wurden nur die neuen und geänderten Funktionen und die unmittelbar betroffenen Schnittstellen geprüft. Alle vier Bereiche liefen lokal in Chromium 156 unter einer Loopback-Adresse, jeweils in einem isolierten Browserkontext mit synthetischen Daten. IndexedDB, die Navigation, die Speichervorgänge und die Dialoge liefen tatsächlich im Browser. Die mobilen Fenstergrößen, die Netztrennung und ein Browser-History-Ereignis wurden simuliert.
 
 | Prüfbereich | Anforderungen im [Pflichtenheft](PFLICHTENHEFT.md#042-b002) | Anzahl | Ergebnis |
 |---|---|---:|---|
 | B002-T01 – Menüstruktur | E022-01 bis E022-06 | 6 | Bestanden |
-| B002-T02 – Navigation | E023-01 bis E023-08 | 8 | Lokal bestanden, native Darstellung offen |
+| B002-T02 – Navigation | E023-01 bis E023-08 | 8 | Lokal bestanden. Die native Darstellung war zum Zeitpunkt des lokalen Laufs noch offen. |
 | B002-T03 – Bildoptimierungsabschluss | E024-01 bis E024-08 | 8 | Bestanden |
 | B002-T04 – Archivverwaltung | E025-01 bis E025-12 | 12 | Bestanden |
 | **Gesamt** | **34 Anforderungen zugeordnet** | **34** | **4/4 lokale Prüfbereiche** |
@@ -862,8 +862,65 @@ Am 16.12.2026 wurde ausschließlich die Korrektur E-025-A01 zu E025-08 im lokale
 
 **6/6 lokal bestanden.** Zwei Anläufe endeten vorzeitig, weil das externe Prüfskript eine Sperrmeldung zu früh auslas und anschließend den Menüeintrag „Archiv“ nicht fand. Das Skript wartet jetzt auf den Dialog und wählt „Archiv“ über den sichtbaren Text aus. Der vollständige Lauf gelang ohne weitere Programmänderung. Die bisherigen Prüfergebnisse und Abnahmen bleiben gültig. Keine erneute Prüfung anderer Funktionen und keine Geräteabnahme.
 
-### Prüfgrenzen und nächste Geräteprüfung
+### Grenzen der lokalen Prüfungen
 
-Auf der installierten iPhone-PWA sind die fixe Leiste, die Erreichbarkeit fokussierter Felder und die Safe Areas bei geöffneter und geschlossener Bildschirmtastatur in Hoch- und Querformat zu bestätigen. Auch das tatsächliche Verhalten beim Verlassen der PWA und native Navigationsgesten bedürfen der Geräteprüfung. Die Tests im lokalen Browser belegen keine native iPhone- oder Android-Abnahme. Keine vollständige Regression, keine erneute Fachabnahme der Nährwertberechnung, Zielprofile, KI-Importe oder des Tagebuchs.
+Der lokalen Prüfung folgte die separate iPhone-Abnahme. Für die Geräteprüfung waren die fixe Leiste, die Erreichbarkeit fokussierter Felder und die Safe Areas bei geöffneter und geschlossener Bildschirmtastatur in Hoch- und Querformat vorgesehen. Auch das tatsächliche Verhalten beim Verlassen der PWA und native Navigationsgesten ließen sich lokal nicht zuverlässig beurteilen. Die Tests im lokalen Browser belegen keine native iPhone- oder Android-Abnahme. Keine vollständige Regression, keine erneute Fachabnahme der Nährwertberechnung, Zielprofile, KI-Importe oder des Tagebuchs.
 
 Die Quellcodekontrolle bestätigt unveränderte IndexedDB-Version 1, Backupformat 1 und beide 512-MiB-Grenzen. Die zwölf regulären Export-Stores bleiben erhalten. Die Syntaxkontrolle beschränkt sich auf geänderte und neue JavaScript-Dateien. Der Fingerprint des vollständigen lokalen Stands folgt dem [dokumentierten Verfahren](#reproduzierbarer-sha-256-fingerprint) und wird im Abschlussbericht angegeben.
+
+## TEST-Bereitstellung und Abnahme 0.4.2-b002
+
+### Veröffentlichter Stand vom 16.12.2026
+
+| Referenz | Wert |
+|---|---|
+| Quellcommit auf `develop/0.4.2` | `a9413a4f83fc404edd55f90e422ffdf4f7b1fade` |
+| TEST-Snapshot | `ee14701aedcf0e6e1a7dd6bf84a688e7b34aab30` |
+| Gemeinsamer Git-Tree mit 43 Dateien | `6cd48243bda8e48db58f93c3e3479739a5d429b9` |
+| SHA-256-Fingerprint des veröffentlichten b002 | `6b722a6fb58e74fad0f801bbfa181d48e3bdd9eaddbdbf8fd9856f908222ce95` |
+
+Der Fingerprint gilt für die in TEST abgenommene Fassung. Der spätere lokale Dokumentationsabschluss erhält einen eigenen Fingerprint im Abschlussbericht.
+
+### Bereitstellungsprüfungen
+
+| ID | Ergebnis und Nachweis |
+|---|---|
+| B002-S01 | Bestanden. Vor und nach dem Entwicklungscommit sowie im TEST-Snapshot stimmten Fingerprint und Dateibestand überein. Quelle und Snapshot hatten denselben Git-Tree. Der neutrale Snapshot hatte nur den vorherigen TEST-Commit `cbc88fae546a58625a8bfb1f8115750dcd7b024b` als Elterncommit. Datenschutzprüfung ohne Befund. |
+| B002-S02 | Bestanden. [Pages-Lauf 49799387760](https://github.com/nutritrack-testing/nutritrack/actions/runs/49799387760) und Deployment `8599919916` waren erfolgreich. Die öffentliche [TEST-Adresse](https://nutritrack-testing.github.io/nutritrack/) antwortete mit HTTP 200 und zeigte `0.4.2-b002`. |
+| B002-S03 | Bestanden. Die Anwendung zeigte die Kennzeichnung TEST. Die Veröffentlichung erfolgte ausschließlich in TEST. PR #13 blieb offen, im Draft-Status und ungemergt. PROD-main blieb auf `d87e2f39bf84e31123aadb99826e16cec056d8fc` (`0.4.1-b005`). |
+
+Codex rief die öffentliche TEST-Adresse direkt in einem isolierten Chromium 156 auf. Die TEST-Origin wurde nicht simuliert. Die Prüfung beschränkte sich auf Dateistand, Version und Zielumgebung. Die bekannte Node.js-20-Warnung zu `actions/upload-artifact@v4` blockierte den Pages-Lauf nicht.
+
+### Native iPhone-Anwenderabnahme am 16.12.2026
+
+Der Anwender schloss die Abnahme in der installierten TEST-PWA ab. Die Tabelle gibt die ursprünglichen Ergebnisse wieder. Der Anwender akzeptierte beide Abweichungen in U-B002-02 anschließend ausdrücklich.
+
+| ID | Prüfbereich | Bestanden | Akzeptierte Abweichungen |
+|---|---|---:|---:|
+| U-B002-01 | Menüstruktur | 9/9 | 0 |
+| U-B002-02 | Vor- und Zurücknavigation | 13/15 | 2 |
+| U-B002-03 | Bildoptimierungsabschluss | 9/9 | 0 |
+| U-B002-04 | Archivverwaltung einschließlich E-025-A01 | 16/16 | 0 |
+| **Gesamt** | **Vier Prüfbereiche** | **47/49** | **2** |
+
+**Akzeptierte Abweichungen in U-B002-02**
+
+- **F-019 – Fixierte untere Hauptnavigation.** Der Anwender nahm die Beanstandung zurück. Die dauerhafte Fixierung ist ausdrücklich gewünscht. F-019 wurde durch Anwenderentscheidung ohne technische Änderung geschlossen.
+- **E-023-A01 – Native iPhone-Navigationsgesten.** Seitliche Wischgesten stehen dem Anwender in der installierten PWA nicht zur Verfügung. Er akzeptiert die vorhandenen Schaltflächen „Zurück“ und „Vor“. Es wird keine zusätzliche Gestensteuerung entwickelt. Der Schutz ungespeicherter Änderungen bleibt verpflichtend.
+
+**Weitere Ergebnisse**
+
+- **F-020 – Flackern bei Texteingaben.** Beim erneuten iPhone-Test trat das Flackern kaum noch auf. Der Anwender meldete den Prüfpunkt als bestanden. Die technische Ursache ist unbestätigt. F-020 bleibt unter Beobachtung und ist nicht blockierend. Es ist keine Korrektur beauftragt. Bei erneutem Auftreten ist eine gezielte Untersuchung gesondert freizugeben.
+- **E-025-A01 – Beide Lebensmittellöschwege.** Vollständig abgenommen. Aktive Lebensmittel können direkt und archivierte über das zentrale Archiv gelöscht werden. Sicherheitsabfragen, Abhängigkeitsprüfungen und Bestandsschutz bleiben für beide Wege verbindlich.
+
+### Gesamtbilanz b002
+
+| Prüfgruppe | Bestanden | Akzeptierte Abweichungen |
+|---|---:|---:|
+| Technische Entwicklungsprüfbereiche B002-T01 bis B002-T04 | 4/4 | 0 |
+| Technische Korrekturprüfpunkte B002-T04-A01 | 6/6 | 0 |
+| TEST-Bereitstellungsprüfbereiche B002-S01 bis B002-S03 | 3/3 | 0 |
+| Anwenderprüfpunkte U-B002-01 bis U-B002-04 | 47/49 | 2 |
+| **Gesamt** | **60/62** | **2** |
+
+Insgesamt wurden **62 Prüfpunkte bzw. Prüfbereiche bewertet**, davon **60 bestanden** und **zwei mit akzeptierter Abweichung**. Die Umsetzung von **34/34 funktionalen Anforderungen** zählt nicht zusätzlich als Prüfung. Es gibt keine blockierenden Fehler. Die PROD-Freigabe für 0.4.2 steht aus.
