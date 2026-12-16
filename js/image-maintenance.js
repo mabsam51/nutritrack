@@ -34,7 +34,7 @@ function candidates(foods,images){
  return eligible;
 }
 
-async function optimize(image,profiles,signal){
+async function optimize(image,profiles,signal,invalid){
  let url,decoded;
  try{
   signal.throwIfAborted();
@@ -44,7 +44,7 @@ async function optimize(image,profiles,signal){
   decoded=new Image();
   decoded.src=url;
   try{await decoded.decode();}
-  catch(error){if(error.name==='EncodingError')return;throw error;}
+  catch(error){if(error.name==='EncodingError')return invalid();throw error;}
   signal.throwIfAborted();
   const longest=Math.max(decoded.naturalWidth,decoded.naturalHeight);
   if(mime==='image/jpeg'&&longest<=profiles[image.type].maxEdge)return;
@@ -54,7 +54,7 @@ async function optimize(image,profiles,signal){
   return {...image,blob:result.blob,mime:result.blob.type,size:result.blob.size,
    filename:image.filename.replace(/\.[A-Za-z0-9]+$/,'.jpg'),optimization:result.optimization};
  }catch(error){
-  if(error.name==='ImageFormatError')return;
+  if(error.name==='ImageFormatError')return invalid();
   throw error;
  }finally{
   decoded?.removeAttribute('src');
@@ -81,7 +81,12 @@ export function applyImageMaintenance(baseline,replacements){
  });
 }
 
-export function renderImageMaintenance(section,db,onApplied){
+const bytesOf=images=>images.reduce((sum,image)=>sum+(image.blob?.size??0),0);
+function resultBytes(value){
+ return value==null?'Nicht ermittelbar':value<1024?value+' Byte':formatBytes(value)+' ('+value+' Byte)';
+}
+
+export function renderImageMaintenance(section,db){
  function add(parent,tag,text){
   const node=document.createElement(tag);
   if(text)node.textContent=text;
@@ -116,7 +121,61 @@ export function renderImageMaintenance(section,db,onApplied){
   const close=button(dialog,'Abbrechen');
   const control=new AbortController();
   const {signal}=control;
-  let backup,baseline,source,replacements,summary,applying=false,busy=false,finished=false,offered=false;
+  let backup,baseline,source,replacements,applying=false,busy=false,finished=false,offered=false;
+  let before,total,checkedCount=0,errors=0,reported=false;
+  function measure(images){
+   before=bytesOf(images);
+   total=images.length;
+  }
+  async function report(state,reason){
+   if(reported)return;
+   reported=true;
+   const stored=state==='stored',optimized=stored?replacements.length:0;
+   // The worker acknowledges all replacements only after transaction.oncomplete.
+   // The input snapshot and all unchanged blobs were compared under the same lock.
+   let after;
+   if(stored){
+    const changes=new Map(replacements.map(image=>[image.id,image]));
+    after=bytesOf(source.images.map(image=>changes.get(image.id)??image));
+   }else{
+    try{
+     const images=await new Promise((resolve,reject)=>{
+      const req=db.transaction('images').objectStore('images').getAll();
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(req.error);
+     });
+     if(before==null)measure(images);
+     after=bytesOf(images);
+    }catch{errors++;}
+   }
+   const savedBytes=stored?before-after:0;
+   const percent=before>0?(100*savedBytes/before).toLocaleString('de-DE',{maximumFractionDigits:2})+' %':'entfällt';
+   const title=state==='cancel'?'Bildoptimierung abgebrochen':errors?'Ergebnis mit Fehlerhinweisen':
+    stored?'Bildoptimierung abgeschlossen':'Keine Optimierung erforderlich';
+   const outcome=stored?'Änderungen gespeichert.':state==='failure'?'Änderungen konnten nicht gespeichert werden.':'Änderungen nicht gespeichert.';
+   dialog.replaceChildren();
+   add(dialog,'h2',title);
+   add(dialog,'strong',outcome).setAttribute('role','status');
+   if(reason)add(dialog,'p',reason);
+   if(!stored&&after!=null&&before!==after)add(dialog,'p','Der Bildbestand wurde anderweitig geändert. Dieser Lauf hat nichts eingespart.');
+   const list=add(dialog,'dl');
+   function metric(name,value){
+    add(list,'dt',name);
+    add(list,'dd',String(value));
+   }
+   metric('Bildspeicher vorher',resultBytes(before));
+   metric('Bildspeicher nachher',resultBytes(after));
+   metric('Ersparnis',resultBytes(savedBytes)+' · '+percent);
+   metric('Geprüfte Bilder',checkedCount);
+   metric('Optimiert und gespeichert',optimized);
+   metric('Unverändert oder übersprungen',total==null?'Unbekannt':total-optimized);
+   metric('Fehler',errors);
+   backup=baseline=source=replacements=null;
+   const ok=button(dialog,'Ergebnis bestätigen');
+   ok.onclick=()=>{dialog.close();dialog.remove();open.focus();};
+   ok.focus({preventScroll:true});
+   dialog.scrollTop=0;
+  }
   function draw(){
    create.disabled=busy||!!baseline||finished;
    download.hidden=!backup;
@@ -134,12 +193,9 @@ export function renderImageMaintenance(section,db,onApplied){
    close.disabled=applying;
   }
   function dismiss(){
-   if(applying)return;
+   if(applying||reported)return;
    control.abort();
-   backup=baseline=source=replacements=null;
-   dialog.close();
-   dialog.remove();
-   open.focus();
+   report('cancel');
   }
   close.onclick=dismiss;
   dialog.oncancel=event=>{event.preventDefault();dismiss();};
@@ -149,7 +205,11 @@ export function renderImageMaintenance(section,db,onApplied){
    busy=true;
    draw();
    try{await task();}
-   catch(error){if(!signal.aborted)info.textContent=error.message||'Die Verarbeitung ist fehlgeschlagen.';}
+   catch(error){
+    if(signal.aborted)return;
+    errors++;
+    await report(applying?'failure':'error',error.message||'Die Verarbeitung ist fehlgeschlagen.');
+   }
    finally{busy=false;if(!signal.aborted)draw();}
   }
   function describe(data){
@@ -165,7 +225,8 @@ export function renderImageMaintenance(section,db,onApplied){
    signal.throwIfAborted();
    const checked=await inspectBackup(db,new File([archive.blob],archive.name));
    signal.throwIfAborted();
-   if(!candidates(checked.data.foods,checked.data.images).length)throw Error('Keine geeigneten gespeicherten Bilder gefunden.');
+   measure(captured.images);
+   if(!candidates(checked.data.foods,checked.data.images).length)return report('none');
    backup=archive;
    baseline=checked.data;
    source=captured;
@@ -183,8 +244,12 @@ export function renderImageMaintenance(section,db,onApplied){
    setTimeout(()=>URL.revokeObjectURL(url),60000);
   };
   share.onclick=()=>run(async()=>{
-   await navigator.share({files:[new File([backup.blob],backup.name,{type:'application/zip'})]});
-   offered=true;
+   try{
+    await navigator.share({files:[new File([backup.blob],backup.name,{type:'application/zip'})]});
+    offered=true;
+   }catch(error){
+    info.textContent=error.name==='AbortError'?'Teilen abgebrochen. Die Sicherung ist weiterhin verfügbar.':'Teilen fehlgeschlagen. Bitte die Sicherung herunterladen.';
+   }
   });
   start.onclick=()=>run(async()=>{
    if(!saved.checked)return;
@@ -199,12 +264,14 @@ export function renderImageMaintenance(section,db,onApplied){
    progress.value=0;
    const profileText='Produkt: '+profiles.PROD.maxEdge+' px / '+profiles.PROD.quality+' %, Nährwerte: '+
     profiles.NW.maxEdge+' px / '+profiles.NW.quality+' %.';
-   const update=()=>{info.textContent=progress.value+' / '+list.length+' geprüft · '+output.size+' optimiert · '+
-    skipped+' übersprungen · '+formatBytes(savedBytes)+' eingespart. '+profileText;};
+   const update=()=>{info.textContent='Optimierung · Vorschau (noch nicht gespeichert) · '+progress.value+' / '+list.length+' geprüft · '+output.size+' vorbereitet · '+
+    skipped+' übersprungen · '+formatBytes(savedBytes)+' mögliche Ersparnis. '+profileText;};
    update();
    for(const image of list){
     signal.throwIfAborted();
-    const next=await optimize(image,profiles,signal);
+    const next=await optimize(image,profiles,signal,()=>{errors++;});
+    signal.throwIfAborted();
+    checkedCount++;
     if(next){
      output.set(next.id,next);
      savedBytes+=image.blob.size-next.blob.size;
@@ -225,32 +292,27 @@ export function renderImageMaintenance(section,db,onApplied){
      ({id,blob,mime,size,filename,optimization})=>({...originals.get(id),blob,mime,size,filename,optimization})
     );
    }
-   summary=info.textContent;
-   info.textContent+=' '+(output.size?'Arbeitskopie geprüft. Übernahme ausdrücklich bestätigen.':'Keine kleinere geeignete Fassung gefunden.');
+   if(!output.size)return report('none',errors?'Nicht lesbare Bilddaten wurden übersprungen.':'Keine kleinere geeignete Fassung gefunden.');
+   info.textContent+=' Arbeitskopie geprüft. Übernahme ausdrücklich bestätigen.'+(errors?' Fehlerhafte Bilder: '+errors+'.':'');
    finished=true;
   });
   apply.onclick=()=>{
    if(!saved.checked||!replacements?.length||!confirm('Die geprüften kleineren Bildfassungen jetzt übernehmen?'))return;
    applying=true;
    run(async()=>{
-    info.textContent='Datenbestand wird atomar geprüft und übernommen …';
-    try{
-     await applyImageMaintenance(source,replacements);
-     info.textContent='Optimierter Bestand sicher übernommen. '+summary;
-     onApplied();
-    }finally{
-     applying=false;
-     backup=baseline=source=replacements=null;
-     close.textContent='Schließen';
-    }
+    info.textContent='Übernahme · Datenbestand wird atomar geprüft und gespeichert …';
+    await applyImageMaintenance(source,replacements);
+    await report('stored',errors?'Nicht lesbare Bilddaten blieben unverändert.':'');
    });
   };
   draw();
   dialog.showModal();
   run(async()=>{
-   info.textContent='Bildbestand wird analysiert …';
+   info.textContent='Analyse · Bildbestand wird geprüft …';
    const data=await estimateBackup(db);
    signal.throwIfAborted();
+   measure(data.images);
+   if(!candidates(data.foods,data.images).length)return report('none');
    info.textContent=describe(data)+' vor der Sicherung.';
   });
  };

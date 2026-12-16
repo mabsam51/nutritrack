@@ -807,3 +807,63 @@ Der Anwender bestätigte die folgenden Ergebnisse auf dem iPhone in der installi
 Die 8/8 technischen Entwicklungsprüfungen, 5/5 TEST-Bereitstellungsprüfungen und 58/58 praktischen Anwenderprüfpunkte ergeben **71/71**. Die 16/16 umgesetzten und abgenommenen Anforderungen NZ-001 bis NZ-016 werden nicht zusätzlich gezählt.
 
 Es wurden keine neuen Programmfehler gemeldet. Alle Abnahmekriterien für b001 sind erfüllt. Die Verbesserungsvorschläge E-022 bis E-026 werden als [eigenständige Erweiterungen](PFLICHTENHEFT.md#geplante-erweiterungen-nach-042-b001) geführt. Eine native Android-Anwenderabnahme und eine Extrembelastungsprüfung fanden nicht statt. Die PROD-Freigabe für 0.4.2 steht aus.
+
+## Lokale Prüfungen 0.4.2-b002
+
+Basis ist der reine Dokumentationscommit `157d8fde6cc64285ee9d3a9203b6bcfa164f21a2` auf `develop/0.4.2`. Die Abnahme von b001 mit 58/58 Anwenderprüfpunkten und insgesamt 71/71 bleibt gültig. Für b002 gibt es noch keine TEST-Bereitstellung oder Anwenderabnahme.
+
+Gemäß der [änderungsbezogenen Prüfstrategie](#änderungsbezogene-prüf--und-teststrategie) wurden nur die neuen und geänderten Funktionen und die unmittelbar betroffenen Schnittstellen geprüft. Alle vier Bereiche liefen lokal in Chromium 156 unter einer Loopback-Adresse, jeweils in einem isolierten Browserkontext mit synthetischen Daten. IndexedDB, die Navigation, die Speichervorgänge und die Dialoge liefen tatsächlich im Browser. Die mobilen Fenstergrößen, die Netztrennung und ein Browser-History-Ereignis wurden simuliert.
+
+| Prüfbereich | Anforderungen im [Pflichtenheft](PFLICHTENHEFT.md#042-b002) | Anzahl | Ergebnis |
+|---|---|---:|---|
+| B002-T01 – Menüstruktur | E022-01 bis E022-06 | 6 | Bestanden |
+| B002-T02 – Navigation | E023-01 bis E023-08 | 8 | Lokal bestanden, native Darstellung offen |
+| B002-T03 – Bildoptimierungsabschluss | E024-01 bis E024-08 | 8 | Bestanden |
+| B002-T04 – Archivverwaltung | E025-01 bis E025-12 | 12 | Bestanden |
+| **Gesamt** | **34 Anforderungen zugeordnet** | **34** | **4/4 lokale Prüfbereiche** |
+
+### B002-T01 – Menüstruktur
+
+In beiden Designs die fünf Menüzweige und ihre elf Einträge bis zur jeweiligen Funktion geöffnet. Die Hauptnavigation behielt ihre fünf Ziele. Die Versionsanzeige lautete `0.4.2-b002`. Versions- und Updatebereich sowie die Kennzeichnung der lokalen Umgebung blieben sichtbar. Beim verwendeten dynamischen Port ist `UNKNOWN` die erwartete Kennzeichnung. Die drei neuen Module waren im Build-Cache vorhanden. Für verschobene Funktionen wurde die Erreichbarkeit geprüft, ohne die fachlichen Abnahmen zu wiederholen.
+
+### B002-T02 – Navigation
+
+- Bei leerem Verlauf waren beide Richtungen gesperrt. Wiederholtes Öffnen der aktuellen Startseite fügte keinen Schritt hinzu. Zurück und Vor führten über Haupt- und Unterseiten. Ein neuer Weg nach „Zurück“ entfernte den Vorwärtszweig.
+- Mit 22 synthetischen Produkten blieben Suchbegriff, Favoritenfilter, Sortierung und Listenposition erhalten. Die Rückkehr stellte das Tagesdatum, die Lebensmittelsuche und den ausgeklappten Nährwertbereich wieder her. Ein gespeicherter Eintrag blieb bestehen. Ein zwischenzeitlich entfernter Produktdatensatz führte zur Liste.
+- Bei der Codeprüfung fiel auf, dass der alternative Rückweg über „Produkte“ die Liste ohne Filter öffnen konnte. Nach der Angleichung an die Verlaufsnavigation wurde dieser Weg mit 16 synthetischen Produkten geprüft. Der erste Vergleich verwendete die Position vor dem automatischen Scrollen zum Bearbeitungsknopf. Beim Abgleich mit der tatsächlichen Klickposition blieb diese ebenso wie Suche, Filter und Sortierung erhalten. Abbruch der Vorwärtsnavigation erhielt Entwurf und Vorwärtsziel.
+- Verbleib im Produkteditor und Verwerfen, offene KI-JSON-Eingabe, geänderter Massenprompt, Zielprofil und Tagebuchmenge geprüft. Abgebrochene Wechsel ließen die Eingaben bestehen. Ein synthetisches `popstate`-Ereignis wechselte die Ansicht nicht. Nach Offline-Neuladen war die Historie leer und die Bildoptimierung erreichbar.
+- Bei 375 × 812 und 812 × 375 CSS-Pixeln blieb die Leiste beim Scrollen sichtbar. Wegen des Überlagerungsrisikos im Querformat wurde zusätzlich die Position eines fokussierten Eingabefelds zwischen Editorleiste und Hauptnavigation geprüft. Die echte iPhone-Tastatur war dabei nicht verfügbar.
+
+### B002-T03 – Bildoptimierungsabschluss
+
+- Mit leerem Bildbestand erschien „Keine Optimierung erforderlich“ ohne Division durch null. Auch ein bereits optimiertes Bild löste keine weitere Übernahme aus.
+- Ein synthetisches PNG durchlief Sicherung, Download, Vorschau und bestätigte Speicherung. Während der Vorschau blieben die Daten unverändert. Nach dem Worker-Abschluss entsprachen die angezeigten Werte den direkt aus IndexedDB gelesenen Blob-Größen. Aus 254.203 Byte wurden 234.532 Byte. Die Ersparnis betrug 19.671 Byte bzw. 7,74 %. Ein Bild wurde geprüft und gespeichert, keines übersprungen, keine Fehler.
+- Ein manueller Abbruch nach der Vorschau und ein durch eine konkurrierende Datenänderung gezielt ausgelöster echter Speicherkonflikt hinterließen jeweils null gespeicherte Optimierungen und null Byte Ersparnis. Der Konflikt wurde als Fehler ausgewiesen. Ein unlesbarer synthetischer Bilddatensatz wurde zur Abgrenzung von einem normalen Überspringen geprüft und als Fehler gezählt. Escape schloss die Ergebnisübersicht nicht. Erst die Bestätigung beendete die Anzeige.
+- Keine erneute umfassende Prüfung des Algorithmus, der Bildqualität oder der Sicherungsfunktion. Der native Teilen-Dialog wurde nicht geprüft.
+
+### B002-T04 – Archivverwaltung
+
+Je zwei archivierte Lebensmittel und Zielprofile mit zugehörigen historischen Einträgen und Tageskopien angelegt. Anzahlen, Wechsel der Datensatzart, Suche, leere Trefferliste, Details, Reaktivierung und einzeln bestätigte Löschung einschließlich Abbruch geprüft. Eine synthetische Rezeptabhängigkeit sperrte die Produktlöschung. Wegen des Risikos einer zwischenzeitlichen Profiländerung wurde ein Löschversuch mit veralteter Revision ausgelöst und abgewiesen.
+
+Nach erfolgreichen Aktionen aktualisierten sich die Zähler. Die reaktivierten Datensätze behielten ihre IDs und erschienen wieder in den aktiven Übersichten. Das reaktivierte Profil war kein Standardprofil. Das zuletzt leere Archiv zeigte einen entsprechenden Hinweis. Der Vorher-Nachher-Vergleich der betroffenen Tagebucheinträge und Tageszielkopien ergab keine Änderung.
+
+### B002-T04-A01 – Beide Lebensmittellöschwege
+
+Am 16.12.2026 wurde ausschließlich die Korrektur E-025-A01 zu E025-08 im lokalen Build `0.4.2-b002` geprüft. Der Lauf erfolgte auf Debian 13 in einem isolierten Chromium 156.0.8078.79 unter `http://127.0.0.1:3000/` mit vier synthetischen Lebensmitteln. Die Bedienung der Dialoge und die IndexedDB-Transaktionen liefen tatsächlich im Browser. Beide Vorschauen nannten Produktname, LM-Code, Nährwertversionen und Bilder und wiesen auf die Unwiderruflichkeit hin.
+
+| Nr. | Prüfpunkt | Tatsächliches Ergebnis |
+|---|---|---|
+| 1 | Aktives Lebensmittel | Bestanden. LM000001 direkt in der Produktliste bestätigt und ohne vorherige Archivierung gelöscht. |
+| 2 | Archiviertes Lebensmittel | Bestanden. LM000002 über das zentrale Archiv bestätigt und gelöscht. Bei beiden Löschungen entfielen nur das gewählte Produkt, seine zwei Nährwertversionen, sein aktuelles und sein historisches Bild sowie sein Bildzähler. |
+| 3 | Abbruch | Bestanden. Nach „Abbrechen“ stimmten auf beiden Wegen die Inhalte aller zehn von der Löschlogik gelesenen Stores einschließlich der Bildbytes mit dem jeweiligen Ausgangsstand überein. |
+| 4 | Löschsperren | Bestanden. Ein Eintrag im Rezept-Store und ein unbekanntes Tagebuchformat blockierten beide Wege jeweils einzeln. Eine erst zwischen Vorschau und Bestätigung eingetragene Rezeptabhängigkeit verhinderte ebenfalls beide Löschungen. Keine Erfolgsmeldung bei Sperre. |
+| 5 | Historische Einträge | Bestanden. Der vollständige gespeicherte Tagebuchtag mit den beiden betroffenen Einträgen und ihren Nährwertmomentaufnahmen blieb nach jeder Löschung unverändert. |
+| 6 | Aktualisierung | Bestanden. Produktliste und Archiv zeigten nach erfolgreichem Löschen jeweils eine Erfolgsmeldung und das verbleibende Kontrollprodukt. Beide Anzahlen sanken von zwei auf eins. |
+
+**6/6 lokal bestanden.** Zwei Anläufe endeten vorzeitig, weil das externe Prüfskript eine Sperrmeldung zu früh auslas und anschließend den Menüeintrag „Archiv“ nicht fand. Das Skript wartet jetzt auf den Dialog und wählt „Archiv“ über den sichtbaren Text aus. Der vollständige Lauf gelang ohne weitere Programmänderung. Die bisherigen Prüfergebnisse und Abnahmen bleiben gültig. Keine erneute Prüfung anderer Funktionen und keine Geräteabnahme.
+
+### Prüfgrenzen und nächste Geräteprüfung
+
+Auf der installierten iPhone-PWA sind die fixe Leiste, die Erreichbarkeit fokussierter Felder und die Safe Areas bei geöffneter und geschlossener Bildschirmtastatur in Hoch- und Querformat zu bestätigen. Auch das tatsächliche Verhalten beim Verlassen der PWA und native Navigationsgesten bedürfen der Geräteprüfung. Die Tests im lokalen Browser belegen keine native iPhone- oder Android-Abnahme. Keine vollständige Regression, keine erneute Fachabnahme der Nährwertberechnung, Zielprofile, KI-Importe oder des Tagebuchs.
+
+Die Quellcodekontrolle bestätigt unveränderte IndexedDB-Version 1, Backupformat 1 und beide 512-MiB-Grenzen. Die zwölf regulären Export-Stores bleiben erhalten. Die Syntaxkontrolle beschränkt sich auf geänderte und neue JavaScript-Dateien. Der Fingerprint des vollständigen lokalen Stands folgt dem [dokumentierten Verfahren](#reproduzierbarer-sha-256-fingerprint) und wird im Abschlussbericht angegeben.

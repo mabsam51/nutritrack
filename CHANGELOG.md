@@ -1,5 +1,14 @@
 # Änderungshistorie
 
+## 0.4.2-b002 – Lokaler Entwicklungsstand
+
+- **E-022** strukturiert die Menüseite in fünf Bereiche mit eigenständigen Unterseiten. Die fünf Hauptziele und die Bedienelemente im Kopfbereich bleiben erhalten.
+- **E-023** ergänzt die feste Leiste „Zurück“ und „Vor“. Der flüchtige Verlauf stellt Ansichten mit ihren Parametern wieder her und durchläuft denselben Navigationsschutz wie die Hauptnavigation.
+- **E-024** weist bei der Bildoptimierung Vorschau, Speicherung, Abbruch und Fehler getrennt aus. Die Ergebnisübersicht nennt Bildzahlen, Speicherbedarf und tatsächlich erzielte Ersparnis.
+- **E-025** bündelt archivierte Lebensmittel und Zielprofile. Der erste lokale b002-Stand erlaubte das endgültige Löschen nur für einzelne archivierte Datensätze. Gespeicherte Tagebucheinträge und Tagesziele bleiben erhalten.
+- **E-025-A01** stellt auf Anwenderentscheidung das direkte Löschen aktiver Lebensmittel in der Produktliste wieder her. Der Löschweg im Archiv bleibt erhalten. Beide Wege nutzen dieselbe Sicherheitsabfrage und dieselben Löschsperren. Die Regeln für Zielprofile bleiben unverändert. [Korrekturprüfung B002-T04-A01](TESTPLAN.md#b002-t04-a01--beide-lebensmittellöschwege) lokal mit 6/6 bestanden.
+- Die drei neuen Module sind im Offline-Cache enthalten. Keine Datenmigration. [Vier lokale Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b002) bestanden. Keine TEST-Bereitstellung, Anwenderabnahme oder PROD-Freigabe für b002.
+
 ## 0.4.2-b001 – TEST-Bereitstellung und Anwenderabnahme am 16.12.2026
 
 - NZ-001 bis NZ-016 ergänzen manuelle Zielprofile, Tageszuordnung, drei Zielarten und eine grafische Tagesbilanz mit nachvollziehbarer Behandlung fehlender Angaben.

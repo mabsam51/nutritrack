@@ -41,41 +41,39 @@ function catalog(nutrients,goals){
  return items;
 }
 
-export function targetMenu(panel,db,guard,back){
+export async function targetMenu(panel,db,route,nav){
  const root=add(panel,'div',null,'nz');
- button(root,'Nährwertziele',list);
- async function list(){
-  if(!root.isConnected)return;
-  guard(null);
-  panel.replaceChildren(root);
-  root.replaceChildren();
-  add(root,'h2','Nährwertziele');
-  const status=add(root,'div');
-  status.setAttribute('role','status');
-  try{
-   const state=targetState(await readTargets(db));
-   if(!root.isConnected)return;
-   button(root,'Neues Zielprofil',()=>edit(state));
-   button(root,'Zurück zum Menü',back);
-   if(!state.profiles.length)add(root,'p','Keine aktiven Profile. Das Tagebuch funktioniert auch ohne Ziele.');
-   for(const profile of state.profiles){
-    const card=add(root,'section',null,'nz-card');
-    add(card,'h3',profile.name+(profile.isDefault?' · Standard':''));
-    const actions=add(card,'div',null,'diary-actions');
-    const change=async changes=>{
-     root.inert=true;
-     try{await saveProfile(db,state,profile,changes);await list();}
-     catch(e){status.textContent=e.message;}
-     finally{root.inert=false;}
-    };
-    button(actions,'Bearbeiten',()=>edit(state,profile));
-    button(actions,'Duplizieren',()=>edit(state,profile,true));
-    button(actions,profile.isDefault?'Standard aufheben':'Als Standard festlegen',()=>change({isDefault:!profile.isDefault}));
-    button(actions,'Archivieren',()=>{
-     if(confirm('„'+profile.name+'“ archivieren? Gespeicherte Tagesziele bleiben erhalten.'))change({archived:true});
-    });
-   }
-  }catch(e){status.textContent=e.message;}
+ const guard=nav.guard;
+ const list=()=>nav.visit({page:'menu',view:'profiles'});
+ const status=add(root,'div');
+ const state=targetState(await readTargets(db));
+ if(!root.isConnected)return;
+ if(route.view==='profile'){
+  const source=state.profiles.find(row=>row.id===route.id);
+  if(route.id&&!source)return nav.fallback({page:'menu',view:'profiles'});
+  return edit(state,source,route.copy);
+ }
+ const open=(profile,copy)=>nav.visit({page:'menu',view:'profile',id:profile?.id,copy});
+ add(root,'h2','Zielprofile verwalten');
+ status.setAttribute('role','status');
+ button(root,'Neues Zielprofil',()=>open());
+ if(!state.profiles.length)add(root,'p','Keine aktiven Profile. Das Tagebuch funktioniert auch ohne Ziele.');
+ for(const profile of state.profiles){
+  const card=add(root,'section',null,'nz-card');
+  add(card,'h3',profile.name+(profile.isDefault?' · Standard':''));
+  const actions=add(card,'div',null,'diary-actions');
+  const change=async changes=>{
+   root.inert=true;
+   try{await saveProfile(db,state,profile,changes);nav.refresh();}
+   catch(e){status.textContent=e.message;}
+   finally{root.inert=false;}
+  };
+  button(actions,'Bearbeiten',()=>open(profile));
+  button(actions,'Duplizieren',()=>open(profile,true));
+  button(actions,profile.isDefault?'Standard aufheben':'Als Standard festlegen',()=>change({isDefault:!profile.isDefault}));
+  button(actions,'Archivieren',()=>{
+   if(confirm('„'+profile.name+'“ archivieren? Gespeicherte Tagesziele bleiben erhalten.'))change({archived:true});
+  });
  }
 
  async function edit(state,source,copy=false){

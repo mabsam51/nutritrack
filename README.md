@@ -3,6 +3,18 @@ Local-first nutrition tracker and nutritional label scanner PWA
 
 NutriTrack ist eine deutschsprachige, lokal arbeitende PWA zur Erfassung und Verwaltung von Lebensmitteln und Nährwerten. Produktdaten und Bilder werden im Browser in IndexedDB gespeichert. Die Produkterfassung unterstützt manuelle Eingabe und den kontrollierten Import von JSON-Antworten einer externen KI.
 
+## Lokale Entwicklung 0.4.2-b002
+
+Der Build ist lokal umgesetzt. TEST bleibt auf `0.4.2-b001`, PROD auf `0.4.1-b005`. Für b002 stehen TEST-Bereitstellung und Anwenderabnahme aus.
+
+- **Menü** öffnet Nährwertziele, Datensicherung, Speicherverwaltung, Archiv oder Einstellungen jeweils auf einer eigenen Seite.
+- **Zurück** und **Vor** wechseln zwischen besuchten Ansichten. Der Verlauf endet beim vollständigen Neustart. Gespeicherte Änderungen bleiben bestehen.
+- **Menü → Speicherverwaltung → Bildoptimierung → Gespeicherte Bilder optimieren** trennt die Vorschau von der tatsächlichen Übernahme. Die Abschlussübersicht bleibt bis zur Bestätigung sichtbar.
+- **Menü → Archiv** zeigt archivierte Lebensmittel und Zielprofile. Nach Auswahl eines Datensatzes sind Reaktivierung oder endgültiges Löschen möglich.
+- **Produkte → Löschen** entfernt ein aktives Lebensmittel ohne vorherige Archivierung (E-025-A01). Auch unter **Menü → Archiv → Archivierte Lebensmittel** prüft die App dieselben Löschsperren. Beide Wege zeigen Name und LM-Code zur Bestätigung an. Historische Tagebucheinträge bleiben erhalten.
+
+[34 Anforderungen](PFLICHTENHEFT.md#042-b002) · [Gezielte Prüfungen und Geräteprüfungen](TESTPLAN.md#lokale-prüfungen-042-b002)
+
 ## Abgenommener TEST-Stand 0.4.2-b001
 
 Am 16.12.2026 bestätigte der Anwender in der installierten TEST-PWA auf dem iPhone **58/58 Prüfpunkte**. Alle 16 Anforderungen NZ-001 bis NZ-016 an die individuellen Nährwertziele sind umgesetzt und abgenommen. [TEST-Bereitstellung und Abnahme](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b001)
@@ -11,7 +23,7 @@ Unter **Menü → Nährwertziele** lassen sich Profile anlegen, bearbeiten, dupl
 
 Eine Standardvorschau wird erst mit dem ersten Eintrag festgeschrieben. Die Anzeige unterscheidet unbekannte Werte, Teilsummen und bekannte Nullwerte. [Anforderungen und Speicherung](PFLICHTENHEFT.md#individuelle-nährwertziele-042-b001) · [Lokale Prüfungen](TESTPLAN.md#technische-prüfungen-042-b001)
 
-Die Abnahme gilt für b001. Vor dem Releaseabschluss von 0.4.2 folgen die [geplanten Erweiterungen für b002 und b003](ROADMAP.md#entwicklungsreihenfolge-042). Die PROD-Freigabe erfolgt gesondert.
+Die Abnahme gilt für b001. Die [Entwicklungsreihenfolge für b002 und b003](ROADMAP.md#entwicklungsreihenfolge-042) bleibt gültig. Die PROD-Freigabe erfolgt gesondert.
 
 ## Lokale Entwicklung
 

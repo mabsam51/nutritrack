@@ -118,3 +118,14 @@ export function evaluateGoal({type,value,unit},actual,partial){
  else message=amount+(type==='min'?' noch erforderlich':type==='max'?' verfügbar':' verbleibend');
  return {message,warning,percent};
 }
+
+// Day records contain independent copies. Never rewrite a day when its profile leaves the archive.
+export function changeArchivedProfile(db,profile,remove){
+ return write(db,undefined,(store,rows)=>{
+  const current=rows.find(row=>row.id===profile.id);
+  if(!current||current.kind!=='nz-profile-v1'||!current.archived||current.isDefault||
+   !profile.revision||current.revision!==profile.revision)throw Error(conflict);
+  if(remove)store.delete(current.id);
+  else store.put({...current,archived:false,isDefault:false,revision:uuid()});
+ });
+}
