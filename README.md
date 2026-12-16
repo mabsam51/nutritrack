@@ -18,7 +18,7 @@ Für Service-Worker-Prüfungen einen sicheren Browserkontext verwenden. Der loka
 ## Produktiv- und Testsystem
 
 - [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Anwendung 0.3.5.5, Build `0.3.5.5-b001`, veröffentlicht am 14.12.2026. Produktiver Merge-Commit `800cb135272d17ea68fa495b047ca7894cd3a6f5`.
-- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.3.5.5-b001`, Snapshot `dc3f853093a3dd7f41b4ba858487357a77535ad1`.
+- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.1-b005`, Snapshot `d555ed5912e36f63c22665347bb37407aaedce54`.
 
 Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für das Testsystem gibt es eine separat installierte PWA. Die praktischen Nachweise zur Datentrennung, Offline-Nutzung und Persistenz stehen im [Testplan](TESTPLAN.md#technische-nachweise-zur-testbereitstellung). Das genehmigte Verfahren zur Testbereitstellung steht in den [Arbeitsanweisungen](AGENTS.md#testbereitstellung-per-snapshot).
 
@@ -50,9 +50,15 @@ Die Anwenderabnahme für 0.3.5.4-b004 wurde am 14.12.2026 mit 15/15 bestandenen 
 Im produktiven Build ist E-011 unter **Menü → Speicherverwaltung → Gespeicherte Bilder optimieren** verfügbar. Die Anwendung analysiert den Bestand, erstellt und validiert eine vollständige Sicherung und verlangt die Bestätigung der externen Ablage. Sie optimiert eine getrennte Arbeitskopie und übernimmt die kleineren Bildfassungen erst nach ausdrücklicher Bestätigung und atomarem Vergleich aller zwölf exportierten Stores. Die gespeicherten Profile gelten auch dann, wenn die automatische Optimierung neu ausgewählter Bilder ausgeschaltet ist. [Prüfbilanz](TESTPLAN.md#releaseabschluss-0355-b001)
 
 
-## Lokaler Entwicklungsstand 0.4.1-b005
+## TEST-Stand 0.4.1-b005
+
+0.4.1 ist technisch abgeschlossen. Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 Prüfbereiche mit 49/49 abschließenden Prüfpunkten für `0.4.1-b005`. Es wurden keine neuen Fehler, Auffälligkeiten oder Abweichungen gemeldet. Beide KI-Standardprompts wurden mit Claude erfolgreich erprobt. [Abnahme, TEST-Nachweise und Prüfgrenzen](TESTPLAN.md#gesamtanwenderabnahme-041-b005)
+
+Die Projektleitung empfiehlt die Produktivfreigabe. 0.4.1 ist noch nicht in PROD. Die Projektleitung prüft zunächst den Dokumentationsstand. Nach externer PROD-Datensicherung muss der Anwender Merge und PROD-Veröffentlichung ausdrücklich genehmigen. Nach der Veröffentlichung steht eine kurze PROD-Funktionskontrolle an. Erst danach ist 0.4.2 – Individuelle Nährwertziele geplant.
 
 Die Startseite **Heute** enthält das Ernährungstagebuch mit lokaler Datumsauswahl und Tagesbilanz. Befüllte Mahlzeiten werden nach ihrer frühesten gültigen Verzehrzeit angezeigt. Befüllte Mahlzeiten ohne gültige Uhrzeit folgen vor den leeren Mahlzeiten. Nur leere Mahlzeiten bleiben manuell sortierbar. Einträge verwenden gespeicherte Nährwertmomentaufnahmen und lassen sich auch nach Änderung, Archivierung oder zulässiger Löschung des Produkts anhand dieser Daten bearbeiten. Die Datensicherung enthält das Tagebuch im bestehenden Format 1. Der überholte Menüpunkt zur OCR-Speicherbereinigung wurde im Rahmen von E-015 entfernt. [Technische Beschreibung](PFLICHTENHEFT.md#ernährungstagebuch-et-001-bis-et-008) · [Korrekturprüfung](TESTPLAN.md#korrekturprüfung-041-b002)
+
+### Historische Zwischenstände vor der Gesamtanwenderabnahme
 
 Die iPhone-Prüfrunde für b001 in TEST umfasste laut Anwender am 15.12.2026 10/10 durchgeführte Prüfbereiche und 95/95 bestandene Einzelprüfpunkte. F-017 und F-018 führten zu diesem lokalen Korrekturstand. Die Anwenderabnahme von b002 und die Produktivfreigabe stehen aus.
 
@@ -60,4 +66,4 @@ Die iPhone-Anwenderabnahme von b002 am 15.12.2026 bestätigte laut Auftraggeber 
 
 0.4.1-b003 wurde erfolgreich in TEST bereitgestellt. Die Anwenderabnahme U-B003-01 wurde nach 3/8 bestätigten Prüfpunkten unterbrochen. Die fünf übrigen Prüfpunkte wurden noch nicht geprüft. Auf Wunsch des Anwenders und mit seiner Freigabe verlagert b004 den Aktualisierungsbutton und seine Statusmeldungen in den gemeinsamen Kopfbereich (E-021). Die Anwenderabnahme und die praktische externe Erprobung beider KI-Prompts stehen aus. [Technische Prüfungen](TESTPLAN.md#technische-prüfungen-041-b004)
 
-0.4.1-b004 wurde mit 5/5 Bereitstellungsprüfungen erfolgreich in TEST bereitgestellt. Zwei Browserprüfungen liefen wegen HTTP 403 am Netzwerkproxy unter nachgebildeter TEST-Origin. Die genehmigte Ergänzung E-021-A01 zeigt in b005 das Ergebnis der Aktualisierungsprüfung im Kopfbereich. Die bei 3/8 bestätigten Prüfpunkten unterbrochene Anwenderabnahme soll mit b005 fortgesetzt werden. Die praktische externe Erprobung beider KI-Prompts steht aus. [Technische Prüfungen](TESTPLAN.md#technische-prüfungen-041-b005)
+0.4.1-b004 wurde mit 5/5 Bereitstellungsprüfungen erfolgreich in TEST bereitgestellt. Zwei Browserprüfungen liefen wegen HTTP 403 am Netzwerkproxy unter nachgebildeter TEST-Origin. Die genehmigte Ergänzung E-021-A01 zeigt in b005 das Ergebnis der Aktualisierungsprüfung im Kopfbereich. U-B005-01 deckte die unterbrochene U-B003-01 vollständig ab. [Technische Prüfungen](TESTPLAN.md#technische-prüfungen-041-b005)

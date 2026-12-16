@@ -253,3 +253,11 @@ Auf Wunsch und mit Freigabe des Anwenders steht die Aktualisierungsaktion auf al
 ### E-021-A01 in 0.4.1-b005
 
 Die genehmigte Ergänzung zeigt im Kopfbereich „Auf Aktualisierung wird geprüft …“ bis zum Abschluss. Nach einer erfolgreichen Prüfung ohne neues Update bleibt „Deine Version ist auf dem neuesten Stand.“ fünf Sekunden sichtbar. Bei einem wartenden Update bleibt „Eine neue Version ist verfügbar.“ mit dem bisherigen Hinweis zur Aktivierung bis zum Wechsel des Zustands sichtbar. Während der Installation bleibt der bisherige Vorbereitungshinweis erhalten. „Aktualisierung konnte nicht geprüft werden.“ und „Keine Internetverbindung.“ verschwinden nach jeweils zehn Sekunden. Neue Meldungen heben alte Ausblendetimer auf. Der Button bleibt während der Prüfung und bei aktivem Navigationsschutz deaktiviert. Der Datenbankstatus ist davon unabhängig.
+
+### Abgenommener Funktionsumfang 0.4.1
+
+0.4.1 ist technisch abgeschlossen. Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 Prüfbereiche mit 49/49 abschließenden Prüfpunkten für `0.4.1-b005`. Es wurden keine neuen Fehler, Auffälligkeiten oder Abweichungen gemeldet. Zum abgenommenen Umfang gehören ET-001 bis ET-008, DI-001 bis DI-010 und E-015. E-016, E-017, E-018, E-020, E-021 und E-021-A01 sind abgenommen. E-019 bleibt verworfen. F-017 und F-018 bleiben geschlossen. Bei F-009 lassen unabhängige Tagebuchdaten die Produktlöschung zu. Bei anderen oder unbekannten Abhängigkeiten bleibt der Löschschutz konservativ.
+
+[Abnahme, TEST-Nachweise und Prüfgrenzen](TESTPLAN.md#gesamtanwenderabnahme-041-b005)
+
+Die Projektleitung empfiehlt die Produktivfreigabe. 0.4.1 ist noch nicht in PROD. Die Projektleitung prüft zunächst den Dokumentationsstand. Nach externer PROD-Datensicherung muss der Anwender Merge und PROD-Veröffentlichung ausdrücklich genehmigen. Nach der Veröffentlichung steht eine kurze PROD-Funktionskontrolle an. Erst danach ist 0.4.2 – Individuelle Nährwertziele geplant.

@@ -551,6 +551,53 @@ Die separat ausgewiesene Anwenderabnahme von 0.3.5.4-b004 erreichte 15/15 und wi
 
 E-011 schützt die Übernahme vor zwischenzeitlichen Datenänderungen. F-007 bleibt für den allgemeinen Restore offen. F-008 bleibt offen. Android und extreme Speicherbelastungen wurden nicht praktisch geprüft. Die Reduktion der Bildbytes um 98,60 % bezieht sich ausschließlich auf synthetische Testbilder. Eine zahlenmäßige Protokollierung der tatsächlichen Ersparnis auf dem iPhone liegt nicht vor.
 
+## Gesamtanwenderabnahme 0.4.1-b005
+
+0.4.1 ist technisch abgeschlossen. Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 Prüfbereiche mit 49/49 abschließenden Prüfpunkten für `0.4.1-b005`. Es wurden keine neuen Fehler, Auffälligkeiten oder Abweichungen gemeldet.
+
+| Bereich | Inhalt | Abschluss | Bestanden |
+|---|---|---|---:|
+| U-B005-01 | Versionswechsel und Bestandsschutz | 15.12.2026 | 8/8 |
+| U-B005-02 | Aktualisierungsfunktion und Statusmeldungen | 15.12.2026 | 9/9 |
+| U-B005-03 | Maßeinheiten und Warnhinweise | 15.12.2026 | 9/9 |
+| U-B005-04 | KI-Produkteinzelerfassung | 16.12.2026 | 10/10 |
+| U-B005-05 | KI-Massenprodukterfassung | 16.12.2026 | 13/13 |
+| **Gesamt** | **5/5 Prüfbereiche** | | **49/49** |
+
+U-B005-01 deckte U-B003-01 vollständig ab. Die damalige Unterbrechung bei 3/8 bleibt dokumentiert. Es ist keine Abnahme mehr offen.
+
+Mit Claude bestätigte der Anwender den Einzelprodukt-Standardprompt 1.4 und den Massenprodukt-Standardprompt 1.3 praktisch. Produktspezifische Maßeinheiten, getrennte Gewichts- und Volumenangaben, Herkunftskennzeichnung, gezielte Übernahme oder Abwahl und die Nährwertberechnung im Tagebuch funktionierten wie vorgesehen. Bei der Massenerfassung bestätigte er zudem Erstellung, Validierung und Wiederherstellung eines vollständigen erweiterten TEST-Backups sowie den Erhalt bestehender Daten.
+
+### TEST-Bereitstellung b005
+
+S-B005-01 bis S-B005-05 bestanden. Quellcommit `872c2c5763472e225402af0d47321f62a226913c` und TEST-Snapshot `d555ed5912e36f63c22665347bb37407aaedce54` hatten denselben Git-Tree `831cfbccd5c5732b643e07da2bd8b04da50ab3f5` mit 38 Dateien. Die Datenschutzprüfung blieb ohne Befund. PROD blieb unverändert.
+
+- Pages-Workflow `49586056240`, Deployment-ID `8573298971`. Die bekannte Node.js-20-Warnung zu `actions/upload-artifact@v4` war nicht blockierend und bleibt unbearbeitet.
+- Wegen HTTP 403 am Netzwerkproxy liefen S-B005-03 und S-B005-04 mit dem exakten Snapshot unter simulierter TEST-Origin. Die Erfolgsmeldung der Aktualisierungsprüfung verschwand nach 5.001 ms ohne Neuladen.
+
+### Bilanz der Entwicklungsphase
+
+| Build | Technische Prüfbereiche | TEST-Bereitstellung | Anwenderprüfpunkte |
+|---|---:|---:|---:|
+| b001 | 16/16 | 5/5 | 95/95 |
+| b002 | 9/9 | 5/5 | 32/32 |
+| b003 | 5/5 | 5/5 | 3/8 |
+| b004 | 3/3 | 5/5 | Überführt |
+| b005 | 2/2 | 5/5 | 49/49 |
+| **Gesamt** | **35/35** | **25/25** | **179 bestätigt** |
+
+Die Prüfungen überlappen sich teilweise. Die Zahlen geben keine Anzahl unabhängiger Funktionen an. Die bei b001 gemeldeten Fehler und Verbesserungswünsche wurden im weiteren Verlauf bearbeitet.
+
+E-016, E-017, E-018, E-020, E-021 und E-021-A01 sind abgenommen. E-019 bleibt verworfen. F-017 und F-018 bleiben geschlossen. Bei F-009 lassen unabhängige Tagebuchdaten die Produktlöschung zu. Bei anderen oder unbekannten Abhängigkeiten bleibt der Löschschutz konservativ.
+
+### Grenzen und Freigabe
+
+F-005 bis F-008 bleiben zurückgestellt. Es gab keine erneute Android-Anwenderabnahme, keine Extrembelastungsprüfungen und keinen erneuten Vergleich von KI-Anbietern. Codex führte wegen der Proxy-Sperre einen Teil der Browserprüfungen unter simulierter TEST-Origin durch.
+
+Die Projektleitung empfiehlt die Produktivfreigabe. 0.4.1 ist noch nicht in PROD. Die Projektleitung prüft zunächst den Dokumentationsstand. Nach externer PROD-Datensicherung muss der Anwender Merge und PROD-Veröffentlichung ausdrücklich genehmigen. Nach der Veröffentlichung steht eine kurze PROD-Funktionskontrolle an. Erst danach ist 0.4.2 – Individuelle Nährwertziele geplant.
+
+**Historische Prüfprotokolle b001 bis b005.** Angaben zu ausstehenden Prüfungen gelten jeweils zum damaligen Prüfzeitpunkt.
+
 ## Technische Prüfungen 0.4.1-b001
 
 Chromium 156.0.8078.79 mit isolierten Browserprofilen, synthetischen Testdaten und lokalem Server auf Port 3000. Verwandte Sicherungs- und Bestandsschutzprüfungen teilen sich Testläufe.
@@ -635,5 +682,3 @@ b004 wurde erfolgreich in TEST bereitgestellt. S-B004-01 bis S-B004-05 bestanden
 | --- | --- |
 | T-B005-01 | Bestanden. Isoliertes Chromium bei 375 px im Light- und Dark-Modus. Laufende Prüfung, erfolgreiche echte Service-Worker-Prüfung ohne Update, HTTP-503-Fehler, Offline-Zustand und wartenden lokalen Test-Nachfolger geprüft. Die im Browser gemessenen Ausblendezeiten betrugen 5.000 ms für Erfolg und jeweils 10.000 ms für Fehler und Offline. Wiederholtes Antippen während einer laufenden Prüfung löste nur einen Aufruf von `registration.update()` aus. Alte Timer blendeten neue Meldungen nicht aus. Der Datenbankstatus blieb erhalten. |
 | T-B005-02 | Bestanden. Regulärer Service-Worker-Wechsel b004 → b005 auf derselben lokal nachgebildeten TEST-Origin, Wartezustand und anschließende Aktivierung nach Schließen der alten App-Seiten. Cache und Offline-Neustart mit b005 bestätigt. Synthetische Lebensmittel, Bilddatensätze und -Hashes, Maßeinheiten samt Herkunft sowie Tagebuchdaten blieben erhalten. Ein geschützter Entwurf sperrte den Updatebutton und blieb nach abgelehnter Navigation erhalten. JavaScript-Syntaxprüfung und vollständige Diff-Prüfung einschließlich `git diff --check` ohne Befund. |
-
-Native iPhone-Anwenderabnahme und praktische externe Erprobung beider KI-Prompts stehen aus.
