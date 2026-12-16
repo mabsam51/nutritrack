@@ -594,7 +594,49 @@ E-016, E-017, E-018, E-020, E-021 und E-021-A01 sind abgenommen. E-019 bleibt ve
 
 F-005 bis F-008 bleiben zurückgestellt. Es gab keine erneute Android-Anwenderabnahme, keine Extrembelastungsprüfungen und keinen erneuten Vergleich von KI-Anbietern. Codex führte wegen der Proxy-Sperre einen Teil der Browserprüfungen unter simulierter TEST-Origin durch.
 
-Die Projektleitung empfiehlt die Produktivfreigabe. 0.4.1 ist noch nicht in PROD. Die Projektleitung prüft zunächst den Dokumentationsstand. Nach externer PROD-Datensicherung muss der Anwender Merge und PROD-Veröffentlichung ausdrücklich genehmigen. Nach der Veröffentlichung steht eine kurze PROD-Funktionskontrolle an. Erst danach ist 0.4.2 – Individuelle Nährwertziele geplant.
+### Releaseabschluss 0.4.1
+
+Nach Empfehlung der Projektleitung, bestätigter externer PROD-Datensicherung und ausdrücklicher Anwenderfreigabe wurde [PR #11](https://github.com/mabsam51/nutritrack/pull/11) gemergt. Der genehmigte Head `b35afefa6f1b8a749b362ea840ee3ebcbe2da510` und PROD-main `75d4112939699670420a4aed8d469b894d2b916b` sind dateigleich. TEST-main blieb auf dem oben genannten b005-Snapshot.
+
+Die damalige Workflow-Abfrage der Projektleitung ergab keinen Eintrag. Bei der Abschlusskontrolle meldete GitHub für den Merge-Commit den [Pages-Workflow 49741079558](https://github.com/mabsam51/nutritrack/actions/runs/49741079558) als abgeschlossen und erfolgreich. Auch das GitHub-Pages-Deployment `8592395563` für die [öffentliche PROD-Anwendung](https://mabsam51.github.io/nutritrack/) hatte den Status `success`.
+
+#### P-01 auf dem iPhone
+
+0.4.1 ist fachlich und technisch abgeschlossen. TEST und PROD verwenden `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). Die praktische Prüfung bestätigte die öffentliche Bereitstellung. Der Anwender meldete keine neuen Programmfehler.
+
+| Nr. | Bestätigtes Ergebnis | Status |
+|---|---|---|
+| 1 | Die Versionsanzeige lautet `0.4.1-b005`. | Bestanden |
+| 2 | Die Anwendung startet fehlerfrei ohne TEST-Kennzeichnung. | Bestanden |
+| 3 | Die Startseite „Heute“ enthält das Ernährungstagebuch. | Bestanden |
+| 4 | Bestehende Lebensmittel und Nährwerte sind erhalten. | Bestanden |
+| 5 | Bestehende Produkt- und Nährwertbilder sind vorhanden. | Bestanden |
+| 6 | Lebensmittel lassen sich ins Tagebuch eintragen. Die Nährwertberechnung funktioniert. | Bestanden |
+| 7 | Aktualisierungsbutton und Datenbankstatus funktionieren wie vorgesehen. | Bestanden |
+
+#### Abschließende Prüfbilanz
+
+| Prüfgruppe | Bestätigt |
+|---|---:|
+| Technische Prüfbereiche b001–b005 | 35/35 |
+| TEST-Bereitstellungsprüfungen | 25/25 |
+| Abschließende Anwenderabnahme b005 | 49/49 |
+| PROD-Funktionskontrolle P-01 | 7/7 |
+| **Gesamt** | **116/116** |
+
+Die vier Gruppen umfassen teilweise überlappende Prüfpunkte und Prüfbereiche. Sie zählen keine unabhängigen Funktionen. Die historische Anwenderbilanz von 179 bestätigten Prüfpunkten enthält bereits die 49 aus b005. Hinzu kommen ausschließlich die sieben PROD-Prüfpunkte, insgesamt also **186 bestätigte Anwenderprüfpunkte**.
+
+#### Einmalige externe Datenzusammenführung
+
+Bei P-01 stellte der Anwender fest, dass eine vollständige Wiederherstellung den vorhandenen Datenbestand wie vorgesehen ersetzt. Dies ist kein Programmfehler. Der Anwender lehnte eine integrierte selektive Zusammenführung ausdrücklich ab. Für den einmaligen Vorgang erhielt er einen externen KI-Prompt.
+
+Genehmigt war die Übernahme ausschließlich produktbezogener TEST-Daten in eine Kopie des PROD-Backups unter Erhalt der bestehenden PROD-Produkte. Dazu gehörten Nährwerte, Bilder, Historien und Maßeinheiten. Das Ernährungstagebuch sollte im Ergebnis leer bleiben. Sonstige TEST-Daten waren ausgeschlossen.
+
+Der Anwender bestätigte die erfolgreiche Durchführung. Die Projektleitung untersuchte die ZIP-Dateien und deren Inhalte nicht unabhängig. Die Zusammenführung zählt nicht als zusätzlicher Prüfpunkt von P-01.
+
+#### Folgephase
+
+Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Die technische Umsetzung hat noch nicht begonnen.
 
 **Historische Prüfprotokolle b001 bis b005.** Angaben zu ausstehenden Prüfungen gelten jeweils zum damaligen Prüfzeitpunkt.
 

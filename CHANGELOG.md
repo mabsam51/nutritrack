@@ -1,12 +1,14 @@
 # Änderungshistorie
 
-## 0.4.1-b005 – TEST und Gesamtanwenderabnahme am 15. und 16.12.2026
+## 0.4.1-b005 – PROD-Releaseabschluss am 16.12.2026
 
 - E-021-A01 wurde genehmigt und umgesetzt. Der Kopfbereich zeigt die laufende Prüfung, wartende Updates sowie Fehler und Offline-Zustand. Eine erfolgreiche Prüfung ohne Update bestätigt den aktuellen Stand für fünf Sekunden. Fehler und Offline-Meldungen bleiben zehn Sekunden sichtbar.
-- 0.4.1 ist technisch abgeschlossen. Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 Prüfbereiche mit 49/49 abschließenden Prüfpunkten für `0.4.1-b005`. Es wurden keine neuen Fehler, Auffälligkeiten oder Abweichungen gemeldet. U-B005-01 schließt die unterbrochene U-B003-01 ab.
+- Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 Prüfbereiche mit 49/49 abschließenden Prüfpunkten für `0.4.1-b005`. Es wurden keine neuen Fehler, Auffälligkeiten oder Abweichungen gemeldet. U-B005-01 schließt die unterbrochene U-B003-01 ab.
 - Beide Standardprompts wurden mit Claude erfolgreich erprobt. S-B005-01 bis S-B005-05 bestanden. Insgesamt 35/35 technische Prüfbereiche, 25/25 Bereitstellungsprüfungen und 179 bestätigte, teilweise überlappende Anwenderprüfpunkte. [Abnahme, TEST-Nachweise und Prüfgrenzen](TESTPLAN.md#gesamtanwenderabnahme-041-b005)
 - E-016, E-017, E-018, E-020, E-021 und E-021-A01 sind abgenommen. E-019 bleibt verworfen. F-017 und F-018 bleiben geschlossen. Bei F-009 lassen unabhängige Tagebuchdaten die Produktlöschung zu. Bei anderen oder unbekannten Abhängigkeiten bleibt der Löschschutz konservativ.
-- Die Projektleitung empfiehlt die Produktivfreigabe. 0.4.1 ist noch nicht in PROD. Die Projektleitung prüft zunächst den Dokumentationsstand. Nach externer PROD-Datensicherung muss der Anwender Merge und PROD-Veröffentlichung ausdrücklich genehmigen. Nach der Veröffentlichung steht eine kurze PROD-Funktionskontrolle an. Erst danach ist 0.4.2 – Individuelle Nährwertziele geplant.
+- Nach externer PROD-Sicherung und ausdrücklicher Freigabe wurde PR #11 gemergt. 0.4.1 ist fachlich und technisch abgeschlossen. TEST und PROD verwenden `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041)
+- Der Anwender bestätigte die einmalige externe Zusammenführung der Lebensmitteldaten. Die Wiederherstellungsfunktion blieb unverändert.
+- Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Die technische Umsetzung hat noch nicht begonnen.
 
 Die folgenden Einträge geben den jeweiligen historischen Prüfstand wieder.
 

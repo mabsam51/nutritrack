@@ -17,7 +17,7 @@ Für Service-Worker-Prüfungen einen sicheren Browserkontext verwenden. Der loka
 
 ## Produktiv- und Testsystem
 
-- [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Anwendung 0.3.5.5, Build `0.3.5.5-b001`, veröffentlicht am 14.12.2026. Produktiver Merge-Commit `800cb135272d17ea68fa495b047ca7894cd3a6f5`.
+- [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Build `0.4.1-b005`, erfolgreich veröffentlicht mit Merge-Commit `75d4112939699670420a4aed8d469b894d2b916b`.
 - [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.1-b005`, Snapshot `d555ed5912e36f63c22665347bb37407aaedce54`.
 
 Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für das Testsystem gibt es eine separat installierte PWA. Die praktischen Nachweise zur Datentrennung, Offline-Nutzung und Persistenz stehen im [Testplan](TESTPLAN.md#technische-nachweise-zur-testbereitstellung). Das genehmigte Verfahren zur Testbereitstellung steht in den [Arbeitsanweisungen](AGENTS.md#testbereitstellung-per-snapshot).
@@ -45,16 +45,20 @@ Build `0.3.5.2-b001` integriert unter **Produkte → KI-Massenerfassung** den ex
 
 ## Produktiver Releaseabschluss 0.3.5.5-b001
 
-Die Anwenderabnahme für 0.3.5.4-b004 wurde am 14.12.2026 mit 15/15 bestandenen Prüfpunkten abgeschlossen (Auftraggeberangabe). Der Stand ist vollständig in 0.3.5.5-b001 enthalten. Die E-011-Anwenderabnahme auf dem iPhone erreichte 3/3, die PROD-Funktionskontrolle 7/7. E-009 bis E-014 sind vollständig abgenommen und produktiv verfügbar. Nächster Entwicklungsabschnitt ist 0.4.1 – Ernährungstagebuch.
+Der frühere PROD-Merge-Commit vom 14.12.2026 war `800cb135272d17ea68fa495b047ca7894cd3a6f5`.
+
+Die Anwenderabnahme für 0.3.5.4-b004 wurde am 14.12.2026 mit 15/15 bestandenen Prüfpunkten abgeschlossen (Auftraggeberangabe). Der Stand ist vollständig in 0.3.5.5-b001 enthalten. Die E-011-Anwenderabnahme auf dem iPhone erreichte 3/3, die PROD-Funktionskontrolle 7/7. E-009 bis E-014 sind vollständig abgenommen und produktiv verfügbar. Es folgte 0.4.1 – Ernährungstagebuch.
 
 Im produktiven Build ist E-011 unter **Menü → Speicherverwaltung → Gespeicherte Bilder optimieren** verfügbar. Die Anwendung analysiert den Bestand, erstellt und validiert eine vollständige Sicherung und verlangt die Bestätigung der externen Ablage. Sie optimiert eine getrennte Arbeitskopie und übernimmt die kleineren Bildfassungen erst nach ausdrücklicher Bestätigung und atomarem Vergleich aller zwölf exportierten Stores. Die gespeicherten Profile gelten auch dann, wenn die automatische Optimierung neu ausgewählter Bilder ausgeschaltet ist. [Prüfbilanz](TESTPLAN.md#releaseabschluss-0355-b001)
 
 
-## TEST-Stand 0.4.1-b005
+## Releaseabschluss 0.4.1-b005
 
-0.4.1 ist technisch abgeschlossen. Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 Prüfbereiche mit 49/49 abschließenden Prüfpunkten für `0.4.1-b005`. Es wurden keine neuen Fehler, Auffälligkeiten oder Abweichungen gemeldet. Beide KI-Standardprompts wurden mit Claude erfolgreich erprobt. [Abnahme, TEST-Nachweise und Prüfgrenzen](TESTPLAN.md#gesamtanwenderabnahme-041-b005)
+Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 Prüfbereiche mit 49/49 abschließenden Prüfpunkten für `0.4.1-b005`. Es wurden keine neuen Fehler, Auffälligkeiten oder Abweichungen gemeldet. Beide KI-Standardprompts wurden mit Claude erfolgreich erprobt. [Abnahme, TEST-Nachweise und Prüfgrenzen](TESTPLAN.md#gesamtanwenderabnahme-041-b005)
 
-Die Projektleitung empfiehlt die Produktivfreigabe. 0.4.1 ist noch nicht in PROD. Die Projektleitung prüft zunächst den Dokumentationsstand. Nach externer PROD-Datensicherung muss der Anwender Merge und PROD-Veröffentlichung ausdrücklich genehmigen. Nach der Veröffentlichung steht eine kurze PROD-Funktionskontrolle an. Erst danach ist 0.4.2 – Individuelle Nährwertziele geplant.
+0.4.1 ist fachlich und technisch abgeschlossen. TEST und PROD verwenden `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041)
+
+Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Die technische Umsetzung hat noch nicht begonnen.
 
 Die Startseite **Heute** enthält das Ernährungstagebuch mit lokaler Datumsauswahl und Tagesbilanz. Befüllte Mahlzeiten werden nach ihrer frühesten gültigen Verzehrzeit angezeigt. Befüllte Mahlzeiten ohne gültige Uhrzeit folgen vor den leeren Mahlzeiten. Nur leere Mahlzeiten bleiben manuell sortierbar. Einträge verwenden gespeicherte Nährwertmomentaufnahmen und lassen sich auch nach Änderung, Archivierung oder zulässiger Löschung des Produkts anhand dieser Daten bearbeiten. Die Datensicherung enthält das Tagebuch im bestehenden Format 1. Der überholte Menüpunkt zur OCR-Speicherbereinigung wurde im Rahmen von E-015 entfernt. [Technische Beschreibung](PFLICHTENHEFT.md#ernährungstagebuch-et-001-bis-et-008) · [Korrekturprüfung](TESTPLAN.md#korrekturprüfung-041-b002)
 
