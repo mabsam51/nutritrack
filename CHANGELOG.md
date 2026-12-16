@@ -1,12 +1,14 @@
 # Änderungshistorie
 
-## 0.4.2-b003 – Lokale Entwicklung am 16.12.2026
+## 0.4.2-b003 – Entwicklung, TEST-Bereitstellung und Abschluss der Anwenderabnahme am 16.12.2026
 
 - **E-026** ergänzt die zentrale Auswahl des Ernährungs- und Trainingsziels, vier feste Matrizen und 16 eigene Toleranzen. Ring und Balken zeigen Zonen und getrennte Markierungen. Die Tagesbilanz weist Toleranz und tatsächliche Zielerfüllung getrennt aus.
 - **E-026-A01** legt Body Recomposition als Werkseinstellung bei fehlender Auswahl fest. Neue Tage speichern Ziel und Matrix unabhängig vom absoluten Profil. Eine ausdrückliche Deaktivierung bleibt erhalten. Bestehende b002-Tage erhalten keine rückwirkende Bewertung.
 - **E-027** entfernt den Designschalter aus der Kopfzeile. Der Schalter unter Einstellungen verwendet weiterhin die gespeicherte Designwahl.
 - Zwei neue Module ergänzen den Offline-Cache. Datenbank und Backupformat bleiben bei Version 1. Keine Migration. Die lokale Prüfung deckte einen auf schmalen Bildschirmen zunächst unsichtbaren Energiering auf. Mit expliziter Breite bestand er die Nachprüfung.
-- [38 Anforderungen](PFLICHTENHEFT.md#042-b003) umgesetzt. [Sieben technische Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b003) lokal bestanden. Keine TEST-Bereitstellung, Anwenderabnahme oder PROD-Freigabe für b003. F-019 bleibt geschlossen, F-020 unter Beobachtung.
+- [38/38 Anforderungen](PFLICHTENHEFT.md#042-b003) technisch verifiziert. [7/7 technische Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b003) bestanden, einschließlich 192/192 Grenzvergleichen und 14/14 Fällen zu E-026-A01. Die Ergänzungsprüfung B003-T05-A01 bestätigte den Umgang mit leeren Mahlzeitenstrukturen anhand von drei vorhandenen und drei ergänzenden Nachweisen.
+- [3/3 Bereitstellungsprüfbereiche und 44/44 Anwenderprüfpunkte](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b003) bestanden. Der Anwender bestätigte alle fünf Bereiche auf dem iPhone in der öffentlichen TEST-Anwendung. Keine offenen Anwenderprüfpunkte, neu gemeldeten Fehler oder blockierenden Befunde. F-019 bleibt geschlossen, F-020 unter Beobachtung. Die PROD-Freigabe für 0.4.2 steht aus.
+- Der Dokumentationsabschluss hält die [Prüf- und Sprachregeln](AGENTS.md) dauerhaft fest. Die [fünf weiteren Vorhaben](PFLICHTENHEFT.md#erweiterungen-nach-der-abnahme-von-042-b003) sind als Planung erfasst und ändern die Abnahme von b003 nicht.
 
 ## 0.4.2-b002 – TEST-Bereitstellung und Anwenderabnahme am 16.12.2026
 

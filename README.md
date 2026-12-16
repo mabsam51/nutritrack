@@ -3,9 +3,9 @@ Local-first nutrition tracker and nutritional label scanner PWA
 
 NutriTrack ist eine deutschsprachige, lokal arbeitende PWA zur Erfassung und Verwaltung von Lebensmitteln und Nährwerten. Produktdaten und Bilder werden im Browser in IndexedDB gespeichert. Die Produkterfassung unterstützt manuelle Eingabe und den kontrollierten Import von JSON-Antworten einer externen KI.
 
-## Lokaler Entwicklungsstand 0.4.2-b003
+## In TEST abgenommen · 0.4.2-b003
 
-Die lokale Fassung ergänzt die Toleranzbewertung. In TEST läuft weiterhin `0.4.2-b002`, in PROD `0.4.1-b005`. Die Bereitstellung und die Anwenderabnahme von b003 stehen aus.
+Am 16.12.2026 bestätigte der Anwender auf seinem iPhone in der öffentlichen TEST-Anwendung **44/44 Prüfpunkte in allen fünf Bereichen**. Die Abnahme ist abgeschlossen. Es gibt keine offenen Anwenderprüfpunkte, neu gemeldeten Fehler oder blockierenden Befunde. **PROD bleibt auf `0.4.1-b005`**. Die Produktivfreigabe für 0.4.2 steht aus.
 
 - Unter **Menü → Einstellungen → Ernährungs- und Trainingsziel** gilt zunächst **Body Recomposition**. Zur Wahl stehen auch Körperfettabbau, Muskelaufbau, Gewichtserhaltung, Individuell und Ohne Toleranzbewertung. Für individuelle Grenzen lässt sich eine Vorlage übernehmen. Gespeicherte eigene Werte bleiben beim Wechsel erhalten.
 - **Heute → Tagesbilanz** zeigt das Ernährungsziel und das Nährwertzielprofil getrennt. Das Profil liefert die manuell festgelegten Mengen. Das Ernährungsziel liefert nur die prozentualen Toleranzen. Ohne absolute Vorgabe gibt es keine Bewertung.
@@ -13,9 +13,9 @@ Die lokale Fassung ergänzt die Toleranzbewertung. In TEST läuft weiterhin `0.4
 - Im Energiering und in den drei Makrobalken markieren Punkt und Strich die Aufnahme und das genaue Ziel. Grün bedeutet optimal, Gelb tolerierbar und Rot deutliche Abweichung. Die App nennt den Status auch in Worten. Bei einer Mindestmenge von 200 g Eiweiß können 195 g im optimalen Bereich liegen und dennoch 5 g fehlen. Die Bereiche sind anwendungsspezifische Regeln und keine medizinischen Empfehlungen.
 - Das Design lässt sich unter **Menü → Einstellungen → Erscheinungsbild** umschalten. Die Wahl bleibt gespeichert. Der zusätzliche Schalter in der Kopfzeile entfällt.
 
-[38 Anforderungen und Toleranzmatrix](PFLICHTENHEFT.md#042-b003) · [Lokale Prüfungen](TESTPLAN.md#lokale-prüfungen-042-b003)
+[38 Anforderungen und Toleranzmatrix](PFLICHTENHEFT.md#042-b003) · [Technische Prüfung (7/7)](TESTPLAN.md#lokale-prüfungen-042-b003) · [Bereitstellung (3/3) und iPhone-Abnahme](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b003)
 
-## TEST-Stand 0.4.2-b002
+## Vorheriger TEST-Stand 0.4.2-b002
 
 Am 16.12.2026 schloss der Anwender die Abnahme in der installierten TEST-PWA auf dem iPhone ab. **47/49 Prüfpunkte bestanden.** Die beiden Abweichungen bei der Navigation hat der Anwender ausdrücklich akzeptiert. Es gibt keine blockierenden Fehler. PROD bleibt auf `0.4.1-b005`.
 
@@ -52,10 +52,14 @@ Danach [http://127.0.0.1:3000/](http://127.0.0.1:3000/) öffnen. Falls Port 3000
 
 Für Service-Worker-Prüfungen einen sicheren Browserkontext verwenden. Der lokale Loopback-Aufruf ist für Prüfungen auf demselben Rechner vorgesehen. Backup-, Wiederherstellungs- und Löschtests mit isolierten Browserprofilen und Testdaten durchführen.
 
+### Prüfung und Abnahme
+
+Codex prüft Änderungen und unmittelbar betroffene Schnittstellen. Die ChatGPT-Projektleitung bewertet die Nachweise. Nach genehmigter TEST-Bereitstellung entscheidet der Auftraggeber bei der praktischen Nutzung selbst über Stichproben. Umfangreiche manuelle Pflichtlisten entfallen. Für gezielte Rückfragen am Gerät und alle Freigaben gelten die [Projektregeln](AGENTS.md#änderungsbezogene-prüf--und-teststrategie) und der [Testplan](TESTPLAN.md#änderungsbezogene-prüf--und-teststrategie).
+
 ## Produktiv- und Testsystem
 
 - [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Build `0.4.1-b005`, PROD-main `d87e2f39bf84e31123aadb99826e16cec056d8fc`. Der Release-Merge war `75d4112939699670420a4aed8d469b894d2b916b`.
-- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.2-b002`, Snapshot `ee14701aedcf0e6e1a7dd6bf84a688e7b34aab30`.
+- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.2-b003`, Snapshot `749cf1cd80b93c274ccb8f879ece4eccc216e3b6`.
 
 Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für das Testsystem gibt es eine separat installierte PWA. Die praktischen Nachweise zur Datentrennung, Offline-Nutzung und Persistenz stehen im [Testplan](TESTPLAN.md#technische-nachweise-zur-testbereitstellung). Das genehmigte Verfahren zur Testbereitstellung steht in den [Arbeitsanweisungen](AGENTS.md#testbereitstellung-per-snapshot).
 

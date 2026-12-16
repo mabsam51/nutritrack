@@ -5,9 +5,16 @@
 - Der Nutzer ist Auftraggeber und besitzt die endgültige Entscheidungs-, Freigabe- und Abnahmebefugnis.
 - Das ChatGPT-Projekt „Nährwerte Scanner“ ist die zentrale Projektleitung. Es verantwortet Konzeption, Anforderungen, Roadmap, Entwicklungsentscheidungen, Arbeitsaufträge und Qualitätssicherung.
 - Codex verantwortet technische Analyse, Implementierung, technische Tests und Dokumentation innerhalb des ausdrücklich freigegebenen Arbeitsumfangs. Codex darf technische Lösungswege innerhalb freigegebener Anforderungen selbstständig erarbeiten. Fachliche Entscheidungen, Änderungen bestehender Anforderungen und Erweiterungen des Arbeitsumfangs erfordern eine Freigabe durch den Auftraggeber.
-- Versionsänderungen, Datenmigrationen, Commits, Pull Requests, direkte Pushes auf `main`, Merges und Veröffentlichungen erfordern eine ausdrückliche Freigabe. Ein Roadmap-Eintrag oder eine Befundnummer erteilt keine Implementierungsfreigabe. Für Massenimport gilt die ausdrückliche Freigabe gemäß [Roadmap](ROADMAP.md).
-- Grundsätzlich auf Deutsch berichten.
-- Kann ChatGPT eine notwendige technische Prüfung nicht selbst durchführen, übernimmt Codex diese Prüfung und liefert nachvollziehbare Ergebnisse an die Projektleitung.
+- Entwicklung, Versionsänderungen, Datenmigrationen, Commits, Pushes einschließlich direkter Pushes auf `main`, Pull Requests, Merges, TEST-Bereitstellungen und PROD-Veröffentlichungen erfordern eine ausdrückliche Freigabe für den jeweiligen Umfang. Ein Roadmap-Eintrag oder eine Befundnummer erteilt keine Implementierungsfreigabe. Für Massenimport gilt die ausdrückliche Freigabe gemäß [Roadmap](ROADMAP.md).
+
+## Verbindliche Sprachregelung
+
+Für die weitere Projektarbeit gelten dauerhaft folgende Regeln.
+
+- Die Projektleitung schreibt alle künftigen Codex-Aufträge auf Englisch. Das umfasst Entwicklung, Korrekturen, technische Prüfungen, Dokumentation, Commits, Pushes und Bereitstellungen. Bereits genehmigte deutschsprachige Aufträge bleiben gültig.
+- Codex kommuniziert mit dem Auftraggeber und der Projektleitung auf Deutsch. Das gilt für Fortschrittsmeldungen, Rückfragen, Befunde, Warnungen, Prüfergebnisse, Fehlerbeschreibungen und Abschlussberichte.
+- Die Projektleitung kommuniziert auf Deutsch. Fachkonzepte, Anforderungen, `README.md`, `PFLICHTENHEFT.md`, `ROADMAP.md`, `CHANGELOG.md` und `TESTPLAN.md` bleiben deutschsprachig. Dasselbe gilt für die Bedienoberfläche, Meldungen und Hilfetexte der Anwendung.
+- Neue Bezeichner im Quellcode folgen den bestehenden Konventionen und sollen englisch sein. Bestehende Bezeichner, Dateien, Datenbankfelder, gespeicherte Datensätze und Nutzerdaten nicht allein aus Sprachgründen umbenennen oder ändern. Technische Literale, Pfade, Befehle, Kennungen und originale Fehlermeldungen bei Bedarf unverändert wiedergeben. Die Regel begründet keine nachträgliche Übersetzung oder sonstige Überarbeitung unbeteiligter Teile.
 
 ## Verbindlicher Entwicklungsprozess
 
@@ -15,28 +22,34 @@
 2. Freigabe durch den Auftraggeber.
 3. Technischer Arbeitsauftrag an Codex.
 4. Technische Analyse und Implementierung.
-5. Automatisierte technische Tests.
-6. Auswertung durch die Projektleitung.
-7. Bereitstellung des freigegebenen Teststands.
-8. Manueller Abnahmetest durch den Auftraggeber.
-9. Dokumentation der Abnahme.
+5. Änderungsbezogene technische Prüfung durch Codex, soweit geeignet automatisiert.
+6. Bewertung der Nachweise durch die Projektleitung anhand der genehmigten Anforderungen.
+7. Nach erfolgreicher technischer Prüfung und ausdrücklicher Freigabe Bereitstellung und Kontrolle in TEST.
+8. Praktische Nutzung in TEST und selbst gewählte Stichproben durch den Auftraggeber.
+9. Tatsächliche Rückmeldungen, Prüfungen und Abnahmeentscheidungen dokumentieren.
 10. Ausdrückliche Freigabe des nächsten Entwicklungsschritts.
-
-Automatisierte Tests ersetzen niemals die manuelle Nutzerabnahme.
 
 ## Änderungsbezogene Prüf- und Teststrategie
 
-Diese Projektregel gilt dauerhaft und verbindlich für alle zukünftigen Entwicklungsstände von NutriTrack.
+Diese Regel gilt dauerhaft. Codex führt die notwendigen technischen Prüfungen durch und liefert nachvollziehbare Belege. Das gilt insbesondere, wenn ChatGPT eine erforderliche Prüfung nicht selbst durchführen kann. Die ChatGPT-Projektleitung entscheidet, ob die Belege für die genehmigten Anforderungen ausreichen. Die endgültige Entscheidungs-, Abnahme- und Freigabebefugnis bleibt beim Auftraggeber.
 
-1. Technische Prüfungen und Anwenderabnahmen beschränken sich auf tatsächlich geänderte oder neu hinzugekommene Funktionen.
-2. Unmittelbar betroffene Schnittstellen werden nur im erforderlichen Umfang geprüft.
-3. Bereits abgenommene und von der Änderung nicht betroffene Funktionen werden nicht erneut geprüft.
-4. Bestehende Abnahmen behalten ihre Gültigkeit.
-5. Reine Dokumentationsänderungen erfordern keine funktionalen Programmtests.
-6. Bereitstellungsprüfungen beschränken sich auf den freigegebenen Dateistand, die korrekte Version und die richtige Zielumgebung.
-7. Zusätzliche Prüfungen sind ausschließlich bei konkreten Fehlerhinweisen oder begründeten technischen Risiken vorzusehen. Die Notwendigkeit ist ausdrücklich zu begründen.
-8. Keine routinemäßigen vollständigen Regressionstests.
-9. Entwicklungs- und Abnahmeberichte müssen den tatsächlich geprüften Umfang transparent benennen.
+**Prüfumfang**
+
+- Nur neue und geänderte Funktionen sowie unmittelbar betroffene Schnittstellen und Abhängigkeiten im erforderlichen Umfang prüfen. Bereits abgenommene, unberührte Funktionen behalten ihre Abnahme. Keine routinemäßigen Wiederholungen oder vollständigen Regressionstests.
+- Reine Dokumentationsänderungen erfordern keine funktionalen Programmtests. Bei einer Bereitstellung nur den freigegebenen Dateistand, die korrekte Version und die richtige Zielumgebung prüfen.
+- Zusätzliche Prüfungen nur bei einem konkreten Fehlerhinweis oder einem begründeten technischen Risiko durchführen. Anlass und Notwendigkeit ausdrücklich dokumentieren.
+
+**Beteiligung des Auftraggebers**
+
+Nach erfolgreicher technischer Prüfung und genehmigter TEST-Bereitstellung nutzt der Auftraggeber die App im Alltag. Er entscheidet selbst, was er stichprobenartig prüft. Umfangreiche verpflichtende manuelle Prüflisten entfallen als Regelverfahren. Keine Wiederholung technisch ausreichend geprüfter Fälle vom Auftraggeber verlangen.
+
+Eine eng begrenzte manuelle Prüfung nur anfordern, wenn eine wichtige Funktion technisch nicht ausreichend prüfbar ist, ein konkretes gerätespezifisches Problem die Prüfung am Gerät erfordert oder ein relevanter offener Befund die direkte Bestätigung des Auftraggebers braucht. Die Notwendigkeit der konkreten Prüfung erläutern.
+
+**Nachweise und spätere Befunde**
+
+Entwicklungs- und Abnahmeberichte nennen den tatsächlichen Prüfumfang. Quellcodeanalyse, technische Ausführung, Simulation, Nutzerrückmeldung, praktische Stichprobe und ungeprüftes Geräteverhalten getrennt ausweisen. Als manuell geprüft gilt nur, was der Auftraggeber selbst geprüft oder ausdrücklich als geprüft bestätigt hat. Die [Protokollregeln](TESTPLAN.md#vorbereitung-und-protokoll) gelten auch für wiederverwendete Nachweise.
+
+Später entdeckte Fehler erfassen, bewerten und priorisieren. Nur im gesondert freigegebenen Umfang korrigieren und danach gezielt nach dieser Strategie prüfen. Spätere Erweiterungswünsche heben eine abgeschlossene Abnahme nicht automatisch auf.
 
 ## Repository und Prüfungen
 

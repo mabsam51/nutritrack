@@ -1,27 +1,29 @@
 # Testplan
 
-Die fachlichen Abnahmekriterien stehen im [Pflichtenheft](PFLICHTENHEFT.md). Dieser Testplan beschreibt reproduzierbare Prüfungen. Die folgenden Prüffälle ergänzen die historischen Regressionstests. Sie wurden bei der Dokumentationskonsolidierung nicht ausgeführt.
+Die fachlichen Abnahmekriterien stehen im [Pflichtenheft](PFLICHTENHEFT.md). Dieser Testplan enthält reproduzierbare Prüffälle und die Nachweise der einzelnen Entwicklungsstände. Die bei der früheren Dokumentationskonsolidierung ergänzten Fälle wurden damals nicht ausgeführt. Historische Prüflisten gelten für den jeweiligen Stand und begründen keine Wiederholungspflicht.
 
 ## Änderungsbezogene Prüf- und Teststrategie
 
-Diese Projektregel gilt dauerhaft und verbindlich für alle zukünftigen Entwicklungsstände von NutriTrack.
+Für künftige Stände gilt dauerhaft der [verbindliche Entwicklungsprozess](AGENTS.md#verbindlicher-entwicklungsprozess). Der Auftraggeber behält die endgültige Entscheidung und Abnahme. Entwicklung, Commit, Push, Bereitstellung, Merge und PROD-Freigabe bedürfen weiterhin seiner ausdrücklichen Genehmigung im jeweiligen Umfang.
 
-1. Technische Prüfungen und Anwenderabnahmen beschränken sich auf tatsächlich geänderte oder neu hinzugekommene Funktionen.
-2. Unmittelbar betroffene Schnittstellen werden nur im erforderlichen Umfang geprüft.
-3. Bereits abgenommene und von der Änderung nicht betroffene Funktionen werden nicht erneut geprüft.
-4. Bestehende Abnahmen behalten ihre Gültigkeit.
-5. Reine Dokumentationsänderungen erfordern keine funktionalen Programmtests.
-6. Bereitstellungsprüfungen beschränken sich auf den freigegebenen Dateistand, die korrekte Version und die richtige Zielumgebung.
-7. Zusätzliche Prüfungen sind ausschließlich bei konkreten Fehlerhinweisen oder begründeten technischen Risiken vorzusehen. Die Notwendigkeit ist ausdrücklich zu begründen.
-8. Keine routinemäßigen vollständigen Regressionstests.
-9. Entwicklungs- und Abnahmeberichte müssen den tatsächlich geprüften Umfang transparent benennen.
+| Schritt | Vorgehen und Nachweis |
+|---|---|
+| Prüfbedarf bestimmen | Nur neue oder geänderte Funktionen und die unmittelbar betroffenen Schnittstellen und Abhängigkeiten prüfen. Unberührte Abnahmen bleiben gültig. Keine routinemäßigen Wiederholungen oder Vollregressionen. Bei reinen Dokumentationsänderungen entfallen funktionale Tests. |
+| Technisch prüfen | Codex übernimmt die erforderlichen Prüfungen, insbesondere diejenigen, die ChatGPT nicht selbst durchführen kann. Die ChatGPT-Projektleitung vergleicht die Nachweise mit den genehmigten Anforderungen und entscheidet, ob sie ausreichen. |
+| Zusätzliche Prüfung begründen | Nur bei konkretem Fehlerhinweis oder begründetem technischem Risiko den Umfang erweitern. Den Anlass und die Notwendigkeit der zusätzlichen Prüfung ausdrücklich protokollieren. |
+| Freigegebenen Stand bereitstellen | Nach erfolgreicher technischer Prüfung und ausdrücklicher Genehmigung in TEST bereitstellen. Die Bereitstellungsprüfung beschränkt sich auf Dateistand, Version und Zielumgebung. |
+| Praktisch nutzen | Der Auftraggeber nutzt TEST im Alltag und wählt Stichproben selbst. Umfangreiche manuelle Pflichtlisten entfallen als Standard. Technisch ausreichend belegte Fälle muss er nicht wiederholen. |
+| Spätere Fehler behandeln | Befund erfassen, bewerten und priorisieren. Nach gesonderter Freigabe gezielt korrigieren und die betroffene Änderung nach dieser Strategie prüfen. Neue Erweiterungswünsche ändern frühere Abnahmekriterien und Ergebnisse nicht rückwirkend. |
+
+Eine manuelle Prüfung nur für eine klar abgegrenzte Frage anfordern und die Notwendigkeit erklären. Zulässige Gründe sind eine wichtige technisch nicht ausreichend prüfbare Funktion, ein konkretes Problem, das nur am tatsächlichen Gerät überprüfbar ist, oder ein relevanter offener Befund, den der Auftraggeber selbst bestätigen muss.
 
 ## Vorbereitung und Protokoll
 
 - Testdaten in einem getrennten Browserprofil anlegen. Für den ZIP-Rundlauf ein zweites Profil oder Gerät mit separatem Speicher verwenden. Vor einem Update den Ausgangsstand dokumentieren.
 - Bei lokaler Ausführung die Einrichtung aus der [README](README.md) verwenden und den gewählten Port während aller Prüfungen und Aufrufe beibehalten.
-- Pro Fall Datum, sichtbare App-Version, Commit oder Build-Referenz soweit belegt, Gerät, Betriebssystem, Browser, Installationsmodus, Testdaten, Ist-Ergebnis und Abweichungen erfassen.
-- Status je Fall als bestanden, fehlgeschlagen, blockiert oder nicht ausgeführt angeben. Technische Testergebnisse und manuelle Nutzerabnahme nach dem [Entwicklungsprozess](AGENTS.md) dokumentieren. Tatsächliche Abnahmeergebnisse stehen im [Changelog](CHANGELOG.md).
+- Für technische Prüfungen Datum, sichtbare App-Version, belegte Commit- oder Build-Referenz, Umgebung, Gerät, Betriebssystem, Browser, Installationsmodus, Testdaten, Soll, Ist und Abweichungen festhalten, soweit verfügbar. Den Status je Fall als bestanden, fehlgeschlagen, blockiert oder nicht ausgeführt angeben.
+- In Entwicklungs- und Abnahmeberichten den tatsächlichen Umfang ausweisen. Quellcodeanalyse, ausgeführte technische Prüfungen, simulierte Bedingungen, Bereitstellungsnachweise, Rückmeldungen, praktische Stichproben und ungeprüftes Geräteverhalten getrennt dokumentieren. Nur vom Auftraggeber selbst ausgeführte oder ausdrücklich als geprüft bestätigte Fälle als manuell geprüft ausweisen. Eine Rückmeldung allein belegt keine vollständige Prüfung.
+- Wiederverwendete Nachweise mit Herkunft nennen. Anforderungen, Teilvergleiche und bereits belegte Fälle nicht als zusätzliche neue Tests zählen. Tatsächliche Abnahmeentscheidungen im [Changelog](CHANGELOG.md) festhalten.
 
 ## Historische Regressionen und Dokumentationslücken
 
@@ -927,11 +929,11 @@ Insgesamt wurden **62 Prüfpunkte bzw. Prüfbereiche bewertet**, davon **60 best
 
 ## Lokale Prüfungen 0.4.2-b003
 
-Am 16.12.2026 lokal geprüft, ausgehend von `3e482e58b0293d71a9e747e615fb1629d35c88a1` auf `develop/0.4.2`. Der Ausgangsfingerprint der 43 Dateien nach dem b002-Dokumentationsabschluss war `30fd30f47d24db877160002a926c4e43dc5280c4be62dd9a24a79b1fd9733554`. Der neue [Gesamtfingerprint](#reproduzierbarer-sha-256-fingerprint) steht wegen des Selbstbezugs nur im Abschlussbericht.
+Am 16.12.2026 lokal geprüft, ausgehend von `3e482e58b0293d71a9e747e615fb1629d35c88a1` auf `develop/0.4.2`. Der Ausgangsfingerprint der 43 Dateien nach dem b002-Dokumentationsabschluss war `30fd30f47d24db877160002a926c4e43dc5280c4be62dd9a24a79b1fd9733554`. Der [veröffentlichte Stand](#test-bereitstellung-und-abnahme-042-b003) hat denselben Fingerprint wie die technisch abgenommene Implementierung.
 
 **Umgebung.** Isolierte Browserkontexte mit synthetischen Daten, Linux x86_64, Playwright und Chromium 156.0.8078.79, lokaler HTTP-Server auf `http://127.0.0.1:3000/`, DEV im Browser mit Service Worker. Rechenprüfungen zusätzlich mit Node.js 24.22.3. Für den Versionswechsel und das ältere ZIP diente eine separate Kopie des unveränderten b002-Ausgangscommits. Die Prüfskripte und Testdaten liegen außerhalb des Projektbestands.
 
-**Endergebnis.** 7/7 gezielte technische Prüfbereiche bestanden. Kein offener Fehler in diesen Prüfbereichen. Die [38 umgesetzten Anforderungen](PFLICHTENHEFT.md#042-b003) sind keine zusätzlichen Tests. Die 192 Grenzvergleiche und die 14 Fälle für E-026-A01 sind in den Prüfbereichen enthalten.
+**Endergebnis.** 7/7 gezielte technische Prüfbereiche bestanden. Kein offener Fehler in diesen Prüfbereichen. [38/38 funktionale Anforderungen](PFLICHTENHEFT.md#042-b003) umgesetzt und technisch verifiziert. Die 192/192 bestandenen Grenzvergleiche und 14/14 bestandenen Fälle zu E-026-A01 sind Teil der technischen Prüfungen. Die Anforderungsabdeckung zählt nicht als eigene Prüfgruppe.
 
 | Prüfung | Erwartung | Tatsächlicher Befund |
 |---|---|---|
@@ -981,4 +983,59 @@ Im Browser wurden die Positionen der vier Zonengrenzen und der beiden Marker je 
 - **Transaktionen.** Ein im Prüfkontext absichtlich doppelter Schlüssel beim Anlegen der Ernährungskopie löste in IndexedDB einen echten `ConstraintError` aus. Kein Tagebucheintrag, kein absolutes Tagesziel und keine Ernährungskopie blieben zurück. Alle zwölf Export-Stores waren vor und nach dem Versuch strukturell gleich. Die Revisionsprüfung erfolgte mit zwei geöffneten Seiten derselben Datenbank.
 - **Darstellbarkeit.** Fehlerhafte zentrale und historische Matrizen erzeugten Hinweise ohne Bewertung. Bei einer individuellen Obergrenze von 10³⁰⁰ % blieb die Skala stabil. Ein gezielt nicht darstellbares absolutes Ergebnis bei 10³⁰⁸ % erzeugte keine Bewertung. Die berechenbare Aufnahme von 180 % blieb sichtbar. Keine Anzeige von NaN oder Infinity.
 - **Abgrenzung.** Echte lokale Chromium-Ausführung mit IndexedDB, Service Worker und ZIP-Dateien. Ein Teil der Daten- und Konfliktfälle rief Anwendungsfunktionen direkt auf. Mobilgrößen, Datumswechsel, Netzausfall und Fehlerauslösung waren simuliert. Die Offline-Neuladung selbst lief im Browser. Quellcode- und Manifestkontrolle bestätigen IndexedDB 1, 13 Stores, zwölf Export-Stores ohne `backups`, Backupformat 1 und beide 512-MiB-Grenzen. Kein Last- oder Grenzgrößentest.
-- **Offen.** Keine native iPhone- oder Android-Abnahme, keine öffentliche Bereitstellung oder Prüfung von b003. Die mobile Bedienung einschließlich Tastatur, Safe Areas und Lesbarkeit in der installierten iPhone-PWA bleibt der Anwenderabnahme vorbehalten. Keine vollständige Regression oder Wiederholung unberührter Abnahmen.
+- **Grenzen der lokalen Prüfung.** Der lokale Lauf umfasste weder eine öffentliche Bereitstellung noch eine native Geräteabnahme. Insbesondere waren Tastatur, Safe Areas und Lesbarkeit auf dem iPhone lokal nur eingeschränkt beurteilbar. Die spätere öffentliche Prüfung und die iPhone-Abnahme sind unten getrennt dokumentiert. Keine native Android-Abnahme, vollständige Regression oder Wiederholung unberührter Abnahmen.
+
+### Ergänzende technische Abnahme B003-T05-A01
+
+Am 16.12.2026 prüfte Codex gezielt den Lebenszyklus von `nz-pending-v1`. Anlass war die Frage, wie die App neue leere Mahlzeitenstrukturen von leeren b002-Tagen unterscheidet. **6/6 Fälle bestätigt**, davon drei durch vorhandene Ergebnisse und drei durch ergänzende Prüfungen in isolierten Chromium-Kontexten mit synthetischen Daten.
+
+| Fall | Beleg | Ergebnis |
+|---|---|---|
+| A01-01 | B003-T05 wiederverwendet | Die leere Mahlzeitenstruktur erhielt nur eine Vormerkung mit ID, Datum und Datensatzart. |
+| A01-02 | B003-T05 wiederverwendet | Vor dem ersten Eintrag wurde das zentrale Ziel gewechselt. Beim Speichern galt die neue Auswahl. |
+| A01-03 | B003-T05 wiederverwendet | Der erste Eintrag erzeugte eine unabhängige Ernährungskopie einschließlich Matrix und Version. |
+| A01-04 | Ergänzend geprüft | Erster Eintrag ohne Profil und ausdrückliche Zuordnung vor dem ersten Eintrag ersetzten die jeweilige Vormerkung unter demselben Schlüssel. Je Datum genau eine Ernährungskopie, keine verbleibende Vormerkung und nur im zweiten Fall eine absolute Tageskopie. |
+| A01-05 | Ergänzend geprüft | Zwei offene Vormerkungen überstanden einen echten Format-1-ZIP-Rundlauf. Der Strukturvergleich bestätigte identische Ziele, Tagebuchdaten und Einstellung. Nach der Wiederherstellung galt bei beiden Zuordnungen die neu gewählte Gewichtserhaltung mit allen 16 Matrixwerten der Version 1. |
+| A01-06 | Ergänzend geprüft | Ein leerer Tag aus einem b002-Testbackup wurde mit simuliertem Tagesdatum als laufender Tag bearbeitet. Nur Mahlzeitenname und Revision änderten sich. Der Store `targets` blieb leer. |
+
+**Quellcodebefund.** Ohne Zuordnung bleibt die Vormerkung erhalten. Liegt der Tag inzwischen in der Vergangenheit, verhindert die Datumsprüfung eine automatische nachträgliche Zuordnung. Der Code sieht keine zeitgesteuerte Bereinigung vor. Diese Analyse und die drei wiederverwendeten Nachweise sind keine neu ausgeführten Tests.
+
+## TEST-Bereitstellung und Abnahme 0.4.2-b003
+
+### Veröffentlichter Stand vom 16.12.2026
+
+| Referenz | Wert |
+|---|---|
+| Quellcommit auf `develop/0.4.2` | `baf6e2ed9ede7960d552ba650d0cd07cfdcfd802` |
+| TEST-Snapshot | `749cf1cd80b93c274ccb8f879ece4eccc216e3b6` |
+| Gemeinsamer Git-Tree mit 45 Dateien | `c359489f78188fce2ab08c13f21119864cab320c` |
+| SHA-256-Fingerprint des veröffentlichten b003 | `e49871a804bb4a441da73298847e6c72f5a7b87fde5281c884af0f2820ab9144` |
+
+Der Fingerprint gilt für die in TEST abgenommene Fassung. Der spätere Dokumentationsabschluss erhält nach dem [bisherigen Verfahren](#reproduzierbarer-sha-256-fingerprint) einen eigenen Fingerprint im Abschlussbericht.
+
+### Bereitstellungsprüfungen
+
+| ID | Ergebnis und Nachweis |
+|---|---|
+| B003-S01 | Bestanden. Dateibestand, Tree und Fingerprint von Quelle und Snapshot stimmten überein. Neutrale Identität, keine Quellhistorie und ausschließlich der bisherige TEST-Commit `ee14701aedcf0e6e1a7dd6bf84a688e7b34aab30` als Elterncommit. Datenschutzprüfung ohne Befund. |
+| B003-S02 | Bestanden. GitHub Pages veröffentlichte den Snapshot erfolgreich über Workflow `441783474`, [Lauf 49870308448](https://github.com/nutritrack-testing/nutritrack/actions/runs/49870308448) und Deployment `8609182337`. In einem frischen Chromium 156.0.8078.79 erreichte Codex die [öffentliche TEST-Anwendung](https://nutritrack-testing.github.io/nutritrack/) direkt mit HTTP 200. Sichtbar waren `0.4.2-b003` und `TEST`. |
+| B003-S03 | Bestanden. PR #13 zeigte auf den Quellcommit und blieb als Draft offen und ungemergt. PROD-main blieb auf `d87e2f39bf84e31123aadb99826e16cec056d8fc` mit Build `0.4.1-b005`. |
+
+Die **3/3 Bereitstellungsprüfbereiche** umfassten keine erneuten Funktionsprüfungen. Die Warnung zu Node.js 20 bei `actions/upload-artifact@v4` blockierte den Pages-Lauf nicht.
+
+### Anwenderabnahme am 16.12.2026
+
+Der Auftraggeber bestätigte die folgenden Ergebnisse auf seinem iPhone in der öffentlichen TEST-Anwendung mit Build `0.4.2-b003`.
+
+| ID | Prüfbereich | Bestanden |
+|---|---|---:|
+| B003-U01 | Ernährungs- und Trainingsziele | 8/8 |
+| B003-U02 | Individuelle Toleranzeinstellungen | 9/9 |
+| B003-U03 | Grafische Tagesbilanz und Bewertung | 12/12 |
+| B003-U04 | Historischer Bestandsschutz | 8/8 |
+| B003-U05 | Kopfzeile und iPhone-Darstellung | 7/7 |
+| **Gesamt** | **5/5 Prüfbereiche** | **44/44** |
+
+Die Anwenderabnahme ist erfolgreich abgeschlossen. Es gibt keine offenen Anwenderprüfpunkte, neu gemeldeten Programmfehler oder blockierenden Befunde. Die Angaben belegen die bestätigten Gruppen und Prüfzahlen. Darüber hinausgehende gerätespezifische Einzelprüfungen sind nicht ausgewiesen.
+
+Die akzeptierten Navigationsabweichungen aus b002 bleiben gültig. F-019 bleibt durch Anwenderentscheidung geschlossen, F-020 unter Beobachtung. Die [neuen Erweiterungen](PFLICHTENHEFT.md#erweiterungen-nach-der-abnahme-von-042-b003) ändern die Bewertung von b003 nicht. Die PROD-Freigabe für 0.4.2 steht aus.
