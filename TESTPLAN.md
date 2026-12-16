@@ -636,7 +636,7 @@ Der Anwender bestätigte die erfolgreiche Durchführung. Die Projektleitung unte
 
 #### Folgephase
 
-Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Die technische Umsetzung hat noch nicht begonnen.
+Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Zum Abschluss von 0.4.1 hatte die technische Umsetzung noch nicht begonnen.
 
 **Historische Prüfprotokolle b001 bis b005.** Angaben zu ausstehenden Prüfungen gelten jeweils zum damaligen Prüfzeitpunkt.
 
@@ -724,3 +724,30 @@ b004 wurde erfolgreich in TEST bereitgestellt. S-B004-01 bis S-B004-05 bestanden
 | --- | --- |
 | T-B005-01 | Bestanden. Isoliertes Chromium bei 375 px im Light- und Dark-Modus. Laufende Prüfung, erfolgreiche echte Service-Worker-Prüfung ohne Update, HTTP-503-Fehler, Offline-Zustand und wartenden lokalen Test-Nachfolger geprüft. Die im Browser gemessenen Ausblendezeiten betrugen 5.000 ms für Erfolg und jeweils 10.000 ms für Fehler und Offline. Wiederholtes Antippen während einer laufenden Prüfung löste nur einen Aufruf von `registration.update()` aus. Alte Timer blendeten neue Meldungen nicht aus. Der Datenbankstatus blieb erhalten. |
 | T-B005-02 | Bestanden. Regulärer Service-Worker-Wechsel b004 → b005 auf derselben lokal nachgebildeten TEST-Origin, Wartezustand und anschließende Aktivierung nach Schließen der alten App-Seiten. Cache und Offline-Neustart mit b005 bestätigt. Synthetische Lebensmittel, Bilddatensätze und -Hashes, Maßeinheiten samt Herkunft sowie Tagebuchdaten blieben erhalten. Ein geschützter Entwurf sperrte den Updatebutton und blieb nach abgelehnter Navigation erhalten. JavaScript-Syntaxprüfung und vollständige Diff-Prüfung einschließlich `git diff --check` ohne Befund. |
+
+## Technische Prüfungen 0.4.2-b001
+
+Lokale Entwicklung auf Basis von `d87e2f39bf84e31123aadb99826e16cec056d8fc`. Alle acht Bereiche wurden in einem isolierten Chromium 156 mit synthetischen Daten unter einer lokalen Loopback-Adresse geprüft. Browseraktionen und direkte Aufrufe der Anwendungsfunktionen sind nachfolgend unterschieden. Keine Anwenderabnahme oder Veröffentlichung.
+
+| ID | Ergebnis und Nachweis |
+|---|---|
+| NZ-T01 | Bestanden. Im Editor Profile angelegt, bearbeitet, dupliziert und archiviert. Standard gesetzt, aufgehoben und gewechselt. Leerer Name, fehlende Ziele, negative, ungültige und nicht endliche Eingaben abgewiesen. Null, Komma und Punkt gespeichert. |
+| NZ-T02 | Bestanden. Vorschau ohne Zieldatensatz, erster Eintrag über die Oberfläche mit Standardkopie, explizite Tagesauswahl sowie „Ohne Zielprofil“ mit anschließendem Eintrag über die Tagebuchfunktion. Veraltete Ziel-, Profil- und Tagebuchrevisionen abgewiesen. Ein absichtlich nicht speicherbarer Eintrag hinterließ kein Tagesziel. |
+| NZ-T03 | Bestanden. Direkte Berechnungsprüfungen für alle drei Arten unter, auf und über dem Ziel, Nullziele und fehlende Makroangabe. Im Editor 122,4 kcal aus Makros bei 100 kcal Ziel, Speichern trotz Abweichung. Anzeige 120 % bei 120 von 100 kcal. |
+| NZ-T04 | Bestanden. Alter Tag ohne automatische Ziele trotz Standard. Umbenennung und Wertänderung ließen gespeicherte Kopien unverändert. Aktualisierte Fassung bewusst nur dem vergangenen Tag zugeordnet. Archivierung und Entfernen des letzten Eintrags über die Tagebuchfunktion ließen die heutige Kopie bestehen. |
+| NZ-T05 | Bestanden. Zink in mg im Editor und in der Bilanz. Direkte Summen- und Statusprüfungen zu Null, fehlenden Werten, Teilangaben, getrennter Behandlung von g und mg, sicher erreichtem Minimum, überschrittenem Maximum und ungewisser Einhaltung. |
+| NZ-T06 | Bestanden. Simuliertes mobiles Browserfenster mit 375 × 812 CSS-Pixeln, Hell- und Dunkeldarstellung, vier Hauptwerte, Energiekreis, drei Balken und ausgeklappte Zusatzwerte. Ersetzungsbestätigung, abgebrochene und bestätigte Navigation bei Änderungen sowie gesperrte Aktualisierungsaktion geprüft. |
+| NZ-T07 | Bestanden. Lokal echte ZIPs mit der jeweiligen Backupfunktion erstellt. Im Offline-Browser nach Löschen der Zieldaten über die Restore-Oberfläche mit Sicherheitsbackup wiederhergestellt. Anschließend unter 0.4.1-b005 erstellte ZIP ohne Ziele wiederhergestellt. Nach jedem Durchlauf alle zwölf exportierten Stores einschließlich Bildbytes mit dem jeweiligen Ausgangsbestand verglichen. |
+| NZ-T08 | Bestanden. Unter derselben lokalen Origin zuerst 0.4.1-b005 mit synthetischen Bestandsdaten, dann Update über die Anwendung. Auf wartenden Worker gewartet, Fenster geschlossen und neu geöffnet. Aktiver Worker, neuer Cache, Buildanzeige und weiterer Neustart mit simulierter Netztrennung bestätigt. Alle zwölf Stores einschließlich Produkt, Nährwertversionen, Produkt- und Nährwertbildern, Bildhistorie, Tagebuch und sonstigen Testdaten unverändert. Keine rückwirkenden Ziele. |
+
+Im ersten Versuchsaufbau wurde das Fenster vor dem wartenden Worker geschlossen. Ein synthetischer Tagebucheintrag ohne Zeitstempel wurde als ungültig erkannt. Der abschließende Lauf wartete auf den Worker und verwendete bereits unter b005 validierte Einträge.
+
+Quellcodeprüfung ergänzend zu den Läufen: unveränderte Datenbank- und Backupversion, Ausschluss von `backups`, beide 512-MiB-Grenzen, unveränderte Umgebungserkennung und Begrenzung der grafischen Füllung. Keine Lastprüfung, keine native iPhone- oder Android-Abnahme, kein öffentlicher Versionswechsel. Die lokale Browserprüfung ersetzt keine Geräteabnahme.
+
+### Reproduzierbarer SHA-256-Fingerprint
+
+Im Repository-Stamm mit GNU-Werkzeugen ausführen. Die Liste enthält versionierte und neue, nicht ignorierte Dateien. Die Pfade werden byteweise sortiert und mit Nullbytes getrennt verarbeitet. Der äußere Hash umfasst die nullterminierten SHA-256-Prüfsummen samt relativen Pfaden. Git-Metadaten, Zeitstempel, Berechtigungen und externe Testdateien gehen nicht ein. Der Ergebniswert steht zur Vermeidung eines Selbstbezugs im Entwicklungsbericht.
+
+```sh
+git ls-files -z --cached --others --exclude-standard | LC_ALL=C sort -zu | xargs -0 sha256sum --zero | sha256sum
+```

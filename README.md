@@ -3,6 +3,14 @@ Local-first nutrition tracker and nutritional label scanner PWA
 
 NutriTrack ist eine deutschsprachige, lokal arbeitende PWA zur Erfassung und Verwaltung von Lebensmitteln und Nährwerten. Produktdaten und Bilder werden im Browser in IndexedDB gespeichert. Die Produkterfassung unterstützt manuelle Eingabe und den kontrollierten Import von JSON-Antworten einer externen KI.
 
+## Lokaler Entwicklungsstand 0.4.2-b001
+
+Unter **Menü → Nährwertziele** lassen sich Profile anlegen, bearbeiten, duplizieren, archivieren und als Standard festlegen. Unter **Heute → Tagesbilanz → Profil zuordnen** gilt die Auswahl nur für das angezeigte Datum. Eine erneute Zuordnung übernimmt auf Wunsch eine geänderte Profilfassung. Ohne Zuordnung bleibt das Tagebuch nutzbar.
+
+Eine Standardvorschau wird erst mit dem ersten Eintrag festgeschrieben. Die Anzeige unterscheidet unbekannte Werte, Teilsummen und bekannte Nullwerte. [Anforderungen und Speicherung](PFLICHTENHEFT.md#individuelle-nährwertziele-042-b001) · [Lokale Prüfungen](TESTPLAN.md#technische-prüfungen-042-b001)
+
+Dieser Entwicklungsstand ist weder abgenommen noch veröffentlicht. TEST und PROD bleiben auf `0.4.1-b005`.
+
 ## Lokale Entwicklung
 
 Die Anwendung verwendet statisches HTML, CSS und JavaScript-ES-Module. Ein Build-Schritt ist für den lokalen Start nicht erforderlich. Im Repository-Stammverzeichnis ausführen:
@@ -58,7 +66,7 @@ Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 P
 
 0.4.1 ist fachlich und technisch abgeschlossen. TEST und PROD verwenden `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041)
 
-Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Die technische Umsetzung hat noch nicht begonnen.
+Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Zum Abschluss von 0.4.1 hatte die technische Umsetzung noch nicht begonnen.
 
 Die Startseite **Heute** enthält das Ernährungstagebuch mit lokaler Datumsauswahl und Tagesbilanz. Befüllte Mahlzeiten werden nach ihrer frühesten gültigen Verzehrzeit angezeigt. Befüllte Mahlzeiten ohne gültige Uhrzeit folgen vor den leeren Mahlzeiten. Nur leere Mahlzeiten bleiben manuell sortierbar. Einträge verwenden gespeicherte Nährwertmomentaufnahmen und lassen sich auch nach Änderung, Archivierung oder zulässiger Löschung des Produkts anhand dieser Daten bearbeiten. Die Datensicherung enthält das Tagebuch im bestehenden Format 1. Der überholte Menüpunkt zur OCR-Speicherbereinigung wurde im Rahmen von E-015 entfernt. [Technische Beschreibung](PFLICHTENHEFT.md#ernährungstagebuch-et-001-bis-et-008) · [Korrekturprüfung](TESTPLAN.md#korrekturprüfung-041-b002)
 

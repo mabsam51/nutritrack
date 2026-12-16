@@ -1,3 +1,4 @@
+import {targetMenu} from './targets.js';
 import {renderDiary} from './diary.js';
 import {renderRestore} from './restore.js';
 import {renderBackup} from './backup.js';
@@ -102,7 +103,7 @@ update.onclick = async () => {
   update.disabled = Boolean(leaveEditor);
  }
 };
-function render(){document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});main.replaceChildren();const h=document.createElement('h1');h.textContent=labels[page];main.append(h);const panel=document.createElement('section');panel.className='panel';main.append(panel);if(page==='foods'){renderFoods(panel,db,{},setEditorGuard)}else if(page==='today'){renderDiary(panel,db,setEditorGuard)}else if(page==='menu'){const showBackupCapacity=renderBackup(panel,db,undefined,{sharedAnalysis:true});renderRestore(panel,db);renderStorage(panel,db,showBackupCapacity)}else{panel.textContent=descriptions[page]}}
+function render(){document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});main.replaceChildren();const h=document.createElement('h1');h.textContent=labels[page];main.append(h);const panel=document.createElement('section');panel.className='panel';main.append(panel);if(page==='foods'){renderFoods(panel,db,{},setEditorGuard)}else if(page==='today'){renderDiary(panel,db,setEditorGuard)}else if(page==='menu'){if(db)targetMenu(panel,db,setEditorGuard,render);const showBackupCapacity=renderBackup(panel,db,undefined,{sharedAnalysis:true});renderRestore(panel,db);renderStorage(panel,db,showBackupCapacity)}else{panel.textContent=descriptions[page]}}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  const target=b.dataset.page;
  const navigate=()=>{setEditorGuard(null);page=target;render();};

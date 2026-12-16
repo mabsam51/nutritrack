@@ -262,8 +262,65 @@ Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 P
 
 0.4.1 ist fachlich und technisch abgeschlossen. TEST und PROD verwenden `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041)
 
-Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Die technische Umsetzung hat noch nicht begonnen. NZ-001 bis NZ-016 werden im gesonderten Entwicklungsauftrag dokumentiert.
+Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Zum Abschluss von 0.4.1 hatte die technische Umsetzung noch nicht begonnen. NZ-001 bis NZ-016 sind nachfolgend dokumentiert.
 
 ### Abgrenzung der Wiederherstellung
 
 Eine vollständige Backup-Wiederherstellung ersetzt den vorhandenen Bestand. Der Anwender lehnte eine integrierte selektive Zusammenführung ab. Die einmalige Zusammenführung mit einem externen KI-Prompt blieb außerhalb der Anwendung.
+
+## Individuelle Nährwertziele 0.4.2-b001
+
+Lokal umgesetzt, noch nicht abgenommen oder veröffentlicht.
+
+### Zwölf genehmigte Entscheidungen
+
+1. Alle Nährwertziele werden ausschließlich manuell festgelegt.
+2. Es sind mehrere frei benennbare Profile ohne vorgegebene Anzahl möglich.
+3. Der Anwender ordnet Profile pro Tag manuell zu und kann ein Standardprofil festlegen.
+4. Neben Kalorien und Hauptmakronährstoffen sind weitere Nährstoffziele einzeln auswählbar.
+5. Frühere Tagesziele bleiben bei Profiländerungen unverändert.
+6. Je Nährstoff stehen Zielwert, Mindestmenge und Höchstmenge zur Wahl.
+7. Kalorien und Makros sind unabhängig. Rechnerische Abweichungen lösen nur einen Hinweis aus.
+8. Die dauerhafte Speicherung erfolgt beim ersten gespeicherten Eintrag mit Standardprofil oder bei ausdrücklicher Zuordnung.
+9. Vergangene Tagesziele dürfen durch ausdrückliche manuelle Zuordnung geändert werden.
+10. Energie und Hauptmakros bleiben sichtbar. Weitere Nährstoffe sind ausklappbar.
+11. Das Tagebuch bleibt ohne Zielprofil uneingeschränkt nutzbar.
+12. Auch am laufenden Tag ändern Profiländerungen kein bereits gespeichertes Tagesziel automatisch.
+
+### Anforderungen
+
+| ID | Genehmigter Umfang |
+|---|---|
+| NZ-001 | Manuelle Eingabe eines individuellen Energieziels in kcal. |
+| NZ-002 | Eiweiß, Kohlenhydrate und Fett einzeln in g vorgeben. |
+| NZ-003 | Weitere Standardnährstoffe und zusätzliche Nährstoffe aus der Lebensmitteldatenbank mit vorhandener Einheit auswählen. Gespeicherte Ziele bleiben unabhängig vom aktiven Produktbestand erhalten. |
+| NZ-004 | Mehrere frei benennbare Profile ohne automatische Erstellung. |
+| NZ-005 | Manuelle Tageszuordnung, höchstens ein aktiver Standard und Nutzung ohne Standard. |
+| NZ-006 | Energiekreis und Fortschrittsbalken grafisch bei 100 % begrenzen. Tatsächliche Prozentwerte auch darüber anzeigen. Status in Textform, mobil in beiden Designs. |
+| NZ-007 | Aufnahme, Ziel und verbleibende, erforderliche, verfügbare oder überschrittene Menge aus den gespeicherten Einträgen anzeigen. Nur für die Anzeige runden. |
+| NZ-008 | Unabhängige historische Tageskopien mit Profilname, Referenz, Datum, Zeitpunkt und vollständigen Zielen führen. |
+| NZ-009 | Profile und Tageskopien in vollständige Sicherung und Wiederherstellung einbeziehen. Alte Sicherungen bleiben kompatibel. |
+| NZ-010 | Profile anlegen, bearbeiten, duplizieren und archivieren. Archivierte Profile scheiden aus Auswahl und Standard aus. |
+| NZ-011 | Je Ziel wahlweise Zielwert, Mindestmenge oder Höchstmenge. Null ist ein gültiges Ziel ohne Prozentrechnung. |
+| NZ-012 | Bei vier gültigen Hauptzielen vereinfachte Makroenergie in kcal nach 4 × Eiweiß + 4 × Kohlenhydrate + 9 × Fett und Differenz zum Energieziel anzeigen. Keine Bedarfsermittlung, Anpassung oder Speichersperre. |
+| NZ-013 | Ohne Profil alle Tagebuchfunktionen und Tageswerte erhalten. Keine erfundenen Ziele oder Prozente. |
+| NZ-014 | Bekannte Null, unbekannte Aufnahme, Teilsummen und inkompatible Einheiten unterscheiden. Keine Schätzungen. |
+| NZ-015 | Bewusstes Ersetzen oder Entfernen nur für den gewählten Tag nach Bestätigung, auch rückwirkend und bei erneuter Zuordnung desselben Profils. |
+| NZ-016 | Ungespeicherte Profiländerungen bei Navigation und Abbruch schützen. Aktualisierungsaktion im Editor sperren und bei Seitenwechsel den browserseitigen Verlassensschutz anfordern. |
+
+### Speicherung und Bestandsschutz
+
+Der vorhandene Store `targets` verwendet weiterhin `id` als Schlüssel. IndexedDB-Version 1, Backupformat 1 und die zwölf Export-Stores bleiben unverändert. `backups` ist ausgeschlossen. Die Grenzen für komprimierte und entpackte Daten betragen je 512 MiB.
+
+- Profile haben die ID `nz-profile:<UUID>`, `kind=nz-profile-v1`, `revision`, `name`, `goals` und die optionalen Schalter `isDefault` und `archived` (fehlend bedeutet inaktiv für den jeweiligen Schalter). Ein Standardwechsel setzt den vorherigen Standard in derselben Transaktion zurück.
+- Jeder Eintrag in `goals` enthält `key`, `name`, `unit`, `type` (target, min oder max) und `value`. Standards nutzen den Tagebuchschlüssel. Zusätze nutzen das JSON-Paar aus getrimmtem kleingeschriebenem Namen und getrimmter Einheit. Es erfolgt keine Umrechnung zwischen Einheiten. Ein Schlüssel kommt je Profil höchstens einmal vor.
+- Ein nicht leerer Name und mindestens ein endlicher, nicht negativer Wert sind Pflicht. Komma und Punkt werden akzeptiert. Leere Felder entfallen. Ein expliziter Nullwert bleibt erhalten.
+- Tageskopien haben die ID `nz-day:YYYY-MM-DD`, `kind=nz-day-v1`, `revision`, lokales `date`, ISO-Zeitpunkt `assignedAt`, `profileId`, historischen `name` und kopierte `goals`. Bei ausdrücklichem „Ohne Zielprofil“ sind Referenz und Name null und die Zielliste leer. Dieser Datensatz verhindert erneute Standardzuordnung.
+- Fehlt der Datensatz, ist das Ziel offen. Das Öffnen schreibt nichts. Nur bei leerer Eintragsliste erscheint gegebenenfalls eine Standardvorschau. Beim Übergang von leer zu befüllt sichert die Tagebuchtransaktion den aktuellen Standard, sofern noch keine Zuordnung besteht. Das gilt auch beim Verschieben. Ohne Standard bleibt der Tag ohne automatische Ziele. Bestehende Einträge lösen keine rückwirkende Zuordnung aus. Das Löschen des letzten Eintrags lässt die Kopie bestehen.
+- Schreibtransaktionen prüfen die betreffenden Revisionen. Die Standardübernahme läuft zusammen mit dem Eintrag in einer IndexedDB-Transaktion über `diary`, `targets` und bei Produktauswahl auch `foods` und `nutrients`. Eine manuelle Profil- oder Zieländerung schreibt nur in `targets`. Unbekannte Felder bestehender Datensätze bleiben beim Aktualisieren erhalten.
+
+### Auswertungsregeln
+
+Bei vollständigen Angaben zeigt der Zielwert unterhalb die Restmenge, bei Gleichheit „Ziel erreicht“ und darüber die Überschreitung. Beim Minimum zählt die noch erforderliche Menge, ab Erreichen gilt „Mindestziel erreicht“. Beim Maximum wird die verfügbare Menge angezeigt, bei Gleichheit „Grenze erreicht“ und darüber eine Warnung mit der Überschreitung.
+
+Ohne Einträge beträgt die Aufnahme null. Fehlen alle passenden Werte, ist die Aufnahme unbekannt. Bei Teilsummen kann die tatsächliche Aufnahme höher sein. Eine bereits erreichte Mindestmenge und eine bereits überschrittene Höchstmenge sind sicher. Unterhalb oder genau an der Höchstmenge bleibt die Einhaltung ungewiss. Ein fester Zielwert gilt bei lückenhaften Angaben niemals als exakt erreicht. Überschreitungen auf Basis von Teilsummen sind Untergrenzen.

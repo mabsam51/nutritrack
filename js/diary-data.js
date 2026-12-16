@@ -1,3 +1,4 @@
+import {captureDefault} from './target-data.js';
 export const standard={
  energy_kcal:'Energie (kcal)',energy_kj:'Energie (kJ)',protein_g:'Eiweiß (g)',carbohydrates_g:'Kohlenhydrate (g)',
  fat_g:'Fett (g)',fiber_g:'Ballaststoffe (g)',sugar_g:'Zucker (g)',salt_g:'Salz (g)',polyols_g:'Polyole (g)',
@@ -164,6 +165,7 @@ export function readDiaryStore(db,store){
 export function changeDiary(db,expected,mutate,{food,snapshot}={}){
  return new Promise((resolve,reject)=>{
   const stores=food?['diary','foods','nutrients']:['diary'];
+  stores.push('targets');
   const tx=db.transaction(stores,'readwrite'),store=tx.objectStore('diary');
   const days=new Map();
   let pending=expected.length+(food?2:0),error,currentFood,nutrient;
@@ -176,7 +178,9 @@ export function changeDiary(db,expected,mutate,{food,snapshot}={}){
      JSON.stringify(createSnapshot(currentFood,nutrient))!==JSON.stringify(snapshot))){
      throw Error('Das Lebensmittel wurde geändert. Bitte erneut auswählen.');
     }
+    const empty=[...days.values()].filter(day=>!day.entries.length);
     mutate(days);
+    for(const day of empty)if(day.entries.length)captureDefault(tx.objectStore('targets'),day.date);
     for(const day of days.values())store.put({...day,revision:crypto.randomUUID()});
    }catch(e){error=e;tx.abort();}
   };

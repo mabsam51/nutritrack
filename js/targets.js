@@ -1,0 +1,225 @@
+import {standard,readDiaryStore,sumEntries} from './diary-data.js';
+import {readTargets,targetState,saveProfile,assignDay,parseGoal,format,macroHint,evaluateGoal} from './target-data.js';
+
+const main=['energy_kcal','protein_g','carbohydrates_g','fat_g'];
+const types={target:'Zielwert',min:'Mindestmenge',max:'Höchstmenge'};
+function add(parent,tag,text,cls){
+ const node=document.createElement(tag);
+ if(text!=null)node.textContent=text;
+ if(cls)node.className=cls;
+ parent.append(node);
+ return node;
+}
+function button(parent,text,action){
+ const b=add(parent,'button',text);
+ b.type='button';
+ b.onclick=action;
+ return b;
+}
+function select(parent,label){
+ const node=add(parent,'select');
+ node.setAttribute('aria-label',label);
+ return node;
+}
+function catalog(nutrients,goals){
+ const items=new Map();
+ for(const [key,label] of Object.entries(standard)){
+  const [name,unit]=label.slice(0,-1).split(' (');
+  items.set(key,{key,name,unit});
+ }
+ for(const row of nutrients){
+  if(!Array.isArray(row.additional))continue;
+  for(const item of row.additional){
+   const name=typeof item?.name==='string'&&item.name.trim();
+   const unit=typeof item?.unit==='string'&&item.unit.trim();
+   if(!name||!unit)continue;
+   const key=JSON.stringify([name.toLowerCase(),unit]);
+   items.set(key,{key,name,unit});
+  }
+ }
+ for(const goal of goals)items.set(goal.key,goal);
+ return items;
+}
+
+export function targetMenu(panel,db,guard,back){
+ const root=add(panel,'div',null,'nz');
+ button(root,'Nährwertziele',list);
+ async function list(){
+  if(!root.isConnected)return;
+  guard(null);
+  panel.replaceChildren(root);
+  root.replaceChildren();
+  add(root,'h2','Nährwertziele');
+  const status=add(root,'div');
+  status.setAttribute('role','status');
+  try{
+   const state=targetState(await readTargets(db));
+   if(!root.isConnected)return;
+   button(root,'Neues Zielprofil',()=>edit(state));
+   button(root,'Zurück zum Menü',back);
+   if(!state.profiles.length)add(root,'p','Keine aktiven Profile. Das Tagebuch funktioniert auch ohne Ziele.');
+   for(const profile of state.profiles){
+    const card=add(root,'section',null,'nz-card');
+    add(card,'h3',profile.name+(profile.isDefault?' · Standard':''));
+    const actions=add(card,'div',null,'diary-actions');
+    const change=async changes=>{
+     root.inert=true;
+     try{await saveProfile(db,state,profile,changes);await list();}
+     catch(e){status.textContent=e.message;}
+     finally{root.inert=false;}
+    };
+    button(actions,'Bearbeiten',()=>edit(state,profile));
+    button(actions,'Duplizieren',()=>edit(state,profile,true));
+    button(actions,profile.isDefault?'Standard aufheben':'Als Standard festlegen',()=>change({isDefault:!profile.isDefault}));
+    button(actions,'Archivieren',()=>{
+     if(confirm('„'+profile.name+'“ archivieren? Gespeicherte Tagesziele bleiben erhalten.'))change({archived:true});
+    });
+   }
+  }catch(e){status.textContent=e.message;}
+ }
+
+ async function edit(state,source,copy=false){
+  root.replaceChildren();
+  const status=add(root,'div');
+  let nutrients;
+  try{nutrients=await readDiaryStore(db,'nutrients');}
+  catch(e){status.textContent=e.message;button(root,'Zurück',list);return;}
+  if(!root.isConnected)return;
+  const original=copy?null:source;
+  add(root,'h2',copy?'Zielprofil duplizieren':original?'Zielprofil bearbeiten':'Neues Zielprofil');
+  const form=add(root,'form');
+  const name=add(add(form,'label','Profilname'),'input');
+  name.value=(source?.name??'')+(copy?' (Kopie)':'');
+  add(form,'p','Leere Felder bleiben ohne Ziel. Eine 0 zählt als Ziel. Gespeicherte Tage bleiben unverändert.','muted');
+  let dirty=false,saving=false;
+  const rows=new Map(),items=catalog(nutrients,source?.goals??[]);
+  const fields=add(form,'div'),hint=add(form,'p',null,'muted');
+  const extra=add(form,'div');
+  const picker=select(form,'Nährstoff hinzufügen');
+  function options(){
+   picker.replaceChildren(new Option('Weitere Nährstoffe hinzufügen …',''));
+   for(const [key,item] of items)if(!rows.has(key))picker.add(new Option(item.name+' ('+item.unit+')',key));
+  }
+  function row(key){
+   const item=items.get(key),primary=main.includes(key);
+   const block=add(primary?fields:extra,'div',null,'nz-field');
+   const label=item.name+' ('+item.unit+')';
+   const input=add(add(block,'label',label),'input');
+   input.inputMode='decimal';
+   input.value=item.value??'';
+   const type=select(block,'Zielart '+label);
+   for(const [id,title] of Object.entries(types))type.add(new Option(title,id));
+   type.value=item.type??'target';
+   rows.set(key,{input,type,item});
+   if(!primary)button(block,'Entfernen',()=>{dirty=true;rows.delete(key);block.remove();options();});
+  }
+  for(const key of new Set([...main,...(source?.goals??[]).map(g=>g.key)]))row(key);
+  options();
+  picker.onchange=()=>{
+   if(!picker.value)return;
+   row(picker.value);
+   options();
+   dirty=true;
+  };
+  const error=add(form,'p');
+  error.setAttribute('role','alert');
+  const actions=add(form,'div',null,'diary-actions');
+  add(actions,'button','Profil speichern','nz-primary').type='submit';
+  function refresh(){
+   try{hint.textContent=macroHint(main.map(key=>parseGoal(rows.get(key).input.value)));}
+   catch{hint.textContent='';}
+  }
+  refresh();
+  form.oninput=()=>{dirty=true;error.textContent='';refresh();};
+  form.onchange=()=>{dirty=true;};
+  function unload(event){
+   if(dirty||saving){event.preventDefault();event.returnValue='';}
+  }
+  window.addEventListener('beforeunload',unload);
+  function clean(){
+   window.removeEventListener('beforeunload',unload);
+   guard(null);
+  }
+  function leave(destination){
+   if(!saving&&(!dirty||confirm('Ungespeicherte Profiländerungen verwerfen?'))){
+    clean();
+    destination();
+   }
+  }
+  guard(leave);
+  button(actions,'Abbrechen',()=>leave(list));
+  form.onsubmit=async event=>{
+   event.preventDefault();
+   if(saving)return;
+   try{
+    if(!name.value.trim())throw Error('Bitte einen Profilnamen eingeben.');
+    const goals=[];
+    for(const {input,type,item} of rows.values()){
+     const value=parseGoal(input.value);
+     if(value!==null)goals.push({...item,type:type.value,value});
+    }
+    if(!goals.length)throw Error('Bitte mindestens ein Ziel eingeben.');
+    saving=form.inert=true;
+    await saveProfile(db,state,original,{name:name.value.trim(),goals});
+    clean();
+    await list();
+   }catch(e){saving=form.inert=false;error.textContent=e.message;}
+  };
+ }
+}
+
+export function targetOverview(parent,db,day,rows,reload){
+ const state=targetState(rows,day.date);
+ const {saved,profiles}=state;
+ const preview=!saved&&!day.entries.length?state.standard:null;
+ const profile=saved??preview;
+ const root=add(parent,'section',null,'nz nz-overview');
+ add(root,'strong',profile?.name?(preview?'Vorschau · ':'')+profile.name:'Ohne Zielprofil');
+ if(saved&&!saved.profileId)add(root,'small',' · für diesen Tag festgelegt');
+ const details=add(root,'details');
+ add(details,'summary','Profil zuordnen');
+ const picker=select(details,'Tagesprofil');
+ picker.add(new Option('Ohne Zielprofil',''));
+ for(const p of profiles)picker.add(new Option(p.name+(p.isDefault?' · Standard':''),p.id));
+ picker.value=profile?.profileId??preview?.id??'';
+ if(picker.selectedIndex<0)picker.selectedIndex=0;
+ const status=add(details,'div');
+ status.setAttribute('role','status');
+ button(details,'Für diesen Tag übernehmen',async event=>{
+  const choice=profiles.find(p=>p.id===picker.value);
+  if(saved&&!confirm('Tagesziel für '+day.date+' ersetzen? Neue Auswahl: '+(choice?.name??'Ohne Zielprofil')))return;
+  const b=event.currentTarget;
+  b.disabled=true;
+  try{await assignDay(db,day.date,state,choice);reload();}
+  catch(e){status.textContent=e.message;b.disabled=false;}
+ });
+ const sums=sumEntries(day.entries),goals=new Map((profile?.goals??[]).map(g=>[g.key,g]));
+ function display(host,key){
+  const goal=goals.get(key),sum=sums.get(key);
+  const actual=day.entries.length?sum?.value??null:0;
+  const row=add(host,'div',null,'nz-row');
+  const text=add(row,'div',null,'nz-text');
+  const title=goal?goal.name+' ('+goal.unit+')':sum?.label??standard[key];
+  add(text,'strong',title);
+  add(text,'span',(actual===null?'unbekannt':format(actual))+(goal?' / '+format(goal.value):''));
+  if(goal){
+   const {percent,message,warning}=evaluateGoal(goal,actual,sum?.partial);
+   if(Number.isFinite(percent)){
+    const ring=key==='energy_kcal';
+    const meter=add(ring?row:text,'div',null,ring?'nz-ring':'nz-bar');
+    meter.style.setProperty('--progress',Math.min(100,percent)+'%');
+    const label=(sum?.partial?'≥ ':'')+format(percent)+' %';
+    add(ring?meter:text,ring?'span':'small',label);
+   }
+   add(text,'small',types[goal.type]+' · '+message,warning?'nz-warning':'');
+  }
+  if(sum?.partial)add(text,'small','Unvollständige Teilsumme – tatsächliche Aufnahme kann höher sein.');
+ }
+ for(const key of main)display(root,key);
+ const rest=[...new Set([...goals.keys(),...sums.keys()])].filter(key=>!main.includes(key));
+ if(rest.length){
+  const more=add(root,'details');
+  add(more,'summary','Weitere Nährwerte');
+  for(const key of rest)display(more,key);
+ }
+}

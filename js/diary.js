@@ -1,3 +1,5 @@
+import {readTargets} from './target-data.js';
+import {targetOverview} from './targets.js';
 import {calendarDate,localDate,getDiaryDay,readDiaryStore,changeDiary,createSnapshot,diaryUnits,
  calculate,parseQuantity,standard,sumEntries} from './diary-data.js';
 
@@ -66,13 +68,13 @@ export function renderDiary(panel,db,setEditorGuard){
   setEditorGuard(null);
   if(!anchor){content.replaceChildren();add(content,'p','Tagebuch wird geladen …');}
   try{
-   const rows=await readDiaryStore(db,'diary');
+   const [rows,targets]=await Promise.all([readDiaryStore(db,'diary'),readTargets(db,date)]);
    if(current!==view||!panel.isConnected)return;
-   renderDay(getDiaryDay(rows,date));
+   renderDay(getDiaryDay(rows,date),targets);
    restorePosition(anchor);
   }catch(e){if(current===view&&panel.isConnected)showError(content,e);}
  }
- function renderDay(day){
+ function renderDay(day,targets){
   content.replaceChildren();
   const dates=add(content,'div');dates.className='diary-actions';
   button(dates,'Vorheriger Tag',()=>showDay(localDate(calendarDate(day.date,-1))));
@@ -83,9 +85,7 @@ export function renderDiary(panel,db,setEditorGuard){
   button(dates,'Heute',()=>showDay(localDate()));
   add(content,'h2',heading.format(calendarDate(day.date)));
   add(content,'h3','Tagesbilanz');
-  balances(content,day.entries,focusKeys);
-  const rest=[...sumEntries(day.entries).keys()].filter(key=>!focusKeys.includes(key));
-  if(rest.length){const more=add(content,'details');add(more,'summary','Weitere Nährwerte');balances(more,day.entries,rest);}
+  targetOverview(content,db,day,targets,()=>{if(dates.isConnected)showDay(day.date);});
   const status=add(content,'p');status.setAttribute('role','status');
   const timed=[],untimed=[],empty=[];
   for(const meal of day.meals){
