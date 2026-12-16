@@ -2,6 +2,20 @@
 
 Die fachlichen Abnahmekriterien stehen im [Pflichtenheft](PFLICHTENHEFT.md). Dieser Testplan beschreibt reproduzierbare Prüfungen. Die folgenden Prüffälle ergänzen die historischen Regressionstests. Sie wurden bei der Dokumentationskonsolidierung nicht ausgeführt.
 
+## Änderungsbezogene Prüf- und Teststrategie
+
+Diese Projektregel gilt dauerhaft und verbindlich für alle zukünftigen Entwicklungsstände von NutriTrack.
+
+1. Technische Prüfungen und Anwenderabnahmen beschränken sich auf tatsächlich geänderte oder neu hinzugekommene Funktionen.
+2. Unmittelbar betroffene Schnittstellen werden nur im erforderlichen Umfang geprüft.
+3. Bereits abgenommene und von der Änderung nicht betroffene Funktionen werden nicht erneut geprüft.
+4. Bestehende Abnahmen behalten ihre Gültigkeit.
+5. Reine Dokumentationsänderungen erfordern keine funktionalen Programmtests.
+6. Bereitstellungsprüfungen beschränken sich auf den freigegebenen Dateistand, die korrekte Version und die richtige Zielumgebung.
+7. Zusätzliche Prüfungen sind ausschließlich bei konkreten Fehlerhinweisen oder begründeten technischen Risiken vorzusehen. Die Notwendigkeit ist ausdrücklich zu begründen.
+8. Keine routinemäßigen vollständigen Regressionstests.
+9. Entwicklungs- und Abnahmeberichte müssen den tatsächlich geprüften Umfang transparent benennen.
+
 ## Vorbereitung und Protokoll
 
 - Testdaten in einem getrennten Browserprofil anlegen. Für den ZIP-Rundlauf ein zweites Profil oder Gerät mit separatem Speicher verwenden. Vor einem Update den Ausgangsstand dokumentieren.
@@ -602,7 +616,7 @@ Die damalige Workflow-Abfrage der Projektleitung ergab keinen Eintrag. Bei der A
 
 #### P-01 auf dem iPhone
 
-0.4.1 ist fachlich und technisch abgeschlossen. TEST und PROD verwenden `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). Die praktische Prüfung bestätigte die öffentliche Bereitstellung. Der Anwender meldete keine neuen Programmfehler.
+0.4.1 ist fachlich und technisch abgeschlossen. Zum Releaseabschluss von 0.4.1 verwendeten TEST und PROD `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). Die praktische Prüfung bestätigte die öffentliche Bereitstellung. Der Anwender meldete keine neuen Programmfehler.
 
 | Nr. | Bestätigtes Ergebnis | Status |
 |---|---|---|
@@ -727,7 +741,7 @@ b004 wurde erfolgreich in TEST bereitgestellt. S-B004-01 bis S-B004-05 bestanden
 
 ## Technische Prüfungen 0.4.2-b001
 
-Lokale Entwicklung auf Basis von `d87e2f39bf84e31123aadb99826e16cec056d8fc`. Alle acht Bereiche wurden in einem isolierten Chromium 156 mit synthetischen Daten unter einer lokalen Loopback-Adresse geprüft. Browseraktionen und direkte Aufrufe der Anwendungsfunktionen sind nachfolgend unterschieden. Keine Anwenderabnahme oder Veröffentlichung.
+Lokale Entwicklung auf Basis von `d87e2f39bf84e31123aadb99826e16cec056d8fc`. Alle acht Bereiche wurden in einem isolierten Chromium 156 mit synthetischen Daten unter einer lokalen Loopback-Adresse geprüft. Browseraktionen und direkte Aufrufe der Anwendungsfunktionen sind nachfolgend unterschieden. Die lokalen Entwicklungsprüfungen fanden vor der TEST-Veröffentlichung und der Anwenderabnahme statt.
 
 | ID | Ergebnis und Nachweis |
 |---|---|
@@ -742,12 +756,54 @@ Lokale Entwicklung auf Basis von `d87e2f39bf84e31123aadb99826e16cec056d8fc`. All
 
 Im ersten Versuchsaufbau wurde das Fenster vor dem wartenden Worker geschlossen. Ein synthetischer Tagebucheintrag ohne Zeitstempel wurde als ungültig erkannt. Der abschließende Lauf wartete auf den Worker und verwendete bereits unter b005 validierte Einträge.
 
-Quellcodeprüfung ergänzend zu den Läufen: unveränderte Datenbank- und Backupversion, Ausschluss von `backups`, beide 512-MiB-Grenzen, unveränderte Umgebungserkennung und Begrenzung der grafischen Füllung. Keine Lastprüfung, keine native iPhone- oder Android-Abnahme, kein öffentlicher Versionswechsel. Die lokale Browserprüfung ersetzt keine Geräteabnahme.
+Quellcodeprüfung ergänzend zu den Läufen: unveränderte Datenbank- und Backupversion, Ausschluss von `backups`, beide 512-MiB-Grenzen, unveränderte Umgebungserkennung und Begrenzung der grafischen Füllung. Die lokalen Entwicklungsprüfungen umfassten keine Lastprüfung, keine native iPhone- oder Android-Abnahme und keinen öffentlichen Versionswechsel. Die spätere iPhone-Abnahme ist separat dokumentiert.
 
 ### Reproduzierbarer SHA-256-Fingerprint
 
-Im Repository-Stamm mit GNU-Werkzeugen ausführen. Die Liste enthält versionierte und neue, nicht ignorierte Dateien. Die Pfade werden byteweise sortiert und mit Nullbytes getrennt verarbeitet. Der äußere Hash umfasst die nullterminierten SHA-256-Prüfsummen samt relativen Pfaden. Git-Metadaten, Zeitstempel, Berechtigungen und externe Testdateien gehen nicht ein. Der Ergebniswert steht zur Vermeidung eines Selbstbezugs im Entwicklungsbericht.
+Im Repository-Stamm mit GNU-Werkzeugen ausführen. Die Liste enthält versionierte und neue, nicht ignorierte Dateien. Die Pfade werden byteweise sortiert und mit Nullbytes getrennt verarbeitet. Der äußere Hash umfasst die nullterminierten SHA-256-Prüfsummen samt relativen Pfaden. Git-Metadaten, Zeitstempel, Berechtigungen und externe Testdateien gehen nicht ein. Der Fingerprint des veröffentlichten b001 bezieht sich auf den unten angegebenen Quellcommit und TEST-Snapshot. Die später ergänzte Dokumentation verändert den Fingerprint des lokalen Dateistands. Dessen Ergebniswert steht zur Vermeidung eines Selbstbezugs im Abschlussbericht.
 
 ```sh
 git ls-files -z --cached --others --exclude-standard | LC_ALL=C sort -zu | xargs -0 sha256sum --zero | sha256sum
 ```
+
+## TEST-Bereitstellung und Abnahme 0.4.2-b001
+
+### Veröffentlichter Stand
+
+| Referenz | Wert |
+|---|---|
+| Quellcommit auf `develop/0.4.2` | `1b45db87bf6f3761bef23a47c879e5ebe97987c6` |
+| TEST-Snapshot | `cbc88fae546a58625a8bfb1f8115750dcd7b024b` |
+| Gemeinsamer Git-Tree mit 40 Dateien | `adadb4c7e68ae113ad1bddb31d4235935dd1b0d0` |
+| SHA-256-Fingerprint des veröffentlichten b001 | `394949d54f836f99b9b04b6919353ca33674376652b692c1a83b88c782e8d346` |
+
+### TEST-Bereitstellung am 16.12.2026
+
+| ID | Ergebnis und Nachweis |
+|---|---|
+| S-B001-01 | Bestanden. Dateibestand, Tree und Fingerprint waren identisch. Der neutrale Snapshot hatte nur den vorherigen TEST-Commit als Elterncommit. Die Datenschutzprüfung blieb ohne Befund. |
+| S-B001-02 | Bestanden. [Pages-Lauf 49753269315](https://github.com/nutritrack-testing/nutritrack/actions/runs/49753269315) und Deployment `8593884653` für TEST waren erfolgreich. PROD blieb unverändert. |
+| S-B001-03 | Bestanden. Die öffentliche [TEST-Anwendung](https://nutritrack-testing.github.io/nutritrack/) antwortete mit HTTP 200. Buildanzeige, TEST-Kennzeichnung, „Heute“, Hauptnavigation, Aktualisierungsbutton, Datenbankstatus und Menüpunkt „Nährwertziele“ waren vorhanden. |
+| S-B001-04 | Bestanden. Standardprofil und Tageszuordnung gespeichert. Nach einem Eintrag zeigte die Übersicht 100 von 400 kcal (25 %) und die Hauptmakronährstoffe. Im aufgeklappten Bereich waren die Ballaststoffe sichtbar. Die Änderung des Profilnamens und des Energieziels auf 600 kcal ließ die Tageskopie unverändert. |
+| S-B001-05 | Bestanden. TEST-main entsprach dem Snapshot. Draft-PR #13 war offen und nicht gemergt. Der Head entsprach dem Quellcommit, die Basis dem unveränderten PROD-main `d87e2f39bf84e31123aadb99826e16cec056d8fc` (`0.4.1-b005`). |
+
+Codex prüfte S-B001-03 und S-B001-04 in einem isolierten Chromium 156 mit synthetischen Testdaten direkt auf der öffentlichen TEST-Origin. Nur die mobile Fenstergröße von 375 × 812 CSS-Pixeln war simuliert. Die bekannte Node.js-20-Warnung zu `actions/upload-artifact@v4` blockierte den Pages-Lauf nicht und blieb unbearbeitet.
+
+### Anwenderabnahme am 16.12.2026
+
+Der Anwender bestätigte die folgenden Ergebnisse auf dem iPhone in der installierten TEST-PWA. Die Projektleitung schloss damit die native iPhone-Anwenderabnahme für b001 ab.
+
+| ID | Prüfbereich | Bestanden |
+|---|---|---:|
+| U-NZ-01 | Versionswechsel und Bestandsschutz | 7/7 |
+| U-NZ-02 | Zielprofilverwaltung | 12/12 |
+| U-NZ-03 | Tagesübersicht und Zielberechnung | 14/14 |
+| U-NZ-04 | Tageszuordnung und historische Ziele | 12/12 |
+| U-NZ-05 | Datensicherung und Wiederherstellung | 13/13 |
+| **Gesamt** | **5/5 Prüfbereiche** | **58/58** |
+
+### Prüfbilanz und Grenzen
+
+Die 8/8 technischen Entwicklungsprüfungen, 5/5 TEST-Bereitstellungsprüfungen und 58/58 praktischen Anwenderprüfpunkte ergeben **71/71**. Die 16/16 umgesetzten und abgenommenen Anforderungen NZ-001 bis NZ-016 werden nicht zusätzlich gezählt.
+
+Es wurden keine neuen Programmfehler gemeldet. Alle Abnahmekriterien für b001 sind erfüllt. Die Verbesserungsvorschläge E-022 bis E-026 werden als [eigenständige Erweiterungen](PFLICHTENHEFT.md#geplante-erweiterungen-nach-042-b001) geführt. Eine native Android-Anwenderabnahme und eine Extrembelastungsprüfung fanden nicht statt. Die PROD-Freigabe für 0.4.2 steht aus.

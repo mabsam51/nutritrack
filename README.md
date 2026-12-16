@@ -3,13 +3,15 @@ Local-first nutrition tracker and nutritional label scanner PWA
 
 NutriTrack ist eine deutschsprachige, lokal arbeitende PWA zur Erfassung und Verwaltung von Lebensmitteln und Nährwerten. Produktdaten und Bilder werden im Browser in IndexedDB gespeichert. Die Produkterfassung unterstützt manuelle Eingabe und den kontrollierten Import von JSON-Antworten einer externen KI.
 
-## Lokaler Entwicklungsstand 0.4.2-b001
+## Abgenommener TEST-Stand 0.4.2-b001
+
+Am 16.12.2026 bestätigte der Anwender in der installierten TEST-PWA auf dem iPhone **58/58 Prüfpunkte**. Alle 16 Anforderungen NZ-001 bis NZ-016 an die individuellen Nährwertziele sind umgesetzt und abgenommen. [TEST-Bereitstellung und Abnahme](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b001)
 
 Unter **Menü → Nährwertziele** lassen sich Profile anlegen, bearbeiten, duplizieren, archivieren und als Standard festlegen. Unter **Heute → Tagesbilanz → Profil zuordnen** gilt die Auswahl nur für das angezeigte Datum. Eine erneute Zuordnung übernimmt auf Wunsch eine geänderte Profilfassung. Ohne Zuordnung bleibt das Tagebuch nutzbar.
 
 Eine Standardvorschau wird erst mit dem ersten Eintrag festgeschrieben. Die Anzeige unterscheidet unbekannte Werte, Teilsummen und bekannte Nullwerte. [Anforderungen und Speicherung](PFLICHTENHEFT.md#individuelle-nährwertziele-042-b001) · [Lokale Prüfungen](TESTPLAN.md#technische-prüfungen-042-b001)
 
-Dieser Entwicklungsstand ist weder abgenommen noch veröffentlicht. TEST und PROD bleiben auf `0.4.1-b005`.
+Die Abnahme gilt für b001. Vor dem Releaseabschluss von 0.4.2 folgen die [geplanten Erweiterungen für b002 und b003](ROADMAP.md#entwicklungsreihenfolge-042). Die PROD-Freigabe erfolgt gesondert.
 
 ## Lokale Entwicklung
 
@@ -25,8 +27,8 @@ Für Service-Worker-Prüfungen einen sicheren Browserkontext verwenden. Der loka
 
 ## Produktiv- und Testsystem
 
-- [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Build `0.4.1-b005`, erfolgreich veröffentlicht mit Merge-Commit `75d4112939699670420a4aed8d469b894d2b916b`.
-- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.1-b005`, Snapshot `d555ed5912e36f63c22665347bb37407aaedce54`.
+- [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Build `0.4.1-b005`, PROD-main `d87e2f39bf84e31123aadb99826e16cec056d8fc`. Der Release-Merge war `75d4112939699670420a4aed8d469b894d2b916b`.
+- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.2-b001`, Snapshot `cbc88fae546a58625a8bfb1f8115750dcd7b024b`.
 
 Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für das Testsystem gibt es eine separat installierte PWA. Die praktischen Nachweise zur Datentrennung, Offline-Nutzung und Persistenz stehen im [Testplan](TESTPLAN.md#technische-nachweise-zur-testbereitstellung). Das genehmigte Verfahren zur Testbereitstellung steht in den [Arbeitsanweisungen](AGENTS.md#testbereitstellung-per-snapshot).
 
@@ -64,7 +66,7 @@ Im produktiven Build ist E-011 unter **Menü → Speicherverwaltung → Gespeich
 
 Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 Prüfbereiche mit 49/49 abschließenden Prüfpunkten für `0.4.1-b005`. Es wurden keine neuen Fehler, Auffälligkeiten oder Abweichungen gemeldet. Beide KI-Standardprompts wurden mit Claude erfolgreich erprobt. [Abnahme, TEST-Nachweise und Prüfgrenzen](TESTPLAN.md#gesamtanwenderabnahme-041-b005)
 
-0.4.1 ist fachlich und technisch abgeschlossen. TEST und PROD verwenden `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041)
+0.4.1 ist fachlich und technisch abgeschlossen. Zum Releaseabschluss von 0.4.1 verwendeten TEST und PROD `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041)
 
 Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Zum Abschluss von 0.4.1 hatte die technische Umsetzung noch nicht begonnen.
 

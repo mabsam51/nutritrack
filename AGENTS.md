@@ -24,6 +24,20 @@
 
 Automatisierte Tests ersetzen niemals die manuelle Nutzerabnahme.
 
+## Änderungsbezogene Prüf- und Teststrategie
+
+Diese Projektregel gilt dauerhaft und verbindlich für alle zukünftigen Entwicklungsstände von NutriTrack.
+
+1. Technische Prüfungen und Anwenderabnahmen beschränken sich auf tatsächlich geänderte oder neu hinzugekommene Funktionen.
+2. Unmittelbar betroffene Schnittstellen werden nur im erforderlichen Umfang geprüft.
+3. Bereits abgenommene und von der Änderung nicht betroffene Funktionen werden nicht erneut geprüft.
+4. Bestehende Abnahmen behalten ihre Gültigkeit.
+5. Reine Dokumentationsänderungen erfordern keine funktionalen Programmtests.
+6. Bereitstellungsprüfungen beschränken sich auf den freigegebenen Dateistand, die korrekte Version und die richtige Zielumgebung.
+7. Zusätzliche Prüfungen sind ausschließlich bei konkreten Fehlerhinweisen oder begründeten technischen Risiken vorzusehen. Die Notwendigkeit ist ausdrücklich zu begründen.
+8. Keine routinemäßigen vollständigen Regressionstests.
+9. Entwicklungs- und Abnahmeberichte müssen den tatsächlich geprüften Umfang transparent benennen.
+
 ## Repository und Prüfungen
 
 - Vor Änderungen Branch, Commit und Git-Arbeitsstatus prüfen. Vorhandene Änderungen des Nutzers bewahren.

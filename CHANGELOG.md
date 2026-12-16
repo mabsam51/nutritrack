@@ -1,11 +1,13 @@
 # Änderungshistorie
 
-## 0.4.2-b001 – Lokaler Entwicklungsstand
+## 0.4.2-b001 – TEST-Bereitstellung und Anwenderabnahme am 16.12.2026
 
 - NZ-001 bis NZ-016 ergänzen manuelle Zielprofile, Tageszuordnung, drei Zielarten und eine grafische Tagesbilanz mit nachvollziehbarer Behandlung fehlender Angaben.
 - Der erste Eintrag und die gegebenenfalls nötige Standardkopie werden atomar gespeichert. Profiländerungen lassen frühere und laufende Tagesziele unberührt.
 - Die neuen Module gehören zum Offline-Cache. Datenbank und Backupformat bleiben bei Version 1. Keine Migration. [Technische Prüfungen](TESTPLAN.md#technische-prüfungen-042-b001)
-- Keine Anwenderabnahme oder Veröffentlichung dieses Builds.
+- Die Veröffentlichung in TEST war erfolgreich. Codex prüfte die öffentliche TEST-Anwendung direkt mit Chromium und synthetischen Daten. Der Anwender bestätigte in der installierten TEST-PWA auf dem iPhone alle fünf Abnahmebereiche. NZ-001 bis NZ-016 sind umgesetzt und abgenommen (16/16).
+- 8/8 technische Entwicklungsprüfungen, 5/5 Bereitstellungsprüfungen und 58/58 Anwenderprüfpunkte ergeben **71/71**. [Prüfbilanz und Grenzen](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b001)
+- Es wurden keine neuen Programmfehler gemeldet. Die Verbesserungsvorschläge E-022 bis E-025 für b002 und E-026 für b003 sind eigenständige Erweiterungen. Die [Entwicklungsreihenfolge](ROADMAP.md#entwicklungsreihenfolge-042) ist genehmigt. Der Releaseabschluss und die gesonderte PROD-Freigabe für 0.4.2 stehen aus.
 
 ## 0.4.1-b005 – PROD-Releaseabschluss am 16.12.2026
 
@@ -13,7 +15,7 @@
 - Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 Prüfbereiche mit 49/49 abschließenden Prüfpunkten für `0.4.1-b005`. Es wurden keine neuen Fehler, Auffälligkeiten oder Abweichungen gemeldet. U-B005-01 schließt die unterbrochene U-B003-01 ab.
 - Beide Standardprompts wurden mit Claude erfolgreich erprobt. S-B005-01 bis S-B005-05 bestanden. Insgesamt 35/35 technische Prüfbereiche, 25/25 Bereitstellungsprüfungen und 179 bestätigte, teilweise überlappende Anwenderprüfpunkte. [Abnahme, TEST-Nachweise und Prüfgrenzen](TESTPLAN.md#gesamtanwenderabnahme-041-b005)
 - E-016, E-017, E-018, E-020, E-021 und E-021-A01 sind abgenommen. E-019 bleibt verworfen. F-017 und F-018 bleiben geschlossen. Bei F-009 lassen unabhängige Tagebuchdaten die Produktlöschung zu. Bei anderen oder unbekannten Abhängigkeiten bleibt der Löschschutz konservativ.
-- Nach externer PROD-Sicherung und ausdrücklicher Freigabe wurde PR #11 gemergt. 0.4.1 ist fachlich und technisch abgeschlossen. TEST und PROD verwenden `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041)
+- Nach externer PROD-Sicherung und ausdrücklicher Freigabe wurde PR #11 gemergt. 0.4.1 ist fachlich und technisch abgeschlossen. Zum Releaseabschluss von 0.4.1 verwendeten TEST und PROD `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041)
 - Der Anwender bestätigte die einmalige externe Zusammenführung der Lebensmitteldaten. Die Wiederherstellungsfunktion blieb unverändert.
 - Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Zum Abschluss von 0.4.1 hatte die technische Umsetzung noch nicht begonnen.
 

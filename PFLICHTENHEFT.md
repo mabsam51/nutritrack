@@ -260,7 +260,7 @@ Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 P
 
 [Abnahme, TEST-Nachweise und Prüfgrenzen](TESTPLAN.md#gesamtanwenderabnahme-041-b005)
 
-0.4.1 ist fachlich und technisch abgeschlossen. TEST und PROD verwenden `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041)
+0.4.1 ist fachlich und technisch abgeschlossen. Zum Releaseabschluss von 0.4.1 verwendeten TEST und PROD `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041)
 
 Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Zum Abschluss von 0.4.1 hatte die technische Umsetzung noch nicht begonnen. NZ-001 bis NZ-016 sind nachfolgend dokumentiert.
 
@@ -270,7 +270,7 @@ Eine vollständige Backup-Wiederherstellung ersetzt den vorhandenen Bestand. Der
 
 ## Individuelle Nährwertziele 0.4.2-b001
 
-Lokal umgesetzt, noch nicht abgenommen oder veröffentlicht.
+Alle Anforderungen NZ-001 bis NZ-016 sind in b001 umgesetzt und abgenommen (16/16). Der Anwender bestätigte am 16.12.2026 in der installierten TEST-PWA auf dem iPhone 58/58 Prüfpunkte. Die Abnahme gilt für den in TEST veröffentlichten Build. Die PROD-Freigabe für 0.4.2 steht aus. [Prüfnachweise](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b001)
 
 ### Zwölf genehmigte Entscheidungen
 
@@ -324,3 +324,24 @@ Der vorhandene Store `targets` verwendet weiterhin `id` als Schlüssel. IndexedD
 Bei vollständigen Angaben zeigt der Zielwert unterhalb die Restmenge, bei Gleichheit „Ziel erreicht“ und darüber die Überschreitung. Beim Minimum zählt die noch erforderliche Menge, ab Erreichen gilt „Mindestziel erreicht“. Beim Maximum wird die verfügbare Menge angezeigt, bei Gleichheit „Grenze erreicht“ und darüber eine Warnung mit der Überschreitung.
 
 Ohne Einträge beträgt die Aufnahme null. Fehlen alle passenden Werte, ist die Aufnahme unbekannt. Bei Teilsummen kann die tatsächliche Aufnahme höher sein. Eine bereits erreichte Mindestmenge und eine bereits überschrittene Höchstmenge sind sicher. Unterhalb oder genau an der Höchstmenge bleibt die Einhaltung ungewiss. Ein fester Zielwert gilt bei lückenhaften Angaben niemals als exakt erreicht. Überschreitungen auf Basis von Teilsummen sind Untergrenzen.
+
+## Geplante Erweiterungen nach 0.4.2-b001
+
+Die Verbesserungsvorschläge sind eigenständige Erweiterungen. Sie ändern weder die Abnahmekriterien noch das Ergebnis von b001.
+
+### 0.4.2-b002
+
+Der Anwender hat E-022 bis E-025 grundsätzlich genehmigt. Die detaillierte Fachkonzeption und die Freigabe zur Implementierung stehen aus.
+
+| ID | Vorgesehener Umfang |
+|---|---|
+| E-022 | Die Menüseite mit Untermenüs neu strukturieren. |
+| E-023 | Appweit vorwärts und zurück navigieren und dabei den Navigationsschutz beibehalten. |
+| E-024 | Den Abschluss und die Ergebnisse der Bildoptimierung in einer eindeutigen Übersicht darstellen. |
+| E-025 | Archivierte Datensätze zentral anzeigen und verwalten. |
+
+### 0.4.2-b003
+
+**E-026** sieht eine vom Ernährungsziel abhängige Nährstoffbewertung vor. Geplant sind vordefinierte und individuelle Toleranzmatrizen, asymmetrische Toleranzgrenzen und ein dreistufiges Bewertungssystem. Die fachliche und die ernährungswissenschaftliche Prüfung stehen aus. Es liegt weder eine fachliche Freigabe noch eine Implementierungsfreigabe vor.
+
+Die persönlichen Nährstoffziele werden weiterhin manuell festgelegt. Eine automatische Zielberechnung und die zusätzliche Erfassung von Körper- oder Aktivitätsdaten sind ausgeschlossen. Wochenbewertung und zusätzliche nährstoffspezifische Bewertungslogik sind gesondert zu spezifizieren.

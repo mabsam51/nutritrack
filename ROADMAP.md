@@ -13,7 +13,7 @@ Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenhef
 | 0.3.5.4 | Bildoptimierung und Speicherverwaltung | Build b004 am 14.12.2026 mit 15/15 abgenommen und vollständig in 0.3.5.5-b001 enthalten. |
 | 0.3.5.5 | Bestandsoptimierung E-011 | Build b001 am 14.12.2026 produktiv veröffentlicht. E-009 bis E-014 abgenommen, F-010 bis F-015 abgeschlossen. F-007 für den allgemeinen Restore und F-008 bleiben offen. |
 | 0.4.1 | Ernährungstagebuch, chronologische Anzeige, Maßeinheiten, KI-Import und Aktualisierungsanzeige | In PROD veröffentlicht und fachlich wie technisch abgeschlossen. [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041) |
-| 0.4.2 | Individuelle Nährwertziele | Fachkonzeption genehmigt. NZ-001 bis NZ-016 lokal in `0.4.2-b001` umgesetzt. Technische Prüfung lokal, Anwenderabnahme und Veröffentlichung ausstehend. |
+| 0.4.2 | Individuelle Nährwertziele | NZ-001 bis NZ-016 in `0.4.2-b001` umgesetzt und in TEST abgenommen (16/16). [Prüfbilanz](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b001) · [Weitere Reihenfolge](#entwicklungsreihenfolge-042) |
 | 0.4.3 | Bedienungskomfort | Folgeschritt. |
 | 0.4.4 | KI-Mahlzeitenerfassung | Folgeschritt. |
 | 0.4.5 | Gesamtabnahme Ernährungstagebuch | Nach den vorangehenden Schritten. |
@@ -24,12 +24,22 @@ Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenhef
 
 0.3.5.3 war auf das Zusammenspiel bereits abgenommener Funktionen begrenzt.
 
-0.4.1 ist fachlich und technisch abgeschlossen. TEST und PROD verwenden `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7).
+0.4.1 ist fachlich und technisch abgeschlossen. Zum Releaseabschluss von 0.4.1 verwendeten TEST und PROD `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7).
 
 Extern erfasste Nährwertbilder sollen auswählbar, vergrößert darstellbar und offline verfügbar sein.
 
 Die historische „Gesamtabnahme 0.3.5.0“ im Changelog gehört zum damaligen Programmstand 0.3.4.11. Barcode-Erfassung bleibt gemäß Pflichtenheft für v1 ausgegrenzt.
 
+
+## Entwicklungsreihenfolge 0.4.2
+
+Der Anwender hat folgende Reihenfolge genehmigt. Die [Erweiterungen und ihre Freigabegrenzen](PFLICHTENHEFT.md#geplante-erweiterungen-nach-042-b001) sind im Pflichtenheft erfasst.
+
+1. **0.4.2-b001** – Dokumentarischer Abschluss nach erfolgreicher iPhone-Abnahme am 16.12.2026 (58/58).
+2. **0.4.2-b002** – E-022 bis E-025 zu Untermenüs, appweiter Vor- und Zurücknavigation, Ergebnisübersicht der Bildoptimierung und Archivverwaltung sind grundsätzlich genehmigt. Zuerst folgt die detaillierte Fachkonzeption. Die Umsetzung bedarf einer ausdrücklichen Freigabe.
+3. **0.4.2-b003** – E-026 zur ernährungszielabhängigen Nährstoffbewertung fachlich und ernährungswissenschaftlich prüfen. Fachliche Freigabe und Implementierungsfreigabe stehen aus. Die Umsetzung ist erst danach vorgesehen.
+4. **0.4.2** – Release abschließen und PROD-Freigabe gesondert einholen.
+5. **Ab 0.4.3** – Die bisherige Roadmap mit dem Bedienungskomfort fortsetzen.
 
 ## Vorgeschlagene Optimierungen
 
