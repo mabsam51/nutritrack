@@ -1,4 +1,4 @@
-import {readTargets} from './target-data.js';
+import {readDayTargets} from './target-data.js';
 import {targetOverview} from './targets.js';
 import {calendarDate,localDate,getDiaryDay,readDiaryStore,changeDiary,createSnapshot,diaryUnits,
  calculate,parseQuantity,standard,sumEntries} from './diary-data.js';
@@ -78,9 +78,9 @@ export async function renderDiary(panel,db,route,nav){
   setEditorGuard(null);
   if(!anchor){content.replaceChildren();add(content,'p','Tagebuch wird geladen …');}
   try{
-   const [rows,targets]=await Promise.all([readDiaryStore(db,'diary'),readTargets(db,date)]);
+   const targets=await readDayTargets(db,date,localDate());
    if(current!==view||!panel.isConnected)return;
-   renderDay(getDiaryDay(rows,date),targets);
+   renderDay(getDiaryDay(targets.diary?[targets.diary]:[],date),targets);
    restorePosition(anchor);
   }catch(e){if(current===view&&panel.isConnected)showError(content,e);}
  }

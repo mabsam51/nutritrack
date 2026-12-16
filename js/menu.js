@@ -1,3 +1,4 @@
+import {renderToleranceSettings} from './tolerance-settings.js';
 import {targetMenu} from './targets.js';
 import {renderBackup,estimateBackup} from './backup.js';
 import {renderRestore} from './restore.js';
@@ -12,7 +13,7 @@ const groups={
  backup:['Datensicherung',{export:'Datensicherung erstellen',restore:'Datensicherung wiederherstellen',status:'Sicherungsstatus'}],
  storage:['Speicherverwaltung',{usage:'Speicherübersicht',optimization:'Bildoptimierung'}],
  archive:['Archiv',{archivedFoods:'Archivierte Lebensmittel',archivedProfiles:'Archivierte Zielprofile'}],
- settings:['Einstellungen',{theme:'Erscheinungsbild',about:'App-Informationen'}]
+ settings:['Einstellungen',{nutrition:'Ernährungs- und Trainingsziel',theme:'Erscheinungsbild',about:'App-Informationen'}]
 };
 
 function add(parent,tag,text){
@@ -59,11 +60,13 @@ export async function renderMenu(panel,db,route,nav,app){
  }else if(view==='optimization'){
   renderOptimization(panel,db,nav.guard);
   renderImageMaintenance(panel,db);
+ }else if(view==='nutrition'){
+  await renderToleranceSettings(panel,db,nav);
  }else if(view==='theme'){
   add(panel,'h2','Erscheinungsbild');
-  const toggle=add(panel,'button',app.toggle.title);
+  const toggle=add(panel,'button',app.themeLabel());
   toggle.id='appearance';
-  toggle.onclick=()=>app.toggle.click();
+  toggle.onclick=app.toggleTheme;
  }else if(view==='about'){
   add(panel,'h2','App-Informationen');
   add(panel,'p','NutriTrack · '+app.build);

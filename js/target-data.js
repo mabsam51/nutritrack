@@ -1,3 +1,5 @@
+import {settingId,resolveSetting,validSnapshot} from './tolerance.js';
+
 const prefix='nz-profile:';
 const dayKey=date=>'nz-day:'+date;
 const conflict='Ziele wurden inzwischen geändert. Bitte erneut öffnen.';
@@ -34,22 +36,71 @@ function snapshot(date,profile){
   profileId:profile?.id??null,name:profile?.name??null,goals:profile?.goals??[]};
 }
 
-// Called before the diary transaction commits, also for moves between days.
-export function captureDefault(store,date){
+const dayStores=['targets','settings','diary'];
+const nutritionKey=date=>'nz-nutrition:'+date;
+
+// Queue all reads before the profile lookup. The diary read precedes any pending
+// write for this date, so we can distinguish an existing b002 day from a new day.
+function dayContext(tx,date){
+ const nutrition=tx.objectStore('targets').get(nutritionKey(date));
+ const setting=tx.objectStore('settings').get(settingId);
+ const diary=tx.objectStore('diary').get('diary-day:'+date);
+ return ()=>({nutrition:nutrition.result,setting:setting.result,diary:diary.result});
+}
+
+function nutritionState(date,today,saved,{nutrition,setting,diary}){
+ const pending=nutrition?.kind==='nz-pending-v1'&&nutrition.date===date;
+ if(nutrition&&!pending)return {goal:validSnapshot(nutrition,date)?nutrition:null};
+ if(date<today||saved||(diary&&!pending))return {legacy:true};
+ return {goal:resolveSetting(setting),preview:true};
+}
+
+export function readDayTargets(db,date,today){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(dayStores),context=dayContext(tx,date);
+  tx.onabort=()=>reject(tx.error);
+  lookup(tx.objectStore('targets'),date,rows=>{
+   const data=context(),state=targetState(rows,date);
+   resolve({diary:data.diary,state,nutrition:nutritionState(date,today,state.saved,data)});
+  });
+ });
+}
+
+function captureNutrition(store,date,today,saved,data,mealOnly=false){
+ const {goal,preview}=nutritionState(date,today,saved,data);
+ if(!preview)return;
+ const id=nutritionKey(date);
+ // A newly arranged, empty day must stay eligible without freezing a goal.
+ if(mealOnly){
+  if(!data.nutrition)store.add({id,date,kind:'nz-pending-v1'});
+  return;
+ }
+ // Invalid settings must neither block the diary nor silently select a preset.
+ const row={id,date,kind:'nz-nutrition-v1',assignedAt:new Date().toISOString(),
+  ...(goal??{mode:null,matrix:null,matrixVersion:null})};
+ if(data.nutrition)store.put(row);
+ else store.add(row);
+}
+
+// Called inside the diary transaction, including moves between days.
+export function captureDefault(tx,day,today){
+ const {date}=day,store=tx.objectStore('targets'),context=dayContext(tx,date);
  lookup(store,date,rows=>{
   const {saved,standard}=targetState(rows,date);
-  if(!saved&&standard)store.add(snapshot(date,standard));
+  captureNutrition(store,date,today,saved,context(),!day.entries.length);
+  if(day.entries.length&&!saved&&standard)store.add(snapshot(date,standard));
  });
 }
 
 function write(db,date,apply){
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction('targets','readwrite'),store=tx.objectStore('targets');
+  const tx=db.transaction(date?dayStores:'targets','readwrite'),store=tx.objectStore('targets');
+  const context=date?dayContext(tx,date):null;
   let error;
   tx.oncomplete=resolve;
   tx.onabort=()=>reject(error||tx.error||Error('Speichern fehlgeschlagen.'));
   lookup(store,date,rows=>{
-   try{apply(store,rows);}
+   try{apply(store,rows,context?.());}
    catch(e){error=e;tx.abort();}
   });
  });
@@ -76,11 +127,12 @@ export function saveProfile(db,state,original,changes){
  });
 }
 
-export function assignDay(db,date,state,profile){
- return write(db,date,(store,rows)=>{
+export function assignDay(db,date,state,profile,today){
+ return write(db,date,(store,rows,data)=>{
   const {saved,profiles}=targetState(rows,date);
   if(saved?.revision!==state.saved?.revision||Boolean(saved)!==Boolean(state.saved)||
     (saved&&saved.kind!=='nz-day-v1'))throw Error(conflict);
+  captureNutrition(store,date,today,saved,data);
   store.put({...saved,...snapshot(date,checkProfile(profiles,profile))});
  });
 }

@@ -1,5 +1,13 @@
 # Änderungshistorie
 
+## 0.4.2-b003 – Lokale Entwicklung am 16.12.2026
+
+- **E-026** ergänzt die zentrale Auswahl des Ernährungs- und Trainingsziels, vier feste Matrizen und 16 eigene Toleranzen. Ring und Balken zeigen Zonen und getrennte Markierungen. Die Tagesbilanz weist Toleranz und tatsächliche Zielerfüllung getrennt aus.
+- **E-026-A01** legt Body Recomposition als Werkseinstellung bei fehlender Auswahl fest. Neue Tage speichern Ziel und Matrix unabhängig vom absoluten Profil. Eine ausdrückliche Deaktivierung bleibt erhalten. Bestehende b002-Tage erhalten keine rückwirkende Bewertung.
+- **E-027** entfernt den Designschalter aus der Kopfzeile. Der Schalter unter Einstellungen verwendet weiterhin die gespeicherte Designwahl.
+- Zwei neue Module ergänzen den Offline-Cache. Datenbank und Backupformat bleiben bei Version 1. Keine Migration. Die lokale Prüfung deckte einen auf schmalen Bildschirmen zunächst unsichtbaren Energiering auf. Mit expliziter Breite bestand er die Nachprüfung.
+- [38 Anforderungen](PFLICHTENHEFT.md#042-b003) umgesetzt. [Sieben technische Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b003) lokal bestanden. Keine TEST-Bereitstellung, Anwenderabnahme oder PROD-Freigabe für b003. F-019 bleibt geschlossen, F-020 unter Beobachtung.
+
 ## 0.4.2-b002 – TEST-Bereitstellung und Anwenderabnahme am 16.12.2026
 
 - **E-022** strukturiert die Menüseite in fünf Bereiche mit eigenständigen Unterseiten. Die fünf Hauptziele und die Bedienelemente im Kopfbereich bleiben erhalten.
@@ -18,7 +26,7 @@ Menüstruktur 9/9, Vor- und Zurücknavigation 13/15, Bildoptimierungsabschluss 9
 - **F-020** bleibt unter Beobachtung. Beim erneuten iPhone-Test trat das Flackern bei Texteingaben kaum noch auf. Der Prüfpunkt wurde als bestanden gemeldet. Die Ursache ist ungeklärt. Eine Untersuchung bei erneutem Auftreten setzt eine gesonderte Freigabe voraus.
 - **E-025-A01** ist vollständig abgenommen. Die Sicherheitsabfragen, Abhängigkeitsprüfungen und der Schutz historischer Daten bleiben für beide Löschwege verbindlich.
 
-Der Anwender hat den Zwischenbuild `0.4.2-b002.1` gestrichen. Für [b003](PFLICHTENHEFT.md#042-b003) ist E-027 zur Optimierung der Kopfzeile genehmigt. E-026 einschließlich der farblichen Darstellung der Ziel- und Toleranzzonen bleibt in der Fachkonzeption. Beide Erweiterungen sind noch nicht umgesetzt.
+Der Anwender hat den Zwischenbuild `0.4.2-b002.1` gestrichen. Beim Abschluss von b002 war E-027 für [b003](PFLICHTENHEFT.md#042-b003) genehmigt. E-026 einschließlich der farblichen Darstellung der Ziel- und Toleranzzonen befand sich noch in der Fachkonzeption. Beide Erweiterungen waren damals noch nicht umgesetzt.
 
 ## 0.4.2-b001 – TEST-Bereitstellung und Anwenderabnahme am 16.12.2026
 

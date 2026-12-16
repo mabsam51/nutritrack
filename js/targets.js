@@ -1,7 +1,7 @@
-import {standard,readDiaryStore,sumEntries} from './diary-data.js';
+import {modes,nutrients as main,toleranceRange,assessTolerance} from './tolerance.js';
+import {localDate,standard,readDiaryStore,sumEntries} from './diary-data.js';
 import {readTargets,targetState,saveProfile,assignDay,parseGoal,format,macroHint,evaluateGoal} from './target-data.js';
 
-const main=['energy_kcal','protein_g','carbohydrates_g','fat_g'];
 const types={target:'Zielwert',min:'Mindestmenge',max:'Höchstmenge'};
 function add(parent,tag,text,cls){
  const node=document.createElement(tag);
@@ -166,12 +166,46 @@ export async function targetMenu(panel,db,route,nav){
  }
 }
 
-export function targetOverview(parent,db,day,rows,reload){
- const state=targetState(rows,day.date);
+function toleranceMeter(row,text,goal,rule,actual,percent,partial,dayStatus){
+ const range=toleranceRange(goal,rule);
+ const amount=Number.isFinite(percent)?(partial?'≥ ':'')+format(percent)+' %':null;
+ if(!range||(actual!==null&&!amount)){
+  if(amount)add(text,'small',amount);
+  add(text,'small','Toleranz nicht darstellbar.','nz-warning');
+  return;
+ }
+ const {low,high,scale,stops}=range;
+ const ring=goal.key==='energy_kcal';
+ const meter=add(ring?row:text,'div',null,ring?'tol-ring':'tol-bar');
+ if(ring)row.classList.add('tol-energy');
+ const position=value=>Math.min(1,value/scale)*(ring?300:100)+(ring?'deg':'%');
+ stops.forEach((value,i)=>meter.style.setProperty('--zone-'+i,position(value)));
+ add(meter,'i',null,'tol-target').style.setProperty('--position',position(100));
+ if(actual!==null){
+  add(meter,'i',null,'tol-intake').style.setProperty('--position',position(percent));
+  if(ring&&amount.length<=9&&percent<=scale)add(meter,'span',amount);
+  else add(text,'small',amount+(percent>scale?' · über der Skala':''));
+ }
+ const interval=goal.type==='min'?'ab '+format(low):goal.type==='max'?'bis '+format(high):format(low)+'–'+format(high);
+ add(text,'small','Optimal '+interval+' '+goal.unit);
+ const {tone,label}=assessTolerance(goal.type,range,actual,partial,dayStatus);
+ add(text,'strong','Toleranz · '+label,'tol-result tol-'+tone);
+ const scaleText=scale>=1e9?scale.toLocaleString('de-DE',{notation:'scientific',maximumSignificantDigits:17}):format(scale);
+ add(text,'small','Skala 0–'+scaleText+' %','tol-scale');
+}
+
+export function targetOverview(parent,db,day,{state,nutrition},reload){
+ const today=localDate();
+ const dayStatus=!day.entries.length?'empty':day.date<today?'past':day.date>today?'future':'today';
+ const dailyGoal=nutrition.goal;
  const {saved,profiles}=state;
  const preview=!saved&&!day.entries.length?state.standard:null;
  const profile=saved??preview;
  const root=add(parent,'section',null,'nz nz-overview');
+ const name=dailyGoal?modes[dailyGoal.mode]:nutrition.legacy?'Kein gespeichertes Ziel':'Ungültige Zieldaten · keine Bewertung';
+ add(root,'small','Ernährungs- und Trainingsziel'+(nutrition.preview?' · Vorschau':''),'tol-caption');
+ add(root,'strong',name,'tol-name');
+ add(root,'small','Nährwertzielprofil','tol-caption');
  add(root,'strong',profile?.name?(preview?'Vorschau · ':'')+profile.name:'Ohne Zielprofil');
  if(saved&&!saved.profileId)add(root,'small',' · für diesen Tag festgelegt');
  const details=add(root,'details');
@@ -188,7 +222,7 @@ export function targetOverview(parent,db,day,rows,reload){
   if(saved&&!confirm('Tagesziel für '+day.date+' ersetzen? Neue Auswahl: '+(choice?.name??'Ohne Zielprofil')))return;
   const b=event.currentTarget;
   b.disabled=true;
-  try{await assignDay(db,day.date,state,choice);reload();}
+  try{await assignDay(db,day.date,state,choice,localDate());reload();}
   catch(e){status.textContent=e.message;b.disabled=false;}
  });
  const sums=sumEntries(day.entries),goals=new Map((profile?.goals??[]).map(g=>[g.key,g]));
@@ -202,7 +236,10 @@ export function targetOverview(parent,db,day,rows,reload){
   add(text,'span',(actual===null?'unbekannt':format(actual))+(goal?' / '+format(goal.value):''));
   if(goal){
    const {percent,message,warning}=evaluateGoal(goal,actual,sum?.partial);
-   if(Number.isFinite(percent)){
+   if(main.includes(key)&&dailyGoal?.matrix&&goal.value>0){
+    row.classList.add('tol-row');
+    toleranceMeter(row,text,goal,dailyGoal.matrix[key],actual,percent,sum?.partial,dayStatus);
+   }else if(Number.isFinite(percent)){
     const ring=key==='energy_kcal';
     const meter=add(ring?row:text,'div',null,ring?'nz-ring':'nz-bar');
     meter.style.setProperty('--progress',Math.min(100,percent)+'%');
@@ -214,6 +251,10 @@ export function targetOverview(parent,db,day,rows,reload){
   if(sum?.partial)add(text,'small','Unvollständige Teilsumme – tatsächliche Aufnahme kann höher sein.');
  }
  for(const key of main)display(root,key);
+ if(root.querySelector('.tol-ring,.tol-bar')){
+  const legend=add(root,'small','● Aufnahme · │ Ziel','tol-key');
+  details.after(legend);
+ }
  const rest=[...new Set([...goals.keys(),...sums.keys()])].filter(key=>!main.includes(key));
  if(rest.length){
   const more=add(root,'details');

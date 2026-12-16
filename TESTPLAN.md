@@ -924,3 +924,61 @@ Der Anwender schloss die Abnahme in der installierten TEST-PWA ab. Die Tabelle g
 | **Gesamt** | **60/62** | **2** |
 
 Insgesamt wurden **62 Prüfpunkte bzw. Prüfbereiche bewertet**, davon **60 bestanden** und **zwei mit akzeptierter Abweichung**. Die Umsetzung von **34/34 funktionalen Anforderungen** zählt nicht zusätzlich als Prüfung. Es gibt keine blockierenden Fehler. Die PROD-Freigabe für 0.4.2 steht aus.
+
+## Lokale Prüfungen 0.4.2-b003
+
+Am 16.12.2026 lokal geprüft, ausgehend von `3e482e58b0293d71a9e747e615fb1629d35c88a1` auf `develop/0.4.2`. Der Ausgangsfingerprint der 43 Dateien nach dem b002-Dokumentationsabschluss war `30fd30f47d24db877160002a926c4e43dc5280c4be62dd9a24a79b1fd9733554`. Der neue [Gesamtfingerprint](#reproduzierbarer-sha-256-fingerprint) steht wegen des Selbstbezugs nur im Abschlussbericht.
+
+**Umgebung.** Isolierte Browserkontexte mit synthetischen Daten, Linux x86_64, Playwright und Chromium 156.0.8078.79, lokaler HTTP-Server auf `http://127.0.0.1:3000/`, DEV im Browser mit Service Worker. Rechenprüfungen zusätzlich mit Node.js 24.22.3. Für den Versionswechsel und das ältere ZIP diente eine separate Kopie des unveränderten b002-Ausgangscommits. Die Prüfskripte und Testdaten liegen außerhalb des Projektbestands.
+
+**Endergebnis.** 7/7 gezielte technische Prüfbereiche bestanden. Kein offener Fehler in diesen Prüfbereichen. Die [38 umgesetzten Anforderungen](PFLICHTENHEFT.md#042-b003) sind keine zusätzlichen Tests. Die 192 Grenzvergleiche und die 14 Fälle für E-026-A01 sind in den Prüfbereichen enthalten.
+
+| Prüfung | Erwartung | Tatsächlicher Befund |
+|---|---|---|
+| B003-T01 | Sechs Modi, ein dauerhaftes Standardziel, reine Anzeige im Tagebuch und keine Speicherung beim Öffnen. | Bestanden. Neuanlage zeigte Body Recomposition ohne Einstellungsdatensatz. Alle sechs Modi wählbar, nach Moduswechsel identische absolute Profile. Nur das Profil war im Tagebuch auswählbar. Keine Kopie durch Vorschau. Beide neuen Module lagen im Cache und funktionierten nach Offline-Neuladung. |
+| B003-T02 | Vier kopierbare Vorlagen, alle 16 Werte individuell, validiert und geschützt. | Bestanden. Alle Vorlagen feldweise verglichen. Änderungen ließen die Vorlagen intakt. Komma, Punkt, Null und gleiche Grenzen gespeichert. Elf ungültige Eingaben einschließlich leer, negativ, nicht endlich, numerischem Unterlauf, über 100 % unten und vertauschten Grenzen abgewiesen. Abgebrochene Navigation erhielt den Entwurf. Die zweite Seite konnte keine veraltete Revision speichern. |
+| B003-T03 | Grenzen, Farben, Positionen, Mengen und Skalen korrekt. Sofortige Aktualisierung in beiden Designs. | Bestanden nach Korrektur der Ringbreite. 192/192 Vergleiche erfolgreich. Ring und drei Balken mit getrennten Markern. Bei 200 % blieb der Marker am Ende der 150-%-Skala, sichtbar waren 5.000 von 2.500 kcal und der Überlauf. Individuelle Skala bis 205 % blieb nach Mengenänderung stabil. Hinzufügen, Bearbeiten und Löschen aktualisierten die Anzeige ohne Änderung gespeicherter Ziele. |
+| B003-T04 | Alle drei Zielarten, Tagesstatus, unvollständige Angaben, Null und Kompatibilitätsfälle korrekt trennen. | Bestanden. 195 g bei 200 g Minimum waren optimal mit 5 g Rest. 84 g bei 80 g Maximum waren optimal mit 4 g Überschreitung und Warnung. Heute blieb die relevante Unterseite neutral, die Zonen blieben sichtbar. Vergangenheit, Zukunft und leerer Tag wie vorgesehen. Bekannte Null, Teilsumme, unbekannte Aufnahme, sicher erreichtes Minimum und sichere Überschreitung unterschieden. Nullziele ohne Prozentangabe. Ballaststoffe im bisherigen Zusatzbereich ohne Matrix. |
+| B003-T05 | Tageskopien unabhängig und atomar, Alttage und absolute Zuordnungszustände geschützt. | Bestanden. Zielkopien strukturell verglichen, einschließlich Name, Zielarten, Prozentsätzen und Version. Erster Eintrag, vorgezogene Zuordnung, Profilwechsel, Archivierung, letzte Löschung und Neustart verhielten sich wie unten beschrieben. Der provozierte Schreibkonflikt hinterließ keinen Teilbestand. |
+| B003-T06 | Echte ZIP-Rundläufe für b002 und b003 mit vollständig erhaltenen Datensätzen. | Bestanden. Drei ZIP-Dateien mit der Anwendungsfunktion erzeugt und heruntergeladen. Manifest und Datensätze im ZIP verglichen. Jedes ZIP in einem getrennten Kontext über die Wiederherstellungsoberfläche einschließlich Sicherheitsbackup, Bestätigung und Neuladen eingespielt. Alle zwölf regulären Stores stimmten jeweils strukturell mit dem Export überein, einschließlich synthetischer Produkt-, Nährwert-, Kategorie-, Einstellungs- und Tagebuchdaten. |
+| B003-T07 | Nur der zusätzliche Designschalter entfällt. Alle unmittelbar betroffenen Bedienelemente bleiben verfügbar. | Bestanden. Kein Schalter in der Kopfzeile. Hell und Dunkel unter Einstellungen gewählt und nach Neuladen erhalten. DEV und Build b003 sichtbar. Die lokale Aktualisierungsprüfung meldete den neuesten Stand. „Zurück“ und „Vor“ funktionierten, die untere Navigation blieb fixiert. |
+
+### Grenzwerte und Darstellung
+
+Unabhängige Sollwerte je Matrix und Hauptwert. Jedes der vier Intervallenden wurde genau sowie um 0,00000001 Mengeneinheiten darunter und darüber geprüft. Das ergibt 4 Matrizen × 4 Hauptwerte × 4 Grenzen × 3 Positionen. Exakt an der inneren Grenze galt Grün, an der äußeren Gelb. Die Referenz für Body Recomposition ergab folgende Übereinstimmung.
+
+| Ziel | Optimal, Soll und Ist | Äußere Grenzen, Soll und Ist |
+|---|---|---|
+| 2.500 kcal | 2.375–2.625 | 2.250–2.750 |
+| 200 g Eiweiß | 190–230 | 170–260 |
+| 245 g Kohlenhydrate | 208,25–281,75 | 183,75–306,25 |
+| 80 g Fett | 72–88 | 64–96 |
+
+Im Browser wurden die Positionen der vier Zonengrenzen und der beiden Marker je Hauptwert kontrolliert. Der Energiering hatte im ersten schmalen Layout die Breite null. Nach Festlegung der Breite ergaben 320, 375, 390 und 812 CSS-Pixel keine horizontale Überbreite oder Überschneidung zwischen Ring und zugehörigem Text. Hell- und Dunkelansicht wurden per Bildschirmaufnahme kontrolliert. Ein anfänglicher Selektor für den Menübutton und ein Verweis auf einen bereits geschlossenen Prüfkontext wurden ausschließlich im externen Prüfskript korrigiert.
+
+### Fallnachweise E-026-A01
+
+| Nr. | Auslöser | Ergebnis |
+|---|---|---|
+| 1 | Leere Datenbank | Body Recomposition ausgewählt. Keine absoluten Ziele erzeugt. |
+| 2 | Lokaler Service-Worker-Wechsel b002 → b003 auf derselben Origin | Nach Schließen des b002-Fensters neuer Cache und Build b003. Neuer Tag mit Body Recomposition. |
+| 3 | Vorhandene b002-Tage | Alle zwölf Stores beim Wechsel unverändert. Späteres Ergänzen, Bearbeiten und Neuzuordnen erzeugte keine nachträgliche Ernährungskopie. |
+| 4 | Bereits begonnener b002-Tag am Wechseltermin | Keine Ernährungskopie oder neue Bewertung, auch nach weiterem Eintrag. |
+| 5 | Öffnen und Tageswechsel | Nur Vorschau, Daten strukturell unverändert. |
+| 6 | Erster Eintrag ohne Profil | Eigenständige Ernährungskopie mit kompletter Matrix Version 1. Keine absolute Kopie und keine Toleranzbewertung. |
+| 7 | Zentraler Wechsel und spätere individuelle Änderungen | Die zuvor gesicherten Ernährungsziele blieben strukturell gleich. |
+| 8 | Spätere Profilwahl und Neuzuordnung | Die frühere Matrix lieferte 2.375–2.625 kcal bei 2.500 kcal und 1.900–2.100 kcal nach Zuordnung von 2.000 kcal. |
+| 9 | Letzter Eintrag entfernt, danach Standardprofil angelegt und neu gebucht | Die vorhandene Ernährungskopie erlaubte die automatische absolute Standardzuordnung. |
+| 10 | Ausdrücklich „Ohne Zielprofil“ | Die Entscheidung blieb nach Löschung und Neubuchung mit aktivem Standard erhalten. |
+| 11 | Ernährungsziel „Ohne Toleranzbewertung“ | `none` blieb nach Neuladen aktiv und in der Tageskopie nach Standardwechsel erhalten. |
+| 12 | Letzter Eintrag gelöscht | Gespeicherte Tagesziele blieben erhalten. |
+| 13 | Mit b002 erstelltes ZIP ohne neue Einstellung | Kein nachträgliches Ziel für alte Tage, Body Recomposition nur für neue zulässige Tage. |
+| 14 | Je ein b003-ZIP mit `custom` und `none` | Explizite Wahl, eigene Toleranzen und unterschiedliche historische Matrizen blieben erhalten. |
+
+### Schutzmechanismen und Grenzen der Nachweise
+
+- **Historie.** Profilbearbeitung, Umbenennung und Archivierung änderten weder die vorhandene absolute Kopie noch die Ernährungskopie. Nach simuliertem Datumswechsel verwendete ein vergangener Tag weiterhin seine eigene individuelle Matrix. Ernährungskopien erschienen weder als Profile noch im Profilarchiv. Die leere Mahlzeitenstruktur eines neu angelegten Tages könnte mit einem b002-Tag verwechselt werden. Deshalb wurde gezielt geprüft, dass die Vormerkung noch kein Ziel enthält und erst der erste Eintrag den dann gültigen Modus erfasst.
+- **Transaktionen.** Ein im Prüfkontext absichtlich doppelter Schlüssel beim Anlegen der Ernährungskopie löste in IndexedDB einen echten `ConstraintError` aus. Kein Tagebucheintrag, kein absolutes Tagesziel und keine Ernährungskopie blieben zurück. Alle zwölf Export-Stores waren vor und nach dem Versuch strukturell gleich. Die Revisionsprüfung erfolgte mit zwei geöffneten Seiten derselben Datenbank.
+- **Darstellbarkeit.** Fehlerhafte zentrale und historische Matrizen erzeugten Hinweise ohne Bewertung. Bei einer individuellen Obergrenze von 10³⁰⁰ % blieb die Skala stabil. Ein gezielt nicht darstellbares absolutes Ergebnis bei 10³⁰⁸ % erzeugte keine Bewertung. Die berechenbare Aufnahme von 180 % blieb sichtbar. Keine Anzeige von NaN oder Infinity.
+- **Abgrenzung.** Echte lokale Chromium-Ausführung mit IndexedDB, Service Worker und ZIP-Dateien. Ein Teil der Daten- und Konfliktfälle rief Anwendungsfunktionen direkt auf. Mobilgrößen, Datumswechsel, Netzausfall und Fehlerauslösung waren simuliert. Die Offline-Neuladung selbst lief im Browser. Quellcode- und Manifestkontrolle bestätigen IndexedDB 1, 13 Stores, zwölf Export-Stores ohne `backups`, Backupformat 1 und beide 512-MiB-Grenzen. Kein Last- oder Grenzgrößentest.
+- **Offen.** Keine native iPhone- oder Android-Abnahme, keine öffentliche Bereitstellung oder Prüfung von b003. Die mobile Bedienung einschließlich Tastatur, Safe Areas und Lesbarkeit in der installierten iPhone-PWA bleibt der Anwenderabnahme vorbehalten. Keine vollständige Regression oder Wiederholung unberührter Abnahmen.

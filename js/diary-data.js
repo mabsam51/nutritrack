@@ -165,7 +165,7 @@ export function readDiaryStore(db,store){
 export function changeDiary(db,expected,mutate,{food,snapshot}={}){
  return new Promise((resolve,reject)=>{
   const stores=food?['diary','foods','nutrients']:['diary'];
-  stores.push('targets');
+  stores.push('targets','settings');
   const tx=db.transaction(stores,'readwrite'),store=tx.objectStore('diary');
   const days=new Map();
   let pending=expected.length+(food?2:0),error,currentFood,nutrient;
@@ -180,7 +180,9 @@ export function changeDiary(db,expected,mutate,{food,snapshot}={}){
     }
     const empty=[...days.values()].filter(day=>!day.entries.length);
     mutate(days);
-    for(const day of empty)if(day.entries.length)captureDefault(tx.objectStore('targets'),day.date);
+    for(const day of empty){
+     if(day.entries.length||day.revision===null)captureDefault(tx,day,localDate());
+    }
     for(const day of days.values())store.put({...day,revision:crypto.randomUUID()});
    }catch(e){error=e;tx.abort();}
   };

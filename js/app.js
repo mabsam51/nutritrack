@@ -13,10 +13,24 @@ if(environment!=='PROD'){
  badge.hidden=false;
 }
 const main=document.querySelector('#main'),status=document.querySelector('#status');let db,theme='light';const labels={today:'Heute',foods:'Produkte',recipes:'Rezepte',stats:'Statistik',menu:'Menü'};const descriptions={foods:'Lebensmitteldatenbank, Bilder und KI-Erkennung.',recipes:'Rezeptverwaltung und Zubereitungen folgen.',stats:'Ernährungsberichte und Auswertungen folgen.'};
-const toggle=document.querySelector('#theme-toggle');function syncTheme(){document.documentElement.dataset.theme=theme;toggle.textContent=theme==='dark'?'☀':'☾';toggle.setAttribute('aria-label',theme==='dark'?'Helles Design aktivieren':'Dunkles Design aktivieren');toggle.title=toggle.getAttribute('aria-label');toggle.disabled=!db;
+function themeLabel(){
+ return theme==='dark'?'Helles Design aktivieren':'Dunkles Design aktivieren';
+}
+function syncTheme(){
+ document.documentElement.dataset.theme=theme;
  const appearance=main.querySelector('#appearance');
- if(appearance)appearance.textContent=toggle.title;
-}toggle.onclick=async()=>{toggle.disabled=true;try{const next=theme==='dark'?'light':'dark';await setSetting(db,'theme',next);theme=next;}catch{status.textContent='Einstellung konnte nicht gespeichert werden'}finally{syncTheme()}};syncTheme();
+ if(appearance){appearance.textContent=themeLabel();appearance.disabled=false;}
+}
+async function toggleTheme(event){
+ event.currentTarget.disabled=true;
+ try{
+  const next=theme==='dark'?'light':'dark';
+  await setSetting(db,'theme',next);
+  theme=next;
+ }catch{status.textContent='Einstellung konnte nicht gespeichert werden';}
+ finally{syncTheme();}
+}
+syncTheme();
 const update = document.querySelector('#check-update');
 const updateStatus = document.querySelector('#update-status');
 let leaveEditor = null;
@@ -119,7 +133,7 @@ function render(route,controls){
  if(!db){panel.textContent='Lokale Datenbank noch nicht bereit.';return;}
  if(page==='foods')return renderFoods(panel,db,route,nav);
  if(page==='today')return renderDiary(panel,db,route,nav);
- if(page==='menu')return renderMenu(panel,db,route,nav,{build,environment,toggle});
+ if(page==='menu')return renderMenu(panel,db,route,nav,{build,environment,themeLabel,toggleTheme});
  panel.textContent=descriptions[page];
 }
 

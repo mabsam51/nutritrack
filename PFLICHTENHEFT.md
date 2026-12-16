@@ -428,8 +428,78 @@ Für Zielprofile prüft die Schreibtransaktion ID, Datensatzart, Archivstatus, S
 
 Der Zwischenbuild `0.4.2-b002.1` entfällt auf ausdrückliche Entscheidung des Anwenders. E-026 und E-027 sind in b002 nicht umgesetzt.
 
-**E-026 – Ziel- und Toleranzbereiche.** Für b003 ist eine vom Ernährungsziel abhängige Nährstoffbewertung vorgesehen. Geplant sind vordefinierte und individuelle Toleranzmatrizen, asymmetrische Toleranzgrenzen und ein dreistufiges Bewertungssystem. Die farbliche Darstellung der Ziel- und Toleranzzonen gehört zur weiteren Fachkonzeption. Die fachliche Ausarbeitung, die konkreten Toleranzgrenzen und die endgültige grafische Darstellung bedürfen gesonderter Genehmigung. Die ernährungswissenschaftliche Prüfung und die Freigabe zur Implementierung stehen aus.
+Beim Abschluss von b002 war E-027 genehmigt. Für E-026 standen damals die fachliche Ausarbeitung, die ernährungswissenschaftliche Prüfung und die Freigabe der Toleranzen, der Darstellung und der Umsetzung aus. Die Aufträge 1.0 und 1.1 vom 16.12.2026 legen die Bewertungsregeln fest und genehmigen die lokale Umsetzung. Eine medizinische Validierung lässt sich daraus nicht ableiten.
 
-Die persönlichen Nährstoffziele werden weiterhin manuell festgelegt. Eine automatische Zielberechnung und die zusätzliche Erfassung von Körper- oder Aktivitätsdaten sind ausgeschlossen. Wochenbewertung und zusätzliche nährstoffspezifische Bewertungslogik sind gesondert zu spezifizieren.
+**Lokaler Stand.** 33 Anforderungen für E-026 und fünf für E-027 sind umgesetzt. E-026-A01 präzisiert E-026-01 bis -03 und -24 bis -29. Sie zählt nicht zusätzlich. [Technische Prüfbereiche B003-T01 bis B003-T07](TESTPLAN.md#lokale-prüfungen-042-b003). Die Anwenderabnahme steht aus.
 
-**E-027 – Kopfzeile optimieren.** Der Anwender hat für b003 genehmigt, den Hell-/Dunkelumschalter aus der Kopfzeile zu entfernen. Unter **Menü → Einstellungen** bleibt der Umschalter verfügbar. Die App speichert das gewählte Erscheinungsbild weiterhin dauerhaft. Alle übrigen Funktionen der Kopfzeile bleiben unverändert.
+#### Anforderungen und Zuordnung der lokalen Prüfungen
+
+| ID | Verbindliches Verhalten | B003 |
+|---|---|---|
+| E-026-01 | Zentrale Auswahl unter Menü → Einstellungen → Ernährungs- und Trainingsziel. | T01 |
+| E-026-02 | Genau ein wirksames Standardziel, explizite Wahl dauerhaft speichern. | T01 |
+| E-026-03 | Prozentgrenzen und manuelle absolute Nährwertziele unabhängig verwalten. | T01 |
+| E-026-04 | Vier unveränderliche Vorlagen der Matrix Version 1 verwenden. | T01, T03 |
+| E-026-05 | Je vier individuelle Prozentwerte für jeden der vier Hauptwerte verwalten. | T02 |
+| E-026-06 | Jede Vorlage als unabhängige Kopie in alle 16 Felder übernehmen. | T02 |
+| E-026-07 | Nur vollständige, endliche und widerspruchsfreie Grenzen speichern. | T02 |
+| E-026-08 | Ungespeicherte Eingaben beim Verlassen schützen, Abbruch erhält den Entwurf. | T02 |
+| E-026-09 | Gültiges Ernährungsziel und Nährwertzielprofil über der Tagesübersicht anzeigen. | T01 |
+| E-026-10 | Im Tagebuch nur das absolute Profil wählen lassen, das Ernährungsziel ausschließlich anzeigen. | T01 |
+| E-026-11 | Farbige Toleranzzonen im Energiering darstellen. | T03 |
+| E-026-12 | Eiweiß, Kohlenhydrate und Fett als horizontale Balken mit Zonen darstellen. | T03 |
+| E-026-13 | Ist-Aufnahme und exaktes Soll getrennt markieren. | T03 |
+| E-026-14 | Stabile Skala von 0 bis 150 %, bei Bedarf individuelle Skala erweitern. | T03 |
+| E-026-15 | Außerhalb der Skala nur den Marker begrenzen. Menge, Prozentwert und Überlauf anzeigen. | T03 |
+| E-026-16 | Optimalen Bereich und Bewertungsstatus in Textform ausgeben. | T03 |
+| E-026-17 | Zielwert beidseitig, Mindest- und Höchstmenge jeweils einseitig bewerten. | T04 |
+| E-026-18 | Tatsächliche Zielerfüllung und Toleranzstatus getrennt ausweisen. | T04 |
+| E-026-19 | Relevante Unterschreitungen heute neutral mit „Tag läuft“ kennzeichnen. | T04 |
+| E-026-20 | Alle anwendbaren Farbzonen auch am laufenden Tag zeigen. | T03, T04 |
+| E-026-21 | Vergangenheit historisch bewerten, Zukunft ohne Abschluss und leere Tage ohne Bewertung anzeigen. | T04, T05 |
+| E-026-22 | Unbekannte Werte und Teilsummen kennzeichnen. Nur sichere Aussagen treffen. | T04 |
+| E-026-23 | Bei Nullzielen nur Mengen auswerten, ohne Prozentdivision und ohne Toleranzzonen. | T04 |
+| E-026-24 | Altdaten ohne Ernährungsziel und ausdrücklich deaktivierte Bewertung in der bisherigen Ansicht belassen. | T04, T05 |
+| E-026-25 | Ernährungsziel, aufgelöste Matrix und Version eigenständig je Datum speichern. | T05 |
+| E-026-26 | Gespeicherte Zielinformationen gegen nachträgliche automatische Änderungen schützen. | T05 |
+| E-026-27 | Nach bewusster Profilneuzuordnung dieselben Tagesprozente auf die neuen Mengen anwenden. | T05 |
+| E-026-28 | Historische Bestandsdaten auch bei nachträglicher Bearbeitung nicht automatisch ergänzen. | T05 |
+| E-026-29 | Einstellungen und Tagesinformationen sichern, alte und neue Backups wiederherstellen. | T06 |
+| E-026-30 | Bilanz nach Hinzufügen, Bearbeiten und Löschen unmittelbar aktualisieren. | T03 |
+| E-026-31 | Ungerundet vergleichen und den Grenzwert der günstigeren Zone zuordnen. | T03 |
+| E-026-32 | Farb- und Textanzeigen in beiden Designs auf mobilen Bildschirmen lesbar halten. | T03 |
+| E-026-33 | Zusätzliche Nährstoffe mit bisheriger Logik und ohne Toleranzmatrix auswerten. | T04 |
+| E-027-01 | Nur den Designschalter in der Kopfzeile entfernen. | T07 |
+| E-027-02 | Designwahl unter Menü → Einstellungen → Erscheinungsbild erhalten. | T07 |
+| E-027-03 | Designwahl weiterhin dauerhaft unter `theme` speichern. | T07 |
+| E-027-04 | Version, Aktualisierung, Status und Umgebungshinweis erhalten. | T07 |
+| E-027-05 | „Zurück“, „Vor“ und fixierte untere Hauptnavigation erhalten. | T07 |
+
+#### Toleranzmatrix Version 1
+
+Jede Zelle nennt zuerst die optimale Abweichung und danach die äußeren Grenzen in Prozent des absoluten Zielwerts. Die Regeln gelten ausschließlich innerhalb von NutriTrack. Sie sind keine medizinischen Grenzwerte, Sicherheitsgrenzen oder persönlichen Empfehlungen.
+
+| Ernährungsziel | Energie | Eiweiß | Kohlenhydrate | Fett |
+|---|---|---|---|---|
+| Körperfettabbau | −5/+3 · −10/+7 | −5/+15 · −15/+30 | −15/+15 · −25/+25 | −10/+10 · −20/+20 |
+| Body Recomposition | −5/+5 · −10/+10 | −5/+15 · −15/+30 | −15/+15 · −25/+25 | −10/+10 · −20/+20 |
+| Muskelaufbau | −3/+5 · −7/+10 | −5/+15 · −15/+30 | −10/+10 · −20/+20 | −10/+10 · −20/+20 |
+| Gewichtserhaltung | −5/+5 · −10/+10 | −15/+15 · −25/+25 | −15/+15 · −25/+25 | −15/+15 · −25/+25 |
+
+**Individuell** verwendet vier Abweichungsbeträge je Hauptwert in der Reihenfolge `optimalBelow`, `optimalAbove`, `outerBelow`, `outerAbove`. Komma und Punkt sind zulässig. Null ist eine gültige Eingabe. Leere, negative oder nicht endliche Eingaben sind ungültig. Eine Unterschreitung darf höchstens 100 % betragen. Je Seite gilt außen ≥ optimal. Bei Gleichheit entfällt dort Gelb. **Ohne Toleranzbewertung** deaktiviert die Zonen. Die gespeicherten individuellen Werte bleiben bei einem Moduswechsel erhalten.
+
+**Rechnung und Darstellung.** Für Ziel Z und Betrag p ergeben sich die Grenzen aus Z × (1 − p/100) und Z × (1 + p/100). Die App vergleicht vor jeder Anzeigerundung. Dezimalkoeffizienten vermeiden Zwischenfehler etwa bei 200 × 1,15. Grün schließt die optimalen Grenzen ein. Gelb gilt außerhalb von Grün bis einschließlich der äußeren Grenzen. Rot gilt jenseits der äußeren Grenzen. Nicht darstellbare Ergebnisse liefern keine gültige Bewertung. Bei aktiven Toleranzen ersetzt die Skala von 0 bis max(150, 100 + äußere Überschreitung) Prozent je Hauptwert die grafische 100-%-Begrenzung von NZ-006. Die Aufnahme beeinflusst die Skala nicht. Ohne Toleranzen bleibt NZ-006 unverändert.
+
+- Bei Mindestmengen zählt nur die Unterseite, bei Höchstmengen nur die Oberseite. Die tatsächliche Vorgabe bleibt exakt. Bei Body Recomposition sind 195 g Eiweiß für ein Minimum von 200 g optimal, trotzdem fehlen 5 g. Auch eine tatsächliche Überschreitung der Höchstmenge bleibt innerhalb von Grün sichtbar.
+- Heute ist Grün vorläufig. Noch offene relevante Unterschreitungen bleiben neutral. Sichere Überschreitungen werden nach Zielart bewertet. Bei Teilsummen kann die Aufnahme höher sein. Eine bereits erreichte Mindestmenge oder Überschreitung bleibt erkennbar. Eine ungewisse Einhaltung, Unter- oder punktgenaue Zielerreichung wird nicht behauptet.
+- Ohne absolute Zielwerte gibt es keine Toleranzbewertung. Die App berechnet keinen Bedarf und erhebt keine Körper- oder Aktivitätsdaten. Wochen- und Monatsbewertungen sowie zusätzliche nährstoffspezifische Toleranzen sind ausgeschlossen.
+
+#### E-026-A01 und Bestandsschutz
+
+- In `settings` liegt höchstens ein Datensatz mit `id=nutritionTolerance`. Sein `value` enthält `revision` (UUID), `mode`, `matrixVersion` und gegebenenfalls `customMatrix`. Die Modi heißen `fatLoss`, `recomposition`, `muscleGain`, `maintenance`, `custom` und `none`. Die Matrix enthält die vier Felder für jeden der Schlüssel `energy_kcal`, `protein_g`, `carbohydrates_g` und `fat_g`. Die Schreibtransaktion vergleicht die gelesene Revision mit dem aktuellen Stand.
+- Nur ein fehlender Datensatz ergibt ohne Schreibvorgang die Werkseinstellung Body Recomposition. Das gilt auch beim Upgrade und nach älteren Restores. Eine ungültige Einstellung erzeugt einen Hinweis und keine Bewertung. Eine ausdrücklich deaktivierte Bewertung bleibt deaktiviert.
+- In `targets` liegt die unabhängige Tageskopie unter `nz-nutrition:YYYY-MM-DD` mit `kind=nz-nutrition-v1`, lokalem `date`, `assignedAt`, `mode`, `matrixVersion` und vollständiger aufgelöster `matrix`. Bei `none` ist die Matrix leer (`null`). Bei ungültiger Ausgangseinstellung bleiben Modus, Matrix und Version als ungültig erkennbar (`null`). Die Anzeige liest ausschließlich die Tageskopie, sobald sie vorhanden ist.
+- Bei neuen Tagen ab heute gilt der frühere Zeitpunkt von erstem erfolgreich gespeichertem Eintrag und ausdrücklicher Tagesprofilzuordnung einschließlich „Ohne Zielprofil“. Vorschauen schreiben nichts. Speichert man zunächst nur die leere Mahlzeitenstruktur eines neuen Tages, kennzeichnet `nz-pending-v1` unter demselben Schlüssel nur dessen Herkunft. Erst beim Auslöser wird daraus eine Zielkopie mit der dann gültigen Auswahl.
+- Die bisherige absolute Kopie `nz-day:YYYY-MM-DD` bleibt unabhängig. Fehlende Zuordnung, zugewiesenes Profil und ausdrückliches „Ohne Zielprofil“ bleiben getrennt. Nur bei fehlender Zuordnung kann die automatische Standardprofilübernahme greifen. Eine Profilneuzuordnung ändert keine gespeicherte Toleranzmatrix.
+- Eine Schreibtransaktion umfasst `diary`, `targets`, `settings` und bei Produktauswahl auch `foods` und `nutrients`. Scheitert die erforderliche Tageskopie, entfällt auch der Eintrag. Keine neuen Felder in Tagebuchdatensätzen. Bestehende Tage ohne Kopie, auch der laufende b002-Tag, erhalten keine rückwirkende Zuordnung. Profiländerungen, Archivierung, Eintragsänderungen, letzte Löschung, Aktualisierung und spätere Vorlagenänderungen schreiben Tageskopien nicht um.
+- Die vorhandene vollständige Sicherung erfasst beide Stores. IndexedDB 1 mit 13 Stores, Backupformat 1 mit zwölf Export-Stores ohne `backups`, je 512 MiB komprimiert und entpackt. Keine Migration.

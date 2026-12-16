@@ -6,7 +6,7 @@
 
 .image-slot .ai-preview .ai-row p,.image-slot .ai-preview .ai-row strong,.image-slot .ai-preview .ai-row small{color:inherit}.image-slot .ai-preview .ai-row.ai-ok{color:#176b57;background:#e8f5ee}.image-slot .ai-preview .ai-row.ai-conflict{color:#805000;background:#fff1d6}.image-slot .ai-preview .ai-row.ai-danger{color:#a51d20;background:#fde8e7}.image-slot .ai-preview .ai-row.ai-missing{color:#505962;background:#edf0f2}
 
-#theme-toggle{flex:0 0 44px;width:44px;padding:0;font-size:26px;line-height:1}header #status{margin-left:auto}.food-card-head{display:flex;align-items:center;gap:12px}.food-card-details{flex:1;min-width:0;overflow-wrap:anywhere}.food-thumb{width:72px;height:72px;flex:0 0 72px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--muted);display:grid;place-items:center;font-size:28px;overflow:hidden}.food-thumb img{width:100%;height:100%;object-fit:contain}
+header #status{margin-left:auto}.food-card-head{display:flex;align-items:center;gap:12px}.food-card-details{flex:1;min-width:0;overflow-wrap:anywhere}.food-thumb{width:72px;height:72px;flex:0 0 72px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--muted);display:grid;place-items:center;font-size:28px;overflow:hidden}.food-thumb img{width:100%;height:100%;object-fit:contain}
 
 .danger-action{color:#b42328;border-color:#b42328}[data-theme=dark] .danger-action{color:#ffaaaa;border-color:#ffaaaa}
 
@@ -101,7 +101,6 @@ header { flex-wrap: wrap; }
 
 @media (max-width: 400px) {
   header #status { order: 1; flex-basis: 100%; margin-left: 0; text-align: left; }
-  header #theme-toggle { margin-left: auto; }
 }
 
 /* Nährwertziele */
@@ -160,3 +159,54 @@ html:has(.editor-actions) { scroll-padding-top:calc(var(--travel-height) + 66px 
 .archive-tabs [aria-pressed=true] { color:var(--panel); background:var(--accent); }
 .archive-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
 dialog { max-height:85dvh; overflow:auto; overflow-wrap:anywhere; }
+
+/* Ernährungs- und Trainingsziel */
+.tolerance-settings fieldset { margin:12px 0; min-width:0; border:1px solid var(--line); border-radius:12px; }
+.tolerance-settings legend { color:var(--accent); font-weight:700; }
+.tolerance-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 12px; }
+.tolerance-grid label { display:grid; align-content:space-between; font-size:.875rem; }
+.tolerance-grid input { font-size:1rem; }
+.tolerance-settings [role=alert]:not(:empty) { font-weight:600; }
+.tol-caption { display:block; color:var(--muted); }
+.tol-name { display:block; color:var(--accent); margin:2px 0 10px; }
+.tol-bar,.tol-ring {
+ --good:#309065; --fair:#edb537; --poor:#d06352;
+ --zones:var(--poor) 0 var(--zone-0),var(--fair) var(--zone-0) var(--zone-1),
+  var(--good) var(--zone-1) var(--zone-2),var(--fair) var(--zone-2) var(--zone-3),var(--poor) var(--zone-3);
+}
+.tol-row .nz-text { gap:5px 8px; }
+.tol-key { display:block; font-size:13px; color:var(--muted); }
+.tol-result,.tol-scale { flex-basis:100%; }
+.tol-scale { order:1; }
+.tol-green { color:#136444; }
+.tol-yellow { color:#805300; }
+.tol-red { color:#a22d1e; }
+.tol-neutral { color:var(--muted); }
+[data-theme=dark] .tol-green { color:#88dfae; }
+[data-theme=dark] .tol-yellow { color:#ffda79; }
+[data-theme=dark] .tol-red { color:#ffa699; }
+.tol-bar,.tol-ring { position:relative; }
+.tol-bar {
+ flex:0 0 calc(100% - 14px); margin:8px 7px; height:12px; border-radius:6px;
+ background:linear-gradient(to right,var(--zones) 100%);
+}
+.tol-ring {
+ flex:0 0 104px; width:104px; height:104px; margin:6px; border-radius:50%;
+ background:conic-gradient(from 210deg,var(--zones) 300deg,transparent 300deg);
+}
+.tol-ring::before,.tol-ring span { position:absolute; inset:12px; border-radius:50%; }
+.tol-ring::before { content:""; background:var(--bg); }
+.tol-ring span { display:grid; place-items:center; font-size:13px; font-weight:700; }
+.tol-bar i,.tol-ring i { position:absolute; display:block; }
+.tol-bar i { left:var(--position); top:50%; }
+.tol-ring i { left:50%; top:50%; transform:rotate(calc(210deg + var(--position))) translateY(-46px); }
+.tol-target::after,.tol-intake::after {
+ content:""; position:absolute; transform:translate(-50%,-50%); background:var(--ink);
+ border:2px solid var(--panel); box-shadow:0 0 0 1px var(--ink);
+}
+.tol-target::after { width:3px; height:20px; border-width:1px; border-radius:2px; }
+.tol-intake::after { width:9px; height:9px; border-radius:50%; }
+@media (max-width:380px) {
+ .tol-energy { flex-direction:column-reverse; }
+ .tol-row .nz-text { width:100%; }
+}
