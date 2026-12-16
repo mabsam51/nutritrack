@@ -550,3 +550,135 @@ Die Summe enthält wiederholte Funktionsprüfungen und teilweise simulierte Brow
 Die separat ausgewiesene Anwenderabnahme von 0.3.5.4-b004 erreichte 15/15 und wird nicht zusätzlich zur Bilanz addiert. Die E-011-Anwenderabnahme und die Produktivkontrolle wurden vollständig bestanden. Aus der Anwenderabnahme gingen keine neuen Fehlerbefunde hervor. E-009 bis E-014 sind produktiv verfügbar und F-010 bis F-015 abgeschlossen.
 
 E-011 schützt die Übernahme vor zwischenzeitlichen Datenänderungen. F-007 bleibt für den allgemeinen Restore offen. F-008 bleibt offen. Android und extreme Speicherbelastungen wurden nicht praktisch geprüft. Die Reduktion der Bildbytes um 98,60 % bezieht sich ausschließlich auf synthetische Testbilder. Eine zahlenmäßige Protokollierung der tatsächlichen Ersparnis auf dem iPhone liegt nicht vor.
+
+## Gesamtanwenderabnahme 0.4.1-b005
+
+0.4.1 ist technisch abgeschlossen. Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 Prüfbereiche mit 49/49 abschließenden Prüfpunkten für `0.4.1-b005`. Es wurden keine neuen Fehler, Auffälligkeiten oder Abweichungen gemeldet.
+
+| Bereich | Inhalt | Abschluss | Bestanden |
+|---|---|---|---:|
+| U-B005-01 | Versionswechsel und Bestandsschutz | 15.12.2026 | 8/8 |
+| U-B005-02 | Aktualisierungsfunktion und Statusmeldungen | 15.12.2026 | 9/9 |
+| U-B005-03 | Maßeinheiten und Warnhinweise | 15.12.2026 | 9/9 |
+| U-B005-04 | KI-Produkteinzelerfassung | 16.12.2026 | 10/10 |
+| U-B005-05 | KI-Massenprodukterfassung | 16.12.2026 | 13/13 |
+| **Gesamt** | **5/5 Prüfbereiche** | | **49/49** |
+
+U-B005-01 deckte U-B003-01 vollständig ab. Die damalige Unterbrechung bei 3/8 bleibt dokumentiert. Es ist keine Abnahme mehr offen.
+
+Mit Claude bestätigte der Anwender den Einzelprodukt-Standardprompt 1.4 und den Massenprodukt-Standardprompt 1.3 praktisch. Produktspezifische Maßeinheiten, getrennte Gewichts- und Volumenangaben, Herkunftskennzeichnung, gezielte Übernahme oder Abwahl und die Nährwertberechnung im Tagebuch funktionierten wie vorgesehen. Bei der Massenerfassung bestätigte er zudem Erstellung, Validierung und Wiederherstellung eines vollständigen erweiterten TEST-Backups sowie den Erhalt bestehender Daten.
+
+### TEST-Bereitstellung b005
+
+S-B005-01 bis S-B005-05 bestanden. Quellcommit `872c2c5763472e225402af0d47321f62a226913c` und TEST-Snapshot `d555ed5912e36f63c22665347bb37407aaedce54` hatten denselben Git-Tree `831cfbccd5c5732b643e07da2bd8b04da50ab3f5` mit 38 Dateien. Die Datenschutzprüfung blieb ohne Befund. PROD blieb unverändert.
+
+- Pages-Workflow `49586056240`, Deployment-ID `8573298971`. Die bekannte Node.js-20-Warnung zu `actions/upload-artifact@v4` war nicht blockierend und bleibt unbearbeitet.
+- Wegen HTTP 403 am Netzwerkproxy liefen S-B005-03 und S-B005-04 mit dem exakten Snapshot unter simulierter TEST-Origin. Die Erfolgsmeldung der Aktualisierungsprüfung verschwand nach 5.001 ms ohne Neuladen.
+
+### Bilanz der Entwicklungsphase
+
+| Build | Technische Prüfbereiche | TEST-Bereitstellung | Anwenderprüfpunkte |
+|---|---:|---:|---:|
+| b001 | 16/16 | 5/5 | 95/95 |
+| b002 | 9/9 | 5/5 | 32/32 |
+| b003 | 5/5 | 5/5 | 3/8 |
+| b004 | 3/3 | 5/5 | Überführt |
+| b005 | 2/2 | 5/5 | 49/49 |
+| **Gesamt** | **35/35** | **25/25** | **179 bestätigt** |
+
+Die Prüfungen überlappen sich teilweise. Die Zahlen geben keine Anzahl unabhängiger Funktionen an. Die bei b001 gemeldeten Fehler und Verbesserungswünsche wurden im weiteren Verlauf bearbeitet.
+
+E-016, E-017, E-018, E-020, E-021 und E-021-A01 sind abgenommen. E-019 bleibt verworfen. F-017 und F-018 bleiben geschlossen. Bei F-009 lassen unabhängige Tagebuchdaten die Produktlöschung zu. Bei anderen oder unbekannten Abhängigkeiten bleibt der Löschschutz konservativ.
+
+### Grenzen und Freigabe
+
+F-005 bis F-008 bleiben zurückgestellt. Es gab keine erneute Android-Anwenderabnahme, keine Extrembelastungsprüfungen und keinen erneuten Vergleich von KI-Anbietern. Codex führte wegen der Proxy-Sperre einen Teil der Browserprüfungen unter simulierter TEST-Origin durch.
+
+Die Projektleitung empfiehlt die Produktivfreigabe. 0.4.1 ist noch nicht in PROD. Die Projektleitung prüft zunächst den Dokumentationsstand. Nach externer PROD-Datensicherung muss der Anwender Merge und PROD-Veröffentlichung ausdrücklich genehmigen. Nach der Veröffentlichung steht eine kurze PROD-Funktionskontrolle an. Erst danach ist 0.4.2 – Individuelle Nährwertziele geplant.
+
+**Historische Prüfprotokolle b001 bis b005.** Angaben zu ausstehenden Prüfungen gelten jeweils zum damaligen Prüfzeitpunkt.
+
+## Technische Prüfungen 0.4.1-b001
+
+Chromium 156.0.8078.79 mit isolierten Browserprofilen, synthetischen Testdaten und lokalem Server auf Port 3000. Verwandte Sicherungs- und Bestandsschutzprüfungen teilen sich Testläufe.
+
+| ID | Ergebnis und Methode |
+| --- | --- |
+| T-ET-01 | Bestanden. Lokalen Starttag, Vor- und Rücknavigation, vergangenes und zukünftiges Datum und „Heute“ im Browser geprüft. |
+| T-ET-02 | Bestanden. Vier Standardmahlzeiten, Anlage, Umbenennung, Reihenfolge, Trennung der Tage und die sichtbare Löschsperre bei gefüllter Mahlzeit geprüft. |
+| T-ET-03 | Bestanden. Suchbegriffe für Marke und Variante, Favoriten, Ausschluss archivierter Lebensmittel und beide Speicheraktionen mit gleichem Tag und gleicher Mahlzeit geprüft. |
+| T-ET-04 | Bestanden. Grammbezogene Stückeinheit, Liter bei Basis 100 ml, Teilportion ohne Grammgewicht, Dezimalkomma/-punkt und Abweisung negativer Mengen sowie unzulässiger Massen-/Volumenumrechnung geprüft. |
+| T-ET-05 | Bestanden. Eintrag unter derselben ID in einen anderen Tag und eine andere Mahlzeit verschoben. Abbruch und bestätigte Löschung praktisch geprüft. |
+| T-ET-06 | Bestanden. Namen, Marke, Umrechnungsfaktoren und Nährwerte der Produktquelle geändert, Produkt archiviert und über die Oberfläche gelöscht. Der Eintrag blieb vollständig und wurde nach Löschung mit der ursprünglichen Stückbasis korrekt neu berechnet. Die Sperre für unbekannte Datensätze und andere Stores wurde am Diff geprüft. |
+| T-ET-07 | Bestanden. Tageswerte, Nullwert, Null mit fehlender Angabe, teilweise bekannte Summen, leere Bilanz und getrennte Zusatzeinheiten im Browser anhand der gespeicherten Werte und sichtbaren Kennzeichnung geprüft. |
+| T-ET-08 | Bestanden. Format-1-Rundlauf mit Tagebuchdaten über den vorhandenen Restore-Dialog. Ein synthetisches Archiv des tatsächlichen Altbuilds 0.3.5.5-b001 ohne Tagebuchdaten wurde ebenfalls wiederhergestellt. |
+| T-ET-09 | Bestanden im geprüften Umfang. Navigation mit abgelehntem und bestätigtem Verwerfen, Datenpersistenz, Offline-Neustart und Speicherung offline geprüft. |
+| T-ET-10 | Bestanden im geprüften Umfang. Lebensmittel, Nährwertversionen, Bildbytes und Einstellungen mit dem synthetischen Altstand verglichen. Hauptnavigation, Buildanzeige und DEV-Kennzeichnung im Browser geprüft. |
+| T-E15-01 | Bestanden. Menü ohne Speicherbereinigung und Schaltfläche geprüft. Diff-Kontrolle bestätigte die Entfernung des exklusiven Handlers und Cursor-Schreibpfads. |
+| T-E15-02 | Bestanden für den Bestandsschutz. Altbuild erzeugte ein synthetisches Format-1-Archiv mit `images.ocr`, `nutrients.extraction.warnings` und `qualified_values`. Beim simulierten Versionswechsel unter derselben Origin mit deaktivierten Service Workern sowie nach Start, tatsächlichem Restore und neuem Export blieben alle geprüften historischen Felder erhalten. |
+| T-E15-03 | Bestanden. Plausibilitätswarnung und KI-Hinweis in der Oberfläche, kontrollierte Übernahme und dauerhaft gespeicherte KI-Herkunft geprüft. Speicherverwaltung, Bildoptimierungseinstellungen und E-011-Einstieg waren sichtbar. |
+
+Im separaten Versuch zum automatischen Service-Worker-Wechsel wurde weiterhin der alte Build angezeigt. Die Prüfung des Bestandserhalts beim Wechsel nutzte deshalb einen isolierten Origin mit manuell gewechselten Serverdateien und deaktiviertem Service Worker. Der Offline-Neustart von 0.4.1-b001 wurde mit aktivem Service Worker separat bestätigt. Native iPhone-, Safari- und Android-Prüfungen stehen aus.
+
+## Korrekturprüfung 0.4.1-b002
+
+Der Anwender meldete für b001 am 15.12.2026 auf einem iPhone in TEST 10/10 durchgeführte Prüfbereiche und 95/95 bestandene Einzelprüfpunkte. F-017 und F-018 blieben offen. Für b002 wurden folgende gezielte Prüfungen in isoliertem Chromium auf Port 3000 mit synthetischen Daten ausgeführt.
+
+| ID | Ergebnis und Methode |
+| --- | --- |
+| K-01 | Bestanden. Wiederholtes Verschieben einer leeren Mahlzeit in einer langen Tagesansicht. Position der Bedienelemente oberhalb der Fußnavigation, Aufklappzustände und automatische Neusortierung nach Zeitänderung geprüft. |
+| K-02 | Bestanden. Einheitenauswahl bei 100 g, 100 ml, direkter Portionsbasis und Portionsbasis mit explizitem Volumen geprüft. Portion, Stück, Packung und passende Volumeneinheiten erschienen. Nicht ableitbare Einheiten fehlten. |
+| K-03 | Bestanden. Dezimalkomma, Dezimalpunkt, halbe Portion und produktspezifische Dosierung geprüft. Nach Änderung und anschließender Löschung der synthetischen Produktquelle wurde ein Eintrag mit gespeicherten Faktoren und Nährwerten neu berechnet. |
+| K-04 | Bestanden nach Z-01 und Z-02. Die vorherige Einschränkung für ungültige historische Zeiten ist durch die genehmigte Dreigruppensortierung und den Format-1-Restoreversuch geschlossen. |
+| K-05 | Bestanden. Mit b001 gespeicherte Tagebuchdaten auf derselben lokalen Origin in b002 geöffnet. Tagesbilanz, Datensätze, individuelle Mahlzeiten, Bild-Hashes, Lebensmittel, Nährwertversionen und Einstellungen verglichen. Backups beider Builds im bestehenden Format 1 über den Restore-Dialog wiederhergestellt. Der Serverwechsel erfolgte für diese Prüfung mit deaktiviertem Service Worker. |
+| K-06 | Bestanden. In einem separaten Profil mit aktivem Service Worker b002 und zugehörigen Cache geprüft. Offline-Neustart, Hauptnavigation sowie abgelehnte und bestätigte Navigation bei einem ungespeicherten Entwurf geprüft. |
+
+Native Geräteprüfung und Anwenderabnahme von b002 stehen aus.
+
+
+### Gezielte Nachprüfung der Ergänzung E-016
+
+Chromium 156 mit frischem, isoliertem Profil und synthetischen Testdaten auf Port 3000.
+
+| ID | Ergebnis und Methode |
+| --- | --- |
+| Z-01 | Bestanden. Ein über den regulären Restore-Dialog akzeptiertes Format-1-Archiv enthielt gültige und gleiche Zeiten, einen ungültigen Zeitstring, leere Werte, einen Nullwert und ein fehlendes Zeitfeld. Reihenfolge der drei Mahlzeitengruppen, stabile Reihenfolge innerhalb der Mahlzeiten und die Kennzeichnung „Keine gültige Uhrzeit“ geprüft. Datenvergleich vor und nach Anzeige sowie nach erneutem Laden ohne Abweichung. Der Editor ließ das Zeitfeld leer und verlangte vor dem Speichern eine gültige Zeit. Die ausdrücklich gespeicherte Korrektur verschob Eintrag und Mahlzeit. Nährwertmomentaufnahme und berechnete Werte blieben gleich. |
+| Z-02 | Bestanden. Chronologie bei ausschließlich gültigen Zeiten, Wechsel zwischen den drei Gruppen, manuelles Verschieben leerer Mahlzeiten, Aufklappzustand und Sichtbarkeit der betroffenen Bedienelemente geprüft. Die Tagesbilanz blieb nach der reinen Zeitkorrektur gleich. |
+| Z-03 | Bestanden. Auf derselben lokalen Origin b001 mit aktivem Service Worker gestartet und synthetische Tagebucheinträge gespeichert. Die reguläre Aktualisierungsfunktion löste die Installation aus. b002 wartete, solange alte App-Seiten offen waren. Nach deren Schließen und regulärem Neustart war b002 aktiv und nur der Cache `nutritrack-shell-0.4.1-b002` vorhanden. Die gespeicherten Daten einschließlich synthetischer Lebensmittel, Tagebucheinträge und Bild-Hashes blieben erhalten. Der Offline-Neustart mit b002 war erfolgreich. |
+
+Die native iPhone-Anwenderabnahme von b002 steht aus.
+
+## Technische Prüfungen 0.4.1-b003
+
+Die iPhone-Anwenderabnahme von b002 erreichte laut Auftraggeber am 15.12.2026 4/4 Prüfbereiche und 32/32 Einzelprüfpunkte. F-017, F-018 und E-016 sind abgenommen. b003 wurde in isoliertem Chromium mit synthetischen Daten geprüft.
+
+| ID | Ergebnis und Methode |
+| --- | --- |
+| T-B003-01 | Bestanden. Buildanzeige im Kopf aller fünf Hauptseiten im hellen und dunklen Design bei 375 px geprüft. Keine zweite Buildnummer. DEV-Kennzeichnung und Updateaktion sichtbar. Die Updateaktion wurde in T-B003-05 ausgelöst. |
+| T-B003-02 | Bestanden. Milch je 100 ml mit Gramm-EL gespeichert. Editorwarnung und Tagebuchhinweis geprüft. Nach Eintragen von 15 ml war EL verfügbar und lieferte die erwartete Nährwertmenge. Ergänzend Massenbasis und direkte Portionsbasis mit hinterlegter Volumenportion und nicht verrechenbarer Stückeinheit geprüft. |
+| T-B003-03 | Bestanden. Vorbereitete JSON-Daten einschließlich altem Schema ohne `units`, doppeltem Namen, ungültiger Menge und Herkunft geprüft. Konfliktschutz, „Keine“, Abwahl, Quellkennzeichnung, unbekannte Mengen, Speicherung und manuelle Quellenkorrektur sowie Tagebuchauswahl geprüft. |
+| T-B003-04 | Bestanden. Ein vorhandenes und ein neues synthetisches Produkt mit Einheiten in ein Format-1-Archiv geschrieben und über den bestehenden Dialog wiederhergestellt. Einheitenherkunft, unveränderte Nährwertversionen, IDs, Bild-Hashes, Bildhistorien und Tagebuchdaten geprüft. Ein Archiv mit Einheiten ohne Quellenangabe war weiterhin wiederherstellbar. Individueller Massenprompt blieb erhalten. Bestätigtes Zurücksetzen stellte den vollständigen Standard 1.3 her. |
+| T-B003-05 | Bestanden. Regulärer Service-Worker-Wechsel b002 → b003 auf derselben lokalen Origin, einschließlich Waiting-Zustand und Neustart nach Schließen alter App-Seiten. Cache und Offline-Neustart nachgewiesen. Synthetische Lebensmittel, Bild-Hashes und Tagebuchmomentaufnahmen unverändert. JavaScript-Syntaxprüfung sowie Diff-Prüfung ohne Befund. |
+
+Externe KI-Erfassung und native iPhone-Anwenderabnahme von b003 wurden nicht durchgeführt.
+
+## Technische Prüfungen 0.4.1-b004
+
+b003 wurde erfolgreich in TEST bereitgestellt. Die Anwenderabnahme U-B003-01 wurde bei 3/8 bestätigten Prüfpunkten unterbrochen. Die übrigen fünf Punkte bleiben ungeprüft. Der Anwender hat die Verlagerung der Aktualisierungsaktion als E-021 genehmigt.
+
+| ID | Ergebnis und Methode |
+| --- | --- |
+| T-B004-01 | Bestanden. Isoliertes Chromium mit lokal nachgebildeter TEST-Origin. Build-ID, Button rechts daneben, TEST-Kennzeichnung und Datenbankstatus auf allen fünf Hauptseiten im hellen Design bei 320 px und im dunklen Design bei 375 px geprüft. Keine doppelten Buttons, Überlappungen oder horizontales Scrollen beobachtet. |
+| T-B004-02 | Bestanden. Nach geänderter Tagebuchmenge blieb der Kopfbutton deaktiviert. Abgelehnte Navigation erhielt den Entwurf, bestätigte Navigation gab den Button wieder frei. Gegen einen ausschließlich lokalen Nachfolger zeigte der Kopfbereich bei wartendem Service Worker die Bereitschaft an. Die Meldung blieb beim Seitenwechsel sichtbar. Reguläre Aktivierung nach Schließen der App-Seite bestätigt. Die Status- und Fehlerzweige wurden am Diff geprüft. |
+| T-B004-03 | Bestanden. Tatsächlicher Service-Worker-Wechsel von b003 auf b004 auf derselben lokal nachgebildeten TEST-Origin. Reguläre Aktivierung nach Schließen der alten App-Seiten, Cache b004 und Offline-Neustart nachgewiesen. Synthetische Produktdaten, Einheiten samt Herkunft, Bilddatensätze und -Hashes sowie Tagebuchdaten blieben erhalten. JavaScript-Syntaxprüfung und `git diff --check` ohne Befund. |
+
+Die native iPhone-Anwenderabnahme und die praktische externe Erprobung beider KI-Prompts stehen aus.
+
+## Technische Prüfungen 0.4.1-b005
+
+b004 wurde erfolgreich in TEST bereitgestellt. S-B004-01 bis S-B004-05 bestanden. S-B004-03 und S-B004-04 liefen wegen HTTP 403 am Netzwerkproxy unter nachgebildeter TEST-Origin. Die Anwenderabnahme U-B003-01 wurde nach 3/8 bestätigten Prüfpunkten unterbrochen. Die übrigen fünf Punkte bleiben ungeprüft. Die Fortsetzung ist mit b005 geplant.
+
+| ID | Ergebnis und Methode |
+| --- | --- |
+| T-B005-01 | Bestanden. Isoliertes Chromium bei 375 px im Light- und Dark-Modus. Laufende Prüfung, erfolgreiche echte Service-Worker-Prüfung ohne Update, HTTP-503-Fehler, Offline-Zustand und wartenden lokalen Test-Nachfolger geprüft. Die im Browser gemessenen Ausblendezeiten betrugen 5.000 ms für Erfolg und jeweils 10.000 ms für Fehler und Offline. Wiederholtes Antippen während einer laufenden Prüfung löste nur einen Aufruf von `registration.update()` aus. Alte Timer blendeten neue Meldungen nicht aus. Der Datenbankstatus blieb erhalten. |
+| T-B005-02 | Bestanden. Regulärer Service-Worker-Wechsel b004 → b005 auf derselben lokal nachgebildeten TEST-Origin, Wartezustand und anschließende Aktivierung nach Schließen der alten App-Seiten. Cache und Offline-Neustart mit b005 bestätigt. Synthetische Lebensmittel, Bilddatensätze und -Hashes, Maßeinheiten samt Herkunft sowie Tagebuchdaten blieben erhalten. Ein geschützter Entwurf sperrte den Updatebutton und blieb nach abgelehnter Navigation erhalten. JavaScript-Syntaxprüfung und vollständige Diff-Prüfung einschließlich `git diff --check` ohne Befund. |

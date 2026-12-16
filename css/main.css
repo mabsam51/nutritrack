@@ -84,17 +84,22 @@ dialog.image-lightbox {
 
 .batch-step button { margin: 4px 6px 4px 0; }
 
+.diary-actions { display:flex; flex-wrap:wrap; gap:.5rem; align-items:end; }
+.diary-meal, .diary-entry { margin-block: .75rem; padding:.75rem; border:1px solid var(--line); border-radius:.6rem; }
+.diary-balance { display:grid; grid-template-columns:repeat(auto-fit,minmax(8rem,1fr)); gap:.5rem; }
+.diary-balance dd { margin-inline-start:0; font-weight:600; }
+.diary-food { display:flex; align-items:center; gap:.5rem; width:100%; margin-block:.35rem; text-align:start; }
+.diary-food img { width:3rem; height:3rem; object-fit:contain; }
+
+.app-brand small { display:block; color:var(--muted); font-size:.75rem; white-space:nowrap; }
+
+header { flex-wrap: wrap; }
+.build-controls { display: flex; align-items: center; gap: .5rem; }
+.build-controls button { font-size: .8125rem; padding-inline: .5rem; }
+#update-status { max-width: 30rem; margin: .25rem 0 0; color: var(--muted); font-size: .8125rem; }
+#update-status:empty { margin: 0; }
+
 @media (max-width: 400px) {
-  header:has(.environment-badge:not([hidden])) {
-    flex-wrap: wrap;
-  }
-  header:has(.environment-badge:not([hidden])) #status {
-    order: 1;
-    flex-basis: 100%;
-    margin-left: 0;
-    text-align: left;
-  }
-  header:has(.environment-badge:not([hidden])) #theme-toggle {
-    margin-left: auto;
-  }
+  header #status { order: 1; flex-basis: 100%; margin-left: 0; text-align: left; }
+  header #theme-toggle { margin-left: auto; }
 }

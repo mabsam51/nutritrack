@@ -220,3 +220,44 @@ Vor der Übernahme validiert die Anwendung die optimierte Archivkopie. In einer 
 E-009 bis E-014 sind seit dem 14.12.2026 vollständig abgenommen und produktiv verfügbar. F-010 bis F-015 sind abgeschlossen. Die Anwenderabnahme von 0.3.5.4-b004 erreichte 15/15. Die E-011-Anwenderabnahme auf dem iPhone und die PROD-Funktionskontrolle P-01 wurden vollständig bestanden. Die Anwenderabnahme ergab keine neuen Fehlerbefunde.
 
 Der atomare Vergleich schützt die Übernahme in E-011 vor zwischenzeitlichen Datenänderungen. F-007 bleibt für den allgemeinen Restore offen. F-008 bleibt offen. Android und extreme Speicherbelastungen wurden nicht praktisch geprüft. Die Speicherersparnis von 98,60 % wurde ausschließlich an synthetischen Testbildern gemessen. Auf dem iPhone wurde die Ersparnis nicht zahlenmäßig protokolliert. [Prüfbilanz](TESTPLAN.md#releaseabschluss-0355-b001)
+
+
+## Ernährungstagebuch ET-001 bis ET-008
+
+Der bestehende IndexedDB-Store `diary` speichert pro geändertem Tag einen Datensatz `{id:"diary-day:YYYY-MM-DD", kind:"diary-day-v1", date, revision, meals, entries}`. `date` ist ein lokales Kalenderdatum. `meals` ist ein geordnetes Array aus stabiler ID und Name. Unveränderte Tage erhalten vier Standardmahlzeiten ohne Schreibzugriff. Gefüllte Mahlzeiten können erst nach einzelnem Verschieben oder Löschen ihrer Einträge entfernt werden.
+
+Einträge enthalten ID, Mahlzeiten-ID, Uhrzeit, Menge, Einheiten-ID und -Name, Notiz, Erstellungs- und Änderungszeit, die Nährwertmomentaufnahme und die berechneten Nährwerte. Das Verzehrdatum ergibt sich aus dem Tagesdatensatz. Die Momentaufnahme enthält Herkunfts-IDs, Produktname, Marke, Variante, Basis, Portionsgewicht, produktspezifische Einheiten sowie Standard- und zusätzliche Nährwerte. Verschieben zwischen Tagen erfolgt atomar, Versionsmarken verhindern das Überschreiben parallel geänderter Tage. Korrekturen rechnen mit dem gespeicherten Stand. Gramm- und Volumeneinheiten setzen passende Basis oder nachgewiesene produktspezifische Faktoren voraus. Eine Basis je Portion erlaubt direkte Teilportionen. Rundung erfolgt nur bei der Anzeige. Zusätzliche Nährstoffe werden nach Name und Einheit getrennt summiert. Fehlende Werte bleiben unbekannt, teilweise bekannte Summen werden gekennzeichnet.
+
+F-009 ist für Tagebuchdatensätze mit eindeutig eigenständiger Momentaufnahme umgesetzt. Sie beanspruchen keinen fortbestehenden Produktdatensatz. Unbekannte oder nicht eindeutig unabhängige Tagebuchdatensätze und Einträge in den übrigen potenziell abhängigen Stores blockieren die Produktlöschung weiterhin. IndexedDB-Schema, Format 1 und beide 512-MiB-Limits bleiben unverändert. Export und Restore behandeln den gesamten `diary`-Store einschließlich unbekannter Felder. Ein für diese Version unbekanntes Tagesformat bleibt unverändert.
+
+### Chronologische Anzeige und Mengeneinheiten in 0.4.1-b002
+
+E-016 zeigt zuerst befüllte Mahlzeiten nach ihrer frühesten gültigen Verzehrzeit, danach befüllte Mahlzeiten ohne gültige Zeit in gespeicherter Reihenfolge und zuletzt leere, manuell sortierbare Mahlzeiten. Innerhalb einer Mahlzeit folgen Einträge mit „Keine gültige Uhrzeit“ auf die chronologisch sortierten Einträge. Gleiche gültige Zeiten und mehrere ungültige Zeiten behalten jeweils ihre relative Reihenfolge. Die Sortierung ist reine Anzeigelogik. Der Editor verlangt bei einer ausdrücklichen Korrektur eine gültige Uhrzeit und aktualisiert nach dem Speichern die Position des Eintrags und seiner Mahlzeit. Fehlende Zeitfelder oder `null` bleiben beim Anzeigen erhalten. Der konservative Produktlöschschutz bleibt für diese Datensätze wirksam.
+
+F-017 hält nach dem Speichern die betroffene Mahlzeit im sichtbaren Bereich, soweit Dokumenthöhe und Bildschirm es zulassen. F-018 berücksichtigt gramm- und volumenbezogene Portionsangaben aus dem Produkt beziehungsweise der Momentaufnahme. Eine ausdrücklich definierte, abweichende Portion bleibt als eigene Einheit auswählbar. Bei Portionsbasis erlaubt die ausdrücklich hinterlegte Volumenangabe einer Portion die Umrechnung von Volumeneinheiten. Freitext zur Packungsgröße dient nicht als Umrechnungsfaktor.
+
+### E-015 – Historische Speicherbereinigung
+
+Das manuelle Werkzeug `renderCleanup` in `js/app.js` löschte `images.ocr` sowie `nutrients.extraction.warnings` und `nutrients.extraction.qualified_values`. Der Menüabschnitt samt Text, Schaltfläche, Handler und Cursor-Schreibpfad wurde entfernt. Es gab keine ausschließlich zugehörigen CSS-Regeln oder weiteren Module. Aktuelle KI-Warnungen werden in `js/ai-label.js` und `js/foods.js` bei Vorschau und Übernahme ausgewertet. Für neu gespeicherte Herkunftsinformationen bleiben `cleanExtraction` sowie die bestehende Kompatibilitätslogik beim ausdrücklichen Produktspeichern erhalten. Backup und Restore transportieren Altbestände einschließlich historischer Felder, Speicherverwaltung und E-011 sind unabhängig vom entfernten Menüwerkzeug.
+
+### E-017, E-018 und E-020 in 0.4.1-b003
+
+- **E-017.** Die gemeinsame Kopfzeile zeigt die zentrale Build-ID unter dem NutriTrack-Schriftzug. Updateaktion, Datenbankstatus und Umgebungskennzeichnung bleiben erhalten.
+- **E-018.** Der Produkteditor bewertet eigene Einheiten bei Änderungen mit derselben Funktion `diaryUnits`, die die Auswahl und Faktoren im Tagebuch erzeugt. Das Tagebuch nennt nicht verfügbare Einheiten aus der aktuellen beziehungsweise gespeicherten Momentaufnahme. Fehlende Berechenbarkeit blockiert das Produktspeichern nicht. E-019 wurde verworfen.
+- **E-020.** Manuelle Eingabe, Einzelimport und Massenbackup verwenden `foods.units`. Die optionale Herkunft wird als `gramsSource` und `mlSource` gespeichert. Der Einzelimport 1.4 bietet Mengen getrennt zur Auswahl an. Abweichungen behalten standardmäßig den aktuellen Wert. Der Standardprompt 1.3 der Massenerfassung verlangt getrennte Freigaben für Maßeinheiten bestehender Produkte und bewahrt bei reiner Einheitenergänzung deren Nährwertversionen und Bilder. Benutzerdefinierte Massenprompts bleiben erhalten. Die Datenstruktur und Kompatibilität sind in der [Datenspezifikation](docs/KI_MASSENERFASSUNG_DATENSPEZIFIKATION.md) beschrieben.
+
+### E-021 in 0.4.1-b004
+
+Auf Wunsch und mit Freigabe des Anwenders steht die Aktualisierungsaktion auf allen fünf Hauptseiten im gemeinsamen, scrollenden Kopfbereich rechts neben der Build-ID. Ihre Status- und Fehlermeldungen erscheinen dort getrennt vom Datenbankstatus. Der vorhandene Service-Worker-Ablauf bleibt erhalten. Bei aktivem Navigationsschutz ist der Button deaktiviert. Wenn während einer laufenden Prüfung ein geschützter Editor geöffnet wird, unterbleibt das automatische Neuladen.
+
+### E-021-A01 in 0.4.1-b005
+
+Die genehmigte Ergänzung zeigt im Kopfbereich „Auf Aktualisierung wird geprüft …“ bis zum Abschluss. Nach einer erfolgreichen Prüfung ohne neues Update bleibt „Deine Version ist auf dem neuesten Stand.“ fünf Sekunden sichtbar. Bei einem wartenden Update bleibt „Eine neue Version ist verfügbar.“ mit dem bisherigen Hinweis zur Aktivierung bis zum Wechsel des Zustands sichtbar. Während der Installation bleibt der bisherige Vorbereitungshinweis erhalten. „Aktualisierung konnte nicht geprüft werden.“ und „Keine Internetverbindung.“ verschwinden nach jeweils zehn Sekunden. Neue Meldungen heben alte Ausblendetimer auf. Der Button bleibt während der Prüfung und bei aktivem Navigationsschutz deaktiviert. Der Datenbankstatus ist davon unabhängig.
+
+### Abgenommener Funktionsumfang 0.4.1
+
+0.4.1 ist technisch abgeschlossen. Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 Prüfbereiche mit 49/49 abschließenden Prüfpunkten für `0.4.1-b005`. Es wurden keine neuen Fehler, Auffälligkeiten oder Abweichungen gemeldet. Zum abgenommenen Umfang gehören ET-001 bis ET-008, DI-001 bis DI-010 und E-015. E-016, E-017, E-018, E-020, E-021 und E-021-A01 sind abgenommen. E-019 bleibt verworfen. F-017 und F-018 bleiben geschlossen. Bei F-009 lassen unabhängige Tagebuchdaten die Produktlöschung zu. Bei anderen oder unbekannten Abhängigkeiten bleibt der Löschschutz konservativ.
+
+[Abnahme, TEST-Nachweise und Prüfgrenzen](TESTPLAN.md#gesamtanwenderabnahme-041-b005)
+
+Die Projektleitung empfiehlt die Produktivfreigabe. 0.4.1 ist noch nicht in PROD. Die Projektleitung prüft zunächst den Dokumentationsstand. Nach externer PROD-Datensicherung muss der Anwender Merge und PROD-Veröffentlichung ausdrücklich genehmigen. Nach der Veröffentlichung steht eine kurze PROD-Funktionskontrolle an. Erst danach ist 0.4.2 – Individuelle Nährwertziele geplant.

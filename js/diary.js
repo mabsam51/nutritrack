@@ -1,0 +1,339 @@
+import {calendarDate,localDate,getDiaryDay,readDiaryStore,changeDiary,createSnapshot,diaryUnits,
+ calculate,parseQuantity,standard,sumEntries} from './diary-data.js';
+
+const number=new Intl.NumberFormat('de-DE',{maximumFractionDigits:2});
+const heading=new Intl.DateTimeFormat('de-DE',{dateStyle:'full'});
+const validTime=time=>/^([01]\d|2[0-3]):[0-5]\d$/.test(time);
+const focusKeys=['energy_kcal','protein_g','carbohydrates_g','fat_g','fiber_g','sugar_g','salt_g'];
+const add=(parent,tag,text)=>{
+ const node=document.createElement(tag);
+ if(text!==undefined)node.textContent=text;
+ parent.append(node);
+ return node;
+};
+const button=(parent,text,action)=>{
+ const node=add(parent,'button',text);
+ node.type='button';
+ node.onclick=action;
+ return node;
+};
+const field=(parent,label,tag='input',type='text')=>{
+ const wrapper=add(parent,'label',label+' ');
+ const node=add(wrapper,tag);
+ node.setAttribute('aria-label',label);
+ if(tag==='input')node.type=type;
+ return node;
+};
+const option=(select,value,text)=>{add(select,'option',text).value=value;};
+const valueText=value=>value===null?'unbekannt':number.format(value);
+function balances(parent,entries,keys){
+ if(!entries.length){add(parent,'p','Keine Lebensmittel erfasst.');return;}
+ const sums=sumEntries(entries),list=add(parent,'dl');
+ list.className='diary-balance';
+ for(const key of keys){
+  const item=sums.get(key);
+  if(!item)continue;
+  const row=add(list,'div');
+  add(row,'dt',item.label);
+  add(row,'dd',valueText(item.value)+(item.partial?' (unvollständig)':''));
+ }
+}
+
+export function renderDiary(panel,db,setEditorGuard){
+ if(!db){add(panel,'p','Lokale Datenbank noch nicht bereit.');return;}
+ const content=add(panel,'div');
+ let selected=localDate(),view=0;
+ const collapsed=new Map();
+
+ function showError(host,error){host.textContent=error.message||'Die Änderung konnte nicht gespeichert werden.';}
+ function mealAnchor(detail){
+  return {id:detail.dataset.mealId,top:detail.getBoundingClientRect().top,scroll:window.scrollY};
+ }
+ function restorePosition(anchor){
+  if(!anchor)return;
+  const detail=[...content.querySelectorAll('.diary-meal')].find(node=>node.dataset.mealId===anchor.id);
+  if(!detail){window.scrollTo(0,anchor.scroll);return;}
+  const navTop=document.querySelector('nav').getBoundingClientRect().top;
+  const rect=detail.getBoundingClientRect();
+  const actions=detail.querySelector('.diary-actions').getBoundingClientRect();
+  const controlsBottom=detail.open?actions.bottom-rect.top:detail.querySelector('summary').offsetHeight;
+  const top=Math.max(0,Math.min(anchor.top,navTop-controlsBottom-8));
+  window.scrollBy(0,rect.top-top);
+ }
+ async function showDay(date=selected,anchor){
+  selected=date;
+  const current=++view;
+  setEditorGuard(null);
+  if(!anchor){content.replaceChildren();add(content,'p','Tagebuch wird geladen …');}
+  try{
+   const rows=await readDiaryStore(db,'diary');
+   if(current!==view||!panel.isConnected)return;
+   renderDay(getDiaryDay(rows,date));
+   restorePosition(anchor);
+  }catch(e){if(current===view&&panel.isConnected)showError(content,e);}
+ }
+ function renderDay(day){
+  content.replaceChildren();
+  const dates=add(content,'div');dates.className='diary-actions';
+  button(dates,'Vorheriger Tag',()=>showDay(localDate(calendarDate(day.date,-1))));
+  const picker=field(dates,'Datum','input','date');
+  picker.value=day.date;
+  picker.onchange=()=>{if(calendarDate(picker.value))showDay(picker.value);else picker.value=day.date;};
+  button(dates,'Nächster Tag',()=>showDay(localDate(calendarDate(day.date,1))));
+  button(dates,'Heute',()=>showDay(localDate()));
+  add(content,'h2',heading.format(calendarDate(day.date)));
+  add(content,'h3','Tagesbilanz');
+  balances(content,day.entries,focusKeys);
+  const rest=[...sumEntries(day.entries).keys()].filter(key=>!focusKeys.includes(key));
+  if(rest.length){const more=add(content,'details');add(more,'summary','Weitere Nährwerte');balances(more,day.entries,rest);}
+  const status=add(content,'p');status.setAttribute('role','status');
+  const timed=[],untimed=[],empty=[];
+  for(const meal of day.meals){
+   const entries=day.entries.filter(entry=>entry.mealId===meal.id);
+   const ordered=entries.filter(entry=>validTime(entry.time)).sort((a,b)=>a.time.localeCompare(b.time));
+   const item={meal,entries:[...ordered,...entries.filter(entry=>!validTime(entry.time))],firstTime:ordered[0]?.time};
+   (ordered.length?timed:entries.length?untimed:empty).push(item);
+  }
+  timed.sort((a,b)=>a.firstTime.localeCompare(b.firstTime));
+  for(const {meal,entries} of [...timed,...untimed,...empty]){
+   const detail=add(content,'details');detail.className='diary-meal';detail.dataset.mealId=meal.id;
+   const key=day.date+':'+meal.id;
+   detail.open=!collapsed.get(key);
+   detail.ontoggle=()=>{if(detail.isConnected)collapsed.set(key,!detail.open);};
+   const energy=sumEntries(entries).get('energy_kcal');
+   add(detail,'summary',meal.name+' · '+(energy?valueText(energy.value)+' kcal'+(energy.partial?' (unvollständig)':''):'leer'));
+   const actions=add(detail,'div');actions.className='diary-actions';
+   button(actions,'Lebensmittel hinzufügen',()=>chooseFood(day,meal,mealAnchor(detail)));
+   button(actions,'Umbenennen',()=>editMeal(day,meal));
+   if(!entries.length){
+    const index=empty.findIndex(item=>item.meal.id===meal.id);
+    const move=direction=>changeDay(status,day,row=>{
+     const neighbor=empty[index+direction].meal.id;
+     const from=row.meals.findIndex(item=>item.id===meal.id);
+     const to=row.meals.findIndex(item=>item.id===neighbor);
+     [row.meals[from],row.meals[to]]=[row.meals[to],row.meals[from]];
+    },mealAnchor(detail));
+    button(actions,'Nach oben',()=>move(-1)).disabled=index===0;
+    button(actions,'Nach unten',()=>move(1)).disabled=index===empty.length-1;
+   }
+   const remove=button(actions,'Mahlzeit löschen',()=>{
+    if(!confirm('Diese leere Mahlzeit löschen?'))return;
+    changeDay(status,day,row=>{
+     if(row.entries.some(entry=>entry.mealId===meal.id))throw Error('Eine gefüllte Mahlzeit kann nicht gelöscht werden.');
+     row.meals=row.meals.filter(item=>item.id!==meal.id);
+    });
+   });
+   remove.disabled=entries.length>0;
+   if(entries.length)add(detail,'p','Löschen gesperrt: Einträge zuerst einzeln löschen oder verschieben.');
+   for(const entry of entries){
+    const card=add(detail,'article');card.className='diary-entry';
+    add(card,'strong',productName(entry.snapshot));
+    add(card,'p',(validTime(entry.time)?entry.time:'Keine gültige Uhrzeit')+' · '+number.format(entry.amount)+' '+entry.unitLabel);
+    balances(card,[entry],focusKeys.slice(0,4));
+    if(entry.note)add(card,'p',entry.note);
+    const controls=add(card,'div');controls.className='diary-actions';
+    button(controls,'Eintrag bearbeiten',()=>editEntry(day,meal,entry.snapshot,entry,null,mealAnchor(detail)));
+    button(controls,'Eintrag löschen',()=>{
+     if(confirm('Diesen Tagebucheintrag löschen?'))changeDay(status,day,row=>{
+      row.entries=row.entries.filter(item=>item.id!==entry.id);
+     },mealAnchor(detail));
+    });
+   }
+   if(entries.length){
+    const more=add(detail,'details');add(more,'summary','Mahlzeitenbilanz');
+    balances(more,entries,[...sumEntries(entries).keys()]);
+   }
+  }
+  button(content,'Weitere Mahlzeit hinzufügen',()=>editMeal(day));
+ }
+ async function changeDay(status,day,mutate,anchor){
+  if(content.inert)return;
+  content.inert=true;
+  try{
+   await changeDiary(db,[day],days=>mutate(days.get(day.date)));
+   if(panel.isConnected)await showDay(day.date,anchor);
+  }catch(e){showError(status,e);}
+  finally{content.inert=false;}
+ }
+ function guardForm(form,onDiscard,isDirty,isBusy){
+  const unload=event=>{if(isDirty()||isBusy()){event.preventDefault();event.returnValue='';}};
+  window.addEventListener('beforeunload',unload);
+  function clean(){
+   window.removeEventListener('beforeunload',unload);
+   setEditorGuard(null);
+  }
+  setEditorGuard(destination=>{
+   if(isBusy()||(isDirty()&&!confirm('Ungespeicherte Änderungen verwerfen?')))return;
+   clean();
+   if(destination)destination();
+   else onDiscard();
+  });
+  button(form,'Abbrechen',()=>{
+   if(isBusy()||(isDirty()&&!confirm('Ungespeicherte Änderungen verwerfen?')))return;
+   clean();onDiscard();
+  });
+  return clean;
+ }
+ function editMeal(day,meal){
+  content.replaceChildren();
+  add(content,'h2',meal?'Mahlzeit umbenennen':'Weitere Mahlzeit');
+  const form=add(content,'form'),name=field(form,'Name');
+  name.required=true;name.value=meal?.name??'';
+  const save=add(form,'button','Mahlzeit speichern');save.type='submit';
+  const status=add(form,'p');status.setAttribute('role','alert');
+  let busy=false;
+  const clean=guardForm(form,()=>showDay(day.date),()=>name.value!==(meal?.name??''),()=>busy);
+  form.onsubmit=async event=>{
+   event.preventDefault();
+   const value=name.value.trim();
+   if(!value){status.textContent='Bitte einen Namen eingeben.';return;}
+   if(busy)return;
+   busy=true;form.inert=true;
+   try{
+    await changeDiary(db,[day],days=>{
+     const row=days.get(day.date);
+     if(meal)row.meals.find(item=>item.id===meal.id).name=value;
+     else row.meals.push({id:crypto.randomUUID(),name:value});
+    });
+    clean();await showDay(day.date);
+   }catch(e){showError(status,e);}
+   finally{busy=false;form.inert=false;}
+  };
+ }
+ function productName(food){return [food.name,food.brand,food.variant].filter(Boolean).join(' · ');}
+ async function chooseFood(day,meal,anchor){
+  const current=++view;
+  content.replaceChildren();
+  button(content,'Zur Tagesübersicht',()=>showDay(day.date,anchor));
+  add(content,'h2',meal.name+' · Lebensmittel auswählen');
+  add(content,'p',heading.format(calendarDate(day.date)));
+  const search=field(content,'Lebensmittel suchen','input','search');
+  const favorites=field(content,'Nur Favoriten','input','checkbox');
+  const list=add(content,'div');
+  add(list,'p','Lebensmittel werden geladen …');
+  try{
+   const [foods,nutrients]=await Promise.all([readDiaryStore(db,'foods'),readDiaryStore(db,'nutrients')]);
+   if(current!==view||!list.isConnected)return;
+   const byId=new Map(nutrients.map(item=>[item.id,item]));
+   const active=foods.filter(food=>!food.archived).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+   function draw(){
+    list.replaceChildren();
+    const terms=search.value.trim().toLocaleLowerCase('de').split(/\s+/);
+    const matches=active.filter(food=>(!favorites.checked||food.favorite)&&
+     terms.every(term=>productName(food).toLocaleLowerCase('de').includes(term)));
+    if(!matches.length)add(list,'p','Keine passenden Lebensmittel.');
+    for(const food of matches){
+     const choice=button(list,(food.favorite?'★ ':'')+productName(food),()=>{
+      try{editEntry(day,meal,createSnapshot(food,byId.get(food.nutrientId)),null,food,anchor);}
+      catch(error){choice.title=error.message;alert(error.message);}
+     });
+     choice.className='diary-food';
+     if(food.productImageId)loadPreview(choice,food.productImageId);
+    }
+   }
+   search.oninput=draw;favorites.onchange=draw;draw();
+  }catch(e){if(list.isConnected)showError(list,e);}
+ }
+ function loadPreview(choice,id){
+  const request=db.transaction('images').objectStore('images').get(id);
+  request.onsuccess=()=>{
+   if(!choice.isConnected||!(request.result?.blob instanceof Blob))return;
+   const image=document.createElement('img'),url=URL.createObjectURL(request.result.blob);
+   image.alt='';image.loading='eager';
+   image.onload=image.onerror=()=>URL.revokeObjectURL(url);
+   image.src=url;choice.prepend(image);
+  };
+ }
+ function editEntry(day,meal,snapshot,entry,food,anchor){
+  view++;
+  content.replaceChildren();
+  add(content,'h2',entry?'Tagebucheintrag bearbeiten':'Lebensmittel hinzufügen');
+  add(content,'p',productName(snapshot)+' · '+meal.name+' · '+heading.format(calendarDate(day.date)));
+  const form=add(content,'form');
+  const amount=field(form,'Menge');amount.inputMode='decimal';amount.value=entry?String(entry.amount).replace('.',','):'1';
+  const unit=field(form,'Einheit','select');
+  const unavailable=[];
+  for(const item of diaryUnits(snapshot,unavailable))option(unit,item.id,item.label);
+  if(unavailable.length){
+   const names=unavailable.map(index=>'„'+snapshot.units[index].name+'“').join(', ');
+   add(form,'p','Ohne passende Berechnungsgrundlage nicht verfügbar: '+names+
+    '. Bitte prüfe die Gramm- und Milliliterangaben in den Produktdaten.').className='muted';
+  }
+  if(entry)unit.value=entry.unitId;
+  const clock=field(form,'Uhrzeit','input','time');
+  const now=new Date();
+  clock.value=entry?(validTime(entry.time)?entry.time:''):[now.getHours(),now.getMinutes()].map(x=>String(x).padStart(2,'0')).join(':');
+  clock.required=true;
+  const note=field(form,'Notiz','textarea');note.value=entry?.note??'';
+  const date=entry&&field(form,'Verzehrdatum','input','date');
+  const targetMeal=entry&&field(form,'Mahlzeit','select');
+  let destination=day,loading=false,busy=false,dateGeneration=0;
+  function choices(preferred){
+   targetMeal.replaceChildren();
+   for(const value of destination.meals)option(targetMeal,value.id,value.name);
+   if(destination.meals.some(m=>m.id===preferred))targetMeal.value=preferred;
+  }
+  if(entry){date.value=day.date;date.required=true;choices(meal.id);}
+  const preview=add(form,'section');preview.setAttribute('aria-live','polite');
+  const message=add(form,'p');message.setAttribute('role','alert');
+  const save=add(form,'button',entry?'Änderungen speichern':'Hinzufügen');save.type='submit';
+  let more;
+  if(!entry){more=add(form,'button','Hinzufügen & weiteres Lebensmittel');more.type='submit';}
+  const fingerprint=()=>JSON.stringify([amount.value,unit.value,clock.value,note.value,date?.value,targetMeal?.value]);
+  const initial=fingerprint();
+  const discard=()=>entry?showDay(day.date,anchor):chooseFood(day,meal,anchor);
+  const clean=guardForm(form,discard,()=>fingerprint()!==initial,()=>busy);
+  function redraw(){
+   preview.replaceChildren();
+   try{
+    const result=calculate(snapshot,parseQuantity(amount.value),unit.value);
+    balances(preview,[result],[...sumEntries([result]).keys()]);
+   }catch(e){add(preview,'p',e.message);}
+  }
+  if(entry)date.onchange=async()=>{
+   const generation=++dateGeneration;
+   loading=true;save.disabled=true;targetMeal.disabled=true;
+   try{
+    const rows=await readDiaryStore(db,'diary');
+    if(!form.isConnected||generation!==dateGeneration)return;
+    destination=date.value===day.date?day:getDiaryDay(rows,date.value);
+    choices(meal.id);message.textContent='';
+   }catch(e){if(generation===dateGeneration)showError(message,e);}
+   finally{if(generation===dateGeneration){loading=false;save.disabled=false;targetMeal.disabled=false;}}
+  };
+  amount.oninput=unit.onchange=redraw;redraw();
+  form.onsubmit=async event=>{
+   event.preventDefault();
+   if(busy||loading)return;
+   busy=true;form.inert=true;
+   try{
+    const quantity=parseQuantity(amount.value);
+    const computed=calculate(snapshot,quantity,unit.value);
+    const mealId=entry?targetMeal.value:meal.id;
+    if((entry&&date.value!==destination.date)||!destination.meals.some(item=>item.id===mealId)){
+     throw Error('Bitte eine gültige Mahlzeit des Zieltages auswählen.');
+    }
+    const timestamp=new Date().toISOString();
+    const row={...entry,id:entry?.id??crypto.randomUUID(),mealId,amount:quantity,unitId:unit.value,
+     ...computed,time:clock.value,note:note.value.trim(),snapshot,createdAt:entry?.createdAt??timestamp,updatedAt:timestamp};
+    const expected=day.date===destination.date?[day]:[day,destination];
+    await changeDiary(db,expected,days=>{
+     const source=days.get(day.date),target=days.get(destination.date);
+     if(entry){
+      const index=source.entries.findIndex(item=>item.id===entry.id);
+      if(source===target){source.entries[index]=row;return;}
+      source.entries.splice(index,1);
+     }
+     target.entries.push(row);
+    },{food,snapshot});
+    clean();
+    if(!entry&&event.submitter===more){
+     const days=await readDiaryStore(db,'diary');
+     if(panel.isConnected)await chooseFood(getDiaryDay(days,day.date),meal,anchor);
+    }else await showDay(destination.date,destination.date===day.date?{...anchor,id:mealId}:undefined);
+   }catch(e){showError(message,e);}
+   finally{busy=false;form.inert=false;}
+  };
+ }
+ showDay();
+}

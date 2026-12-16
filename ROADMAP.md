@@ -12,13 +12,19 @@ Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenhef
 | 0.3.5.3 | Kompakte Gesamtabnahme der Lebensmittelerfassung | Am 14.12.2026 mit 6/6 Funktionsbereichen ohne Bemerkungen fachlich abgenommen (Auftraggeberangabe). |
 | 0.3.5.4 | Bildoptimierung und Speicherverwaltung | Build b004 am 14.12.2026 mit 15/15 abgenommen und vollständig in 0.3.5.5-b001 enthalten. |
 | 0.3.5.5 | Bestandsoptimierung E-011 | Build b001 am 14.12.2026 produktiv veröffentlicht. E-009 bis E-014 abgenommen, F-010 bis F-015 abgeschlossen. F-007 für den allgemeinen Restore und F-008 bleiben offen. |
-| 0.4.1 | Ernährungstagebuch und individuelle Ernährungs- und Makroziele | Vorrang vor dem Rezeptmanager. |
+| 0.4.1 | Ernährungstagebuch, chronologische Anzeige, Maßeinheiten, KI-Import und Aktualisierungsanzeige | Technisch abgeschlossen. 0.4.1-b005 in TEST auf dem iPhone abgenommen (49/49). [Abnahme, TEST-Nachweise und Prüfgrenzen](TESTPLAN.md#gesamtanwenderabnahme-041-b005) |
+| 0.4.2 | Individuelle Nährwertziele | Nach der PROD-Funktionskontrolle geplant, noch nicht begonnen. |
+| 0.4.3 | Bedienungskomfort | Folgeschritt. |
+| 0.4.4 | KI-Mahlzeitenerfassung | Folgeschritt. |
+| 0.4.5 | Gesamtabnahme Ernährungstagebuch | Nach den vorangehenden Schritten. |
 | 0.5.x | Rezeptmanager | Nach dem Ernährungstagebuch. |
 | 0.6.x | Statistik und Auswertung | Nach dem Rezeptmanager. |
 | 0.7.x bis 0.9.x | Optimierung und Stabilisierung | Nach Bedarf. |
 | 1.0 | Erste vollständige Anwendung | Abschließende Abnahme. |
 
-0.3.5.3 war auf das Zusammenspiel bereits abgenommener Funktionen begrenzt. Der nächste Entwicklungsabschnitt nach dem Releaseabschluss von 0.3.5.5 ist das Ernährungstagebuch 0.4.1.
+0.3.5.3 war auf das Zusammenspiel bereits abgenommener Funktionen begrenzt.
+
+Die Projektleitung empfiehlt die Produktivfreigabe. 0.4.1 ist noch nicht in PROD. Die Projektleitung prüft zunächst den Dokumentationsstand. Nach externer PROD-Datensicherung muss der Anwender Merge und PROD-Veröffentlichung ausdrücklich genehmigen. Nach der Veröffentlichung steht eine kurze PROD-Funktionskontrolle an. Erst danach ist 0.4.2 – Individuelle Nährwertziele geplant.
 
 Extern erfasste Nährwertbilder sollen auswählbar, vergrößert darstellbar und offline verfügbar sein.
 

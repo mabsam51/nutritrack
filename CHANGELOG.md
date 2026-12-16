@@ -1,5 +1,49 @@
 # Änderungshistorie
 
+## 0.4.1-b005 – TEST und Gesamtanwenderabnahme am 15. und 16.12.2026
+
+- E-021-A01 wurde genehmigt und umgesetzt. Der Kopfbereich zeigt die laufende Prüfung, wartende Updates sowie Fehler und Offline-Zustand. Eine erfolgreiche Prüfung ohne Update bestätigt den aktuellen Stand für fünf Sekunden. Fehler und Offline-Meldungen bleiben zehn Sekunden sichtbar.
+- 0.4.1 ist technisch abgeschlossen. Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 Prüfbereiche mit 49/49 abschließenden Prüfpunkten für `0.4.1-b005`. Es wurden keine neuen Fehler, Auffälligkeiten oder Abweichungen gemeldet. U-B005-01 schließt die unterbrochene U-B003-01 ab.
+- Beide Standardprompts wurden mit Claude erfolgreich erprobt. S-B005-01 bis S-B005-05 bestanden. Insgesamt 35/35 technische Prüfbereiche, 25/25 Bereitstellungsprüfungen und 179 bestätigte, teilweise überlappende Anwenderprüfpunkte. [Abnahme, TEST-Nachweise und Prüfgrenzen](TESTPLAN.md#gesamtanwenderabnahme-041-b005)
+- E-016, E-017, E-018, E-020, E-021 und E-021-A01 sind abgenommen. E-019 bleibt verworfen. F-017 und F-018 bleiben geschlossen. Bei F-009 lassen unabhängige Tagebuchdaten die Produktlöschung zu. Bei anderen oder unbekannten Abhängigkeiten bleibt der Löschschutz konservativ.
+- Die Projektleitung empfiehlt die Produktivfreigabe. 0.4.1 ist noch nicht in PROD. Die Projektleitung prüft zunächst den Dokumentationsstand. Nach externer PROD-Datensicherung muss der Anwender Merge und PROD-Veröffentlichung ausdrücklich genehmigen. Nach der Veröffentlichung steht eine kurze PROD-Funktionskontrolle an. Erst danach ist 0.4.2 – Individuelle Nährwertziele geplant.
+
+Die folgenden Einträge geben den jeweiligen historischen Prüfstand wieder.
+
+## 0.4.1-b004 – TEST-Stand
+
+- TEST-Bereitstellung mit 5/5 bestandenen Bereitstellungsprüfungen. Zwei Browserprüfungen liefen wegen HTTP 403 am Netzwerkproxy unter nachgebildeter TEST-Origin.
+
+- E-021 ist auf Wunsch und mit Freigabe des Anwenders umgesetzt. Der Aktualisierungsbutton steht rechts neben der Build-ID im gemeinsamen Kopfbereich, wo auch seine Meldungen erscheinen. Der bestehende Updateablauf und der Schutz vor dem Verlust von Entwürfen bleiben erhalten.
+- Anwenderabnahme und praktische externe Erprobung beider KI-Prompts stehen aus.
+
+## 0.4.1-b003 – TEST-Stand
+
+- TEST-Bereitstellung über GitHub Pages erfolgreich. U-B003-01 wurde nach 3/8 bestätigten Prüfpunkten unterbrochen. Die fünf übrigen Prüfpunkte wurden noch nicht geprüft.
+
+- E-017 zeigt die zentrale Build-ID unter dem Schriftzug auf allen Hauptseiten. Aktualisierung und Statusanzeigen bleiben erhalten.
+- E-018 verwendet im Produkteditor und im Tagebuch dieselbe Prüfung der Berechenbarkeit. Gültige Einheiten können auch bei fehlender Berechnungsgrundlage gespeichert werden.
+- E-020 ergänzt konkrete produktspezifische Mengen und getrennte Herkunftsangaben für Gramm und Milliliter. Einzelprompt 1.4 und Massenerfassungsprompt 1.3. Einzelprodukt-JSON und ZIP-Backup bleiben in Version beziehungsweise Format 1. E-019 wurde verworfen.
+- Fünf gezielte technische Prüfbereiche mit synthetischen Daten bestanden. Anwenderabnahme und Produktivfreigabe stehen aus. [Prüfergebnisse](TESTPLAN.md#technische-prüfungen-041-b003)
+
+## 0.4.1-b002 – TEST-Stand
+
+- Laut Auftraggeber am 15.12.2026 auf dem iPhone mit 4/4 Prüfbereichen und 32/32 Einzelprüfpunkten abgenommen. F-017 und F-018 geschlossen, E-016 abgenommen.
+
+- F-017 verankert die Tagesansicht bei der betroffenen Mahlzeit. Auf- und Zuklappzustände bleiben beim erneuten Rendern erhalten.
+- F-018 ergänzt die Einheitenauswahl um explizit hinterlegte Portionsangaben und zugehörige Einheiten. Bestehende Einträge rechnen weiterhin aus ihrer Momentaufnahme.
+- E-016 sortiert befüllte Mahlzeiten mit gültiger Zeit chronologisch. Befüllte Mahlzeiten ohne gültige Zeit folgen in bisheriger Reihenfolge vor den manuell sortierbaren leeren Mahlzeiten. Innerhalb einer Mahlzeit stehen nicht zeitlich zuordenbare Einträge am Ende und zeigen „Keine gültige Uhrzeit“. Die Sortierung ändert gespeicherte Daten nicht.
+- K-01 bis K-06 einschließlich der gezielten Nachprüfungen Z-01 bis Z-03 in isoliertem Chromium bestanden. Der reguläre Service-Worker-Wechsel von b001 auf b002 wurde praktisch bestätigt. Eine Produktivfreigabe wurde noch nicht erteilt. [Prüfergebnisse](TESTPLAN.md#korrekturprüfung-041-b002)
+
+## 0.4.1-b001 – TEST-Stand
+
+- Am 15.12.2026 meldete der Anwender für die iPhone-Prüfrunde in TEST 10/10 durchgeführte Prüfbereiche und 95/95 bestandene Einzelprüfpunkte. Offen blieben F-017 und F-018. E-016 wurde fachlich genehmigt. Eine Produktivfreigabe wurde noch nicht erteilt.
+
+- ET-001 bis ET-008 ergänzen die Startseite um das offline nutzbare Ernährungstagebuch mit Mahlzeiten, Einträgen, unabhängigen Nährwertmomentaufnahmen und vollständiger Sicherung in Format 1.
+- F-009 ist für eindeutig eigenständige Tagebuchdaten adressiert. Für unbekannte Altbestände und andere abhängige Stores gilt der bisherige Löschschutz.
+- E-015 entfernt das historische Menüwerkzeug zur Erkennungsdatenbereinigung. Es gibt keine automatische Bereinigung durch Start, Update, Export oder Restore.
+- IndexedDB-Version 1, Backup-Format 1 und beide Größenlimits bleiben unverändert. Die Produktivfreigabe steht aus.
+
 ## 0.3.5.5-b001 – Produktiver Releaseabschluss am 14.12.2026
 
 - [PR #9](https://github.com/mabsam51/nutritrack/pull/9) wurde als `800cb135272d17ea68fa495b047ca7894cd3a6f5` gemergt. Der Entwicklungscommit `3c4888e99b684e944d47400ad6b028483a70b354`, der PROD-Commit und der TEST-Snapshot `dc3f853093a3dd7f41b4ba858487357a77535ad1` haben den identischen Git-Tree `127d605f802890fd25796fdc411870c1e482176a`.
