@@ -1084,4 +1084,35 @@ Hell und Dunkel wurden anhand von Bildschirmaufnahmen geprüft. In simulierten G
 
 Der tatsächliche Service-Worker-Wechsel unter derselben lokalen Origin ließ das geöffnete b003-Fenster zunächst auf seinem Stand. Nach dem Schließen und erneuten Öffnen war ausschließlich der b004-Cache vorhanden. Alle acht geänderten oder neuen Ressourcen der Anwendung im Cache entsprachen den lokalen Dateien. Die zwölf exportierten Stores blieben strukturell identisch. Bei simulierter Netztrennung wurden die Anwendung tatsächlich neu geladen und die Historie mit allen 44 Einträgen geöffnet. Nach Ergänzung der belegten Veröffentlichungstage und der Kontrastkorrektur wurden der Wechsel, Cache, Offline-Anzeige und unmittelbar betroffene Angaben nachgeprüft.
 
-**Prüfgrenzen und Korrekturen am Prüfablauf.** Im externen Prüfskript wurden die erwartete Abbruchmeldung, der Vergleich eines ZIP ohne Bilder und die Trefferzahl für „b004“ an die belegten Daten angepasst. Kein offener Fehler in den vier Bereichen. Die unveränderte Toleranzrechnung wurde nicht erneut mit 192 Grenzvergleichen geprüft. Keine Vollregression, keine native Geräteprüfung und keine öffentliche Bereitstellung von b004. Praktische Stichproben wählt der Auftraggeber nach gesondert genehmigter TEST-Bereitstellung selbst.
+**Prüfgrenzen und Korrekturen am Prüfablauf.** Im externen Prüfskript wurden die erwartete Abbruchmeldung, der Vergleich eines ZIP ohne Bilder und die Trefferzahl für „b004“ an die belegten Daten angepasst. Kein offener Fehler in den vier Bereichen. Die unveränderte Toleranzrechnung wurde nicht erneut mit 192 Grenzvergleichen geprüft. Die lokale Prüfung umfasste weder eine Vollregression noch eine native Geräteprüfung. Die öffentliche Bereitstellung und die praktische Sichtung folgten getrennt.
+
+## TEST-Bereitstellung und Abnahme 0.4.2-b004
+
+### Veröffentlichter Stand vom 17.12.2026
+
+| Referenz | Wert |
+|---|---|
+| Quellcommit auf `develop/0.4.2` | [`6ace42e8ee0fc622840a7f57c3dcf03c684f08ef`](https://github.com/mabsam51/nutritrack/commit/6ace42e8ee0fc622840a7f57c3dcf03c684f08ef) |
+| TEST-Snapshot | [`2b73dfd652c9b5c23b524b836a3ad1fbd9951c67`](https://github.com/nutritrack-testing/nutritrack/commit/2b73dfd652c9b5c23b524b836a3ad1fbd9951c67) |
+| Gemeinsamer Git-Tree mit 48 Dateien | `98ee6ea7a0ece643e517e3588f57d9fc1a553348` |
+| SHA-256-Fingerprint des veröffentlichten b004 | `10c61930e3e07b6c9e7364d8a8d342ac8c72512daa987357cda1a8aa291519de` |
+
+Die Projektleitung bestätigte **30/30 erfüllte Anforderungen** und **4/4 bestandene [technische Entwicklungsprüfbereiche](#lokale-prüfungen-042-b004)**. Die unabhängigen Repository-Prüfungen ergaben **8/8 vor** und **12/12 nach der Bereitstellung**. Diese Nachweise werden getrennt von den Bereitstellungsprüfungen und der Anwendersichtung ausgewiesen.
+
+### Bereitstellungsprüfungen für b004
+
+| ID | Ergebnis laut Bereitstellungsbericht vom 17.12.2026 |
+|---|---|
+| B004-S01 | Bestanden. Quelle und TEST hatten denselben Git-Tree. Auch nach erneutem Abruf des TEST-Repositorys stimmte der Fingerprint überein. Neutrale Snapshot-Identität, ausschließlich der bisherige TEST-Commit `749cf1cd80b93c274ccb8f879ece4eccc216e3b6` als Elterncommit, keine Quellhistorie und kein Datenschutzbefund. |
+| B004-S02 | Bestanden. GitHub Pages veröffentlichte den Snapshot mit Workflow `441783474`, [Lauf 49977375316](https://github.com/nutritrack-testing/nutritrack/actions/runs/49977375316) und Deployment `8622200240`. Die [öffentliche TEST-Anwendung](https://nutritrack-testing.github.io/nutritrack/) antwortete in Chromium 156.0.8078.79 mit HTTP 200 und zeigte `0.4.2-b004` und `TEST`. Die ausgelieferten Dateien `js/build.js`, `js/releases.json` und `js/version-history.js` waren byteidentisch mit dem Snapshot. |
+| B004-S03 | Bestanden. PR #13 blieb als Draft offen und ungemergt. Sein Head entsprach dem Quellcommit. PROD-main blieb auf `d87e2f39bf84e31123aadb99826e16cec056d8fc` mit Build `0.4.1-b005`. PROD-Workflow, Deployment und Pages-Konfiguration blieben unverändert. |
+
+**3/3 Bereitstellungsprüfbereiche bestanden.** Die bekannte GitHub-Actions-Warnung zu Node.js 20 bei `actions/upload-artifact@v4` blieb ohne blockierende Auswirkung. GitHub führte die Aktion unter Node.js 24 aus. Alle drei Jobs waren erfolgreich.
+
+### Praktische Anwendersichtung und Abnahme am 17.12.2026
+
+Der Auftraggeber sichtete die öffentliche TEST-Version `0.4.2-b004` gemäß der [änderungsbezogenen Prüfstrategie](#änderungsbezogene-prüf--und-teststrategie) und bestätigte seine Entscheidung mit folgender Rückmeldung.
+
+> Die aktuelle Testversion hab ich gesichtet und bin damit zufrieden. Lass uns jetzt die nächsten Schritte einleiten.
+
+Damit sind **E-026-A02 und E-028 abgenommen**. Der Auftraggeber meldete bei der Sichtung keine weiteren Fehler oder Änderungswünsche. Die Rückmeldung belegt die praktische Abnahme. Einzelne manuelle Prüffälle, ein bestimmtes Gerät oder eine vollständige manuelle Prüfliste sind daraus nicht ableitbar.

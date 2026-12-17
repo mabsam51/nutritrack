@@ -84,6 +84,10 @@ Historisches Meilensteinraster der ursprünglichen Planung. Die aktuelle Entwick
 
 Die verbindliche Entwicklungsreihenfolge steht in der [Roadmap](ROADMAP.md). Das Ernährungstagebuch mit individuellen Nährwertzielen hat Vorrang vor dem Rezeptmanager.
 
+### Dauerhafte Navigationsgrundsätze
+
+Orientierung hat Vorrang vor Funktionsvielfalt. Möglichst flache Menüstrukturen und eine einheitliche Navigation sollen Funktionen direkt erreichbar machen. Die Darstellung muss die Bildschirmfläche von Smartphones sinnvoll nutzen. Kein Navigationsweg darf bestehende Schutzmechanismen umgehen. Diese [Projektregeln](AGENTS.md#dauerhafte-navigationsgrundsätze) gelten auch für neue Zugänge zu bestehenden Funktionen.
+
 ## 11. Abnahmekriterien
 
 Die Kriterien beschreiben das fachliche Soll der jeweiligen Funktionen. Welche Nachweise für eine Änderung erforderlich sind, regelt die [änderungsbezogene Prüfstrategie](TESTPLAN.md#änderungsbezogene-prüf--und-teststrategie). Der Katalog begründet keine pauschale manuelle Wiederholungsprüfung.
@@ -509,7 +513,7 @@ Jede Zelle nennt zuerst die optimale Abweichung und danach die äußeren Grenzen
 
 ## Erweiterungen nach der Abnahme von 0.4.2-b003
 
-Die ursprünglichen Wünsche und die Abnahme von b003 bleiben dem damaligen Stand zugeordnet. Der Auftrag 1.0 vom 17.12.2026 gibt E-026-A02 und E-028 für **0.4.2-b004** frei. Beide sind lokal umgesetzt und [technisch geprüft](TESTPLAN.md#lokale-prüfungen-042-b004). TEST-Bereitstellung und praktische Nutzung von b004 stehen aus.
+Die ursprünglichen Wünsche und die Abnahme von b003 bleiben dem damaligen Stand zugeordnet. Der Auftrag 1.0 vom 17.12.2026 gab E-026-A02 und E-028 für **0.4.2-b004** frei. Alle 30 Anforderungen sind erfüllt und [technisch geprüft](TESTPLAN.md#lokale-prüfungen-042-b004). Der Auftraggeber hat beide Erweiterungen am 17.12.2026 nach [praktischer Sichtung in TEST](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004) abgenommen.
 
 ### E-026-A02 Individuelle Tageszuordnung des Ernährungs- und Trainingsziels
 
@@ -563,7 +567,7 @@ Das mit b003 genehmigte Konzept ist in b004 als eigene Einstellungsseite umgeset
 
 ## Weitere Planung nach 0.4.2-b004
 
-Für 0.4.2-b005 sind E-030 und E-031 vorgesehen. E-029 bleibt verbindlicher Lieferumfang zum Abschluss der Anwendung. Die folgenden Einzelkonzepte erteilen keine technische Freigabe im Rahmen von b004.
+Für **0.4.2-b005** hat der Auftraggeber den Umfang mit E-030, E-031 und E-032 genehmigt. Die [vorgeschlagene Reihenfolge](ROADMAP.md#planung-für-042-b005) und die Detailkonzepte bedürfen noch der Bestätigung. Die Umsetzung steht aus. E-029 bleibt verbindlicher Lieferumfang zum Abschluss der Anwendung.
 
 ### E-029 Benutzerhandbuch als PDF
 
@@ -609,3 +613,25 @@ Das Handbuch nennt seine eigene Version und die zugehörige App-Version. Ein nav
 6. Bei vollständiger Rücksetzung bleiben Anwendungsdateien, installierte Buildinformationen, Umgebungskennzeichnung, integrierte Versionshistorie und Handbuch verfügbar. Externe Sicherungen und exportierte Dateien bleiben unangetastet.
 
 Vor der Umsetzung müssen der genaue Löschumfang, die Abhängigkeitsregeln, die Sicherungspflichten und die Bestätigungsschritte im Detail gesondert genehmigt werden.
+
+### E-032 Menüorientierung und Navigationskomfort
+
+**Für 0.4.2-b005 genehmigter Funktionsumfang vom 17.12.2026.** Die Erweiterung ist noch nicht umgesetzt. Die detaillierte fachliche und technische Spezifikation muss die Projektleitung gesondert freigeben. Es gelten die [dauerhaften Navigationsgrundsätze](#dauerhafte-navigationsgrundsätze).
+
+| ID | Anforderung |
+|---|---|
+| E-032-01 | Den Navigationspfad unterhalb der vorhandenen Navigationspfeile anzeigen. |
+| E-032-02 | Übergeordnete Menüebenen im Pfad anklickbar machen. |
+| E-032-03 | Die aktuelle Menüposition eindeutig kennzeichnen. |
+| E-032-04 | Die Menütiefe unterhalb des Hauptmenüs nach Möglichkeit auf drei Unterebenen begrenzen. |
+| E-032-05 | Details aufklappbar anbieten, um unnötige Unterseiten zu vermeiden. |
+| E-032-06 | Im Hauptmenü eine zentrale Suche nach Funktionen anbieten. |
+| E-032-07 | Bei der Suche Synonyme berücksichtigen. |
+| E-032-08 | Für jeden Suchtreffer den vollständigen Menüpfad anzeigen. |
+| E-032-09 | Ein Treffer darf ausschließlich die gefundene Funktion direkt öffnen. Er darf niemals selbst eine destruktive Aktion wie Löschen oder Zurücksetzen auslösen. |
+| E-032-10 | Die bestehende Vor- und Zurücknavigation erhalten. |
+| E-032-11 | Die untere Hauptnavigation dauerhaft fixiert lassen. |
+| E-032-12 | Den bestehenden Navigationsschutz auf allen neuen Wegen anwenden, auch beim Wechsel über Pfad oder Suchtreffer. |
+| E-032-13 | Die Bedienelemente platzsparend und smartphonegerecht darstellen. |
+| E-032-14 | Hell- und Dunkelmodus unterstützen. |
+| E-032-15 | Alle Funktionen dieser Erweiterung vollständig offline bereitstellen. |

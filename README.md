@@ -3,9 +3,11 @@ Local-first nutrition tracker and nutritional label scanner PWA
 
 NutriTrack ist eine deutschsprachige, lokal arbeitende PWA zur Erfassung und Verwaltung von Lebensmitteln und Nährwerten. Produktdaten und Bilder werden im Browser in IndexedDB gespeichert. Die Produkterfassung unterstützt manuelle Eingabe und den kontrollierten Import von JSON-Antworten einer externen KI.
 
-## Lokaler Entwicklungsstand · 0.4.2-b004
+## In TEST abgenommen · 0.4.2-b004
 
-Die vier [gezielten technischen Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b004) für b004 sind abgeschlossen. Die TEST-Bereitstellung steht aus. In TEST läuft weiterhin `0.4.2-b003`, in PROD `0.4.1-b005`. Für b004 liegt keine Anwenderabnahme vor.
+Am 17.12.2026 hat der Auftraggeber die Tageszuordnung des Ernährungs- und Trainingsziels (E-026-A02) und die Versionshistorie (E-028) nach praktischer Sichtung in der [öffentlichen TEST-Anwendung](https://nutritrack-testing.github.io/nutritrack/) abgenommen. Er meldete keine weiteren Fehler oder Änderungswünsche. **PROD bleibt auf `0.4.1-b005`.**
+
+[Technische Prüfung (4/4)](TESTPLAN.md#lokale-prüfungen-042-b004) · [Bereitstellung (3/3) und Anwenderabnahme](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004) · [Planung für b005](ROADMAP.md#planung-für-042-b005)
 
 - **Ernährungsziel für einen Tag ändern.** Wähle unter **Heute** das Datum und öffne in der Tagesbilanz **Ernährungsziel zuordnen**. Wähle das gewünschte Ziel, tippe auf **Für diesen Tag übernehmen**, prüfe Datum und Auswahl und bestätige mit **Übernehmen**. Das funktioniert auch für frühere und künftige Tage. Standardziel, Nährwertzielprofil und Lebensmittel bleiben unverändert.
 - **Eigene Grenzen übernehmen.** Bei „Individuell“ kopiert die App die unter **Menü → Einstellungen → Ernährungs- und Trainingsziel** gespeicherten Grenzen. Du kannst dieselbe Auswahl erneut bestätigen, um zwischenzeitlich geänderte Grenzen für diesen Tag zu übernehmen. „Ohne Toleranzbewertung“ schaltet die Bewertung nur für das gewählte Datum aus.
@@ -80,7 +82,7 @@ node scripts/generate-history.mjs --check
 ## Produktiv- und Testsystem
 
 - [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Build `0.4.1-b005`, PROD-main `d87e2f39bf84e31123aadb99826e16cec056d8fc`. Der Release-Merge war `75d4112939699670420a4aed8d469b894d2b916b`.
-- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.2-b003`, Snapshot `749cf1cd80b93c274ccb8f879ece4eccc216e3b6`.
+- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.2-b004`, Snapshot `2b73dfd652c9b5c23b524b836a3ad1fbd9951c67`.
 
 Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für das Testsystem gibt es eine separat installierte PWA. Die praktischen Nachweise zur Datentrennung, Offline-Nutzung und Persistenz stehen im [Testplan](TESTPLAN.md#technische-nachweise-zur-testbereitstellung). Das genehmigte Verfahren zur Testbereitstellung steht in den [Arbeitsanweisungen](AGENTS.md#testbereitstellung-per-snapshot).
 

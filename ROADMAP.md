@@ -13,7 +13,7 @@ Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenhef
 | 0.3.5.4 | Bildoptimierung und Speicherverwaltung | Build b004 am 14.12.2026 mit 15/15 abgenommen und vollständig in 0.3.5.5-b001 enthalten. |
 | 0.3.5.5 | Bestandsoptimierung E-011 | Build b001 am 14.12.2026 produktiv veröffentlicht. E-009 bis E-014 abgenommen, F-010 bis F-015 abgeschlossen. F-007 für den allgemeinen Restore und F-008 bleiben offen. |
 | 0.4.1 | Ernährungstagebuch, chronologische Anzeige, Maßeinheiten, KI-Import und Aktualisierungsanzeige | In PROD veröffentlicht und fachlich wie technisch abgeschlossen. [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041) |
-| 0.4.2 | Individuelle Nährwertziele und Bedienungsoptimierungen | NZ-001 bis NZ-016 in b001 umgesetzt und abgenommen (16/16). b002 mit zwei akzeptierten Abweichungen und b003 mit 44/44 Prüfpunkten in TEST abgenommen. b004 ist lokal umgesetzt und technisch geprüft. Für b005 sind E-030 und E-031 vorgesehen. Releaseabschluss und gesonderte PROD-Freigabe stehen aus. [Prüfbilanz b001](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b001) · [Prüfbilanz b002](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b002) · [Prüfbilanz b003](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b003) · [Weitere Reihenfolge](#entwicklungsreihenfolge-042) |
+| 0.4.2 | Individuelle Nährwertziele und Bedienungsoptimierungen | NZ-001 bis NZ-016 in b001 umgesetzt und abgenommen (16/16). b002 mit zwei akzeptierten Abweichungen und b003 mit 44/44 Prüfpunkten in TEST abgenommen. [b004 nach praktischer Sichtung abgenommen](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004). Für b005 sind E-030, E-031 und E-032 genehmigt. Releaseabschluss und gesonderte PROD-Freigabe stehen aus. [Prüfbilanz b001](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b001) · [Prüfbilanz b002](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b002) · [Prüfbilanz b003](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b003) · [Weitere Reihenfolge](#entwicklungsreihenfolge-042) |
 | 0.4.3 | Bedienungskomfort | Folgeschritt. |
 | 0.4.4 | KI-Mahlzeitenerfassung | Folgeschritt. |
 | 0.4.5 | Gesamtabnahme Ernährungstagebuch | Nach den vorangehenden Schritten. |
@@ -40,22 +40,33 @@ Der Anwender hat folgende Reihenfolge genehmigt. Die [Erweiterungen und ihre Fre
 3. **0.4.2-b003** – Aufträge 1.0 und 1.1 umgesetzt und [technisch abgenommen](TESTPLAN.md#lokale-prüfungen-042-b003) (38/38 Anforderungen, 7/7 Prüfbereiche). TEST-Bereitstellung mit 3/3 Prüfbereichen und iPhone-Abnahme am 16.12.2026 mit 44/44 Prüfpunkten in fünf Bereichen abgeschlossen.
    - **E-026 einschließlich E-026-A01** trennt die zentralen Toleranzen von den absoluten Profilvorgaben. Neue Tage erhalten unabhängig vom Profil eine eigene Kopie. Werkseinstellung ist Body Recomposition. Die [Matrix Version 1](PFLICHTENHEFT.md#042-b003) gilt für Energie und die drei Hauptmakronährstoffe.
    - **E-027** entfernt ausschließlich den zusätzlichen Designschalter in der Kopfzeile. Designwahl und Speicherung unter **Menü → Einstellungen** bleiben erhalten.
-4. **0.4.2-b004** – E-026-A02 und E-028 am 17.12.2026 lokal umgesetzt. Die [vier technischen Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b004) sind bestanden. Die TEST-Bereitstellung muss gesondert genehmigt werden. Für b004 liegt keine Anwenderabnahme vor.
-5. **0.4.2-b005** – E-030 und E-031 sind diesem Build zugeordnet. Detailentscheidungen und Umsetzung stehen aus.
+4. **0.4.2-b004** – E-026-A02 und E-028 am 17.12.2026 umgesetzt, in TEST bereitgestellt und vom Auftraggeber nach praktischer Sichtung abgenommen. 30/30 Anforderungen erfüllt, [4/4 technische Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b004) und [3/3 Bereitstellungsprüfbereiche](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004) bestanden.
+5. **0.4.2-b005** – E-030, E-031 und E-032 sind diesem Build zugeordnet. Detailfreigaben und Umsetzung stehen aus.
 6. **0.4.2** – Release abschließen und PROD-Freigabe gesondert einholen.
 7. **Ab 0.4.3** – Die bisherige Roadmap mit dem Bedienungskomfort fortsetzen.
 
+### Planung für 0.4.2-b005
+
+Der Umfang ist genehmigt. Die Projektleitung muss die folgende **vorgeschlagene Reihenfolge** noch im Detail bestätigen. Die einzelnen Schritte benötigen weiterhin die jeweils vorgesehene Freigabe.
+
+1. E-032 – Menüorientierung und Navigationskomfort.
+2. E-030 – Separate Bildersicherung.
+3. E-031 – Differenzierte Rücksetz- und Löschfunktionen.
+4. Gezielte technische Prüfung der Änderungen und unmittelbar betroffenen Schnittstellen.
+5. TEST-Bereitstellung und praktische Sichtung durch den Auftraggeber.
+
 ## Stand der Erweiterungen nach b003
 
-Die fünf nach b003 erfassten Vorhaben haben folgenden Stand. Für die noch offenen Arbeiten sind keine Veröffentlichungstermine festgelegt.
+Für die noch offenen Arbeiten sind keine Veröffentlichungstermine festgelegt.
 
 | Vorhaben | Entscheidungsstand und nächster Klärungsbedarf |
 |---|---|
-| [E-026-A02 · Individuelle Tageszuordnung des Ernährungs- und Trainingsziels](PFLICHTENHEFT.md#e-026-a02-individuelle-tageszuordnung-des-ernährungs--und-trainingsziels) | b004 lokal umgesetzt. Ausdrückliche Ausnahme für genau ein Datum bei unverändertem automatischem Bestandsschutz. |
-| [E-028 · Integrierte Versions- und Änderungshistorie](PFLICHTENHEFT.md#e-028-integrierte-versions--und-änderungshistorie) | b004 lokal umgesetzt. Durchsuchbare Offline-Ansicht aus dem Changelog. |
+| [E-026-A02 · Individuelle Tageszuordnung des Ernährungs- und Trainingsziels](PFLICHTENHEFT.md#e-026-a02-individuelle-tageszuordnung-des-ernährungs--und-trainingsziels) | In b004 abgenommen. Ausdrückliche Ausnahme für genau ein Datum bei unverändertem automatischem Bestandsschutz. |
+| [E-028 · Integrierte Versions- und Änderungshistorie](PFLICHTENHEFT.md#e-028-integrierte-versions--und-änderungshistorie) | In b004 abgenommen. Durchsuchbare Offline-Ansicht aus dem Changelog. |
 | [E-029 · Benutzerhandbuch als PDF](PFLICHTENHEFT.md#e-029-benutzerhandbuch-als-pdf) | Verbindlich für die fertige Anwendung. Das deutsche Handbuch ist bei relevanten Änderungen zu pflegen. |
-| [E-030 · Separate Bildersicherung mit logischen Dateinamen](PFLICHTENHEFT.md#e-030-separate-bildersicherung-mit-logischen-dateinamen) | b005 vorgesehen. Ergänzung zur vollständigen Sicherung. Exportformat und Dateinamen fachlich und technisch festlegen und freigeben. |
-| [E-031 · Differenzierte Rücksetz- und Löschfunktionen](PFLICHTENHEFT.md#e-031-differenzierte-rücksetz--und-löschfunktionen) | b005 vorgesehen. Umfang, Abhängigkeiten, Sicherung und Bestätigungen vorab im Detail freigeben. |
+| [E-030 · Separate Bildersicherung mit logischen Dateinamen](PFLICHTENHEFT.md#e-030-separate-bildersicherung-mit-logischen-dateinamen) | Für b005 genehmigt. Ergänzung zur vollständigen Sicherung. Exportformat und Dateinamen fachlich und technisch festlegen und freigeben. |
+| [E-031 · Differenzierte Rücksetz- und Löschfunktionen](PFLICHTENHEFT.md#e-031-differenzierte-rücksetz--und-löschfunktionen) | Für b005 genehmigt. Umfang, Abhängigkeiten, Sicherung und Bestätigungen vorab im Detail freigeben. |
+| [E-032 · Menüorientierung und Navigationskomfort](PFLICHTENHEFT.md#e-032-menüorientierung-und-navigationskomfort) | Für b005 genehmigt. Navigationspfad, flache Menüs und Funktionssuche mit bestehendem Navigationsschutz. Die fachliche und technische Detailfreigabe steht aus. |
 
 ## Vorgeschlagene Optimierungen
 

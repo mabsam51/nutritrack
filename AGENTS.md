@@ -51,6 +51,15 @@ Entwicklungs- und Abnahmeberichte nennen den tatsächlichen Prüfumfang. Quellco
 
 Später entdeckte Fehler erfassen, bewerten und priorisieren. Nur im gesondert freigegebenen Umfang korrigieren und danach gezielt nach dieser Strategie prüfen. Spätere Erweiterungswünsche heben eine abgeschlossene Abnahme nicht automatisch auf.
 
+## Dauerhafte Navigationsgrundsätze
+
+- Orientierung vor Funktionsvielfalt. Die aktuelle Position muss erkennbar bleiben.
+- Menüstrukturen möglichst flach halten.
+- Die Navigation in allen Bereichen einheitlich gestalten.
+- Funktionen direkt erreichbar machen.
+- Die Bildschirmfläche auf Smartphones platzsparend nutzen.
+- Kein Navigationsweg darf bestehende Schutzmechanismen umgehen. Suchtreffer dürfen nur die zugehörige Funktion öffnen und niemals direkt eine destruktive Aktion auslösen.
+
 ## Repository und Prüfungen
 
 - Vor Änderungen Branch, Commit und Git-Arbeitsstatus prüfen. Vorhandene Änderungen des Nutzers bewahren.

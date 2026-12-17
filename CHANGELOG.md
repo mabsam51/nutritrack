@@ -1,10 +1,11 @@
 # Änderungshistorie
 
-## 0.4.2-b004 – Lokale Entwicklung am 17.12.2026
+## 0.4.2-b004 – Entwicklung, TEST-Bereitstellung und Anwenderabnahme am 17.12.2026
 
 - **E-026-A02** ergänzt die ausdrücklich bestätigte Tageswahl als Ausnahme zu E-026-10. Für das ausgewählte Datum kann auch ein früheres Ziel ersetzt werden. Die App übernimmt die dann gültige Matrix unabhängig vom absoluten Profil und aktualisiert die Tagesbilanz.
 - **E-028** ergänzt die durchsuchbare, offline verfügbare Versionshistorie unter Einstellungen. Die [öffentlichen Kurztexte](#versionshistorie-der-app) werden aus diesem Dokument erzeugt. Die [Pflegeanleitung](README.md#versionshistorie-pflegen) beschreibt den Abgleich mit dem installierten Build.
-- Die [vier gezielten Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b004) sind lokal bestanden. Die neue Tageswahl verwendet das bestehende Sicherungsformat. Datenbank und Backupformat bleiben bei Version 1. Keine TEST-Bereitstellung, Anwenderabnahme oder PROD-Freigabe für b004.
+- 30/30 Anforderungen erfüllt, [4/4 technische Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b004) bestanden. Die neue Tageswahl verwendet das bestehende Sicherungsformat. Datenbank und Backupformat bleiben bei Version 1.
+- [3/3 Bereitstellungsprüfbereiche bestanden](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004). Der Auftraggeber hat E-026-A02 und E-028 nach praktischer Sichtung der öffentlichen TEST-Version abgenommen. Er meldete keine weiteren Fehler oder Änderungswünsche. Die PROD-Freigabe für 0.4.2 steht aus.
 
 ## 0.4.2-b003 – Entwicklung, TEST-Bereitstellung und Abschluss der Anwenderabnahme am 16.12.2026
 
