@@ -1,5 +1,10 @@
 # Änderungshistorie
 
+## Dokumentationsereignis WH-001
+
+Rekonstruktion der b005-Dokumentation aus den genehmigten Quellen. Die fachliche Vollprüfung der Matrix bleibt offen.
+
+
 ## 0.4.2-b004 – Entwicklung, TEST-Bereitstellung und Anwenderabnahme am 17.12.2026
 
 - **E-026-A02** ergänzt die ausdrücklich bestätigte Tageswahl als Ausnahme zu E-026-10. Für das ausgewählte Datum kann auch ein früheres Ziel ersetzt werden. Die App übernimmt die dann gültige Matrix unabhängig vom absoluten Profil und aktualisiert die Tagesbilanz.

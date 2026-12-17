@@ -635,3 +635,9 @@ Vor der Umsetzung müssen der genaue Löschumfang, die Abhängigkeitsregeln, die
 | E-032-13 | Die Bedienelemente platzsparend und smartphonegerecht darstellen. |
 | E-032-14 | Hell- und Dunkelmodus unterstützen. |
 | E-032-15 | Alle Funktionen dieser Erweiterung vollständig offline bereitstellen. |
+
+## Vollständige Originalkataloge für 0.4.2-b005
+
+Die [Originalkataloge und Genehmigungen](docs/0.4.2-b005/QUELLENREGISTER.md) führen E-032, E-030 und E-031 mit K-01 bis K-12. Registrierung und Fachkonzeption von E-032 gelten in ihrem jeweiligen Quellenkontext. Die [Matrix](docs/0.4.2-b005/ANFORDERUNGS_TESTMATRIX.md) und die [technischen Schutzanforderungen](docs/0.4.2-b005/TECHNISCHE_SCHUTZANFORDERUNGEN.md) dokumentieren den Vorbereitungsstand.
+
+Die [genehmigten Präzisierungen P01–P06](docs/0.4.2-b005/PRAEZISIERUNGEN_DOK-002.md) gelten im jeweils beschriebenen Umfang vor früheren Aussagen zum gleichen Sachverhalt.

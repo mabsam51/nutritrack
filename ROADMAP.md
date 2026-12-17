@@ -41,7 +41,7 @@ Der Anwender hat folgende Reihenfolge genehmigt. Die [Erweiterungen und ihre Fre
    - **E-026 einschließlich E-026-A01** trennt die zentralen Toleranzen von den absoluten Profilvorgaben. Neue Tage erhalten unabhängig vom Profil eine eigene Kopie. Werkseinstellung ist Body Recomposition. Die [Matrix Version 1](PFLICHTENHEFT.md#042-b003) gilt für Energie und die drei Hauptmakronährstoffe.
    - **E-027** entfernt ausschließlich den zusätzlichen Designschalter in der Kopfzeile. Designwahl und Speicherung unter **Menü → Einstellungen** bleiben erhalten.
 4. **0.4.2-b004** – E-026-A02 und E-028 am 17.12.2026 umgesetzt, in TEST bereitgestellt und vom Auftraggeber nach praktischer Sichtung abgenommen. 30/30 Anforderungen erfüllt, [4/4 technische Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b004) und [3/3 Bereitstellungsprüfbereiche](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004) bestanden.
-5. **0.4.2-b005** – E-030, E-031 und E-032 sind diesem Build zugeordnet. Detailfreigaben und Umsetzung stehen aus.
+5. **0.4.2-b005** – E-030, E-031 und E-032 sind diesem Build zugeordnet. Die Fachkonzeption und Präzisierungen sind genehmigt. Dokumentationsabnahme und separate Implementierungsfreigabe stehen aus.
 6. **0.4.2** – Release abschließen und PROD-Freigabe gesondert einholen.
 7. **Ab 0.4.3** – Die bisherige Roadmap mit dem Bedienungskomfort fortsetzen.
 
@@ -75,3 +75,22 @@ Die folgenden Punkte sind zur späteren Entscheidung erfasst. Eine technische Um
 - **E-002-A01 bis E-002-A03:** [Akzeptierte Einschränkungen](TESTPLAN.md#fachliche-gesamtabnahme-am-05122026) bei geöffneter iPhone-Tastatur optional optimieren. Keine Zielversion festgelegt.
 - Appinterner Massenimport und persistente Importwarteschlangen sind zurückgestellt. Ihre endgültige Streichung kann nach erfolgreichem Nachweis des externen Arbeitsprozesses entschieden werden.
 - F-005 bis F-009 behalten den in [TESTPLAN.md](TESTPLAN.md) dokumentierten Status. F-007 und F-008 bleiben offen.
+
+## Genehmigte Reihenfolge für 0.4.2-b005
+
+E-032 → E-030 → E-031. Der Werksreset steht innerhalb von E-031 zuletzt. Die betroffenen technischen und Regressionstests bleiben geplant. Implementierungsfreigabe ausstehend.
+
+K-05 führt separat in dieser Reihenfolge
+
+1. Zentrale Speicherverwaltung und Kapazitätsanalyse.
+2. Vorgangsbezogene Sicherung und Wiederherstellung.
+3. Erweiterte Bildhistorienbereinigung und Dublettenanalyse.
+4. Nachträgliche Bildoptimierung.
+5. Analyse der tatsächlichen Lebensmittelnutzung.
+6. Externe Lebensmittelarchivierung.
+7. Archivierung historischer Zeiträume.
+8. Optionale archivübergreifende Auswertung.
+
+Ein skalierbares alternatives Vollbackup bleibt Rückfalloption. Das abschließende PDF-Handbuch E-029 bleibt vorgesehen.
+
+Die eigenständige Löschung interner Backups (E-031-36/-37) und eine neue Backupverwaltung sind für b005 zurückgestellt. Schutz interner Sicherungen und separate verlustfreie Sicherung vor einem zulässigen Werksreset bleiben Teil der b005-Nachweispflichten. [P02](docs/0.4.2-b005/PRAEZISIERUNGEN_DOK-002.md#dok-002-p02--eigenständige-löschung-interner-sicherungen)

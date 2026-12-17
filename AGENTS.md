@@ -76,3 +76,31 @@ Später entdeckte Fehler erfassen, bewerten und priorisieren. Nur im gesondert f
 - Den unveränderten Dateibaum in einem Snapshot mit identischer Git-Tree-ID, eigener Commit-ID und datenschutzfreundlicher Autor- und Committer-Identität sichern. Quellrepository, Quellcommit und Tree-ID im Snapshot dokumentieren. Der erste Snapshot hat keinen Elterncommit. Spätere Snapshots können auf dem vorherigen freigegebenen Testsnapshot aufbauen. Die ursprüngliche Entwicklungshistorie bleibt im Quellrepository.
 - Die Identität des übertragenen Trees unabhängig verifizieren und den tatsächlich bereitgestellten Build bei der Geräteprüfung eindeutig zuordnen. Bei Builds mit gleicher App- und Cache-Version kann ein alter Service Worker weiterhin alte Dateien ausliefern.
 - Keine automatische Synchronisierung oder Veröffentlichung einrichten. Bereits dokumentierte Teststände erhalten und auf Force-Pushes verzichten. Die [README](README.md#produktiv--und-testsystem) nennt die getrennten Origins.
+
+## Unmittelbare Sicherung genehmigter Originalquellen
+
+Zukünftige genehmigte Fachkonzeptionen werden unmittelbar als eigenständige Originaldokumente gesichert. Originalkennungen einschließlich Dokumentkontext und Quellbezug bleiben erhalten. Fachliche Zustimmung, Dokumentation, Implementierungsfreigabe, Implementierung, technische Prüfung, TEST-Bereitstellung, Anwenderabnahme und PROD-Freigabe werden getrennt geführt.
+
+## Dauerhafte Projektsicherungsregeln
+
+Genehmigt am 17.12.2026.
+
+| ID | Festlegung |
+|---|---|
+| PS-01 | Jeder abgeschlossene Arbeitsauftrag mit Dateiänderungen erhält eine vollständige Sicherung seines Endstands. |
+| PS-02 | Die Sicherung enthält die tatsächlichen Dateien und nicht lediglich Ergebnisberichte oder Prüfsummen. |
+| PS-03 | Uncommittete Änderungen und neu angelegte Dateien müssen vollständig berücksichtigt werden. |
+| PS-04 | Die Sicherung wird außerhalb der temporären Codex-Arbeitsumgebung dauerhaft verfügbar gehalten. |
+| PS-05 | Dateibestand, Einzelprüfsummen und Gesamtfingerabdruck werden dokumentiert. |
+| PS-06 | Die Wiederherstellbarkeit wird vor der Auftragsabnahme überprüft. |
+| PS-07 | Jeder neue Arbeitsauftrag beginnt mit einer Überprüfung des zuletzt freigegebenen Referenzstands. |
+| PS-08 | Git-Commits bleiben gesondert genehmigungspflichtig. Bis dahin muss eine unabhängige vollständige Sicherung vorliegen. |
+| PS-09 | GitHub ist die maßgebliche dauerhafte Informationsgrundlage des Projekts. |
+| PS-10 | Eine zentrale PROJEKTSTATUS.md dokumentiert jederzeit den verbindlichen Projektstand. |
+| PS-11 | Vor jedem neuen Arbeitsauftrag sind der Projektstatus und die relevanten führenden Dokumente zu lesen. |
+| PS-12 | Nach jedem abgeschlossenen Arbeitsauftrag wird der Projektstatus aktualisiert. |
+| PS-13 | Genehmigte Dokumentations- und Entwicklungsstände werden nach ausdrücklicher Freigabe dauerhaft in Git gesichert. |
+| PS-14 | Bei fehlendem Gesprächskontext erfolgt der Wiedereinstieg anhand der Repository-Dokumentation und nicht anhand vermuteter Erinnerungen. |
+| PS-15 | Nicht sicherheitskritische Dokumentationslücken werden transparent geführt, ohne automatisch die gesamte weitere Entwicklung zu blockieren. |
+
+Die ergänzenden Regeln PS-09 bis PS-15 sind ausdrücklich genehmigt. Der [Projektstatus](PROJEKTSTATUS.md) enthält den Genehmigungswortlaut. Git-Sicherungen nach PS-13 setzen eine ausdrückliche Freigabe der jeweiligen Git-Aktionen voraus.

@@ -1116,3 +1116,42 @@ Der Auftraggeber sichtete die öffentliche TEST-Version `0.4.2-b004` gemäß der
 > Die aktuelle Testversion hab ich gesichtet und bin damit zufrieden. Lass uns jetzt die nächsten Schritte einleiten.
 
 Damit sind **E-026-A02 und E-028 abgenommen**. Der Auftraggeber meldete bei der Sichtung keine weiteren Fehler oder Änderungswünsche. Die Rückmeldung belegt die praktische Abnahme. Einzelne manuelle Prüffälle, ein bestimmtes Gerät oder eine vollständige manuelle Prüfliste sind daraus nicht ableitbar.
+
+## Geplante Prüfgruppen für 0.4.2-b005
+
+- E032-T01 – Korrekter hierarchischer Navigationspfad
+- E032-T02 – Direkte Navigation über übergeordnete Ebenen
+- E032-T03 – Zusammenspiel mit Vor- und Zurücknavigation
+- E032-T04 – Menüsuche, Synonyme und Suchergebnisse
+- E032-T05 – Direkter Funktionsaufruf und sichere Rückkehr zur Suche
+- E032-T06 – Navigationsschutz bei ungespeicherten Änderungen
+- E032-T07 – Aufklappbare Bereiche und Menütiefe
+- E032-T08 – Smartphone-Darstellung, Hell-/Dunkelmodus und Offline-Betrieb
+- E030-T01 – Menüintegration und Menüsuche
+- E030-T02 – Auswahlmöglichkeiten und Filter
+- E030-T03 – Dateinamen, Sonderzeichen und Namenskollisionen
+- E030-T04 – ZIP-Struktur, CSV und Manifest
+- E030-T05 – Bildhistorien und archivierte Lebensmittel
+- E030-T06 – Byteidentität und Prüfsummen
+- E030-T07 – ZIP-Erstellung und Validierung
+- E030-T08 – Bestandsschutz und konsistenter Export
+- E030-T09 – Fehlerbehandlung, Abbruch und Speichergrenzen
+- E030-T10 – Smartphone-Darstellung, Offline-Betrieb und beide Erscheinungsbilder
+- E031-T01 – Menüintegration und Auswahlfunktionen
+- E031-T02 – Tagebuchlöschung und Zeitraumgrenzen
+- E031-T03 – Lebensmittellöschung und Abhängigkeiten
+- E031-T04 – Selektive Bild- und Nährwerthistorien
+- E031-T05 – Versionsnummern und aktuelle Versionen
+- E031-T06 – Zielprofile und historische Tageszuordnungen
+- E031-T07 – Selektive Einstellungsrücksetzung
+- E031-T08 – Verwaltung interner Sicherungen
+- E031-T09 – Vollständiger Werksreset
+- E031-T10 – Sicherheitsbackup und Bestätigungsmechanismen
+- E031-T11 – Transaktionsfehler und Rollback
+- E031-T12 – Parallele Änderungen und veraltete Vorschauen
+- E031-T13 – Datenintegrität und Abschlussbericht
+- E031-T14 – Smartphone-Darstellung und Offline-Betrieb
+
+[Zusätzliche Abnahmeszenarien](docs/0.4.2-b005/ABNAHMESZENARIEN/README.md) und [offene technische Nachweise](docs/0.4.2-b005/TECHNISCHE_SCHUTZANFORDERUNGEN.md).
+
+Für die geplanten Sollprüfungen gilt der Wortlaut von [P01–P06](docs/0.4.2-b005/PRAEZISIERUNGEN_DOK-002.md). E030-T03 prüft die Schreibweise des separaten Bildexports. K10-T31 bleibt der dazu dokumentierte Kontext zum Versionszähler.

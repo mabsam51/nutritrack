@@ -135,3 +135,7 @@ Die iPhone-Anwenderabnahme von b002 am 15.12.2026 bestätigte laut Auftraggeber 
 0.4.1-b003 wurde erfolgreich in TEST bereitgestellt. Die Anwenderabnahme U-B003-01 wurde nach 3/8 bestätigten Prüfpunkten unterbrochen. Die fünf übrigen Prüfpunkte wurden noch nicht geprüft. Auf Wunsch des Anwenders und mit seiner Freigabe verlagert b004 den Aktualisierungsbutton und seine Statusmeldungen in den gemeinsamen Kopfbereich (E-021). Die Anwenderabnahme und die praktische externe Erprobung beider KI-Prompts stehen aus. [Technische Prüfungen](TESTPLAN.md#technische-prüfungen-041-b004)
 
 0.4.1-b004 wurde mit 5/5 Bereitstellungsprüfungen erfolgreich in TEST bereitgestellt. Zwei Browserprüfungen liefen wegen HTTP 403 am Netzwerkproxy unter nachgebildeter TEST-Origin. Die genehmigte Ergänzung E-021-A01 zeigt in b005 das Ergebnis der Aktualisierungsprüfung im Kopfbereich. U-B005-01 deckte die unterbrochene U-B003-01 vollständig ab. [Technische Prüfungen](TESTPLAN.md#technische-prüfungen-041-b005)
+
+## Dokumentation für 0.4.2-b005
+
+[Quellen und Genehmigungen](docs/0.4.2-b005/QUELLENREGISTER.md) · [Anforderungs- und Testmatrix](docs/0.4.2-b005/ANFORDERUNGS_TESTMATRIX.md) · [Offene Nachweise](docs/0.4.2-b005/TECHNISCHE_SCHUTZANFORDERUNGEN.md)
