@@ -1,4 +1,4 @@
-import {settingId,resolveSetting,validSnapshot} from './tolerance.js';
+import {settingId,matrixVersion,resolveSetting,validSnapshot} from './tolerance.js';
 
 const prefix='nz-profile:';
 const dayKey=date=>'nz-day:'+date;
@@ -61,7 +61,9 @@ export function readDayTargets(db,date,today){
   tx.onabort=()=>reject(tx.error);
   lookup(tx.objectStore('targets'),date,rows=>{
    const data=context(),state=targetState(rows,date);
-   resolve({diary:data.diary,state,nutrition:nutritionState(date,today,state.saved,data)});
+   const nutrition={...nutritionState(date,today,state.saved,data),date,record:data.nutrition,
+    settingRevision:data.setting?.value?.revision};
+   resolve({diary:data.diary,state,nutrition});
   });
  });
 }
@@ -134,6 +136,26 @@ export function assignDay(db,date,state,profile,today){
     (saved&&saved.kind!=='nz-day-v1'))throw Error(conflict);
   captureNutrition(store,date,today,saved,data);
   store.put({...saved,...snapshot(date,checkProfile(profiles,profile))});
+ });
+}
+
+// Only an explicitly confirmed selection may replace a historical nutrition goal.
+export function assignNutrition(db,date,expected,mode){
+ return write(db,date,(store,rows,{nutrition,setting})=>{
+  // b003 snapshots and pending markers have no revision. Compare their complete
+  // stored state as well, including the distinction between absent and pending.
+  if(date!==expected.date||JSON.stringify(nutrition)!==JSON.stringify(expected.record))
+   throw Error('Das Ernährungsziel für diesen Tag wurde geändert. Bitte den Tag erneut öffnen.');
+  if(nutrition&&(nutrition.date!==date||!['nz-pending-v1','nz-nutrition-v1'].includes(nutrition.kind)||
+     (nutrition.matrixVersion!=null&&nutrition.matrixVersion!==matrixVersion)))
+   throw Error('Unbekanntes Tagesziel. Die gespeicherten Daten bleiben unverändert.');
+  const value=setting?.value;
+  if(mode==='custom'&&value?.revision!==expected.settingRevision)
+   throw Error('Die Einstellungen wurden geändert. Bitte den Tag erneut öffnen und die Auswahl wiederholen.');
+  const goal=resolveSetting({value:mode==='custom'?{...value,mode}:{mode,matrixVersion}});
+  if(!goal)throw Error('Keine gültigen individuellen Toleranzen vorhanden. Bitte zuerst unter Menü → Einstellungen → Ernährungs- und Trainingsziel speichern.');
+  store.put({...nutrition,id:nutritionKey(date),date,kind:'nz-nutrition-v1',
+   assignedAt:new Date().toISOString(),revision:uuid(),...goal});
  });
 }
 

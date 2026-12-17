@@ -1039,3 +1039,49 @@ Der Auftraggeber bestätigte die folgenden Ergebnisse auf seinem iPhone in der �
 Die Anwenderabnahme ist erfolgreich abgeschlossen. Es gibt keine offenen Anwenderprüfpunkte, neu gemeldeten Programmfehler oder blockierenden Befunde. Die Angaben belegen die bestätigten Gruppen und Prüfzahlen. Darüber hinausgehende gerätespezifische Einzelprüfungen sind nicht ausgewiesen.
 
 Die akzeptierten Navigationsabweichungen aus b002 bleiben gültig. F-019 bleibt durch Anwenderentscheidung geschlossen, F-020 unter Beobachtung. Die [neuen Erweiterungen](PFLICHTENHEFT.md#erweiterungen-nach-der-abnahme-von-042-b003) ändern die Bewertung von b003 nicht. Die PROD-Freigabe für 0.4.2 steht aus.
+
+## Lokale Prüfungen 0.4.2-b004
+
+**17.12.2026 · DEV · 4/4 Prüfbereiche bestanden.** Ausgangsstand auf `develop/0.4.2` war `c82df708fd4891bddca4f93a1cfb310f54319263` mit 45 Dateien und SHA-256 `a0306cda0dae4a382a7149930dbc76d13c941f2776acbe78f150a34c7b88a375`. Die 14 [Anforderungen an die Tageswahl](PFLICHTENHEFT.md#e-026-a02-individuelle-tageszuordnung-des-ernährungs--und-trainingsziels) und 16 [Anforderungen an die Versionshistorie](PFLICHTENHEFT.md#e-028-integrierte-versions--und-änderungshistorie) sind den folgenden Nachweisen zugeordnet. Anforderungen und Teilprüfungen werden nicht als zusätzliche Prüfbereiche gezählt.
+
+**Umgebung.** Lokaler HTTP-Server auf `http://localhost:3000/`, Linux, Playwright 1.62.0 mit Chromium 156.0.8078.79, isolierte Browserkontexte und synthetische Daten. Für den Wechsel diente eine aus dem Ausgangscommit exportierte b003-Fassung. Node.js 24.22.3 für die Generierung und den Abgleich. Nur die beiden Erweiterungen und ihre unmittelbar betroffenen Schnittstellen wurden geprüft.
+
+### B004-T01 – Tageszuordnung und Bedienung
+
+**Soll.** Die bestätigte Auswahl gilt ausschließlich für das angezeigte Datum. Ohne Bestätigung bleiben alle Daten unverändert. Die bisherige Bewertung reagiert sofort auf die neue Matrix.
+
+**Ergebnis im Browser.** Alle sechs Modi über die Tagesbilanz ausgewählt. Historischen bebuchten Tag ohne Ziel geöffnet und vor der Bestätigung unverändert vorgefunden. Leere vergangene, heutige und künftige Tage ohne Profil erhielten ausschließlich die gewählte Ernährungskopie. Ohne absolute Ziele erschienen keine erfundenen Bereiche. Der Dialog zeigte jeweils das ausgewählte Datum. Abbrechen und abgelehnter Datumswechsel ließen den Datenbestand unverändert. Beim Verwerfen der Auswahl und Wechsel auf einen anderen Tag entstand ebenfalls keine Buchung.
+
+Die vier festen Matrizen stimmten mit den vorhandenen Vorlagen überein. Bei einem Ziel von 2.500 kcal wechselte der angezeigte Bereich von 2.375–2.625 auf 2.375–2.575 kcal. Auch die Ringzonen änderten sich. „Ohne Toleranzbewertung“ speicherte `none` mit leerer Matrix und zeigte die bisherige Zielanzeige. Erneute Zuordnung desselben Modus gelang. Eine geänderte individuelle Obergrenze von 8 % wirkte erst nach ausdrücklicher Neuzuordnung. Dann wechselte die Obergrenze auf 2.700 kcal und die Bewertung bei 2.650 kcal von „Tolerierbar“ auf „Optimal“. Fehlende und ungültige individuelle Matrizen wurden mit Hinweis ohne Speicherung abgewiesen.
+
+### B004-T02 – Persistenz, Bestandsschutz und Sicherung
+
+**Soll.** Genau eine unabhängige Ernährungskopie pro Datum. Fehler und konkurrierende Änderungen hinterlassen keine unzulässigen Änderungen. Sicherung und Wiederherstellung erhalten die Zuordnungen.
+
+- **Strukturvergleich.** Vor und nach den bestätigten Zuordnungen stimmten alle zwölf exportierten Stores bis auf den jeweiligen Schlüssel `nz-nutrition:YYYY-MM-DD` überein. Zentraler Standard, eigene Toleranzen, andere Tage, Mahlzeiten, Einträge und absolute Ziele blieben erhalten. Ein erster Eintrag nach Auflösung eines `nz-pending-v1` erhielt weiterhin das Standardprofil. Profilwechsel, letzte Löschung und Neustart erhielten die Ernährungskopie. Die ausdrückliche Zuordnung „Ohne Zielprofil“ blieb wirksam. Für das Anlegen synthetischer Bestände, Profilwechsel und letzte Löschung wurden auch Anwendungsfunktionen direkt im Browser aufgerufen.
+- **Konflikte.** Zwei Seiten derselben Datenbank bestätigten die Ablehnung einer veralteten Tageswahl und einer veralteten individuellen Vorlage. Da ältere Ernährungskopien keine Revision haben, wurde der Konflikt gezielt auch mit einer übernommenen b003-Kopie geprüft. Die jüngere Zuordnung blieb erhalten.
+- **Abbruch.** Im Prüfkontext wurde nach erfolgreichem IndexedDB-`put` vor dem Transaktionsabschluss ein Abbruch ausgelöst. Die Datenbank rollte den Schreibvorgang tatsächlich zurück. Fehlermeldung im Dialogbereich, keine Erfolgsmeldung, alle zwölf Stores unverändert.
+- **ZIP-Rundlauf.** Über die bestehende Backupfunktion erzeugte und heruntergeladene b004- und b003-Dateien geprüft und jeweils in einem getrennten Kontext über die Wiederherstellungsoberfläche mit externer Sicherheitssicherung und Neustart eingespielt. Alle zwölf Stores entsprachen dem jeweiligen Ausgangsstand. In b004 wurden auch die unabhängigen Matrizen und synthetischen Bildbytes verglichen. Die installierte Historie blieb nach beiden Wiederherstellungen die von b004.
+- **Kompatibilität.** Browser und Manifest bestätigten IndexedDB 1 mit 13 Stores, Backupformat 1 und zwölf Export-Stores ohne `backups`. Die unveränderten Grenzen von je 512 MiB für ZIP und entpackte Daten wurden im Quellcode geprüft. Keine Grenzlastprüfung.
+
+### B004-T03 – Historische Zuordnung und Versionsgenauigkeit
+
+**Soll.** Eine reproduzierbare öffentliche Textauswahl aus dem Changelog deckt die belegten App-Stände ohne Doppelungen ab und passt zum installierten Build.
+
+**Ergebnis.** 44 eindeutige Einträge absteigend von 0.4.2-b004 bis 0.1.0, alle sechs Kategorien. 40 frühere Kennungen wurden gegen historische Versionen von `sw.js` und `js/build.js` abgeglichen. Für 0.3.5.4-b001 bis b003 belegen Changelog und Testplan die getrennten lokalen Zwischenstände. Mangels eigenständiger Git-Nachweise fehlen dort exakte Entwicklungsdaten. Hinzu kommt der lokale b004. Der in 0.3.2 dokumentierte „Update 1“-Stand ist separat nachweisbar. Keine erfundenen Zwischenversionen, keine zusätzlichen App-Builds für die damalige Gesamtabnahme 0.3.5.0 auf 0.3.4.11, die externe Fachphase 0.3.5.1, die Abnahme 0.3.5.3 oder reine Dokumentationscommits.
+
+Die fachliche Sichtung der Kurztexte und der automatisierte Abgleich von Versionsfolge, Kategorien und Datumsarten ergaben 31 Entwicklungsstände, acht TEST-Stände und fünf PROD-Stände. Pro Eintrag wird ein belegter Stand gezeigt. Quellen waren das technische Changelog, Pflichtenheft, Abnahmeprotokolle, Git-Historie und die zugeordneten Pages-Läufe. Der erfolgreiche PROD-Lauf 48128958556 belegt den 08.12.2026 für 0.3.4.20-b001. Das Datum von 0.3.4.19 folgt dem dokumentierten Produktivrelease. Ältere Entwicklungsdaten bezeichnen den jeweiligen Entwicklungsstand im Repository. Eine lückenlose Chronik aller jemals lokal verwendeten Fassungen ist nicht belegt.
+
+Die [Generierung](README.md#versionshistorie-pflegen) lieferte in einer getrennten Kopie bytegleiche Daten. Wegen des Risikos einer falschen Buildzuordnung wurden dort auch eine absichtlich veraltete JSON-Datei und eine falsche neueste Buildkennung geprüft. Beide wurden abgewiesen. Sichtung und Musterprüfung ergaben keine vertraulichen Inhalte oder als umgesetzt dargestellten Zukunftsvorhaben. Die Quellcodeanalyse bestätigt reine Textausgabe, Bezug auf die zentrale Buildkennung und Trennung von den persönlichen Stores. Eine spätere Werksrücksetzung wurde ausschließlich architektonisch beurteilt. E-031 ist nicht implementiert.
+
+### B004-T04 – Darstellung, Suche, Navigation und Offline-Aktualisierung
+
+**Soll.** Die Historie ist über Einstellungen erreichbar, durchsuchbar und nach dem Versionswechsel vollständig offline verfügbar. Das Update verändert keine persönlichen Daten.
+
+**Ergebnis im Browser.** Installierter Build und DEV korrekt. Beim Öffnen war nur der installierte Eintrag ausgeklappt. Einzelnes Öffnen und Schließen, Sammelaktionen für alle oder nur die sichtbaren Treffer, Nulltreffermeldung und Zurück/Vor mit Erhalt der Suche bestanden. Die gemischte Schreibweise „bIldFiLtEr“ fand einen Eintrag, „b004“ drei, die Kategorie „Kompatibilität“ neun. Der Titel und der vollständige Build waren ebenfalls auffindbar.
+
+Hell und Dunkel wurden anhand von Bildschirmaufnahmen geprüft. In simulierten Größen von 320 × 640, 375 × 812, 390 × 844 und 812 × 375 CSS-Pixeln wurde kein relevanter horizontaler Überlauf gefunden. Der Suchhinweis war im dunklen Design in der Browser-Standardfarbe schwer lesbar. Mit der vorhandenen Textfarbe für Hinweise ergab die Nachprüfung ein Kontrastverhältnis von 6,14 zu 1 im hellen und 8,19 zu 1 im dunklen Design.
+
+Der tatsächliche Service-Worker-Wechsel unter derselben lokalen Origin ließ das geöffnete b003-Fenster zunächst auf seinem Stand. Nach dem Schließen und erneuten Öffnen war ausschließlich der b004-Cache vorhanden. Alle acht geänderten oder neuen Ressourcen der Anwendung im Cache entsprachen den lokalen Dateien. Die zwölf exportierten Stores blieben strukturell identisch. Bei simulierter Netztrennung wurden die Anwendung tatsächlich neu geladen und die Historie mit allen 44 Einträgen geöffnet. Nach Ergänzung der belegten Veröffentlichungstage und der Kontrastkorrektur wurden der Wechsel, Cache, Offline-Anzeige und unmittelbar betroffene Angaben nachgeprüft.
+
+**Prüfgrenzen und Korrekturen am Prüfablauf.** Im externen Prüfskript wurden die erwartete Abbruchmeldung, der Vergleich eines ZIP ohne Bilder und die Trefferzahl für „b004“ an die belegten Daten angepasst. Kein offener Fehler in den vier Bereichen. Die unveränderte Toleranzrechnung wurde nicht erneut mit 192 Grenzvergleichen geprüft. Keine Vollregression, keine native Geräteprüfung und keine öffentliche Bereitstellung von b004. Praktische Stichproben wählt der Auftraggeber nach gesondert genehmigter TEST-Bereitstellung selbst.

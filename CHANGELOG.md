@@ -1,5 +1,11 @@
 # Änderungshistorie
 
+## 0.4.2-b004 – Lokale Entwicklung am 17.12.2026
+
+- **E-026-A02** ergänzt die ausdrücklich bestätigte Tageswahl als Ausnahme zu E-026-10. Für das ausgewählte Datum kann auch ein früheres Ziel ersetzt werden. Die App übernimmt die dann gültige Matrix unabhängig vom absoluten Profil und aktualisiert die Tagesbilanz.
+- **E-028** ergänzt die durchsuchbare, offline verfügbare Versionshistorie unter Einstellungen. Die [öffentlichen Kurztexte](#versionshistorie-der-app) werden aus diesem Dokument erzeugt. Die [Pflegeanleitung](README.md#versionshistorie-pflegen) beschreibt den Abgleich mit dem installierten Build.
+- Die [vier gezielten Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b004) sind lokal bestanden. Die neue Tageswahl verwendet das bestehende Sicherungsformat. Datenbank und Backupformat bleiben bei Version 1. Keine TEST-Bereitstellung, Anwenderabnahme oder PROD-Freigabe für b004.
+
 ## 0.4.2-b003 – Entwicklung, TEST-Bereitstellung und Abschluss der Anwenderabnahme am 16.12.2026
 
 - **E-026** ergänzt die zentrale Auswahl des Ernährungs- und Trainingsziels, vier feste Matrizen und 16 eigene Toleranzen. Ring und Balken zeigen Zonen und getrennte Markierungen. Die Tagesbilanz weist Toleranz und tatsächliche Zielerfüllung getrennt aus.
@@ -348,3 +354,209 @@ Vor der Veröffentlichung wurde eine vollständige Sicherung des Produktivbestan
 [PR #2](https://github.com/mabsam51/nutritrack/pull/2) wurde kontrolliert per Merge-Commit zusammengeführt und geschlossen. Der Merge-Commit `b77fa5f6a4cd881bb4c9bd68ab75ba7eef18d040` enthält denselben Dateibaum wie der freigegebene Entwicklungscommit `f208fbbe8b3adbfd99c8a6788ed64ccdea19ef8f`. Die Programmdateien entsprechen dem fachlich abgenommenen Quellcommit `1b5e4ad042b28df34110764e3f03f9f7bb2dd580`. IndexedDB bleibt auf Schema 1.
 
 Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/actions/runs/47645221075) veröffentlichte den Merge-Commit erfolgreich. Die bestehende Produktiv-PWA wurde erfolgreich auf 0.3.4.19 aktualisiert. Der Auftraggeber bestätigte am 07.12.2026 die [produktive Funktionsprüfung mit 14/14 bestandenen Fällen](TESTPLAN.md#produktive-funktionsprüfung-am-07122026) ohne Feststellungen. Der Release ist abgeschlossen. Die drei bei der fachlichen Gesamtabnahme akzeptierten Abweichungen bleiben dokumentiert.
+
+## Versionshistorie der App
+
+Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funktionen beschreiben den damaligen Stand. „Entwicklung“ bezeichnet einen belegten Entwicklungsstand, „TEST“ eine Testbereitstellung und „PROD“ eine Produktivveröffentlichung. Fehlt ein verlässliches Datum für das jeweilige Ereignis, bleibt es offen. [Pflege und Prüfung](README.md#versionshistorie-pflegen)
+
+<!-- begin app-history -->
+### 0.4.2-b004 – Ernährungsziel pro Tag und Versionshistorie
+Entwicklung · 17.12.2026
+- **Erweitert** In der Tagesbilanz lässt sich das Ernährungsziel nach Bestätigung für genau ein Datum ändern. Die Bewertung aktualisiert sich sofort.
+- **Neu** Unter Einstellungen kannst du die Versionshistorie auch offline durchsuchen.
+- **Kompatibilität** Die Tageswahl lässt dein Standardziel, das Nährwertzielprofil und andere Tage unverändert.
+
+### 0.4.2-b003 – Toleranzen für die Tagesbilanz
+TEST · 16.12.2026
+- **Neu** Wähle ein Ernährungs- und Trainingsziel oder lege individuelle Toleranzen fest. Ring und Balken zeigen, wie die Aufnahme zum Ziel passt.
+- **Kompatibilität** Neue Tage behalten ihre eigenen Grenzen. Bereits erfasste Tage erhalten keine nachträgliche Bewertung.
+- **Entfernt** Der zusätzliche Designschalter in der Kopfzeile entfällt. Hell und Dunkel bleiben unter Einstellungen verfügbar.
+
+### 0.4.2-b002 – Navigation und Archiv
+TEST · 16.12.2026
+- **Neu** Über Zurück und Vor wechselst du zwischen besuchten Ansichten. Im Archiv kannst du Lebensmittel und Zielprofile suchen und reaktivieren.
+- **Verbessert** Das Menü bündelt fünf Verwaltungsbereiche. Die Bildoptimierung zeigt die tatsächlich gespeicherte Ersparnis.
+- **Kompatibilität** Aktive Lebensmittel lassen sich weiterhin direkt löschen. Für archivierte gibt es den Löschweg im Archiv.
+
+### 0.4.2-b001 – Individuelle Nährwertziele
+TEST · 16.12.2026
+- **Neu** Benenne Zielprofile und ordne sie einzelnen Tagen zu. Die Bilanz zeigt die Aufnahme im Vergleich zu Zielwerten, Mindest- und Höchstmengen.
+- **Kompatibilität** Gesicherte Tagesziele bleiben bei späteren Profiländerungen erhalten.
+
+### 0.4.1-b005 – Rückmeldung bei der Aktualisierung
+PROD · 16.12.2026
+- **Verbessert** Die Kopfzeile meldet laufende Prüfungen, verfügbare Updates und fehlende Verbindung. Ist die App aktuell, verschwindet die Bestätigung nach fünf Sekunden.
+
+### 0.4.1-b004 – Aktualisierung in der Kopfzeile
+TEST · 15.12.2026
+- **Verbessert** Du kannst die App von allen Hauptseiten aus auf Aktualisierungen prüfen.
+
+### 0.4.1-b003 – Maßeinheiten und Herkunft
+TEST · 15.12.2026
+- **Erweitert** Beide KI-Vorlagen erfassen produktspezifische Mengen und die Herkunft von Gewichts- und Volumenangaben getrennt.
+- **Verbessert** Die Kopfzeile zeigt den Build. Produkteditor und Tagebuch weisen auf fehlende Berechnungsgrundlagen hin.
+
+### 0.4.1-b002 – Mahlzeiten in zeitlicher Reihenfolge
+TEST · 15.12.2026
+- **Verbessert** Mahlzeiten mit Uhrzeit erscheinen chronologisch. Die Ansicht bleibt nach Änderungen bei der betroffenen Mahlzeit.
+- **Korrigiert** Die Mengenauswahl berücksichtigt hinterlegte Portionen und zugehörige Einheiten.
+
+### 0.4.1-b001 – Ernährungstagebuch
+TEST · 15.12.2026
+- **Neu** Auf Heute kannst du Mahlzeiten und Lebensmittel offline erfassen und die Nährwerte des Tages ansehen.
+- **Kompatibilität** Einträge behalten ihre Nährwerte unabhängig von späteren Produktänderungen.
+- **Entfernt** Das frühere Menüwerkzeug zur Bereinigung alter Erkennungsdaten entfällt.
+
+### 0.3.5.5-b001 – Gespeicherte Bilder optimieren
+PROD · 14.12.2026
+- **Neu** Nach externer Sicherung kannst du vorhandene Bilder in einer Arbeitskopie optimieren.
+- **Kompatibilität** Änderungen am Datenbestand während der Optimierung verhindern die Übernahme einer veralteten Kopie.
+
+### 0.3.5.4-b004 – Bildhinweise für die Massenerfassung
+TEST · 14.12.2026
+- **Verbessert** Die KI-Vorlage erklärt die Übernahme von Bildern und den Erhalt der Bildhistorie genauer.
+- **Entfernt** Die noch gesperrte Bedienoberfläche für die Optimierung vorhandener Bilder entfällt in diesem Stand.
+
+### 0.3.5.4-b003 – Bilder bei der KI-Massenerfassung
+Entwicklung
+- **Erweitert** Die Standardvorlage 1.2 ermöglicht die Optimierung neuer Bilder nach der Analyse der Originale.
+- **Kompatibilität** Bisherige Archivbilder und eigene Vorlagen bleiben unverändert.
+
+### 0.3.5.4-b002 – Bildformat und Speicheranalyse
+Entwicklung
+- **Korrigiert** Die App erkennt das Originalformat an der Bilddatei und meldet fehlerhafte Verknüpfungen in der Bildhistorie.
+- **Verbessert** Speicheranzeige und Sicherungshinweis verwenden denselben Datenstand.
+
+### 0.3.5.4-b001 – Speicherbedarf und neue Bilder
+Entwicklung
+- **Neu** Die Speicherübersicht zeigt die Auslastung. Vor dem Speichern neuer Bilder kannst du die Optimierung prüfen oder das Original behalten.
+
+### 0.3.5.2-b001 – Mehrere Produkte mit KI erfassen
+PROD · 14.12.2026
+- **Neu** Die Massenerfassung führt durch Sicherung, Vorlage, externe KI und Wiederherstellung.
+- **Erweitert** Beim Einzelimport kannst du Marke und Hersteller gezielt übernehmen.
+- **Kompatibilität** Eigene Vorlagen für die Massenerfassung sind in der Sicherung enthalten.
+
+### 0.3.4.20-b001 – Getrennte App-Umgebungen
+PROD · 08.12.2026
+- **Neu** Das Testsystem ist an der orangefarbenen Kennzeichnung und eigenen Symbolen erkennbar. Sicherungen nennen ihre Herkunft.
+- **Verbessert** Eine neue App-Version wartet auf das Schließen offener Fenster.
+
+### 0.3.4.19 – Sicherer Wechsel aus der Produktbearbeitung
+PROD · 07.12.2026
+- **Verbessert** Die Navigation schützt ungespeicherte Produkt- und KI-Daten. Die Zurück-Schaltfläche bleibt beim Scrollen sichtbar.
+- **Erweitert** Vorschaubilder lassen sich als großes Original öffnen.
+
+### 0.3.4.18 – Bereinigung der Texterkennung
+Entwicklung · 04.12.2026
+- **Entfernt** Nicht mehr benötigte Sprachmodelle und Dateien der lokalen Texterkennung entfallen.
+
+### 0.3.4.17 – Auswahl der Nährwertbasis
+Entwicklung · 04.12.2026
+- **Korrigiert** Bei abweichender Nährwertbasis kannst du vor der KI-Übernahme die Basis auswählen. Ein Wechsel erfordert eine Bestätigung.
+
+### 0.3.4.16 – Lebensmittel endgültig löschen
+Entwicklung · 04.12.2026
+- **Neu** Vor dem Löschen aktiver oder archivierter Produkte zeigt eine Vorschau die betroffenen Nährwertversionen und Bilder.
+
+### 0.3.4.15 – Vereinfachte KI-Auswahl
+Entwicklung · 04.12.2026
+- **Verbessert** Wähle Werte direkt in der KI-Vorschau. Beim Zurückgehen kannst du speichern, verwerfen oder weiterarbeiten.
+- **Entfernt** Die lokale Texterkennung entfällt.
+
+### 0.3.4.14 – Erkannte Werte vergleichen
+Entwicklung · 04.12.2026
+- **Erweitert** Die gemeinsame Auswahl zeigt bisherige und erkannte Werte nebeneinander und fasst die Übernahme zusammen.
+
+### 0.3.4.13 – Alte Bildversionen verwalten
+Entwicklung · 04.12.2026
+- **Erweitert** Historische Bilder lassen sich einzeln oder gemeinsam löschen. Aktuell zugeordnete Bilder bleiben geschützt.
+- **Verbessert** Bildgrößen und Versionszähler erleichtern die Auswahl.
+
+### 0.3.4.12 – Produktvorschau und Portionsgewicht
+Entwicklung · 04.12.2026
+- **Neu** Die Produktliste zeigt Vorschaubilder. Das Portionsgewicht lässt sich getrennt von der Nährwertbasis speichern.
+- **Korrigiert** Der Designwechsel erhält die geöffnete Eingabemaske.
+
+### 0.3.4.11 – Lesbarkeit der KI-Vorschau
+Entwicklung · 04.12.2026
+- **Korrigiert** Farben und Rahmen unterscheiden die Zustände der Vorschau wieder sichtbar.
+
+### 0.3.4.10 – Strukturierte KI-Vorschau
+Entwicklung · 03.12.2026
+- **Verbessert** Die farbige Vorschau macht Konflikte vor der Übernahme sichtbar.
+- **Erweitert** Die Eingabe unterstützt Portionsanzahl und Portionsgewicht.
+
+### 0.3.4.9 – KI-Daten gezielt übernehmen
+Entwicklung · 03.12.2026
+- **Erweitert** Prüfe erkannte Werte, Warnungen und Konflikte. Du kannst gezielt leere Felder ergänzen.
+
+### 0.3.4.8 – Nährwerte mit externer KI erfassen
+Entwicklung · 03.12.2026
+- **Neu** Kopiere eine Vorlage für eine externe KI und lasse die eingefügte Antwort auf ihr Format prüfen.
+
+### 0.3.4.7 – Geführte Wiederherstellung
+Entwicklung · 03.12.2026
+- **Verbessert** Drei Schritte führen durch Dateiauswahl, Sicherheitskopie und Wiederherstellung.
+
+### 0.3.4.6 – Sicherungen wiederherstellen
+Entwicklung · 03.12.2026
+- **Neu** Die App prüft ZIP-Sicherungen vor der Wiederherstellung und zeigt eine Vorschau.
+- **Kompatibilität** Für die ZIP-Datei und den entpackten Inhalt gelten jeweils höchstens 512 MiB.
+
+### 0.3.4.5 – Vollständige Datensicherung
+Entwicklung · 03.12.2026
+- **Neu** Exportiere deine lokalen Daten einschließlich der Originalbilder als ZIP-Datei.
+
+### 0.3.4.4 – Dezimalzahlen und Aktualisierungen
+Entwicklung · 03.12.2026
+- **Verbessert** Zahlen erscheinen mit Dezimalkomma. Die Aktualisierungsprüfung ist auch auf Heute verfügbar.
+
+### 0.3.4.3 – Texterkennung vor dem Speichern
+Entwicklung · 03.12.2026
+- **Erweitert** Die damalige lokale Erkennung konnte neu ausgewählte Nährwertbilder vor dem Speichern auswerten.
+
+### 0.3.4 – Nährwertvorschläge aus Bildern
+Entwicklung · 03.12.2026
+- **Neu** Erkannte Werte wurden zur Prüfung vorgeschlagen und konnten einzeln übernommen werden.
+
+### 0.3.3.3 – Zeilen und Spalten erkennen
+Entwicklung · 03.12.2026
+- **Verbessert** Die lokale Texterkennung berücksichtigte die Position von Wörtern in der Nährwerttabelle.
+
+### 0.3.3.2 – Bildfilter für die Texterkennung
+Entwicklung · 03.12.2026
+- **Erweitert** Bildfilter halfen, schwer lesbare Nährwertangaben für die Erkennung aufzubereiten.
+
+### 0.3.3.1 – Bildausschnitt und Drehung
+Entwicklung · 03.12.2026
+- **Erweitert** Der zu lesende Ausschnitt ließ sich zuschneiden und drehen. Das Originalbild blieb unverändert.
+
+### 0.3.3 – Lokale Texterkennung
+Entwicklung · 03.12.2026
+- **Neu** Die damalige Texterkennung für Nährwertbilder unterstützte Deutsch, Englisch und Italienisch.
+
+### 0.3.2 (Update 1) – Aktualisierung in Safari
+Entwicklung · 03.12.2026
+- **Korrigiert** Die App lud beim Aktualisieren die neuen Dateien und bot eine manuelle Prüfung im Menü an.
+
+### 0.3.2 – Bildverwaltung
+Entwicklung · 03.12.2026
+- **Neu** Bilder erhalten nachvollziehbare Namen und eine Versionshistorie. Du kannst sie ansehen, wiederherstellen und exportieren.
+
+### 0.3.1 – Kamera und Dateiauswahl
+Entwicklung · 03.12.2026
+- **Neu** Erfasse Produkt- und Nährwertbilder mit der Kamera oder wähle vorhandene Dateien aus.
+
+### 0.2.0 – Lebensmitteldatenbank
+Entwicklung · 03.12.2026
+- **Neu** Lege Lebensmittel und Nährwertversionen an, suche und filtere Produkte und markiere Favoriten.
+
+### 0.1.1 – App-Symbol
+Entwicklung · 03.12.2026
+- **Verbessert** Das App-Symbol steht in mehreren Größen für den Home-Bildschirm bereit.
+
+### 0.1.0 – Erste App-Version
+Entwicklung · 03.12.2026
+- **Neu** NutriTrack startet mit Navigation, lokaler Speicherung, hellem und dunklem Design sowie Offline-Nutzung.
+<!-- end app-history -->

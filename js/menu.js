@@ -1,4 +1,5 @@
 import {renderToleranceSettings} from './tolerance-settings.js';
+import {renderVersionHistory} from './version-history.js';
 import {targetMenu} from './targets.js';
 import {renderBackup,estimateBackup} from './backup.js';
 import {renderRestore} from './restore.js';
@@ -13,7 +14,7 @@ const groups={
  backup:['Datensicherung',{export:'Datensicherung erstellen',restore:'Datensicherung wiederherstellen',status:'Sicherungsstatus'}],
  storage:['Speicherverwaltung',{usage:'Speicherübersicht',optimization:'Bildoptimierung'}],
  archive:['Archiv',{archivedFoods:'Archivierte Lebensmittel',archivedProfiles:'Archivierte Zielprofile'}],
- settings:['Einstellungen',{nutrition:'Ernährungs- und Trainingsziel',theme:'Erscheinungsbild',about:'App-Informationen'}]
+ settings:['Einstellungen',{nutrition:'Ernährungs- und Trainingsziel',theme:'Erscheinungsbild',about:'App-Informationen',versions:'Versionshistorie'}]
 };
 
 function add(parent,tag,text){
@@ -67,6 +68,8 @@ export async function renderMenu(panel,db,route,nav,app){
   const toggle=add(panel,'button',app.themeLabel());
   toggle.id='appearance';
   toggle.onclick=app.toggleTheme;
+ }else if(view==='versions'){
+  await renderVersionHistory(panel,route,app);
  }else if(view==='about'){
   add(panel,'h2','App-Informationen');
   add(panel,'p','NutriTrack · '+app.build);

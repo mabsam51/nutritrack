@@ -90,12 +90,16 @@ export async function renderDiary(panel,db,route,nav){
   button(dates,'Vorheriger Tag',()=>showDay(localDate(calendarDate(day.date,-1))));
   const picker=field(dates,'Datum','input','date');
   picker.value=day.date;
-  picker.onchange=()=>{if(calendarDate(picker.value))showDay(picker.value);else picker.value=day.date;};
+  picker.onchange=()=>{
+   const next=picker.value;
+   picker.value=day.date;
+   if(calendarDate(next))showDay(next);
+  };
   button(dates,'Nächster Tag',()=>showDay(localDate(calendarDate(day.date,1))));
   button(dates,'Heute',()=>showDay(localDate()));
   add(content,'h2',heading.format(calendarDate(day.date)));
   add(content,'h3','Tagesbilanz');
-  targetOverview(content,db,day,targets,()=>{if(dates.isConnected)showDay(day.date);});
+  targetOverview(content,db,day,targets,()=>{if(dates.isConnected)showDay(day.date);},setEditorGuard);
   for(const detail of content.querySelectorAll('.nz-overview > details')){
    remember(detail,detail.querySelector('summary').textContent);
   }

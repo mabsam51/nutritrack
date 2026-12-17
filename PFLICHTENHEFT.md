@@ -509,25 +509,61 @@ Jede Zelle nennt zuerst die optimale Abweichung und danach die äußeren Grenzen
 
 ## Erweiterungen nach der Abnahme von 0.4.2-b003
 
-Die folgenden fünf Vorhaben sind offen. Sie ändern weder die fachlichen Kriterien noch die Prüfergebnisse von b003. Für keines liegt eine Umsetzungsfreigabe, ein verbindlicher Build oder ein Veröffentlichungstermin vor. Die [Roadmap](ROADMAP.md#offene-erweiterungen) führt den jeweiligen Entscheidungsstand.
+Die ursprünglichen Wünsche und die Abnahme von b003 bleiben dem damaligen Stand zugeordnet. Der Auftrag 1.0 vom 17.12.2026 gibt E-026-A02 und E-028 für **0.4.2-b004** frei. Beide sind lokal umgesetzt und [technisch geprüft](TESTPLAN.md#lokale-prüfungen-042-b004). TEST-Bereitstellung und praktische Nutzung von b004 stehen aus.
 
 ### E-026-A02 Individuelle Tageszuordnung des Ernährungs- und Trainingsziels
 
-**Anwenderwunsch.** Wer vor der ersten Buchung vergessen hat, das zentrale Ziel umzustellen, möchte den gewählten Tag gezielt korrigieren können. In b003 gilt weiterhin E-026-10 mit ausschließlicher Anzeige im Tagebuch. Geplant ist eine ausdrücklich bestätigte Ausnahme für einen einzelnen Tag. Der automatische Bestandsschutz von E-026-A01 bleibt verbindlich.
+Wer vor der ersten Buchung vergessen hat, das zentrale Ziel umzustellen, kann den gewählten Tag gezielt korrigieren. In b003 gilt E-026-10 mit ausschließlicher Anzeige im Tagebuch. Ab b004 erlaubt ausschließlich die bestätigte Einzelzuordnung eine Ausnahme. Das automatische Verhalten aus E-026-A01 bleibt erhalten. Das Öffnen eines Tages weist ihm kein Ziel zu.
 
-- Für ein vergangenes, heutiges oder zukünftiges Datum sollen alle sechs Modi aus den Einstellungen wählbar sein, einschließlich „Ohne Toleranzbewertung“. Das gilt auch für historische Tage ohne gespeichertes Ernährungsziel. Der Anwender kann die Auswahl wiederholt ändern und muss jede Zuordnung ausdrücklich bestätigen.
-- Das gewählte Ernährungs- und Trainingsziel und die dafür geltende Matrix sollen unabhängig für diesen Tag gespeichert werden. Bei deaktivierter Bewertung bleibt diese Entscheidung erhalten. Nur die betroffene Tagesbilanz soll sich sofort neu berechnen. Sicherung und Wiederherstellung müssen die Zuordnung vollständig erhalten.
-- Zentraler Standard, andere Tage, gebuchte Lebensmittel und das unabhängig zugewiesene absolute Nährwertzielprofil bleiben unverändert. Es gibt keine automatische rückwirkende Zuordnung.
+| ID | Verbindliches Verhalten ab b004 | Prüfung |
+|---|---|---|
+| A02-01 | Alle sechs bestehenden Modi in der Tagesbilanz auswählen. | T01 |
+| A02-02 | Vergangene, heutige, künftige, leere und bereits bebuchte Tage unterstützen. | T01 |
+| A02-03 | Wiederholt zuordnen, auch denselben Modus mit den jetzt gespeicherten Grenzen. | T01 |
+| A02-04 | „Für diesen Tag übernehmen“ öffnet die Bestätigung mit fest gebundenem Datum, Ziel und Folgen. Erst „Übernehmen“ speichert. | T01 |
+| A02-05 | Gültige Matrix und Version eigenständig speichern. „Individuell“ kopiert die zentral gespeicherten Werte, „Ohne Toleranzbewertung“ speichert die Deaktivierung. | T01, T02 |
+| A02-06 | Standardziel und individuelle Einstellungen unverändert lassen. | T01, T02 |
+| A02-07 | Nur das bestätigte Datum ändern. | T01, T02 |
+| A02-08 | Absolute Zielprofile und Tageskopien erhalten. Auch umgekehrt bleibt bei Profilwechsel die Ernährungskopie bestehen. | T02 |
+| A02-09 | Buchungen und Mahlzeiten sowie zugehörige Lebensmittel, Nährwertversionen und Bilder bewahren. | T02 |
+| A02-10 | Nach dem Speichern Ziel, Zonen, Optimalbereich und Bewertung direkt aktualisieren. Ohne absolute Vorgaben keine Toleranzbewertung. | T01 |
+| A02-11 | Historische Tage auch ohne gespeichertes Ernährungsziel ausdrücklich zuordnen. Keine automatische Rückwirkung. | T01 |
+| A02-12 | Die neuen Zuordnungen vollständig sichern und wiederherstellen. | T02 |
+| A02-13 | Veraltete Schreibversuche ablehnen, Vormerkungen eindeutig ablösen und Teilzustände bei Fehlern ausschließen. | T02 |
+| A02-14 | Abbruch und unbestätigte Auswahl verändern keine Daten. | T01 |
 
-**Vorschlag für die Ausgestaltung.** Die Bedienung könnte der vorhandenen Tageszuordnung eines Nährwertzielprofils folgen. Bei „Individuell“ würde die App im Moment der Bestätigung die dann zentral gespeicherte individuelle Matrix kopieren.
+**Speichern und Schutz.** Die App liest die Ernährungskopie und die Einstellungsrevision zusammen mit der Tagesansicht. Die Schreibtransaktion vergleicht den aktuellen Datensatz mit dem gelesenen Stand einschließlich einer eventuellen Revision. Das erfasst auch ältere Einträge ohne Revision, Vormerkungen und bisher fehlende Einträge. Für „Individuell“ prüft sie zusätzlich die Revision der Einstellungen und die Gültigkeit der Matrix. Fehlende oder ungültige Grenzen führen zu einem Hinweis ohne Ersatzziel. Bei Konflikten muss der Tag erneut geöffnet werden.
+
+Nur `targets` erhält unter `nz-nutrition:YYYY-MM-DD` die Tageskopie `nz-nutrition-v1` mit neuer `revision` (UUID), `assignedAt`, `date`, `mode`, `matrixVersion` und aufgelöster `matrix` (bei `none` weiterhin `null`). Die Kopie ersetzt gegebenenfalls `nz-pending-v1` am selben Schlüssel. Die App aktualisiert die Bilanz erst nach Transaktionsabschluss. Die Berechnung aus b003 und die automatische Standardprofilzuordnung bleiben erhalten. Auch das Löschen des letzten Eintrags lässt die Ernährungskopie bestehen.
 
 ### E-028 Integrierte Versions- und Änderungshistorie
 
-**Konzept genehmigt.** Eine deutschsprachige, offline verfügbare Ansicht soll die installierte Version mit Build anzeigen. Aufklappbare Einträge je Version oder Build sollen neue, erweiterte und entfernte Funktionen, Verbesserungen der Bedienung, Fehlerkorrekturen sowie relevante Hinweise zur Datenkompatibilität erläutern. Veröffentlichungsdaten erscheinen nur bei verlässlichem Nachweis.
+Das mit b003 genehmigte Konzept ist in b004 als eigene Einstellungsseite umgesetzt. Die persönlichen Daten und die App-Historie sind getrennt. Es gibt keinen zusätzlichen Store und keine externe Abfrage.
 
-[CHANGELOG.md](CHANGELOG.md) bleibt die einzige zentral gepflegte Änderungshistorie. Frühere Einträge werden anhand belegter Projektdokumentation und der Repository-Historie rekonstruiert. Unbelegte Angaben bleiben offen. Eine zweite, unabhängig zu pflegende Chronik entfällt.
+| ID | Verbindliches Verhalten ab b004 | Prüfung |
+|---|---|---|
+| E-028-01 | Eigene Seite unter Menü → Einstellungen → Versionshistorie im bestehenden Ansichtsverlauf. | T04 |
+| E-028-02 | Installierten Build und Umgebung aus `NutriTrackBuild` anzeigen. | T03, T04 |
+| E-028-03 | Belegte Änderungen seit dem ersten dokumentierten Stand rekonstruieren. | T03 |
+| E-028-04 | Versionen und Builds getrennt führen. Reine Dokumentations- und Abnahmestände erhalten keinen eigenen App-Eintrag. | T03 |
+| E-028-05 | Neueste Einträge zuerst anzeigen. | T03 |
+| E-028-06 | Nur passende Kategorien aus Neu, Erweitert, Verbessert, Korrigiert, Entfernt und Kompatibilität nutzen. | T03 |
+| E-028-07 | Jeden Eintrag einzeln aufklappen können. Beim ersten Öffnen ist der installierte Build aufgeklappt. | T04 |
+| E-028-08 | Alle sichtbaren Treffer gemeinsam öffnen oder schließen. | T04 |
+| E-028-09 | Ohne Beachtung der Großschreibung nach Version, Build, Titel, Beschreibung und Kategorie suchen. Treffer aufklappen und leere Ergebnisse melden. | T04 |
+| E-028-10 | Die gesamte Ansicht nach Installation und Aktualisierung offline bereitstellen. | T04 |
+| E-028-11 | Kurztexte ausschließlich in `CHANGELOG.md` pflegen und die Ableitung reproduzierbar prüfen. | T03 |
+| E-028-12 | App-Historie von persönlichen Sicherungen, Wiederherstellungen und einer späteren Rücksetzung trennen. | T02, T03 |
+| E-028-13 | Lesbare, mobile Darstellung in beiden Designs gewährleisten. | T04 |
+| E-028-14 | Nur geprüfte öffentliche Inhalte als Text anzeigen. Vertrauliche Angaben ausschließen. | T03 |
+| E-028-15 | Nur belegte Angaben und Datumsarten verwenden. Lücken offenlassen. | T03 |
+| E-028-16 | Künftige Funktionen ausschließen und keine lokale Entwicklung als Veröffentlichung darstellen. | T03 |
 
-**Vorschlag.** Zugang über **Menü → Einstellungen → Versionshistorie**. Ein zusätzlicher Datenbank-Store ist derzeit nicht vorgesehen. Erzeugung und Darstellung sind technisch noch festzulegen.
+**Quelle und Kompatibilität.** Die [Pflegeanleitung](README.md#versionshistorie-pflegen) beschreibt die deterministische Ableitung aus dem markierten Abschnitt in [CHANGELOG.md](CHANGELOG.md#versionshistorie-der-app). Der Generator prüft Struktur, Reihenfolge und neuesten Build. Die App lädt die abgeleitete JSON-Datei aus dem eigenen Anwendungsbestand, prüft den ersten Eintrag gegen den installierten Build und verwendet ausschließlich Textknoten für die Inhalte. Der bestehende Service Worker speichert Modul und JSON unter der Buildkennung. Die Historie bleibt bei einem Datenaustausch erhalten.
+
+## Weitere Planung nach 0.4.2-b004
+
+Für 0.4.2-b005 sind E-030 und E-031 vorgesehen. E-029 bleibt verbindlicher Lieferumfang zum Abschluss der Anwendung. Die folgenden Einzelkonzepte erteilen keine technische Freigabe im Rahmen von b004.
 
 ### E-029 Benutzerhandbuch als PDF
 

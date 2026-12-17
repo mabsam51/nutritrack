@@ -1,6 +1,6 @@
 import {modes,nutrients as main,toleranceRange,assessTolerance} from './tolerance.js';
 import {localDate,standard,readDiaryStore,sumEntries} from './diary-data.js';
-import {readTargets,targetState,saveProfile,assignDay,parseGoal,format,macroHint,evaluateGoal} from './target-data.js';
+import {readTargets,targetState,saveProfile,assignDay,assignNutrition,parseGoal,format,macroHint,evaluateGoal} from './target-data.js';
 
 const types={target:'Zielwert',min:'Mindestmenge',max:'Höchstmenge'};
 function add(parent,tag,text,cls){
@@ -194,7 +194,66 @@ function toleranceMeter(row,text,goal,rule,actual,percent,partial,dayStatus){
  add(text,'small','Skala 0–'+scaleText+' %','tol-scale');
 }
 
-export function targetOverview(parent,db,day,{state,nutrition},reload){
+function nutritionPicker(root,db,nutrition,reload,guard){
+ const {date,goal}=nutrition;
+ const details=add(root,'details');
+ add(details,'summary','Ernährungsziel zuordnen');
+ const picker=select(details,'Ernährungsziel für diesen Tag');
+ if(!goal)picker.add(new Option('Ziel auswählen …',''));
+ for(const [id,label] of Object.entries(modes))picker.add(new Option(label,id));
+ const initial=goal?.mode??'';
+ picker.value=initial;
+ const note=add(details,'small');
+ const status=add(details,'div');
+ status.setAttribute('role','alert');
+ const dialog=add(details,'dialog',null,'nutrition-confirm');
+ dialog.setAttribute('aria-labelledby','confirm-goal');
+ add(dialog,'h2','Ernährungsziel ändern?').id='confirm-goal';
+ const message=add(dialog,'p');
+ add(dialog,'p','Nur dieser Tag wird neu bewertet. Andere Tage, zentrale Einstellungen, Nährwertzielprofil und Einträge bleiben unverändert.');
+ const cancel=button(dialog,'Abbrechen',()=>dialog.close());
+ cancel.autofocus=true;
+ const confirmChoice=button(dialog,'Übernehmen');
+ confirmChoice.className='nz-primary';
+ const apply=button(details,'Für diesen Tag übernehmen',()=>{
+  const mode=picker.value;
+  if(!mode||!details.isConnected||dialog.open)return;
+  message.textContent=date.split('-').reverse().join('.')+' · '+modes[mode]+
+   (mode==='custom'?' mit den aktuell gespeicherten individuellen Grenzen':'');
+  confirmChoice.onclick=async()=>{
+   if(!dialog.open||!details.isConnected||confirmChoice.disabled)return;
+   cancel.disabled=confirmChoice.disabled=true;
+   guard(()=>{});
+   try{
+    await assignNutrition(db,date,nutrition,mode);
+    dialog.close();
+    details.open=false;
+    guard(null);
+    reload();
+   }catch(error){
+    dialog.close();
+    status.textContent=error instanceof DOMException?'Das Ernährungsziel konnte nicht gespeichert werden.':error.message;
+    cancel.disabled=confirmChoice.disabled=false;
+    protect();
+   }
+  };
+  dialog.showModal();
+ });
+ dialog.oncancel=event=>{if(confirmChoice.disabled)event.preventDefault();};
+ function protect(){
+  guard(picker.value===initial?null:proceed=>{
+   if(confirm('Nicht übernommene Auswahl des Ernährungsziels verwerfen?'))proceed();
+  });
+ }
+ function describe(){
+  apply.disabled=!picker.value;
+  note.textContent=picker.value==='custom'?'Übernimmt eine Kopie der zentral gespeicherten individuellen Grenzen.':'';
+ }
+ picker.onchange=()=>{status.textContent='';describe();protect();};
+ describe();
+}
+
+export function targetOverview(parent,db,day,{state,nutrition},reload,guard){
  const today=localDate();
  const dayStatus=!day.entries.length?'empty':day.date<today?'past':day.date>today?'future':'today';
  const dailyGoal=nutrition.goal;
@@ -205,6 +264,7 @@ export function targetOverview(parent,db,day,{state,nutrition},reload){
  const name=dailyGoal?modes[dailyGoal.mode]:nutrition.legacy?'Kein gespeichertes Ziel':'Ungültige Zieldaten · keine Bewertung';
  add(root,'small','Ernährungs- und Trainingsziel'+(nutrition.preview?' · Vorschau':''),'tol-caption');
  add(root,'strong',name,'tol-name');
+ nutritionPicker(root,db,nutrition,reload,guard);
  add(root,'small','Nährwertzielprofil','tol-caption');
  add(root,'strong',profile?.name?(preview?'Vorschau · ':'')+profile.name:'Ohne Zielprofil');
  if(saved&&!saved.profileId)add(root,'small',' · für diesen Tag festgelegt');
