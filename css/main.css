@@ -226,3 +226,21 @@ dialog { max-height:85dvh; overflow:auto; overflow-wrap:anywhere; }
  .tol-energy { flex-direction:column-reverse; }
  .tol-row .nz-text { width:100%; }
 }
+
+.menu-path { display:flex; flex-wrap:wrap; align-items:center; gap:0 6px; color:var(--muted); font-size:.875rem; overflow-wrap:anywhere; }
+.menu-path button { border:0; color:var(--accent); padding-inline:4px; background:transparent; text-decoration:underline; text-align:left; }
+.menu-path strong { color:var(--ink); }
+.management .menu-search-result { flex-direction:column; align-items:flex-start; gap:.2rem; }
+.menu-search-result small { color:var(--muted); overflow-wrap:anywhere; }
+.management details { border:1px solid var(--line); border-radius:10px; padding:0 12px; }
+.management summary { cursor:pointer; padding:12px 0; }
+
+.image-export-options { min-inline-size:0; margin:0; border:1px solid var(--line); border-radius:10px; }
+.image-export-options label { display:block; padding:6px 0; overflow-wrap:anywhere; }
+.image-export-options select { max-inline-size:100%; }
+.image-export-progress { width:100%; }
+.image-export { grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere; }
+.data-reset { grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere; }
+.data-reset fieldset { min-inline-size:0; border:1px solid var(--line); border-radius:10px; }
+.data-reset label { display:block; padding:6px 0; }
+.data-reset input:not([type=checkbox]), .data-reset select { max-inline-size:100%; }

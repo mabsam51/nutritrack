@@ -1,49 +1,20 @@
+import {equal} from './snapshot-equality.js';
+import {guardedWrite,isGenerationRecord,openDatabase} from './database.js';
 const stores=['foods','nutrients','images','recipes','recipeVersions','preparations','mealTemplates','diary','targets','categories','settings','importQueue'];
-const chunkSize=1024*1024;
-
-function equal(left,right,reader){
- if(Object.is(left,right))return true;
- if(left instanceof Blob||right instanceof Blob){
-  if(!(left instanceof Blob&&right instanceof Blob)||left.type!==right.type||left.size!==right.size)return false;
-  if(left instanceof File||right instanceof File){
-   if(!(left instanceof File&&right instanceof File)||left.name!==right.name||left.lastModified!==right.lastModified)return false;
-  }
-  for(let offset=0;offset<left.size;offset+=chunkSize){
-   const a=new Uint8Array(reader.readAsArrayBuffer(left.slice(offset,offset+chunkSize)));
-   const b=new Uint8Array(reader.readAsArrayBuffer(right.slice(offset,offset+chunkSize)));
-   if(a.some((value,i)=>value!==b[i]))return false;
-  }
-  return true;
- }
- if(!left||!right||typeof left!=='object'||typeof right!=='object')return false;
- if(Object.getPrototypeOf(left)!==Object.getPrototypeOf(right))return false;
- if(Array.isArray(left)){
-  return left.length===right.length&&Object.keys(left).length===Object.keys(right).length&&
-   Object.keys(left).every(key=>Object.hasOwn(right,key)&&equal(left[key],right[key],reader));
- }
- if(Object.getPrototypeOf(left)!==Object.prototype)return false;
- const keys=Object.keys(left);
- return keys.length===Object.keys(right).length&&keys.every(key=>Object.hasOwn(right,key)&&equal(left[key],right[key],reader));
-}
-
-self.onmessage=({data:{baseline,replacements}})=>{
+self.onmessage=async({data:{baseline,replacements,generation}})=>{
  const send=message=>self.postMessage(message);
  if(typeof FileReaderSync!=='function'){
   send({error:'Dieser Browser unterstützt den sicheren Bildvergleich nicht.'});
   return;
  }
- if(Object.keys(baseline).length!==stores.length||!stores.every(name=>Array.isArray(baseline[name]))){
+ if(typeof generation!=='string'||Object.keys(baseline).length!==stores.length||!stores.every(name=>Array.isArray(baseline[name]))){
   send({error:'Die Sicherung enthält nicht alle vorgesehenen Tabellen.'});
   return;
  }
- const open=indexedDB.open('NutriTrackDB',1);
- open.onupgradeneeded=()=>open.transaction.abort();
- open.onerror=()=>send({error:'Die Datenbank konnte für die sichere Übernahme nicht geöffnet werden.'});
- open.onsuccess=()=>{
-  const db=open.result;
-  let tx;
-  try{tx=db.transaction(stores,'readwrite');}
-  catch{db.close();send({error:'Die sichere Übernahme konnte nicht gestartet werden.'});return;}
+ let db;
+ try{db=await openDatabase({allowUpgrade:false});}
+ catch{send({error:'Die Datenbank konnte für die sichere Übernahme nicht geöffnet werden.'});return;}
+ guardedWrite(db,stores,tx=>{
   let reason;
   const reader=new FileReaderSync();
   tx.oncomplete=()=>{db.close();send({ok:true});};
@@ -62,6 +33,7 @@ self.onmessage=({data:{baseline,replacements}})=>{
     try{
      const cursor=request.result;
      if(cursor){
+      if(name==='settings'&&isGenerationRecord(cursor.value)){cursor.continue();return;}
       if(!expected.has(cursor.primaryKey)||!equal(cursor.value,expected.get(cursor.primaryKey),reader)){
        abort('Der Datenbestand hat sich geändert oder weicht von der Sicherung ab. Bitte neu beginnen.');
        return;
@@ -83,5 +55,5 @@ self.onmessage=({data:{baseline,replacements}})=>{
     }
    };
   }
- };
+ },error=>{db.close();send({error:error.message});},generation);
 };

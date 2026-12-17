@@ -145,4 +145,4 @@ for(const button of document.querySelectorAll('nav button')){
  };
 }
 navigation.visit({page:'today',date:localDate()});
-try{db=await openDatabase();theme=(await getSetting(db,'theme'))==='dark'?'dark':'light';syncTheme();status.textContent='Lokale Datenbank bereit';navigation.refresh()}catch(e){status.textContent='Lokaler Speicher nicht verfügbar';console.error(e)}if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(e=>{console.error(e);status.textContent+=' · Offline-Einrichtung fehlgeschlagen'})}
+try{db=await openDatabase();theme=(await getSetting(db,'theme'))==='dark'?'dark':'light';syncTheme();status.textContent='Lokale Datenbank bereit';navigation.refresh()}catch(e){status.textContent='Lokaler Speicher nicht verfügbar. '+e.message;console.error(e)}if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(e=>{console.error(e);status.textContent+=' · Offline-Einrichtung fehlgeschlagen'})}

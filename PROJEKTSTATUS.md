@@ -1,12 +1,12 @@
 # NutriTrack – Projektstatus
 
-NutriTrack ist eine offline nutzbare Anwendung für Ernährungstagebuch, Lebensmittel, Nährwertziele und die Verwaltung persönlicher Daten. Die nächste fachliche Erweiterung ist 0.4.2-b005. Der bisherige Stand 0.4.2-b004 ist umgesetzt und in TEST abgenommen. Die Produktivfreigabe für 0.4.2 steht aus.
+NutriTrack ist eine offline nutzbare Anwendung für Ernährungstagebuch, Lebensmittel, Nährwertziele und die Verwaltung persönlicher Daten. Die Implementierung für 0.4.2-b005 wurde freigegeben. Der lokale Entwicklungsstand enthält Menüorientierung und separaten Bildexport. E-031 ist im lokalen Prüfstand mit der genehmigten IndexedDB-Migration und transaktionalen Schutzprüfungen umgesetzt. Der technische Abnahmestand ist im Testplan ausgewiesen. Der bisherige Stand 0.4.2-b004 ist umgesetzt und in TEST abgenommen. Die Produktivfreigabe für 0.4.2 steht aus.
 
 ## Repositorien und Builds
 
 | Umgebung | Build und Referenz | Status |
 | --- | --- | --- |
-| DEV | `0.4.2-b004`, `develop/0.4.2`, Basiscommit `ef12ad58d7f9c948df290bb403ebecd84d5403a6` | Abgenommene Dokumentationsgrundlage für b005. Die App bleibt auf dem Build b004. [PR #13](https://github.com/mabsam51/nutritrack/pull/13) ist offen, Draft und ungemergt. |
+| DEV | `0.4.2-b005`, `develop/0.4.2`, freigegebene Dokumentationsbasis `1aa8659ca78d8f34350950d9a0e5fa2104607e68` | Abgenommene Dokumentationsgrundlage für b005. Lokal nach F01–F06 geprüft. Synchronisierung von `develop/0.4.2` ist freigegeben. [PR #13](https://github.com/mabsam51/nutritrack/pull/13) ist offen, Draft und ungemergt. |
 | TEST | `0.4.2-b004`, Snapshot `2b73dfd652c9b5c23b524b836a3ad1fbd9951c67` | Bereitgestellt. E-026-A02 und E-028 vom Auftraggeber in TEST abgenommen. |
 | PROD | `0.4.1-b005`, `main` auf `d87e2f39bf84e31123aadb99826e16cec056d8fc` | Produktiv. |
 
@@ -18,24 +18,57 @@ Der für den vorherigen Dokumentationsabschluss bestätigte 74-Dateien-Ausgangss
 - DOK-002 und der berichtigte Nachtrag P01–P06 sind auf Basis der damaligen Berichte abgenommen. WH-001 rekonstruierte die Dokumentation nach Verlust des zugänglichen ursprünglichen Arbeitsbaums. Der Auftraggeber bestätigte die dauerhafte Sicherung des WH-001-Zwischenstands.
 - WH-001-F ergänzte die Matrix auf Grundlage der gesicherten Originale. Die lesende, risikoorientierte Abschlussprüfung DOK-003 wurde durchgeführt. Der Auftraggeber hat WH-001 einschließlich WH-001-F sowie DOK-003 nach den genehmigten risikoorientierten Kriterien ausdrücklich abgenommen.
 - Der Auftraggeber bestätigte die dauerhaft zugängliche externe Sicherung der geprüften Referenz mit 75 Dateien. Er genehmigte die Aktualisierung dieses Statusdokuments, den abschließenden Dokumentationscommit und den Push ausschließlich auf `develop/0.4.2` nach erfolgreicher Integritäts- und Datenschutzprüfung.
-- Die permanenten Projektsicherungsregeln PS-01 bis PS-15 gelten weiter. Implementierung, technische Funktionsprüfung, Merge und Bereitstellung für b005 erfordern weiterhin gesonderte Freigaben. [Projektsicherungsregeln](AGENTS.md)
+- Die permanenten Projektsicherungsregeln PS-01 bis PS-15 gelten weiter. Implementierung, gezielte Prüfung und Git-Sicherung von b005 auf `develop/0.4.2` sind freigegeben. Die TEST-Veröffentlichung setzt zusätzlich die Bestätigung zur externen Sicherung persönlicher TEST-Daten voraus. [Projektsicherungsregeln](AGENTS.md)
 
 ## Genehmigter b005-Umfang
 
 E-032 → E-030 → E-031. Die genehmigten Anforderungen dieser Erweiterungen, die Entscheidungen K-01 bis K-12 und die Präzisierungen P01 bis P06 bleiben im jeweils genehmigten Umfang verbindlich. Der vollständige Werksreset ist innerhalb E-031 zuletzt umzusetzen. E-032 betrifft Menüorientierung und Navigation, E-030 den getrennten Bildexport und E-031 die abgestufte Rücksetz- und Löschverwaltung. Die eigenständige Löschung interner Sicherungen bleibt nach P02 zurückgestellt. Der Schutz des internen Stores und seine verlustfreie separate Sicherung vor einem zulässigen Werksreset bleiben verbindlich. Die acht späteren K-05-Vorhaben, das alternative Vollbackup als Rückfalloption und das abschließende Handbuch E-029 sind getrennt geführt. [Roadmap](ROADMAP.md)
 
+## Lokaler Implementierungsstand und Sicherheitsprüfung
+
+- E-032: Menüpfade und lokale Funktionssuche über das zentrale Menüverzeichnis. Übergeordnete Ebenen, Suchzustand, bestehende Verlaufstasten und Entwurfsschutz sind angebunden.
+- E-030: Separate, lesende Bildauswahl und ZIP-Ausgabe. Dateinamen gemäß P01, Bildverzeichnis, Manifest, SHA-256, Wiederöffnen des ZIP und transparente Fehlerstatus. Prüfung erfolgt mit synthetischen Daten. Native Safari-/PWA-Grenzen, Systemteilen und große Bestände stehen aus.
+- E-031: Die zentrale Rücksetz- und Löschverwaltung verwendet feste Sicherheitsstufen, Inhaltsvergleich und Ergebnisprüfung in derselben IndexedDB-Transaktion. Der Werksreset erzeugt eine neue Generation. Interne Sicherungen benötigen bei nicht leerem Store ein separates, erneut extern eingelesenes und verlustfrei validiertes Archiv. Nicht sicherbare Inhalte sperren die Ausführung. Produkt-, Archiv- und Bildhistorienlöschungen führen zur zentralen Vorschau.
+- Die frühere 13-Store-Teilprobe mit b004 belegte den ungeschützten Schreibzugriff alter Instanzen. Die erneute Probe mit der M01–M12-Migration schloss die alte Verbindung und den alten Worker nach erfolgreicher Migration aus. Der zuvor geprüfte 77-Dateien-Stand ist nach Bestätigung des Auftraggebers dauerhaft gesichert. [Prüfnachweise](TESTPLAN.md#lokale-fortsetzung-mit-m01-bis-m12)
+
+### Korrektur F01–F06 und Freigabegrenze
+
+K11-T20 hatte im 82-Dateien-Ausgangsstand verwaiste Lebensmittel- und Nährwertreferenzen in einem unbekannten Kategoriedatensatz reproduziert. Der Auftraggeber genehmigte F01–F06. Die korrigierte Vorschau und Schreibtransaktion sperren die Löschung bei ungeklärten Abhängigkeiten. Die Chromium-Nachprüfung bestätigte die Sperre, den unveränderten Bestand, zulässige Löschungen und den Erhalt unabhängiger Tagebuchdaten. Der Build bleibt `0.4.2-b005`. [Prüfnachweise](TESTPLAN.md#gezielte-abschlussprüfung-f01-bis-f06)
+
+Der Auftraggeber bestätigte die dauerhafte Sicherung des vorherigen 82-Dateien-Stands mit Archiv-SHA-256 `b2eb7ed94f46acc674a599064d5181d8c18a1cfffc2459164c58195926e365fd`. Die Bestätigung für die externe Ablage persönlicher TEST-Daten oder die Bestätigung, dass keine solchen Daten zu sichern sind, ist gesondert für die Veröffentlichung erforderlich.
+
+### Genehmigte Datenbankänderung M01–M12
+
+> Ich bestätige die dauerhafte Ablage des geprüften 77-Dateien-Teilstands. Ich genehmige Variante B einschließlich der zwölf Detailfestlegungen M01 bis M12 zur gezielten Erhöhung der IndexedDB-Version von 1 auf 2. Die bestehenden Datenstrukturen, 13 Stores, das Backupformat 1 und sämtliche Sicherheitsanforderungen bleiben verbindlich. Ich genehmige die anschließende Fortsetzung der Implementierung von E-031 einschließlich der erforderlichen technischen Prüfungen. Bereite die direkt kopierbare Anweisung für Codex ohne zusätzliches Übergabepaket vor.
+
+| ID | Genehmigte Festlegung |
+| --- | --- |
+| M01 | Physische IndexedDB-Version von 1 auf 2 anheben. |
+| M02 | Datenbankname NutriTrackDB, 13 Stores und vorhandene Datenstrukturen erhalten. |
+| M03 | Bestehende Daten einschließlich Bildern, Historien und internen Sicherungen verlustfrei erhalten. |
+| M04 | Bei blockiertem oder nicht verifizierbarem Upgrade betroffene sicherheitskritische Vorgänge sperren. |
+| M05 | Alte Anwendungsinstanzen und Worker nach erfolgreichem Upgrade technisch vom Schreiben ausschließen. |
+| M06 | Zusätzlich den genehmigten transaktionsgebundenen Generationsschutz für parallele und verzögerte aktuelle Aufträge umsetzen. |
+| M07 | Vollbackup-Format 1 und beide Grenzen von jeweils 512 MiB erhalten. |
+| M08 | Gültige ältere Backups aus Datenbankversion 1 ohne Abschwächen der übrigen Prüfungen unterstützen. |
+| M09 | Kompatibilität der KI-Massenerfassung mit dem Backupablauf erhalten. |
+| M10 | Kein automatisches Downgrade auf Datenbankversion 1. |
+| M11 | Datenbestand, Migration, Restore, Parallelbetrieb und Fehlerfälle praktisch prüfen. |
+| M12 | E-031 abschließen und Abnahme erst nach Umsetzung und Nachweis der Schutzmechanismen empfehlen. |
+
+
 ## Offene Nachweise und Dokumentationslücken
 
-Die Sicherheitsnachweise bleiben geplant. Dazu gehören ältere und verzögert schreibende Instanzen, vollständiger atomarer Inhaltsvergleich, Verlustfreiheit interner Sicherungen, Restore-Generation, komprimierte und entpackte 512-MiB-Grenzen, unbekannte Abhängigkeiten sowie mobile Speichergrenzen und die realen Safari-/PWA-Speicherkontexte. Die jeweils höchste zutreffende Sicherheitsstufe und die übergeordnete technische Schutzsperre gelten verbindlich. [Schutzanforderungen und Sollprüfungen](docs/0.4.2-b005/TECHNISCHE_SCHUTZANFORDERUNGEN.md)
+Die durchgeführten und noch offenen Nachweise werden im [Testplan](TESTPLAN.md#lokale-fortsetzung-mit-m01-bis-m12) getrennt geführt. Besonders zu beachten sind die mobilen Speichergrenzen und die realen Safari-/PWA-Speicherkontexte. Die jeweils höchste zutreffende Sicherheitsstufe und die übergeordnete technische Schutzsperre gelten verbindlich. [Schutzanforderungen und Sollprüfungen](docs/0.4.2-b005/TECHNISCHE_SCHUTZANFORDERUNGEN.md)
 
 Direkte Einzelbezüge fehlen weiterhin unter anderem bei organisatorischen Regeln und zukünftigen K-05-Funktionen. Diese haben eigene Originalfundstellen und entwickeln für b005 keine zusätzlichen Funktionsprüfungen. Drei Archivsimulationen aus K-10 bleiben geplant. Weitere nicht sicherheitskritische Lücken werden im Zuge der betroffenen Entwicklung ergänzt. Fehlende anwendbare Sicherheitsbezüge sind weiterhin ein Abnahmehindernis. [Abgleich](docs/0.4.2-b005/ABGLEICH.md) · [Matrix](docs/0.4.2-b005/ANFORDERUNGS_TESTMATRIX.md)
 
 ## Führende Quellen und Sicherung
 
 - [Pflichtenheft](PFLICHTENHEFT.md), [Testplan](TESTPLAN.md), [Quellenregister](docs/0.4.2-b005/QUELLENREGISTER.md), [genehmigte Präzisierungen](docs/0.4.2-b005/PRAEZISIERUNGEN_DOK-002.md) und [Projektsicherungsregeln](AGENTS.md).
-- Letzte vom Auftraggeber bestätigte dauerhafte Sicherung: `NutriTrack_DOK-003_Dokumentationsreferenz.zip`, SHA-256 `71ba64e4dcb6f404ca2cfe2d08e9184f65f4841b6d9b34b9da7cf4b3246e0303`. Die geprüfte Referenz enthält 75 Dateien. Die früheren Sicherungen `NutriTrack_WH-001_Wiederhergestellter_Arbeitsstand.zip` und `NutriTrack_WH-001-F_Fortsetzung_Arbeitsstand.zip` bleiben erhalten.
+- Dauerhaft bestätigt ist der 77-Dateien-Teilstand `NutriTrack_0.4.2-b005_Gepruefter_Teilstand.zip` mit SHA-256 `112b22b4ef978e84a57924d834ec7f9438502eb0c945be4a2ca4bcdb38f5cd7d`. Frühere bestätigte dauerhafte Sicherung: `NutriTrack_DOK-003_Dokumentationsreferenz.zip`, SHA-256 `71ba64e4dcb6f404ca2cfe2d08e9184f65f4841b6d9b34b9da7cf4b3246e0303`. Die geprüfte Referenz enthält 75 Dateien. Die früheren Sicherungen `NutriTrack_WH-001_Wiederhergestellter_Arbeitsstand.zip` und `NutriTrack_WH-001-F_Fortsetzung_Arbeitsstand.zip` bleiben erhalten.
 
-Der nächste Schritt ist die getrennte Entscheidung des Auftraggebers über die Implementierungsfreigabe für 0.4.2-b005. Die offenen technischen Sicherheitsnachweise bleiben Bestandteil dieser künftigen Arbeiten.
+Die Anwenderprüfungen in nativem Safari und in der installierten iPhone-PWA folgen nach der gesondert abgesicherten TEST-Veröffentlichung. Anwenderabnahme und PROD-Freigabe bleiben getrennt.
 
 ## Ausdrückliche Genehmigung der ergänzenden Regeln und Kriterien
 

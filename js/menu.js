@@ -1,3 +1,4 @@
+import {renderDataReset,resetViews} from './data-reset.js';
 import {renderToleranceSettings} from './tolerance-settings.js';
 import {renderVersionHistory} from './version-history.js';
 import {targetMenu} from './targets.js';
@@ -7,15 +8,10 @@ import {renderStorage,renderOptimization} from './storage.js';
 import {renderImageMaintenance} from './image-maintenance.js';
 import {getSetting} from './database.js';
 import {formatBytes} from './image-optimization.js';
+import {renderImageExport} from './image-export.js';
 import {renderArchive} from './archive.js';
 
-const groups={
- goals:['Nährwertziele',{profiles:'Zielprofile verwalten',profile:'Neues Zielprofil'}],
- backup:['Datensicherung',{export:'Datensicherung erstellen',restore:'Datensicherung wiederherstellen',status:'Sicherungsstatus'}],
- storage:['Speicherverwaltung',{usage:'Speicherübersicht',optimization:'Bildoptimierung'}],
- archive:['Archiv',{archivedFoods:'Archivierte Lebensmittel',archivedProfiles:'Archivierte Zielprofile'}],
- settings:['Einstellungen',{nutrition:'Ernährungs- und Trainingsziel',theme:'Erscheinungsbild',about:'App-Informationen',versions:'Versionshistorie'}]
-};
+import {menuChildren,menuPath,searchMenu} from './menu-directory.js';
 
 function add(parent,tag,text){
  const node=document.createElement(tag);
@@ -27,19 +23,60 @@ export async function renderMenu(panel,db,route,nav,app){
  panel.classList.add('management');
  const {view}=route;
  const open=view=>nav.visit({page:'menu',view});
- function link(view,title){
-  const button=add(panel,'button',title);
+ if(view){
+  const breadcrumb=add(panel,'div','');
+  breadcrumb.className='menu-path';
+  breadcrumb.setAttribute('role','navigation');
+  breadcrumb.setAttribute('aria-label','Menüpfad');
+  const path=menuPath(view);
+  if(route.id!=null && ['archivedFoods','archivedProfiles'].includes(view)){
+   path.push({label:'Details'});
+  }
+  path.forEach(({view:level,label},index)=>{
+   if(index){
+    const separator=add(breadcrumb,'span','›');
+    separator.setAttribute('aria-hidden','true');
+   }
+   if(index===path.length-1)add(breadcrumb,'strong',label).setAttribute('aria-current','page');
+   else{
+    const button=add(breadcrumb,'button',label);
+    button.type='button';
+    button.onclick=()=>open(level);
+   }
+  });
+ }
+ function link(entry,host=panel,withPath=false){
+  const button=add(host,'button',entry.label);
+  button.type='button';
   button.className='menu-link';
-  button.onclick=()=>open(view);
+  button.onclick=()=>open(entry.view);
+  if(withPath){
+   button.classList.add('menu-search-result');
+   add(button,'small',menuPath(entry.view).map(item=>item.label).join(' › '));
+  }
  }
  if(!view){
-  for(const [name,[label]] of Object.entries(groups))link(name,label);
+  const label=add(panel,'label','Menü durchsuchen');
+  const input=add(label,'input','');
+  input.type='search';
+  input.value=route.menuQuery??'';
+  const results=add(panel,'div','');
+  results.className='management';
+  const draw=()=>{
+   route.menuQuery=input.value;
+   results.replaceChildren();
+   const searching=Boolean(input.value.trim());
+   const entries=searching?searchMenu(input.value):menuChildren();
+   for(const entry of entries)link(entry,results,searching);
+   if(!entries.length)add(results,'p','Keine passende Funktion gefunden.').setAttribute('role','status');
+  };
+  input.oninput=draw;
+  draw();
  }else if(view==='archive'||view==='archivedFoods'||view==='archivedProfiles'){
   await renderArchive(panel,db,route,nav);
- }else if(groups[view]){
-  const [title,items]=groups[view];
-  add(panel,'h2',title);
-  for(const [key,label] of Object.entries(items))link(key,label);
+ }else if(menuChildren(view).length){
+  add(panel,'h2',menuPath(view).at(-1).label);
+  for(const entry of menuChildren(view))link(entry);
  }else if(view==='profiles'||view==='profile'){
   await targetMenu(panel,db,route,nav);
  }else if(view==='export'){
@@ -49,6 +86,10 @@ export async function renderMenu(panel,db,route,nav,app){
    beforeRestore:()=>nav.guard(()=>{}),
    onRestoreError:()=>nav.guard(null)
   });
+ }else if(Object.hasOwn(resetViews,view)){
+  await renderDataReset(panel,db,route,nav);
+ }else if(view==='imageExport'){
+  await renderImageExport(panel,db,nav);
  }else if(view==='status'){
   add(panel,'h2','Sicherungsstatus');
   const last=await getSetting(db,'lastBackupExport');

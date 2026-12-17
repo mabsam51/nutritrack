@@ -1,5 +1,5 @@
 // Backup format 1: JSON records plus original binary files, no recursive backups.
-import {getSetting,setSetting} from './database.js';
+import {getSetting,setSetting,isGenerationRecord} from './database.js';
 import {formatBytes} from './image-optimization.js';
 let loading,busy=false;
 const {version,build,detectEnvironment}=NutriTrackBuild;
@@ -13,7 +13,7 @@ function backupName(environment,date){
  return stem+(count>1?'_'+pad(count):'')+'.zip';
 }
 export function zipEngine(){return loading||(loading=new Promise((resolve,reject)=>{if(globalThis.JSZip)return resolve(globalThis.JSZip);const s=document.createElement('script');s.src=new URL('../vendor/zip/jszip.min.js',import.meta.url).href;s.onload=()=>globalThis.JSZip?resolve(globalThis.JSZip):reject(Error('ZIP-Bibliothek fehlt'));s.onerror=()=>{s.remove();reject(Error('ZIP-Bibliothek nicht verfügbar'))};document.head.append(s)}).catch(e=>{loading=null;throw e}));}
-export function readBackupSnapshot(db){return new Promise((resolve,reject)=>{const names=Array.from(db.objectStoreNames).filter(n=>n!=='backups'),tx=db.transaction(names,'readonly'),data={};for(const n of names){const req=tx.objectStore(n).getAll();req.onsuccess=()=>data[n]=req.result;}tx.oncomplete=()=>resolve(data);tx.onabort=()=>reject(tx.error||Error('Datenbank konnte nicht gelesen werden'));});}
+export function readBackupSnapshot(db,{includeInternal=false}={}){return new Promise((resolve,reject)=>{const names=Array.from(db.objectStoreNames).filter(n=>includeInternal||n!=='backups'),tx=db.transaction(names,'readonly'),data={};for(const n of names){const req=tx.objectStore(n).getAll();req.onsuccess=()=>data[n]=n==='settings'?req.result.filter(row=>!isGenerationRecord(row)):req.result;}tx.oncomplete=()=>resolve(data);tx.onabort=()=>reject(tx.error||Error('Datenbank konnte nicht gelesen werden'));});}
 const safe=s=>String(s).replace(/[^a-zA-Z0-9._-]/g,'_').replace(/^\.+/,'_')||'file';
 function encodeBackup(data,databaseVersion,date,source,writeEntry){
  const counts={},binary=[];

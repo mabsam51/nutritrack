@@ -1,5 +1,32 @@
 [
   {
+    "version": "0.4.2-b005",
+    "title": "Datensicherheit und Datenverwaltung",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Menüpfad und Suche nach lokalen Anwendungsfunktionen."
+      },
+      {
+        "category": "Neu",
+        "text": "Separater, geprüfter Bildexport mit Dateiverzeichnis und Prüfsummen."
+      },
+      {
+        "category": "Neu",
+        "text": "Abgestufte Lösch- und Rücksetzfunktionen mit Vorschau und Schutzprüfungen."
+      },
+      {
+        "category": "Kompatibilität",
+        "text": "Datenbankversion 2 erhält bestehende Daten. Vollbackups der Formatversion 1 bleiben kompatibel."
+      },
+      {
+        "category": "Korrigiert",
+        "text": "Die Löschprüfung sperrt Vorgänge bei ungeklärten Datenabhängigkeiten."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
     "version": "0.4.2-b004",
     "title": "Ernährungsziel pro Tag und Versionshistorie",
     "changes": [

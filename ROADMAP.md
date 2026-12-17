@@ -41,7 +41,7 @@ Der Anwender hat folgende Reihenfolge genehmigt. Die [Erweiterungen und ihre Fre
    - **E-026 einschließlich E-026-A01** trennt die zentralen Toleranzen von den absoluten Profilvorgaben. Neue Tage erhalten unabhängig vom Profil eine eigene Kopie. Werkseinstellung ist Body Recomposition. Die [Matrix Version 1](PFLICHTENHEFT.md#042-b003) gilt für Energie und die drei Hauptmakronährstoffe.
    - **E-027** entfernt ausschließlich den zusätzlichen Designschalter in der Kopfzeile. Designwahl und Speicherung unter **Menü → Einstellungen** bleiben erhalten.
 4. **0.4.2-b004** – E-026-A02 und E-028 am 17.12.2026 umgesetzt, in TEST bereitgestellt und vom Auftraggeber nach praktischer Sichtung abgenommen. 30/30 Anforderungen erfüllt, [4/4 technische Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b004) und [3/3 Bereitstellungsprüfbereiche](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004) bestanden.
-5. **0.4.2-b005** – E-030, E-031 und E-032 sind diesem Build zugeordnet. Die Fachkonzeption und Präzisierungen sind genehmigt. Dokumentationsabnahme und separate Implementierungsfreigabe stehen aus.
+5. **0.4.2-b005** – E-030, E-031 und E-032 sind diesem Build zugeordnet. Die Fachkonzeption und Präzisierungen sind genehmigt. Die Dokumentationsabnahme und Implementierungsfreigabe sind erteilt. E-032 und E-030 liegen als lokaler Teilstand vor. E-031 wurde mit der genehmigten M01–M12-Migration lokal umgesetzt und mit synthetischen Daten in Chromium geprüft. Die Abnahme und native Geräteprüfungen stehen aus.
 6. **0.4.2** – Release abschließen und PROD-Freigabe gesondert einholen.
 7. **Ab 0.4.3** – Die bisherige Roadmap mit dem Bedienungskomfort fortsetzen.
 
@@ -78,7 +78,7 @@ Die folgenden Punkte sind zur späteren Entscheidung erfasst. Eine technische Um
 
 ## Genehmigte Reihenfolge für 0.4.2-b005
 
-E-032 → E-030 → E-031. Der Werksreset steht innerhalb von E-031 zuletzt. Die betroffenen technischen und Regressionstests bleiben geplant. Implementierungsfreigabe ausstehend.
+E-032 → E-030 → E-031. Der Werksreset steht innerhalb von E-031 zuletzt. Die Implementierung wurde freigegeben. Die Ergebnisse und offenen Nachweise für E-031 sind im [aktuellen Teststand](TESTPLAN.md#lokale-fortsetzung-mit-m01-bis-m12) festgehalten.
 
 K-05 führt separat in dieser Reihenfolge
 

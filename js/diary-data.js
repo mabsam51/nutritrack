@@ -1,3 +1,4 @@
+import {guardedWrite} from './database.js';
 import {captureDefault} from './target-data.js';
 export const standard={
  energy_kcal:'Energie (kcal)',energy_kj:'Energie (kJ)',protein_g:'Eiweiß (g)',carbohydrates_g:'Kohlenhydrate (g)',
@@ -28,6 +29,7 @@ const positive=value=>Number.isFinite(value)&&value>0;
 const known=value=>Number.isFinite(value)&&value>=0;
 const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const only=(value,keys)=>Object.keys(value).every(key=>keys.includes(key));
+const plainList=rows=>Object.keys(rows).length===rows.length&&Object.keys(rows).every((key,index)=>key===String(index));
 const snapshotKeys=['foodId','nutrientId','name','brand','variant','basis','portionWeightG','units','values','additional'];
 const entryKeys=['id','mealId','amount','unitId','unitLabel','time','note','snapshot','calculated','createdAt','updatedAt'];
 const validValues=values=>record(values)&&Object.keys(standard).every(key=>Object.hasOwn(values,key))&&
@@ -55,9 +57,12 @@ export function isDiaryDay(row){
 // Unknown schemas or fields can still encode product dependencies.
 export function isIndependentDiaryDay(row){
  return isDiaryDay(row)&&only(row,['id','kind','date','revision','meals','entries'])&&
+  plainList(row.meals)&&plainList(row.entries)&&
   row.meals.every(m=>only(m,['id','name']))&&row.entries.every(e=>{
    const s=e.snapshot,c=e.calculated;
-   return text(e.time)&&only(e,entryKeys)&&only(s,snapshotKeys)&&only(s.basis,['type','grams'])&&only(c,['values','additional'])&&
+   return text(e.time)&&only(e,entryKeys)&&only(s,snapshotKeys)&&only(s.basis,['type','grams'])&&
+    (s.basis.grams==null||positive(s.basis.grams))&&(s.portionWeightG==null||positive(s.portionWeightG))&&only(c,['values','additional'])&&
+    [s.units,s.additional,c.additional].every(plainList)&&
     s.units.every(u=>only(u,['name','grams','ml']))&&[...s.additional,...c.additional].every(a=>only(a,['name','value','unit']));
   });
 }
@@ -166,7 +171,8 @@ export function changeDiary(db,expected,mutate,{food,snapshot}={}){
  return new Promise((resolve,reject)=>{
   const stores=food?['diary','foods','nutrients']:['diary'];
   stores.push('targets','settings');
-  const tx=db.transaction(stores,'readwrite'),store=tx.objectStore('diary');
+  guardedWrite(db,stores,tx=>{
+  const store=tx.objectStore('diary');
   const days=new Map();
   let pending=expected.length+(food?2:0),error,currentFood,nutrient;
   tx.oncomplete=resolve;
@@ -203,5 +209,6 @@ export function changeDiary(db,expected,mutate,{food,snapshot}={}){
     }catch(e){error=e;tx.abort();}
    };
   }
+  },reject);
  });
 }

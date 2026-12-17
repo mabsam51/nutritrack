@@ -1,3 +1,4 @@
+import {guardedWrite} from './database.js';
 import {settingId,matrixVersion,resolveSetting,validSnapshot} from './tolerance.js';
 
 const prefix='nz-profile:';
@@ -96,7 +97,8 @@ export function captureDefault(tx,day,today){
 
 function write(db,date,apply){
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction(date?dayStores:'targets','readwrite'),store=tx.objectStore('targets');
+  guardedWrite(db,date?dayStores:'targets',tx=>{
+  const store=tx.objectStore('targets');
   const context=date?dayContext(tx,date):null;
   let error;
   tx.oncomplete=resolve;
@@ -105,6 +107,7 @@ function write(db,date,apply){
    try{apply(store,rows,context?.());}
    catch(e){error=e;tx.abort();}
   });
+  },reject);
  });
 }
 
@@ -194,12 +197,11 @@ export function evaluateGoal({type,value,unit},actual,partial){
 }
 
 // Day records contain independent copies. Never rewrite a day when its profile leaves the archive.
-export function changeArchivedProfile(db,profile,remove){
+export function changeArchivedProfile(db,profile){
  return write(db,undefined,(store,rows)=>{
   const current=rows.find(row=>row.id===profile.id);
   if(!current||current.kind!=='nz-profile-v1'||!current.archived||current.isDefault||
    !profile.revision||current.revision!==profile.revision)throw Error(conflict);
-  if(remove)store.delete(current.id);
-  else store.put({...current,archived:false,isDefault:false,revision:uuid()});
+  store.put({...current,archived:false,isDefault:false,revision:uuid()});
  });
 }

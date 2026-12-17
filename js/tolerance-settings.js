@@ -1,3 +1,4 @@
+import {guardedWrite} from './database.js';
 import {settingId,matrixVersion,modes,presets,nutrients,fields,validRow,validMatrix,copyMatrix,resolveSetting} from './tolerance.js';
 import {parseGoal} from './target-data.js';
 import {standard} from './diary-data.js';
@@ -12,7 +13,8 @@ function readSettings(db){
 
 export function saveSettings(db,original,mode,customMatrix){
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction('settings','readwrite'),store=tx.objectStore('settings');
+  guardedWrite(db,'settings',tx=>{
+  const store=tx.objectStore('settings');
   let error;
   tx.oncomplete=resolve;
   tx.onabort=()=>reject(error||tx.error||Error('Einstellungen konnten nicht gespeichert werden.'));
@@ -31,6 +33,7 @@ export function saveSettings(db,original,mode,customMatrix){
     store.put({...current,id:settingId,value});
    }catch(e){error=e;tx.abort();}
   };
+  },reject);
  });
 }
 

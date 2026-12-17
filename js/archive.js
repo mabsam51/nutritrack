@@ -1,4 +1,4 @@
-import {archive,confirmDeletion} from './foods.js';
+import {archive} from './foods.js';
 import {standard,readDiaryStore} from './diary-data.js';
 import {readTargets,changeArchivedProfile,format} from './target-data.js';
 
@@ -33,7 +33,7 @@ const kinds={
    if(f.notes)row('Notizen',f.notes);
   },
   restore:(db,f)=>archive(db,f,false),
-  remove:confirmDeletion
+  resetView:'resetFoods'
  },
  archivedProfiles:{
   label:'Archivierte Zielprofile',
@@ -43,12 +43,8 @@ const kinds={
    const types={min:'Mindestmenge',max:'Höchstmenge',target:'Zielwert'};
    for(const goal of profile.goals)row(goal.name,types[goal.type]+' · '+format(goal.value)+' '+goal.unit);
   },
-  restore:(db,profile)=>changeArchivedProfile(db,profile,false),
-  async remove(panel,db,profile,done){
-   if(!confirm('Zielprofil „'+profile.name+'“ ('+profile.id+') endgültig löschen? Die Löschung kann nicht rückgängig gemacht werden. Gespeicherte Tagesziele bleiben erhalten.'))return;
-   await changeArchivedProfile(db,profile,true);
-   done();
-  }
+  restore:(db,profile)=>changeArchivedProfile(db,profile),
+  resetView:'resetProfiles'
  }
 };
 
@@ -87,21 +83,18 @@ export async function renderArchive(panel,db,route,nav){
   const actions=add(panel,'div');
   actions.className='archive-actions';
   const finish=text=>nav.fallback({...list,message:'„'+record.name+'“ '+text,scroll:0});
-  async function act(remove){
+  async function reactivate(){
    if(actions.inert)return;
    actions.inert=true;
    status.textContent='';
    try{
-    if(remove)await kind.remove(panel,db,record,()=>finish('endgültig gelöscht.'));
-    else{
-     await kind.restore(db,record);
-     finish('reaktiviert.');
-    }
+    await kind.restore(db,record);
+    finish('reaktiviert.');
    }catch(error){status.textContent=error.message||'Änderung fehlgeschlagen.';status.scrollIntoView({block:'nearest'});}
    finally{actions.inert=false;}
   }
-  button(actions,'Reaktivieren',()=>act(false));
-  button(actions,'Endgültig löschen',()=>act(true)).className='danger-action';
+  button(actions,'Reaktivieren',reactivate);
+  button(actions,'Endgültig löschen',()=>nav.visit({page:'menu',view:kind.resetView,id:record.id})).className='danger-action';
   return;
  }
  const search=add(panel,'input');

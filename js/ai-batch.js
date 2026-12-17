@@ -46,7 +46,7 @@ export function renderBatchImport(panel, db, back, setEditorGuard) {
     area.focus();
   });
   const reset = button(prompt, 'Standardprompt wiederherstellen', async () => {
-    if (confirm('Individuelle Anpassung verwerfen und Standardprompt wiederherstellen?')) {
+    if (standard?.trim() && confirm('Individuelle Anpassung verwerfen und Standardprompt wiederherstellen? Eine vollständige externe Datensicherung wird empfohlen.')) {
       await persist(null);
     }
   });

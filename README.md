@@ -139,3 +139,11 @@ Die iPhone-Anwenderabnahme von b002 am 15.12.2026 bestätigte laut Auftraggeber 
 ## Dokumentation für 0.4.2-b005
 
 [Quellen und Genehmigungen](docs/0.4.2-b005/QUELLENREGISTER.md) · [Anforderungs- und Testmatrix](docs/0.4.2-b005/ANFORDERUNGS_TESTMATRIX.md) · [Offene Nachweise](docs/0.4.2-b005/TECHNISCHE_SCHUTZANFORDERUNGEN.md)
+
+
+### Lokaler Teilstand zur Entwicklung von 0.4.2-b005
+
+Im lokalen Entwicklungsstand können Anwendungsfunktionen im Menü gesucht werden. Der Menüpfad zeigt die aktuelle Position. Unter **Menü → Datensicherung → Bilder exportieren** lassen sich gespeicherte Bilder als separate, validierte ZIP-Datei auswählen und ausgeben. Diese ZIP ersetzt keine vollständige Datensicherung. E-031 verwendet die genehmigte IndexedDB-Version 2 mit derselben Datenbank und 13 Stores. Bei einem blockierten Upgrade müssen die anderen App-Fenster geschlossen und die App neu geladen werden. b004 kann eine auf Version 2 aktualisierte Datenbank nicht öffnen. Datenbankversion 1 und 2 sind als Quelle für kompatible Vollbackups der Formatversion 1 zulässig. Ein automatisches Downgrade ist nicht vorgesehen. [Projektstatus](PROJEKTSTATUS.md) · [Technische Ergebnisse](TESTPLAN.md#lokaler-teilstand-zur-implementierung-von-042-b005)
+
+
+Die zusätzliche Sicherung des internen Stores hat die Kennung `NutriTrackInterneSicherungen`, Version 1. Zur kontrollierten technischen Rückgewinnung liest `inspectInternalBackup` das separate ZIP, prüft Manifest und CRC und rekonstruiert Datensätze, Metadaten, Blob- und File-Inhalte. Der Gleichheitsvergleich prüft die rekonstruierten Werte einschließlich der Binärbytes gegen den Snapshot. Die Rückgewinnung ist ein technischer Weg für isolierte Datenbestände. Die App importiert dieses separate Archiv nicht als Vollbackup. Ein nicht vollständig und verlustfrei prüfbarer interner Datensatz sperrt den Werksreset.

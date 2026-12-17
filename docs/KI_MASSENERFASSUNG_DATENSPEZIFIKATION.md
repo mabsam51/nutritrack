@@ -10,7 +10,7 @@ Ein erweitertes ZIP ist ein vollständiger Ersatzbestand. Es enthält die zwölf
 
 ## Datenbank und Object Stores
 
-Die Implementierung in `js/database.js` öffnet `NutriTrackDB` mit IndexedDB-Version **1**, 13 Object Stores und dem Inline-Schlüsselpfad `id` je Store. Es gibt keine automatische Schlüsselvergabe und keine angelegten Sekundärindizes. Der Export enthält für jeden der folgenden zwölf Stores `data/<store>.json` als Array. Auch leere Stores sind mit `[]` und Zähler 0 vorhanden.
+Die Implementierung in `js/database.js` öffnet `NutriTrackDB` mit IndexedDB-Version **2**, 13 Object Stores und dem Inline-Schlüsselpfad `id` je Store. Es gibt keine automatische Schlüsselvergabe und keine angelegten Sekundärindizes. Der Export enthält für jeden der folgenden zwölf Stores `data/<store>.json` als Array. Auch leere Stores sind mit `[]` und Zähler 0 vorhanden.
 
 | Stores | Behandlung |
 | --- | --- |
@@ -44,7 +44,7 @@ Bestehende zusätzliche Eigenschaften bleiben bei regulärer App-Bearbeitung dur
 | Feld | Typ und Verarbeitung |
 | --- | --- |
 | `id`, `foodId` | Restore-Pflicht. Eindeutige Versions-ID und Referenz auf ein vorhandenes Lebensmittel. |
-| `version` | Positive Ganzzahl nach App-Konvention. Erste Version 1, weitere Versionen im Normalfall aktuelle Versionsnummer plus 1. |
+| `version` | Positive Ganzzahl nach App-Konvention. Erste Version 1, weitere Versionen liegen oberhalb des höchsten gespeicherten oder durch den Produktzähler belegten Werts. |
 | `basis` | Restore-Pflicht mit `type` gleich `100g`, `100ml` oder `portion`. Die App speichert zusätzlich `grams` als Grammgewicht einer gewogenen Portionsbasis, sonst `null`. Bei der Neuanlage ist `100g` vorausgewählt. |
 | `values` | Restore-Pflicht. Objekt, dessen vorhandene Werte endliche nichtnegative Zahlen oder `null` sind. Der Restore prüft keine feste Schlüsselliste. |
 | `additional` | Array von `{name, value, unit}`. Name und Einheit sind nicht leere Strings, Wert eine nichtnegative Zahl oder `null`. Ohne Zusatznährstoffe `[]`. |
@@ -127,7 +127,7 @@ Die Optimierungseinstellung liegt als `{id:"imageOptimization",value:{enabled,PR
 
 | Feld | Typ und Prüfung |
 | --- | --- |
-| `format`, `formatVersion`, `databaseVersion` | Restore-Pflicht: exakt `"NutriTrackBackup"`, Zahl 1 und Zahl 1. |
+| `format`, `formatVersion`, `databaseVersion` | Restore-Pflicht: exakt `"NutriTrackBackup"`, Formatversion 1 und unterstützte Quell-Datenbankversion 1 oder 2. Bei KI-Verarbeitung bleibt die Quell-Datenbankversion aus dem Eingabemanifest erhalten. |
 | `counts` | Restore-Pflicht. Objekt mit genau den zwölf exportierten Store-Namen und den tatsächlichen Arraylängen. |
 | `binary` | Restore-Pflicht. Array, bei fehlenden Binärdateien leer. Eintrag mit eindeutigem `path`, exportiertem `store`, nicht leerer `recordId`, `field` als Pfadarray aus Objektschlüsseln und ggf. Arrayindizes, `size` als nichtnegative sichere Ganzzahl und `mime` als String. |
 | `appVersion`, `buildId` | App-Exportwerte am Referenzstand `0.3.4.20` und `0.3.4.20-b001`. Der Restore erzwingt keinen Versionsabgleich. Externe Erweiterung erhält die Angaben des Ausgangsbackups. |
@@ -394,7 +394,7 @@ Die obersten Schlüssel bezeichnen separate Dateien im ZIP. Beim Packen entsteht
     "appVersion": "0.3.4.20",
     "buildId": "0.3.4.20-b001",
     "sourceEnvironment": "UNKNOWN",
-    "databaseVersion": 1,
+    "databaseVersion": 2,
     "createdAt": "2026-12-09T12:05:00.000Z",
     "counts": {
       "categories": 0,

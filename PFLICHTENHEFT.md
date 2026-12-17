@@ -567,7 +567,7 @@ Das mit b003 genehmigte Konzept ist in b004 als eigene Einstellungsseite umgeset
 
 ## Weitere Planung nach 0.4.2-b004
 
-Für **0.4.2-b005** hat der Auftraggeber den Umfang mit E-030, E-031 und E-032 genehmigt. Die [vorgeschlagene Reihenfolge](ROADMAP.md#planung-für-042-b005) und die Detailkonzepte bedürfen noch der Bestätigung. Die Umsetzung steht aus. E-029 bleibt verbindlicher Lieferumfang zum Abschluss der Anwendung.
+Für **0.4.2-b005** hat der Auftraggeber den Umfang mit E-030, E-031 und E-032 genehmigt. Die Reihenfolge E-032 → E-030 → E-031 und die Detailkonzepte wurden genehmigt. Der aktuelle lokale Umsetzungs- und Prüfstand steht in [PROJEKTSTATUS.md](PROJEKTSTATUS.md). E-029 bleibt verbindlicher Lieferumfang zum Abschluss der Anwendung.
 
 ### E-029 Benutzerhandbuch als PDF
 
@@ -616,7 +616,7 @@ Vor der Umsetzung müssen der genaue Löschumfang, die Abhängigkeitsregeln, die
 
 ### E-032 Menüorientierung und Navigationskomfort
 
-**Für 0.4.2-b005 genehmigter Funktionsumfang vom 17.12.2026.** Die Erweiterung ist noch nicht umgesetzt. Die detaillierte fachliche und technische Spezifikation muss die Projektleitung gesondert freigeben. Es gelten die [dauerhaften Navigationsgrundsätze](#dauerhafte-navigationsgrundsätze).
+**Für 0.4.2-b005 genehmigter Funktionsumfang vom 17.12.2026.** Die Detailkonzeption wurde genehmigt. Die Erweiterung ist im lokalen Teilstand implementiert. Die Freigabe zur Veröffentlichung steht aus. Es gelten die [dauerhaften Navigationsgrundsätze](#dauerhafte-navigationsgrundsätze).
 
 | ID | Anforderung |
 |---|---|
@@ -641,3 +641,8 @@ Vor der Umsetzung müssen der genaue Löschumfang, die Abhängigkeitsregeln, die
 Die [Originalkataloge und Genehmigungen](docs/0.4.2-b005/QUELLENREGISTER.md) führen E-032, E-030 und E-031 mit K-01 bis K-12. Registrierung und Fachkonzeption von E-032 gelten in ihrem jeweiligen Quellenkontext. Die [Matrix](docs/0.4.2-b005/ANFORDERUNGS_TESTMATRIX.md) und die [technischen Schutzanforderungen](docs/0.4.2-b005/TECHNISCHE_SCHUTZANFORDERUNGEN.md) dokumentieren den Vorbereitungsstand.
 
 Die [genehmigten Präzisierungen P01–P06](docs/0.4.2-b005/PRAEZISIERUNGEN_DOK-002.md) gelten im jeweils beschriebenen Umfang vor früheren Aussagen zum gleichen Sachverhalt.
+
+
+### Genehmigte Änderung M01–M12 zur physischen Datenbankversion
+
+Die Datenbank öffnet `NutriTrackDB` mit Version 2. Die 13 Stores und der Inline-Schlüsselpfad bleiben erhalten. Die lokale Generationskennung wird separat innerhalb von `settings` geführt und beim Vollbackup nicht als Nutzdatensatz exportiert. Bei Restore bleibt die aktuelle Generation bestehen, beim Werksreset wird sie atomar ersetzt. Alte v1-Clients können die aktualisierte Datenbank nicht öffnen. Format 1 akzeptiert weiterhin kompatible Datenbankversionen 1 und 2 als Quelle sowie je 512 MiB für die komprimierte und entpackte Gesamtgröße. Ein vollständiger Restore rekonstruiert die im Backup bekannten fachlichen Zählerstände. Für fehlende alte Zähler ermittelt NutriTrack vor abhängigen Versionsvorgängen den höchsten nachweisbar bekannten Stand. [Genehmigung und Status](PROJEKTSTATUS.md#genehmigte-datenbankänderung-m01m12)

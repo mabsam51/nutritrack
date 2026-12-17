@@ -1,0 +1,112 @@
+import {assertDeletionDependencies} from './data-reset-plan.js';
+import {generationKey,guardedWrite,isGenerationRecord,newGeneration,openDatabase,stores} from './database.js';
+import {equal} from './snapshot-equality.js';
+
+function indexed(rows){
+ if(!Array.isArray(rows)||rows.some(row=>typeof row?.id!=='string'))throw Error('Unbekannte Datensatzkennungen. Vorgang gesperrt.');
+ const map=new Map(rows.map(row=>[row.id,row]));
+ if(map.size!==rows.length)throw Error('Doppelte Datensatzkennungen.');
+ return map;
+}
+
+function historicalBackupSettings(rows){
+ return rows.filter(row=>{
+  if(row.id!=='lastBackupExport'||Object.keys(row).length!==2||typeof row.value!=='string')return true;
+  const time=new Date(row.value);
+  return !Number.isFinite(time.getTime())||time.toISOString()!==row.value;
+ });
+}
+
+function check(left,right,reader,name){
+ const expected=indexed(right);
+ if(left.length!==expected.size||left.some(row=>!expected.has(row.id)||!equal(row,expected.get(row.id),reader)))
+  throw Error('Inhaltsabweichung in '+name+'. Bitte Daten und Sicherung erneut prüfen.');
+}
+
+function verifyTransaction(tx,expected,reader,names,done,fail,live){
+ let left=names.length;
+ for(const name of names){
+  const wanted=indexed(expected[name]);
+  if(live)live[name]=[];
+  const result=tx.objectStore(name).openCursor();
+  result.onsuccess=()=>{
+   try{
+    const cursor=result.result;
+    if(cursor){
+     if(name!=='settings'||!isGenerationRecord(cursor.value)){
+      if(!wanted.has(cursor.primaryKey)||!equal(cursor.value,wanted.get(cursor.primaryKey),reader))
+       throw Error('Inhaltsabweichung in '+name+'.');
+      wanted.delete(cursor.primaryKey);
+      if(live)live[name].push(cursor.value);
+     }
+     cursor.continue();
+    }else{
+     if(wanted.size)throw Error('Inhaltsabweichung in '+name+'.');
+     if(--left===0)done();
+    }
+   }catch(error){fail(error);}
+  };
+ }
+}
+
+function apply(db,generation,before,after,reset,reader){
+ return new Promise((resolve,reject)=>{
+  guardedWrite(db,stores,tx=>{
+   let reason;
+   const fail=error=>{reason=error;tx.abort();};
+   tx.onabort=()=>reject(reason||tx.error||Error('Der Vorgang wurde zurückgerollt.'));
+   tx.oncomplete=resolve;
+   const generationRow=reset?newGeneration():null;
+   const names=reset?stores:stores.filter(name=>name!=='backups');
+   // Determine dependency relevance from the actual removals, not the caller's claimed operation.
+   const removesDomainRows=!reset&&['foods','nutrients','images','diary','targets'].some(name=>{
+    const remaining=indexed(after[name]);
+    return before[name].some(row=>!remaining.has(row.id));
+   });
+   const live=removesDomainRows?{}:null;
+   verifyTransaction(tx,before,reader,names,()=>{
+    if(live)assertDeletionDependencies(live);
+    for(const name of names){
+     const store=tx.objectStore(name);
+     if(reset){
+      store.clear();
+      for(const row of after[name])store.add(row);
+      if(name==='settings')store.add(generationRow);
+      continue;
+     }
+     const old=indexed(before[name]),next=indexed(after[name]);
+     for(const id of old.keys())if(!next.has(id))store.delete(id);
+     for(const [id,row] of next)if(!old.has(id)||!equal(row,old.get(id),reader))store.put(row);
+    }
+    const checkGeneration=tx.objectStore('settings').get(generationKey);
+    checkGeneration.onsuccess=()=>{
+     if(checkGeneration.result?.value!==(generationRow?.value??generation))
+      fail(Error('Datenbankgeneration konnte nicht bestätigt werden.'));
+    };
+    verifyTransaction(tx,after,reader,names,()=>{},fail);
+   },fail,live);
+  },reject,generation);
+ });
+}
+
+self.onmessage=async({data:request})=>{
+ let db;
+ try{
+  if(typeof FileReaderSync!=='function')throw Error('Dieser Browser unterstützt den sicheren Inhaltsvergleich nicht.');
+  const reader=new FileReaderSync();
+  if(request.operation==='compare'){
+   for(const name of stores){
+    if(name==='backups')continue;
+    const project=name==='settings'?historicalBackupSettings:rows=>rows;
+    check(project(request.before[name]),project(request.backup[name]),reader,name);
+   }
+  }else if(request.operation==='compareInternal'){
+   check(request.before,request.backup,reader,'backups');
+  }else if(request.operation==='apply'){
+   db=await openDatabase({allowUpgrade:false});
+   await apply(db,request.generation,request.before,request.after,request.reset,reader);
+  }else throw Error('Unbekannter Vorgang.');
+  self.postMessage({ok:true});
+ }catch(error){self.postMessage({error:error.message});}
+ finally{db?.close();}
+};

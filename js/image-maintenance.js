@@ -1,3 +1,4 @@
+import {loadedGeneration} from './database.js';
 import {buildBackupFromSnapshot,estimateBackup,readBackupSnapshot} from './backup.js';
 import {inspectBackup} from './restore.js';
 import {detectImageMime,formatBytes,normalizeOptimization,preparePicture} from './image-optimization.js';
@@ -62,7 +63,7 @@ async function optimize(image,profiles,signal,invalid){
  }
 }
 
-export function applyImageMaintenance(baseline,replacements){
+export function applyImageMaintenance(baseline,replacements,generation){
  return new Promise((resolve,reject)=>{
   const worker=new Worker(new URL('./image-maintenance-worker.js',import.meta.url),{type:'module'});
   function fail(error){
@@ -76,7 +77,7 @@ export function applyImageMaintenance(baseline,replacements){
   };
   worker.onerror=()=>fail(Error('Der sichere Hintergrundvergleich konnte nicht ausgeführt werden.'));
   worker.onmessageerror=()=>fail(Error('Die Sicherungsdaten konnten nicht an den sicheren Vergleich übergeben werden.'));
-  try{worker.postMessage({baseline,replacements});}
+  try{worker.postMessage({baseline,replacements,generation});}
   catch(error){fail(error);}
  });
 }
@@ -301,7 +302,7 @@ export function renderImageMaintenance(section,db){
    applying=true;
    run(async()=>{
     info.textContent='Übernahme · Datenbestand wird atomar geprüft und gespeichert …';
-    await applyImageMaintenance(source,replacements);
+    await applyImageMaintenance(source,replacements,loadedGeneration(db));
     await report('stored',errors?'Nicht lesbare Bilddaten blieben unverändert.':'');
    });
   };
