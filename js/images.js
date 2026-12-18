@@ -1,4 +1,4 @@
-import {defaults, readOptimization, preparePicture, formatBytes, detectImageMime} from './image-optimization.js';
+import {defaults, readOptimization, preparePicture, formatBytes, detectImageMime, imageSkipReasons, isHeifMime} from './image-optimization.js';
 import {renderAI} from './ai-label.js';
 export function showImagePreview(blob, label, trigger) {
  if (!(blob instanceof Blob) || document.querySelector('dialog[open]')) return;
@@ -63,15 +63,18 @@ export function imagePicker(form,db,food,onAI,onInspect,onDelete){
    const saving=candidate ? ' · Original '+formatBytes(file.size)+' · Optimiert '+formatBytes(candidate.size)
     +' · Ersparnis '+((1-candidate.size/file.size)*100).toLocaleString('de-DE',{maximumFractionDigits:1})+' %' : ' · '+formatBytes(file.size);
    show(original.checked || !candidate ? state.source : candidate,(file.name||label)+saving
-    +(prepared.originalSha256?'':' · Original-Prüfsumme nicht verfügbar'));
+    +(prepared.originalSha256?'':' · Original-Prüfsumme nicht verfügbar')
+    +(prepared.skipReason?' · '+imageSkipReasons[prepared.skipReason]+' Das Original bleibt unverändert.':''));
   }
   original.onchange=showDraft;
-  function invalidateProbe(){
+  function invalidateProbe(clearDraft=true){
    generation++;
    choice.hidden=true;
-   original.checked=false;
-   state.prepared=null;
-   state.source=null;
+   if(clearDraft){
+    original.checked=false;
+    state.prepared=null;
+    state.source=null;
+   }
    const cancel=stopProbe;
    stopProbe=null;
    cancel?.();
@@ -109,7 +112,7 @@ export function imagePicker(form,db,food,onAI,onInspect,onDelete){
     const file=input.files?.[0];
     input.value='';
     if(!file||!canChange())return;
-    invalidateProbe();
+    invalidateProbe(false);
     const token=generation;
     state.busy=true;
     state.error=null;
@@ -131,7 +134,11 @@ export function imagePicker(form,db,food,onAI,onInspect,onDelete){
         resolve();
        };
        probe.onload=resolve;
-       probe.onerror=()=>reject(Error('Bildformat kann nicht angezeigt werden. Bitte JPEG oder PNG verwenden.'));
+       probe.onerror=()=>{
+        const error=Error(isHeifMime(mime)?'Das HEIC/HEIF-Bild konnte in diesem Browser nicht dekodiert werden. Die bisherige Bildauswahl bleibt erhalten. Bitte JPEG oder PNG verwenden.':'Bildformat kann nicht angezeigt werden. Bitte JPEG oder PNG verwenden.');
+        if(isHeifMime(mime))error.name='HeifDecodeError';
+        reject(error);
+       };
        probe.src=temp;
       });
       if(token!==generation||!canChange())return;
@@ -144,6 +151,7 @@ export function imagePicker(form,db,food,onAI,onInspect,onDelete){
       state.source=source;
       state.prepared=prepared;
       state.selection=undefined;
+      original.checked=false;
       state.useOriginal=()=>original.checked;
       choice.hidden=!prepared.blob;
       showDraft();
@@ -154,7 +162,13 @@ export function imagePicker(form,db,food,onAI,onInspect,onDelete){
       if(token===generation)stopProbe=null;
      }
     }catch(e){
-     if(token===generation){state.error=e.message;info.textContent=e.message;}
+     if(token===generation){
+      if(e.name==='HeifDecodeError'){
+       choice.hidden=!state.prepared?.blob;
+       state.error=state.file&&!state.prepared?e.message:null;
+      }else state.error=e.message;
+      info.textContent=e.message;
+     }
     }finally{
      if(token===generation)state.busy=false;
     }

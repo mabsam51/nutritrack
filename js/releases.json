@@ -1,5 +1,20 @@
 [
   {
+    "version": "0.4.2-b006",
+    "title": "Bildoptimierung für HEIC und HEIF",
+    "changes": [
+      {
+        "category": "Korrigiert",
+        "text": "Die Bildauswahl und die Bestandsoptimierung können geeignete Bilder im HEIC- und HEIF-Format als kleinere JPEGs speichern, wenn der Browser die Bilder zuverlässig dekodiert."
+      },
+      {
+        "category": "Verbessert",
+        "text": "Die Bestandsoptimierung erklärt, warum Bilder übersprungen werden. Bei unsicherer Konvertierung bleibt das Original erhalten."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
     "version": "0.4.2-b005",
     "title": "Datensicherheit und Datenverwaltung",
     "changes": [

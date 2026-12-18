@@ -200,6 +200,20 @@ Die reguläre Bildersetzung erzeugt genau eine neue Version und erhält den bish
 - **F-011:** Die lesende Speicheranalyse meldet Zyklen einschließlich der auf sie zulaufenden Ketten. Betroffene Historien müssen später von der Bestandsoptimierung ausgeschlossen werden. Der Restore-Validator und das Backup-Format bleiben unverändert.
 - **F-012:** Beim gemeinsamen Menüaufruf nutzen Speicheransicht und Backup-Hinweis dieselbe Analyse. Eine manuelle Aktualisierung liest den aktuellen Bestand erneut. Ergebnisse eines verlassenen Menüs werden verworfen.
 
+### Gezielte HEIC/HEIF-Korrektur B01–B08
+
+| ID | Genehmigte Anforderung |
+| --- | --- |
+| B01 | Geeignete HEIC/HEIF-Bilder bei Dateiauswahl und Kameraübernahme optimieren, sofern deren Inhalt vom Browser zuverlässig dekodiert werden kann. |
+| B02 | Geeignete HEIC/HEIF-Bilder in die vorhandene Bestandsoptimierung aufnehmen. |
+| B03 | Die bestehenden Profile getrennt anwenden. Standard für Produktbilder 1000 px/75 %, für Nährwertbilder 2000 px/90 %. Einstellbereiche bleiben unverändert. |
+| B04 | Ausrichtung, Seitenverhältnis und Lesbarkeit erhalten, kleine Bilder nicht vergrößern und nur erneut dekodierbare, tatsächlich kleinere JPEGs mit den erwarteten Abmessungen übernehmen. |
+| B05 | Bei nicht sicherer Umwandlung bleiben gültige Originale unverändert. Unbekannte sichtbare Inhalte, Transparenz, Sequenzen und andere nicht sicher abbildbare Strukturen dürfen nicht stillschweigend entfernt werden. Bei fehlender Dekodierbarkeit einer Neuauswahl bleibt die bisherige Auswahl erhalten. |
+| B06 | Deutsche Gründe unterscheiden nicht unterstützte Umwandlung, Dekodierfehler, bereits optimierte Bilder, inkonsistente Historien und fehlende kleinere Fassungen. |
+| B07 | Vollbackup und externe Bestätigung, atomarer Vergleich, Generation und Rollback sowie Referenzen, IDs, Versionen, Zähler und Original-Hashes erhalten. |
+| B08 | Technisch gezielt prüfen und eine kurze native iPhone-Stichprobe für Auswahl/Kamera und Bestandsoptimierung vorbereiten. |
+
+Die Binärerkennung ist unabhängig von Dateiendung und MIME-Metadaten. Die Korrektur verwendet lokale Browserfunktionen. IndexedDB 2 mit 13 Stores, Backupformat 1, beide 512-MiB-Grenzen, der separate Bildexport sowie Restore ohne automatische Bildoptimierung bleiben unverändert. [Prüfnachweise](TESTPLAN.md#gezielte-heicheif-prüfung-b01b08)
 
 ### Sicherheitsstand von Arbeitsschritt B
 

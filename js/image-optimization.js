@@ -1,4 +1,18 @@
 import {getSetting} from './database.js';
+import {drawHeif,inspectHeifForOptimization} from './heif-optimization.js';
+
+export const isHeifMime=mime=>mime==='image/heic'||mime==='image/heif';
+export const imageSkipReasons=Object.freeze({
+ unsupportedHeif:'HEIC/HEIF-Struktur oder Ausrichtung wird nicht sicher für die Umwandlung unterstützt.',
+ unsupported:'Das Bildformat oder seine Bildstruktur wird nicht sicher für die Umwandlung unterstützt.',
+ decode:'Das Bild konnte in diesem Browser nicht dekodiert werden.',
+ encode:'Es konnte kein gültiges JPEG erzeugt und geprüft werden.',
+ smaller:'Keine kleinere geeignete Fassung gefunden.',
+ alreadyOptimized:'Bereits optimierte Bilder werden nicht erneut verlustbehaftet kodiert.',
+ history:'Bildhistorie oder Bildzuordnung ist nicht eindeutig.',
+ invalid:'Bilddaten oder Dateiname sind ungültig.',
+ withinProfile:'JPEG liegt bereits innerhalb der eingestellten Kantenlänge.'
+});
 
 export const optimizationKey = 'imageOptimization';
 export const edges = {PROD:[640,800,1000,1200,1600,2000], NW:[1200,1600,2000,2400,3000,4000]};
@@ -80,6 +94,30 @@ function reencodingType(buffer) {
  return false;
 }
 
+async function decodeWithoutHeifRotation(file,patches,signal){
+ const parts=[];
+ let start=0;
+ // Neutralize only this temporary decoding copy before applying the known rotation.
+ for(const {offset,bytes} of patches){
+  parts.push(file.slice(start,offset),Uint8Array.from(bytes));
+  start=offset+bytes.length;
+ }
+ parts.push(file.slice(start));
+ const neutral=new Blob(parts,{type:await detectImageMime(file)});
+ signal.throwIfAborted();
+ const image=new Image();
+ const url=URL.createObjectURL(neutral);
+ image.src=url;
+ try{
+  await image.decode();
+  signal.throwIfAborted();
+  return image;
+ }catch(error){
+  image.removeAttribute('src');
+  throw error;
+ }finally{URL.revokeObjectURL(url);}
+}
+
 export async function preparePicture(file, image, settings, type, signal, {strict=false, hashOriginal=true}={}) {
  let originalSha256,originalBytes;
  if(hashOriginal)try {
@@ -91,34 +129,57 @@ export async function preparePicture(file, image, settings, type, signal, {stric
  }
  const result = {originalSha256};
  if (signal.aborted || !settings.enabled) return result;
- let canvas;
+ let canvas,neutralImage,heif=false;
  try {
-  const sourceType=reencodingType(originalBytes ?? await file.arrayBuffer());
+  const buffer=originalBytes ?? await file.arrayBuffer();
+  const sourceType=reencodingType(buffer);
   originalBytes=null;
-  if (!sourceType || signal.aborted) return result;
+  if(signal.aborted)return result;
+  heif=!sourceType&&isHeifMime(await detectImageMime(file));
+  if(!sourceType&&!heif)return {...result,skipReason:'unsupported'};
   const {maxEdge,quality} = settings[type];
   const {naturalWidth: originalWidth,naturalHeight: originalHeight} = image;
+  let sourceImage=image,rotation=0;
+  if(heif){
+   const layout=inspectHeifForOptimization(buffer);
+   if(!layout)return {...result,skipReason:'unsupportedHeif'};
+   rotation=layout.rotation;
+   const swapsAxes=rotation%2;
+   if(originalWidth!==(swapsAxes?layout.height:layout.width)||originalHeight!==(swapsAxes?layout.width:layout.height)){
+    return {...result,skipReason:'unsupportedHeif'};
+   }
+   if(rotation){
+    try{neutralImage=await decodeWithoutHeifRotation(file,layout.patches,signal);}
+    catch{return signal.aborted?result:{...result,skipReason:'unsupportedHeif'};}
+    if(neutralImage.naturalWidth!==layout.width||neutralImage.naturalHeight!==layout.height){
+     return {...result,skipReason:'unsupportedHeif'};
+    }
+    sourceImage=neutralImage;
+   }
+  }
   const scale = Math.min(1,maxEdge/Math.max(originalWidth,originalHeight));
   canvas = document.createElement('canvas');
   canvas.width = Math.max(1,Math.round(originalWidth*scale));
   canvas.height = Math.max(1,Math.round(originalHeight*scale));
   const context = canvas.getContext('2d',{willReadFrequently:true});
-  // The browser presents the image in EXIF orientation. No second rotation is needed.
-  context.drawImage(image,0,0,canvas.width,canvas.height);
+  if(heif)drawHeif(context,sourceImage,canvas.width,canvas.height,rotation);
+  // For the existing raster paths the browser already applies EXIF orientation.
+  else context.drawImage(image,0,0,canvas.width,canvas.height);
   // Check source transparency too: shrinking can hide isolated transparent pixels.
   if (sourceType!=='jpeg') {
+   const {naturalWidth:width,naturalHeight:height}=sourceImage;
    const tile=document.createElement('canvas');
-   tile.width=Math.min(originalWidth,1024);
-   tile.height=Math.min(originalHeight,128);
+   tile.width=Math.min(width,1024);
+   tile.height=Math.min(height,128);
    try {
     const source=tile.getContext('2d',{willReadFrequently:true});
-    for (let y=0;y<originalHeight;y+=tile.height) {
-     for (let x=0;x<originalWidth;x+=tile.width) {
-      const w=Math.min(tile.width,originalWidth-x),h=Math.min(tile.height,originalHeight-y);
+    for (let y=0;y<height;y+=tile.height) {
+     for (let x=0;x<width;x+=tile.width) {
+      const w=Math.min(tile.width,width-x),h=Math.min(tile.height,height-y);
       source.clearRect(0,0,w,h);
-      source.drawImage(image,x,y,w,h,0,0,w,h);
+      source.drawImage(sourceImage,x,y,w,h,0,0,w,h);
       const pixels=source.getImageData(0,0,w,h).data;
-      for (let i=3;i<pixels.length;i+=4) if (pixels[i]!==255) return result;
+      for (let i=3;i<pixels.length;i+=4) if (pixels[i]!==255) return {...result,skipReason:heif?'unsupportedHeif':'unsupported'};
      }
     }
    } finally {
@@ -128,11 +189,11 @@ export async function preparePicture(file, image, settings, type, signal, {stric
   if (signal.aborted) return result;
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality/100));
   if (signal.aborted) return result;
-  if (!blob || blob.type!=='image/jpeg' || !blob.size){
+  if (!blob || blob.type!=='image/jpeg' || !blob.size || (heif&&await detectImageMime(blob)!=='image/jpeg')){
    if(strict)throw Error('Das Bild konnte nicht sicher kodiert werden. Möglicherweise fehlt Arbeitsspeicher.');
-   return result;
+   return {...result,skipReason:'encode'};
   }
-  if(blob.size>=file.size)return result;
+  if(blob.size>=file.size)return {...result,skipReason:'smaller'};
   const check=new Image();
   const url=URL.createObjectURL(blob);
   try {
@@ -141,7 +202,7 @@ export async function preparePicture(file, image, settings, type, signal, {stric
    if (signal.aborted) return result;
    if(check.naturalWidth!==canvas.width||check.naturalHeight!==canvas.height){
     if(strict)throw Error('Die kodierte Bildfassung hat ungültige Abmessungen.');
-    return result;
+    return {...result,skipReason:'encode'};
    }
   } finally {
    check.removeAttribute('src');
@@ -151,9 +212,11 @@ export async function preparePicture(file, image, settings, type, signal, {stric
    format:'image/jpeg',maxEdge,quality,originalWidth,originalHeight,originalSize:file.size
   }};
  } catch(error) {
+  if(heif)return signal.aborted?result:{...result,skipReason:'encode'};
   if(strict)throw error;
-  return result;
+  return {...result,skipReason:'encode'};
  } finally {
   if (canvas) canvas.width=canvas.height=0;
+  neutralImage?.removeAttribute('src');
  }
 }

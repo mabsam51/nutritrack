@@ -5,12 +5,17 @@
 Rekonstruktion der b005-Dokumentation aus den genehmigten Quellen. Die fachliche Vollprüfung der Matrix bleibt offen.
 
 
+## 0.4.2-b006 – Korrektur der HEIC/HEIF-Bildoptimierung
+
+- Nach der praktischen Prüfung von b005 genehmigte der Auftraggeber B01–B08 zur gezielten HEIC/HEIF-Korrektur. Lokal verwendet die Bildoptimierung nach Struktur- und Orientierungsprüfung den Browserdecoder und erzeugt mit dem jeweiligen vorhandenen Profil ein kleineres geprüftes JPEG. Bei unsicherer Konvertierung bleibt das Original erhalten. Der Bestandsdialog nennt die Gründe für übersprungene Bilder. Die native Nachprüfung beider Pfade steht aus. [Prüfnachweise](TESTPLAN.md#gezielte-heicheif-prüfung-b01b08)
+
 ## 0.4.2-b005 – Lokaler Entwicklungs- und Prüfstand
 
 - E-032 ergänzt das Menü um einen Navigationspfad und eine lokale Funktionssuche mit Synonymen.
 - E-030 ergänzt die Datensicherung um einen separaten, lesenden Bildexport mit ZIP-Prüfung, Bildverzeichnis, Manifest und SHA-256.
 - Die genehmigte Migration auf IndexedDB 2 erhält bestehende Daten und sperrt alte Programmversionen. Vollbackup-Format 1 bleibt erhalten. E-031 nutzt abgestufte Vorschauen, geprüfte Sicherungen, einen transaktionalen Inhaltsvergleich und beim Werksreset eine neue Datenbankgeneration. [Lokale Nachweise](TESTPLAN.md#lokale-fortsetzung-mit-m01-bis-m12)
 - F01–F06 schließen die in K11-T20 reproduzierte Lücke der Abhängigkeitsprüfung. Unbekannte möglicherweise abhängige Daten sperren die selektive Löschung. Die Schutzprüfung läuft auch vor der Änderung in derselben Schreibtransaktion. [Abschlussprüfung](TESTPLAN.md#gezielte-abschlussprüfung-f01-bis-f06)
+- Für den bereitgestellten TEST-Stand bestätigte der Auftraggeber am 18.12.2026 alle 11 praktischen Prüfpunkte.
 
 ## 0.4.2-b004 – Entwicklung, TEST-Bereitstellung und Anwenderabnahme am 17.12.2026
 
@@ -373,6 +378,11 @@ Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/a
 Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funktionen beschreiben den damaligen Stand. „Entwicklung“ bezeichnet einen belegten Entwicklungsstand, „TEST“ eine Testbereitstellung und „PROD“ eine Produktivveröffentlichung. Fehlt ein verlässliches Datum für das jeweilige Ereignis, bleibt es offen. [Pflege und Prüfung](README.md#versionshistorie-pflegen)
 
 <!-- begin app-history -->
+
+### 0.4.2-b006 – Bildoptimierung für HEIC und HEIF
+Entwicklung
+- **Korrigiert** Die Bildauswahl und die Bestandsoptimierung können geeignete Bilder im HEIC- und HEIF-Format als kleinere JPEGs speichern, wenn der Browser die Bilder zuverlässig dekodiert.
+- **Verbessert** Die Bestandsoptimierung erklärt, warum Bilder übersprungen werden. Bei unsicherer Konvertierung bleibt das Original erhalten.
 
 ### 0.4.2-b005 – Datensicherheit und Datenverwaltung
 Entwicklung
