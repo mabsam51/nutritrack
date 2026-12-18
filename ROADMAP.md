@@ -13,7 +13,7 @@ Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenhef
 | 0.3.5.4 | Bildoptimierung und Speicherverwaltung | Build b004 am 14.12.2026 mit 15/15 abgenommen und vollständig in 0.3.5.5-b001 enthalten. |
 | 0.3.5.5 | Bestandsoptimierung E-011 | Build b001 am 14.12.2026 produktiv veröffentlicht. E-009 bis E-014 abgenommen, F-010 bis F-015 abgeschlossen. F-007 für den allgemeinen Restore und F-008 bleiben offen. |
 | 0.4.1 | Ernährungstagebuch, chronologische Anzeige, Maßeinheiten, KI-Import und Aktualisierungsanzeige | In PROD veröffentlicht und fachlich wie technisch abgeschlossen. [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041) |
-| 0.4.2 | Individuelle Nährwertziele | Nächste Phase. Abschließende Fachkonzeption vom Anwender genehmigt. Technische Umsetzung noch nicht begonnen. |
+| 0.4.2 | Individuelle Nährwertziele und Bedienungsoptimierungen | NZ-001 bis NZ-016 in b001 umgesetzt und abgenommen (16/16). b002 mit zwei akzeptierten Abweichungen und b003 mit 44/44 Prüfpunkten in TEST abgenommen. [b004 nach praktischer Sichtung abgenommen](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004). Für b005 sind 11/11 praktische Prüfpunkte bestätigt. b006 wurde am 18.12.2026 nach 8/8 praktischen Prüfpunkten vollständig fachlich abgenommen. Die PROD-Freigabe wurde ausdrücklich zurückgehalten. [Abnahme b006](TESTPLAN.md#praktische-prüfung-und-formale-abnahme-042-b006) [Prüfbilanz b001](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b001) · [Prüfbilanz b002](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b002) · [Prüfbilanz b003](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b003) · [Weitere Reihenfolge](#entwicklungsreihenfolge-042) |
 | 0.4.3 | Bedienungskomfort | Folgeschritt. |
 | 0.4.4 | KI-Mahlzeitenerfassung | Folgeschritt. |
 | 0.4.5 | Gesamtabnahme Ernährungstagebuch | Nach den vorangehenden Schritten. |
@@ -24,12 +24,50 @@ Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenhef
 
 0.3.5.3 war auf das Zusammenspiel bereits abgenommener Funktionen begrenzt.
 
-0.4.1 ist fachlich und technisch abgeschlossen. TEST und PROD verwenden `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7).
+0.4.1 ist fachlich und technisch abgeschlossen. Zum Releaseabschluss von 0.4.1 verwendeten TEST und PROD `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7).
 
 Extern erfasste Nährwertbilder sollen auswählbar, vergrößert darstellbar und offline verfügbar sein.
 
 Die historische „Gesamtabnahme 0.3.5.0“ im Changelog gehört zum damaligen Programmstand 0.3.4.11. Barcode-Erfassung bleibt gemäß Pflichtenheft für v1 ausgegrenzt.
 
+
+## Entwicklungsreihenfolge 0.4.2
+
+Der Anwender hat folgende Reihenfolge genehmigt. Die [Erweiterungen und ihre Freigabegrenzen](PFLICHTENHEFT.md#geplante-erweiterungen-nach-042-b001) sind im Pflichtenheft erfasst.
+
+1. **0.4.2-b001** – Dokumentarischer Abschluss nach erfolgreicher iPhone-Abnahme am 16.12.2026 (58/58).
+2. **0.4.2-b002** – E-022 bis E-025 einschließlich beider Lebensmittellöschwege (E-025-A01) in TEST bereitgestellt. Am 16.12.2026 schloss der Anwender die iPhone-Abnahme mit 47/49 bestandenen Prüfpunkten und zwei akzeptierten Abweichungen ab. Die untere Hauptnavigation bleibt fixiert und die Bedienung über „Zurück“ und „Vor“ ist akzeptiert. F-020 bleibt unter Beobachtung. **Der Zwischenbuild 0.4.2-b002.1 entfällt auf ausdrückliche Anwenderentscheidung.**
+3. **0.4.2-b003** – Aufträge 1.0 und 1.1 umgesetzt und [technisch abgenommen](TESTPLAN.md#lokale-prüfungen-042-b003) (38/38 Anforderungen, 7/7 Prüfbereiche). TEST-Bereitstellung mit 3/3 Prüfbereichen und iPhone-Abnahme am 16.12.2026 mit 44/44 Prüfpunkten in fünf Bereichen abgeschlossen.
+   - **E-026 einschließlich E-026-A01** trennt die zentralen Toleranzen von den absoluten Profilvorgaben. Neue Tage erhalten unabhängig vom Profil eine eigene Kopie. Werkseinstellung ist Body Recomposition. Die [Matrix Version 1](PFLICHTENHEFT.md#042-b003) gilt für Energie und die drei Hauptmakronährstoffe.
+   - **E-027** entfernt ausschließlich den zusätzlichen Designschalter in der Kopfzeile. Designwahl und Speicherung unter **Menü → Einstellungen** bleiben erhalten.
+4. **0.4.2-b004** – E-026-A02 und E-028 am 17.12.2026 umgesetzt, in TEST bereitgestellt und vom Auftraggeber nach praktischer Sichtung abgenommen. 30/30 Anforderungen erfüllt, [4/4 technische Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b004) und [3/3 Bereitstellungsprüfbereiche](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004) bestanden.
+5. **0.4.2-b005** – E-030, E-031 und E-032 einschließlich der genehmigten Präzisierungen und der M01–M12-Migration wurden umgesetzt, technisch geprüft und in TEST bereitgestellt. Der Auftraggeber bestätigte 11/11 praktische Prüfpunkte.
+6. **0.4.2-b006** – HEIC/HEIF-Korrektur B01–B08 technisch geprüft und in TEST bereitgestellt. Der Auftraggeber bestätigte 8/8 praktische Prüfpunkte einschließlich der gezielten nativen iPhone-Prüfungen und nahm den Build am 18.12.2026 vollständig ab. [Prüfnachweise](TESTPLAN.md#praktische-prüfung-und-formale-abnahme-042-b006)
+7. **0.4.2** – Die PROD-Freigabe bleibt nach der fachlichen Abnahme ausdrücklich zurückgehalten.
+8. **Ab 0.4.3** – Die bisherige Roadmap mit dem Bedienungskomfort fortsetzen.
+
+### Genehmigte Umsetzungsschritte für 0.4.2-b005
+
+Die Reihenfolge dokumentiert die für b005 genehmigten und durchgeführten Schritte.
+
+1. E-032 – Menüorientierung und Navigationskomfort.
+2. E-030 – Separate Bildersicherung.
+3. E-031 – Differenzierte Rücksetz- und Löschfunktionen.
+4. Gezielte technische Prüfung der Änderungen und unmittelbar betroffenen Schnittstellen.
+5. TEST-Bereitstellung und praktische Sichtung durch den Auftraggeber.
+
+## Stand der Erweiterungen nach b003
+
+Für die noch offenen Arbeiten sind keine Veröffentlichungstermine festgelegt.
+
+| Vorhaben | Entscheidungsstand und nächster Klärungsbedarf |
+|---|---|
+| [E-026-A02 · Individuelle Tageszuordnung des Ernährungs- und Trainingsziels](PFLICHTENHEFT.md#e-026-a02-individuelle-tageszuordnung-des-ernährungs--und-trainingsziels) | In b004 abgenommen. Ausdrückliche Ausnahme für genau ein Datum bei unverändertem automatischem Bestandsschutz. |
+| [E-028 · Integrierte Versions- und Änderungshistorie](PFLICHTENHEFT.md#e-028-integrierte-versions--und-änderungshistorie) | In b004 abgenommen. Durchsuchbare Offline-Ansicht aus dem Changelog. |
+| [E-029 · Benutzerhandbuch als PDF](PFLICHTENHEFT.md#e-029-benutzerhandbuch-als-pdf) | Verbindlich für die fertige Anwendung. Das deutsche Handbuch ist bei relevanten Änderungen zu pflegen. |
+| [E-030 · Separate Bildersicherung mit logischen Dateinamen](PFLICHTENHEFT.md#e-030-separate-bildersicherung-mit-logischen-dateinamen) | In b005 umgesetzt und von der vollständigen fachlichen Abnahme von b006 umfasst. Ergänzung zur vollständigen Sicherung. |
+| [E-031 · Differenzierte Rücksetz- und Löschfunktionen](PFLICHTENHEFT.md#e-031-differenzierte-rücksetz--und-löschfunktionen) | In b005 einschließlich der genehmigten Schutzprüfungen umgesetzt und von der vollständigen fachlichen Abnahme von b006 umfasst. |
+| [E-032 · Menüorientierung und Navigationskomfort](PFLICHTENHEFT.md#e-032-menüorientierung-und-navigationskomfort) | In b005 umgesetzt und von der vollständigen fachlichen Abnahme von b006 umfasst. Navigationspfad, flache Menüs und Funktionssuche mit bestehendem Navigationsschutz. |
 
 ## Vorgeschlagene Optimierungen
 
@@ -38,3 +76,22 @@ Die folgenden Punkte sind zur späteren Entscheidung erfasst. Eine technische Um
 - **E-002-A01 bis E-002-A03:** [Akzeptierte Einschränkungen](TESTPLAN.md#fachliche-gesamtabnahme-am-05122026) bei geöffneter iPhone-Tastatur optional optimieren. Keine Zielversion festgelegt.
 - Appinterner Massenimport und persistente Importwarteschlangen sind zurückgestellt. Ihre endgültige Streichung kann nach erfolgreichem Nachweis des externen Arbeitsprozesses entschieden werden.
 - F-005 bis F-009 behalten den in [TESTPLAN.md](TESTPLAN.md) dokumentierten Status. F-007 und F-008 bleiben offen.
+
+## Genehmigte Reihenfolge für 0.4.2-b005
+
+E-032 → E-030 → E-031. Der Werksreset steht innerhalb von E-031 zuletzt. Die Implementierung wurde freigegeben. Die Ergebnisse und offenen Nachweise für E-031 sind im [aktuellen Teststand](TESTPLAN.md#lokale-fortsetzung-mit-m01-bis-m12) festgehalten.
+
+K-05 führt separat in dieser Reihenfolge
+
+1. Zentrale Speicherverwaltung und Kapazitätsanalyse.
+2. Vorgangsbezogene Sicherung und Wiederherstellung.
+3. Erweiterte Bildhistorienbereinigung und Dublettenanalyse.
+4. Nachträgliche Bildoptimierung.
+5. Analyse der tatsächlichen Lebensmittelnutzung.
+6. Externe Lebensmittelarchivierung.
+7. Archivierung historischer Zeiträume.
+8. Optionale archivübergreifende Auswertung.
+
+Ein skalierbares alternatives Vollbackup bleibt Rückfalloption. Das abschließende PDF-Handbuch E-029 bleibt vorgesehen.
+
+Die eigenständige Löschung interner Backups (E-031-36/-37) und eine neue Backupverwaltung sind für b005 zurückgestellt. Schutz interner Sicherungen und separate verlustfreie Sicherung vor einem zulässigen Werksreset bleiben Teil der b005-Nachweispflichten. [P02](docs/0.4.2-b005/PRAEZISIERUNGEN_DOK-002.md#dok-002-p02--eigenständige-löschung-interner-sicherungen)

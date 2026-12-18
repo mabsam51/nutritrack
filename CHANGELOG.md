@@ -1,14 +1,78 @@
 # Änderungshistorie
 
+## Dokumentationsereignis WH-001
+
+Rekonstruktion der b005-Dokumentation aus den genehmigten Quellen. Die fachliche Vollprüfung der Matrix bleibt offen.
+
+
+## 0.4.2-b006 – Korrektur der HEIC/HEIF-Bildoptimierung
+
+- Nach der praktischen Prüfung von b005 genehmigte der Auftraggeber B01–B08 zur gezielten HEIC/HEIF-Korrektur. Lokal verwendet die Bildoptimierung nach Struktur- und Orientierungsprüfung den Browserdecoder und erzeugt mit dem jeweiligen vorhandenen Profil ein kleineres geprüftes JPEG. Bei unsicherer Konvertierung bleibt das Original erhalten. Der Bestandsdialog nennt die Gründe für übersprungene Bilder. Die technische Prüfung und ihre Grenzen sind separat dokumentiert. [Prüfnachweise](TESTPLAN.md#gezielte-heicheif-prüfung-b01b08)
+- Am 18.12.2026 bestätigte der Auftraggeber 8/8 praktische Prüfpunkte für b006 einschließlich der gezielten nativen iPhone-Prüfungen beider Bildpfade. Nach Empfehlung der Projektleitung nahm er den Build mit allen implementierten Erweiterungen und Korrekturen vollständig ab. Die 11/11 praktischen Prüfpunkte für b005 bleiben separat ausgewiesen. Die PROD-Freigabe wurde ausdrücklich zurückgehalten. [Formale Erklärung und Nachweise](PROJEKTSTATUS.md#formale-abnahme-042-b006-am-18122026)
+
+## 0.4.2-b005 – Lokaler Entwicklungs- und Prüfstand
+
+- E-032 ergänzt das Menü um einen Navigationspfad und eine lokale Funktionssuche mit Synonymen.
+- E-030 ergänzt die Datensicherung um einen separaten, lesenden Bildexport mit ZIP-Prüfung, Bildverzeichnis, Manifest und SHA-256.
+- Die genehmigte Migration auf IndexedDB 2 erhält bestehende Daten und sperrt alte Programmversionen. Vollbackup-Format 1 bleibt erhalten. E-031 nutzt abgestufte Vorschauen, geprüfte Sicherungen, einen transaktionalen Inhaltsvergleich und beim Werksreset eine neue Datenbankgeneration. [Lokale Nachweise](TESTPLAN.md#lokale-fortsetzung-mit-m01-bis-m12)
+- F01–F06 schließen die in K11-T20 reproduzierte Lücke der Abhängigkeitsprüfung. Unbekannte möglicherweise abhängige Daten sperren die selektive Löschung. Die Schutzprüfung läuft auch vor der Änderung in derselben Schreibtransaktion. [Abschlussprüfung](TESTPLAN.md#gezielte-abschlussprüfung-f01-bis-f06)
+- Für den bereitgestellten TEST-Stand bestätigte der Auftraggeber am 18.12.2026 alle 11 praktischen Prüfpunkte.
+
+## 0.4.2-b004 – Entwicklung, TEST-Bereitstellung und Anwenderabnahme am 17.12.2026
+
+- **E-026-A02** ergänzt die ausdrücklich bestätigte Tageswahl als Ausnahme zu E-026-10. Für das ausgewählte Datum kann auch ein früheres Ziel ersetzt werden. Die App übernimmt die dann gültige Matrix unabhängig vom absoluten Profil und aktualisiert die Tagesbilanz.
+- **E-028** ergänzt die durchsuchbare, offline verfügbare Versionshistorie unter Einstellungen. Die [öffentlichen Kurztexte](#versionshistorie-der-app) werden aus diesem Dokument erzeugt. Die [Pflegeanleitung](README.md#versionshistorie-pflegen) beschreibt den Abgleich mit dem installierten Build.
+- 30/30 Anforderungen erfüllt, [4/4 technische Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b004) bestanden. Die neue Tageswahl verwendet das bestehende Sicherungsformat. Datenbank und Backupformat bleiben bei Version 1.
+- [3/3 Bereitstellungsprüfbereiche bestanden](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004). Der Auftraggeber hat E-026-A02 und E-028 nach praktischer Sichtung der öffentlichen TEST-Version abgenommen. Er meldete keine weiteren Fehler oder Änderungswünsche. Die PROD-Freigabe für 0.4.2 steht aus.
+
+## 0.4.2-b003 – Entwicklung, TEST-Bereitstellung und Abschluss der Anwenderabnahme am 16.12.2026
+
+- **E-026** ergänzt die zentrale Auswahl des Ernährungs- und Trainingsziels, vier feste Matrizen und 16 eigene Toleranzen. Ring und Balken zeigen Zonen und getrennte Markierungen. Die Tagesbilanz weist Toleranz und tatsächliche Zielerfüllung getrennt aus.
+- **E-026-A01** legt Body Recomposition als Werkseinstellung bei fehlender Auswahl fest. Neue Tage speichern Ziel und Matrix unabhängig vom absoluten Profil. Eine ausdrückliche Deaktivierung bleibt erhalten. Bestehende b002-Tage erhalten keine rückwirkende Bewertung.
+- **E-027** entfernt den Designschalter aus der Kopfzeile. Der Schalter unter Einstellungen verwendet weiterhin die gespeicherte Designwahl.
+- Zwei neue Module ergänzen den Offline-Cache. Datenbank und Backupformat bleiben bei Version 1. Keine Migration. Die lokale Prüfung deckte einen auf schmalen Bildschirmen zunächst unsichtbaren Energiering auf. Mit expliziter Breite bestand er die Nachprüfung.
+- [38/38 Anforderungen](PFLICHTENHEFT.md#042-b003) technisch verifiziert. [7/7 technische Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b003) bestanden, einschließlich 192/192 Grenzvergleichen und 14/14 Fällen zu E-026-A01. Die Ergänzungsprüfung B003-T05-A01 bestätigte den Umgang mit leeren Mahlzeitenstrukturen anhand von drei vorhandenen und drei ergänzenden Nachweisen.
+- [3/3 Bereitstellungsprüfbereiche und 44/44 Anwenderprüfpunkte](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b003) bestanden. Der Anwender bestätigte alle fünf Bereiche auf dem iPhone in der öffentlichen TEST-Anwendung. Keine offenen Anwenderprüfpunkte, neu gemeldeten Fehler oder blockierenden Befunde. F-019 bleibt geschlossen, F-020 unter Beobachtung. Die PROD-Freigabe für 0.4.2 steht aus.
+- Der Dokumentationsabschluss hält die [Prüf- und Sprachregeln](AGENTS.md) dauerhaft fest. Die [fünf weiteren Vorhaben](PFLICHTENHEFT.md#erweiterungen-nach-der-abnahme-von-042-b003) sind als Planung erfasst und ändern die Abnahme von b003 nicht.
+
+## 0.4.2-b002 – TEST-Bereitstellung und Anwenderabnahme am 16.12.2026
+
+- **E-022** strukturiert die Menüseite in fünf Bereiche mit eigenständigen Unterseiten. Die fünf Hauptziele und die Bedienelemente im Kopfbereich bleiben erhalten.
+- **E-023** ergänzt die feste Leiste „Zurück“ und „Vor“. Der flüchtige Verlauf stellt Ansichten mit ihren Parametern wieder her und durchläuft denselben Navigationsschutz wie die Hauptnavigation.
+- **E-024** weist bei der Bildoptimierung Vorschau, Speicherung, Abbruch und Fehler getrennt aus. Die Ergebnisübersicht nennt Bildzahlen, Speicherbedarf und tatsächlich erzielte Ersparnis.
+- **E-025** bündelt archivierte Lebensmittel und Zielprofile. Der erste lokale b002-Stand erlaubte das endgültige Löschen nur für einzelne archivierte Datensätze. Gespeicherte Tagebucheinträge und Tagesziele bleiben erhalten.
+- **E-025-A01** stellt auf Anwenderentscheidung das direkte Löschen aktiver Lebensmittel in der Produktliste wieder her. Der Löschweg im Archiv bleibt erhalten. Beide Wege nutzen dieselbe Sicherheitsabfrage und dieselben Löschsperren. Die Regeln für Zielprofile bleiben unverändert. [Korrekturprüfung B002-T04-A01](TESTPLAN.md#b002-t04-a01--beide-lebensmittellöschwege) lokal mit 6/6 bestanden.
+- Die drei neuen Module sind im Offline-Cache enthalten. Keine Datenmigration. 34/34 Anforderungen umgesetzt, [vier lokale Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b002) und 3/3 TEST-Bereitstellungsprüfbereiche bestanden. Die PROD-Freigabe für 0.4.2 steht aus.
+
+### Abnahme in der installierten TEST-PWA auf dem iPhone
+
+Menüstruktur 9/9, Vor- und Zurücknavigation 13/15, Bildoptimierungsabschluss 9/9 und Archivverwaltung einschließlich E-025-A01 16/16. **47/49 Anwenderprüfpunkte bestanden.** Der Anwender akzeptierte die zwei Abweichungen bei der Navigation nachträglich. Keine blockierenden Fehler. Insgesamt wurden 62 Prüfpunkte bzw. Prüfbereiche bewertet, davon 60 bestanden und zwei akzeptiert. [Prüfbilanz und Nachweise](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b002)
+
+- **F-019** ist durch Rücknahme der Beanstandung geschlossen. Die dauerhaft fixierte untere Hauptnavigation ist ausdrücklich gewünscht. Es gab keine technische Korrektur.
+- **E-023-A01** ist akzeptiert. Seitliche Wischgesten stehen in der installierten iPhone-PWA nicht zur Verfügung. Die Bedienung über „Zurück“ und „Vor“ mit Navigationsschutz bleibt bestehen. Keine zusätzliche Gestensteuerung.
+- **F-020** bleibt unter Beobachtung. Beim erneuten iPhone-Test trat das Flackern bei Texteingaben kaum noch auf. Der Prüfpunkt wurde als bestanden gemeldet. Die Ursache ist ungeklärt. Eine Untersuchung bei erneutem Auftreten setzt eine gesonderte Freigabe voraus.
+- **E-025-A01** ist vollständig abgenommen. Die Sicherheitsabfragen, Abhängigkeitsprüfungen und der Schutz historischer Daten bleiben für beide Löschwege verbindlich.
+
+Der Anwender hat den Zwischenbuild `0.4.2-b002.1` gestrichen. Beim Abschluss von b002 war E-027 für [b003](PFLICHTENHEFT.md#042-b003) genehmigt. E-026 einschließlich der farblichen Darstellung der Ziel- und Toleranzzonen befand sich noch in der Fachkonzeption. Beide Erweiterungen waren damals noch nicht umgesetzt.
+
+## 0.4.2-b001 – TEST-Bereitstellung und Anwenderabnahme am 16.12.2026
+
+- NZ-001 bis NZ-016 ergänzen manuelle Zielprofile, Tageszuordnung, drei Zielarten und eine grafische Tagesbilanz mit nachvollziehbarer Behandlung fehlender Angaben.
+- Der erste Eintrag und die gegebenenfalls nötige Standardkopie werden atomar gespeichert. Profiländerungen lassen frühere und laufende Tagesziele unberührt.
+- Die neuen Module gehören zum Offline-Cache. Datenbank und Backupformat bleiben bei Version 1. Keine Migration. [Technische Prüfungen](TESTPLAN.md#technische-prüfungen-042-b001)
+- Die Veröffentlichung in TEST war erfolgreich. Codex prüfte die öffentliche TEST-Anwendung direkt mit Chromium und synthetischen Daten. Der Anwender bestätigte in der installierten TEST-PWA auf dem iPhone alle fünf Abnahmebereiche. NZ-001 bis NZ-016 sind umgesetzt und abgenommen (16/16).
+- 8/8 technische Entwicklungsprüfungen, 5/5 Bereitstellungsprüfungen und 58/58 Anwenderprüfpunkte ergeben **71/71**. [Prüfbilanz und Grenzen](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b001)
+- Es wurden keine neuen Programmfehler gemeldet. Die Verbesserungsvorschläge E-022 bis E-025 für b002 und E-026 für b003 sind eigenständige Erweiterungen. Die [Entwicklungsreihenfolge](ROADMAP.md#entwicklungsreihenfolge-042) ist genehmigt. Der Releaseabschluss und die gesonderte PROD-Freigabe für 0.4.2 stehen aus.
+
 ## 0.4.1-b005 – PROD-Releaseabschluss am 16.12.2026
 
 - E-021-A01 wurde genehmigt und umgesetzt. Der Kopfbereich zeigt die laufende Prüfung, wartende Updates sowie Fehler und Offline-Zustand. Eine erfolgreiche Prüfung ohne Update bestätigt den aktuellen Stand für fünf Sekunden. Fehler und Offline-Meldungen bleiben zehn Sekunden sichtbar.
 - Der Anwender bestätigte am 15. und 16.12.2026 auf dem iPhone in TEST alle 5/5 Prüfbereiche mit 49/49 abschließenden Prüfpunkten für `0.4.1-b005`. Es wurden keine neuen Fehler, Auffälligkeiten oder Abweichungen gemeldet. U-B005-01 schließt die unterbrochene U-B003-01 ab.
 - Beide Standardprompts wurden mit Claude erfolgreich erprobt. S-B005-01 bis S-B005-05 bestanden. Insgesamt 35/35 technische Prüfbereiche, 25/25 Bereitstellungsprüfungen und 179 bestätigte, teilweise überlappende Anwenderprüfpunkte. [Abnahme, TEST-Nachweise und Prüfgrenzen](TESTPLAN.md#gesamtanwenderabnahme-041-b005)
 - E-016, E-017, E-018, E-020, E-021 und E-021-A01 sind abgenommen. E-019 bleibt verworfen. F-017 und F-018 bleiben geschlossen. Bei F-009 lassen unabhängige Tagebuchdaten die Produktlöschung zu. Bei anderen oder unbekannten Abhängigkeiten bleibt der Löschschutz konservativ.
-- Nach externer PROD-Sicherung und ausdrücklicher Freigabe wurde PR #11 gemergt. 0.4.1 ist fachlich und technisch abgeschlossen. TEST und PROD verwenden `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041)
+- Nach externer PROD-Sicherung und ausdrücklicher Freigabe wurde PR #11 gemergt. 0.4.1 ist fachlich und technisch abgeschlossen. Zum Releaseabschluss von 0.4.1 verwendeten TEST und PROD `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041)
 - Der Anwender bestätigte die einmalige externe Zusammenführung der Lebensmitteldaten. Die Wiederherstellungsfunktion blieb unverändert.
-- Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Die technische Umsetzung hat noch nicht begonnen.
+- Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Zum Abschluss von 0.4.1 hatte die technische Umsetzung noch nicht begonnen.
 
 Die folgenden Einträge geben den jeweiligen historischen Prüfstand wieder.
 
@@ -309,3 +373,223 @@ Vor der Veröffentlichung wurde eine vollständige Sicherung des Produktivbestan
 [PR #2](https://github.com/mabsam51/nutritrack/pull/2) wurde kontrolliert per Merge-Commit zusammengeführt und geschlossen. Der Merge-Commit `b77fa5f6a4cd881bb4c9bd68ab75ba7eef18d040` enthält denselben Dateibaum wie der freigegebene Entwicklungscommit `f208fbbe8b3adbfd99c8a6788ed64ccdea19ef8f`. Die Programmdateien entsprechen dem fachlich abgenommenen Quellcommit `1b5e4ad042b28df34110764e3f03f9f7bb2dd580`. IndexedDB bleibt auf Schema 1.
 
 Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/actions/runs/47645221075) veröffentlichte den Merge-Commit erfolgreich. Die bestehende Produktiv-PWA wurde erfolgreich auf 0.3.4.19 aktualisiert. Der Auftraggeber bestätigte am 07.12.2026 die [produktive Funktionsprüfung mit 14/14 bestandenen Fällen](TESTPLAN.md#produktive-funktionsprüfung-am-07122026) ohne Feststellungen. Der Release ist abgeschlossen. Die drei bei der fachlichen Gesamtabnahme akzeptierten Abweichungen bleiben dokumentiert.
+
+## Versionshistorie der App
+
+Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funktionen beschreiben den damaligen Stand. „Entwicklung“ bezeichnet einen belegten Entwicklungsstand, „TEST“ eine Testbereitstellung und „PROD“ eine Produktivveröffentlichung. Fehlt ein verlässliches Datum für das jeweilige Ereignis, bleibt es offen. [Pflege und Prüfung](README.md#versionshistorie-pflegen)
+
+<!-- begin app-history -->
+
+### 0.4.2-b006 – Bildoptimierung für HEIC und HEIF
+Entwicklung
+- **Korrigiert** Die Bildauswahl und die Bestandsoptimierung können geeignete Bilder im HEIC- und HEIF-Format als kleinere JPEGs speichern, wenn der Browser die Bilder zuverlässig dekodiert.
+- **Verbessert** Die Bestandsoptimierung erklärt, warum Bilder übersprungen werden. Bei unsicherer Konvertierung bleibt das Original erhalten.
+
+### 0.4.2-b005 – Datensicherheit und Datenverwaltung
+Entwicklung
+- **Neu** Menüpfad und Suche nach lokalen Anwendungsfunktionen.
+- **Neu** Separater, geprüfter Bildexport mit Dateiverzeichnis und Prüfsummen.
+- **Neu** Abgestufte Lösch- und Rücksetzfunktionen mit Vorschau und Schutzprüfungen.
+- **Kompatibilität** Datenbankversion 2 erhält bestehende Daten. Vollbackups der Formatversion 1 bleiben kompatibel.
+- **Korrigiert** Die Löschprüfung sperrt Vorgänge bei ungeklärten Datenabhängigkeiten.
+
+### 0.4.2-b004 – Ernährungsziel pro Tag und Versionshistorie
+Entwicklung · 17.12.2026
+- **Erweitert** In der Tagesbilanz lässt sich das Ernährungsziel nach Bestätigung für genau ein Datum ändern. Die Bewertung aktualisiert sich sofort.
+- **Neu** Unter Einstellungen kannst du die Versionshistorie auch offline durchsuchen.
+- **Kompatibilität** Die Tageswahl lässt dein Standardziel, das Nährwertzielprofil und andere Tage unverändert.
+
+### 0.4.2-b003 – Toleranzen für die Tagesbilanz
+TEST · 16.12.2026
+- **Neu** Wähle ein Ernährungs- und Trainingsziel oder lege individuelle Toleranzen fest. Ring und Balken zeigen, wie die Aufnahme zum Ziel passt.
+- **Kompatibilität** Neue Tage behalten ihre eigenen Grenzen. Bereits erfasste Tage erhalten keine nachträgliche Bewertung.
+- **Entfernt** Der zusätzliche Designschalter in der Kopfzeile entfällt. Hell und Dunkel bleiben unter Einstellungen verfügbar.
+
+### 0.4.2-b002 – Navigation und Archiv
+TEST · 16.12.2026
+- **Neu** Über Zurück und Vor wechselst du zwischen besuchten Ansichten. Im Archiv kannst du Lebensmittel und Zielprofile suchen und reaktivieren.
+- **Verbessert** Das Menü bündelt fünf Verwaltungsbereiche. Die Bildoptimierung zeigt die tatsächlich gespeicherte Ersparnis.
+- **Kompatibilität** Aktive Lebensmittel lassen sich weiterhin direkt löschen. Für archivierte gibt es den Löschweg im Archiv.
+
+### 0.4.2-b001 – Individuelle Nährwertziele
+TEST · 16.12.2026
+- **Neu** Benenne Zielprofile und ordne sie einzelnen Tagen zu. Die Bilanz zeigt die Aufnahme im Vergleich zu Zielwerten, Mindest- und Höchstmengen.
+- **Kompatibilität** Gesicherte Tagesziele bleiben bei späteren Profiländerungen erhalten.
+
+### 0.4.1-b005 – Rückmeldung bei der Aktualisierung
+PROD · 16.12.2026
+- **Verbessert** Die Kopfzeile meldet laufende Prüfungen, verfügbare Updates und fehlende Verbindung. Ist die App aktuell, verschwindet die Bestätigung nach fünf Sekunden.
+
+### 0.4.1-b004 – Aktualisierung in der Kopfzeile
+TEST · 15.12.2026
+- **Verbessert** Du kannst die App von allen Hauptseiten aus auf Aktualisierungen prüfen.
+
+### 0.4.1-b003 – Maßeinheiten und Herkunft
+TEST · 15.12.2026
+- **Erweitert** Beide KI-Vorlagen erfassen produktspezifische Mengen und die Herkunft von Gewichts- und Volumenangaben getrennt.
+- **Verbessert** Die Kopfzeile zeigt den Build. Produkteditor und Tagebuch weisen auf fehlende Berechnungsgrundlagen hin.
+
+### 0.4.1-b002 – Mahlzeiten in zeitlicher Reihenfolge
+TEST · 15.12.2026
+- **Verbessert** Mahlzeiten mit Uhrzeit erscheinen chronologisch. Die Ansicht bleibt nach Änderungen bei der betroffenen Mahlzeit.
+- **Korrigiert** Die Mengenauswahl berücksichtigt hinterlegte Portionen und zugehörige Einheiten.
+
+### 0.4.1-b001 – Ernährungstagebuch
+TEST · 15.12.2026
+- **Neu** Auf Heute kannst du Mahlzeiten und Lebensmittel offline erfassen und die Nährwerte des Tages ansehen.
+- **Kompatibilität** Einträge behalten ihre Nährwerte unabhängig von späteren Produktänderungen.
+- **Entfernt** Das frühere Menüwerkzeug zur Bereinigung alter Erkennungsdaten entfällt.
+
+### 0.3.5.5-b001 – Gespeicherte Bilder optimieren
+PROD · 14.12.2026
+- **Neu** Nach externer Sicherung kannst du vorhandene Bilder in einer Arbeitskopie optimieren.
+- **Kompatibilität** Änderungen am Datenbestand während der Optimierung verhindern die Übernahme einer veralteten Kopie.
+
+### 0.3.5.4-b004 – Bildhinweise für die Massenerfassung
+TEST · 14.12.2026
+- **Verbessert** Die KI-Vorlage erklärt die Übernahme von Bildern und den Erhalt der Bildhistorie genauer.
+- **Entfernt** Die noch gesperrte Bedienoberfläche für die Optimierung vorhandener Bilder entfällt in diesem Stand.
+
+### 0.3.5.4-b003 – Bilder bei der KI-Massenerfassung
+Entwicklung
+- **Erweitert** Die Standardvorlage 1.2 ermöglicht die Optimierung neuer Bilder nach der Analyse der Originale.
+- **Kompatibilität** Bisherige Archivbilder und eigene Vorlagen bleiben unverändert.
+
+### 0.3.5.4-b002 – Bildformat und Speicheranalyse
+Entwicklung
+- **Korrigiert** Die App erkennt das Originalformat an der Bilddatei und meldet fehlerhafte Verknüpfungen in der Bildhistorie.
+- **Verbessert** Speicheranzeige und Sicherungshinweis verwenden denselben Datenstand.
+
+### 0.3.5.4-b001 – Speicherbedarf und neue Bilder
+Entwicklung
+- **Neu** Die Speicherübersicht zeigt die Auslastung. Vor dem Speichern neuer Bilder kannst du die Optimierung prüfen oder das Original behalten.
+
+### 0.3.5.2-b001 – Mehrere Produkte mit KI erfassen
+PROD · 14.12.2026
+- **Neu** Die Massenerfassung führt durch Sicherung, Vorlage, externe KI und Wiederherstellung.
+- **Erweitert** Beim Einzelimport kannst du Marke und Hersteller gezielt übernehmen.
+- **Kompatibilität** Eigene Vorlagen für die Massenerfassung sind in der Sicherung enthalten.
+
+### 0.3.4.20-b001 – Getrennte App-Umgebungen
+PROD · 08.12.2026
+- **Neu** Das Testsystem ist an der orangefarbenen Kennzeichnung und eigenen Symbolen erkennbar. Sicherungen nennen ihre Herkunft.
+- **Verbessert** Eine neue App-Version wartet auf das Schließen offener Fenster.
+
+### 0.3.4.19 – Sicherer Wechsel aus der Produktbearbeitung
+PROD · 07.12.2026
+- **Verbessert** Die Navigation schützt ungespeicherte Produkt- und KI-Daten. Die Zurück-Schaltfläche bleibt beim Scrollen sichtbar.
+- **Erweitert** Vorschaubilder lassen sich als großes Original öffnen.
+
+### 0.3.4.18 – Bereinigung der Texterkennung
+Entwicklung · 04.12.2026
+- **Entfernt** Nicht mehr benötigte Sprachmodelle und Dateien der lokalen Texterkennung entfallen.
+
+### 0.3.4.17 – Auswahl der Nährwertbasis
+Entwicklung · 04.12.2026
+- **Korrigiert** Bei abweichender Nährwertbasis kannst du vor der KI-Übernahme die Basis auswählen. Ein Wechsel erfordert eine Bestätigung.
+
+### 0.3.4.16 – Lebensmittel endgültig löschen
+Entwicklung · 04.12.2026
+- **Neu** Vor dem Löschen aktiver oder archivierter Produkte zeigt eine Vorschau die betroffenen Nährwertversionen und Bilder.
+
+### 0.3.4.15 – Vereinfachte KI-Auswahl
+Entwicklung · 04.12.2026
+- **Verbessert** Wähle Werte direkt in der KI-Vorschau. Beim Zurückgehen kannst du speichern, verwerfen oder weiterarbeiten.
+- **Entfernt** Die lokale Texterkennung entfällt.
+
+### 0.3.4.14 – Erkannte Werte vergleichen
+Entwicklung · 04.12.2026
+- **Erweitert** Die gemeinsame Auswahl zeigt bisherige und erkannte Werte nebeneinander und fasst die Übernahme zusammen.
+
+### 0.3.4.13 – Alte Bildversionen verwalten
+Entwicklung · 04.12.2026
+- **Erweitert** Historische Bilder lassen sich einzeln oder gemeinsam löschen. Aktuell zugeordnete Bilder bleiben geschützt.
+- **Verbessert** Bildgrößen und Versionszähler erleichtern die Auswahl.
+
+### 0.3.4.12 – Produktvorschau und Portionsgewicht
+Entwicklung · 04.12.2026
+- **Neu** Die Produktliste zeigt Vorschaubilder. Das Portionsgewicht lässt sich getrennt von der Nährwertbasis speichern.
+- **Korrigiert** Der Designwechsel erhält die geöffnete Eingabemaske.
+
+### 0.3.4.11 – Lesbarkeit der KI-Vorschau
+Entwicklung · 04.12.2026
+- **Korrigiert** Farben und Rahmen unterscheiden die Zustände der Vorschau wieder sichtbar.
+
+### 0.3.4.10 – Strukturierte KI-Vorschau
+Entwicklung · 03.12.2026
+- **Verbessert** Die farbige Vorschau macht Konflikte vor der Übernahme sichtbar.
+- **Erweitert** Die Eingabe unterstützt Portionsanzahl und Portionsgewicht.
+
+### 0.3.4.9 – KI-Daten gezielt übernehmen
+Entwicklung · 03.12.2026
+- **Erweitert** Prüfe erkannte Werte, Warnungen und Konflikte. Du kannst gezielt leere Felder ergänzen.
+
+### 0.3.4.8 – Nährwerte mit externer KI erfassen
+Entwicklung · 03.12.2026
+- **Neu** Kopiere eine Vorlage für eine externe KI und lasse die eingefügte Antwort auf ihr Format prüfen.
+
+### 0.3.4.7 – Geführte Wiederherstellung
+Entwicklung · 03.12.2026
+- **Verbessert** Drei Schritte führen durch Dateiauswahl, Sicherheitskopie und Wiederherstellung.
+
+### 0.3.4.6 – Sicherungen wiederherstellen
+Entwicklung · 03.12.2026
+- **Neu** Die App prüft ZIP-Sicherungen vor der Wiederherstellung und zeigt eine Vorschau.
+- **Kompatibilität** Für die ZIP-Datei und den entpackten Inhalt gelten jeweils höchstens 512 MiB.
+
+### 0.3.4.5 – Vollständige Datensicherung
+Entwicklung · 03.12.2026
+- **Neu** Exportiere deine lokalen Daten einschließlich der Originalbilder als ZIP-Datei.
+
+### 0.3.4.4 – Dezimalzahlen und Aktualisierungen
+Entwicklung · 03.12.2026
+- **Verbessert** Zahlen erscheinen mit Dezimalkomma. Die Aktualisierungsprüfung ist auch auf Heute verfügbar.
+
+### 0.3.4.3 – Texterkennung vor dem Speichern
+Entwicklung · 03.12.2026
+- **Erweitert** Die damalige lokale Erkennung konnte neu ausgewählte Nährwertbilder vor dem Speichern auswerten.
+
+### 0.3.4 – Nährwertvorschläge aus Bildern
+Entwicklung · 03.12.2026
+- **Neu** Erkannte Werte wurden zur Prüfung vorgeschlagen und konnten einzeln übernommen werden.
+
+### 0.3.3.3 – Zeilen und Spalten erkennen
+Entwicklung · 03.12.2026
+- **Verbessert** Die lokale Texterkennung berücksichtigte die Position von Wörtern in der Nährwerttabelle.
+
+### 0.3.3.2 – Bildfilter für die Texterkennung
+Entwicklung · 03.12.2026
+- **Erweitert** Bildfilter halfen, schwer lesbare Nährwertangaben für die Erkennung aufzubereiten.
+
+### 0.3.3.1 – Bildausschnitt und Drehung
+Entwicklung · 03.12.2026
+- **Erweitert** Der zu lesende Ausschnitt ließ sich zuschneiden und drehen. Das Originalbild blieb unverändert.
+
+### 0.3.3 – Lokale Texterkennung
+Entwicklung · 03.12.2026
+- **Neu** Die damalige Texterkennung für Nährwertbilder unterstützte Deutsch, Englisch und Italienisch.
+
+### 0.3.2 (Update 1) – Aktualisierung in Safari
+Entwicklung · 03.12.2026
+- **Korrigiert** Die App lud beim Aktualisieren die neuen Dateien und bot eine manuelle Prüfung im Menü an.
+
+### 0.3.2 – Bildverwaltung
+Entwicklung · 03.12.2026
+- **Neu** Bilder erhalten nachvollziehbare Namen und eine Versionshistorie. Du kannst sie ansehen, wiederherstellen und exportieren.
+
+### 0.3.1 – Kamera und Dateiauswahl
+Entwicklung · 03.12.2026
+- **Neu** Erfasse Produkt- und Nährwertbilder mit der Kamera oder wähle vorhandene Dateien aus.
+
+### 0.2.0 – Lebensmitteldatenbank
+Entwicklung · 03.12.2026
+- **Neu** Lege Lebensmittel und Nährwertversionen an, suche und filtere Produkte und markiere Favoriten.
+
+### 0.1.1 – App-Symbol
+Entwicklung · 03.12.2026
+- **Verbessert** Das App-Symbol steht in mehreren Größen für den Home-Bildschirm bereit.
+
+### 0.1.0 – Erste App-Version
+Entwicklung · 03.12.2026
+- **Neu** NutriTrack startet mit Navigation, lokaler Speicherung, hellem und dunklem Design sowie Offline-Nutzung.
+<!-- end app-history -->

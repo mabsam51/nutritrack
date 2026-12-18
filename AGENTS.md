@@ -5,9 +5,16 @@
 - Der Nutzer ist Auftraggeber und besitzt die endgültige Entscheidungs-, Freigabe- und Abnahmebefugnis.
 - Das ChatGPT-Projekt „Nährwerte Scanner“ ist die zentrale Projektleitung. Es verantwortet Konzeption, Anforderungen, Roadmap, Entwicklungsentscheidungen, Arbeitsaufträge und Qualitätssicherung.
 - Codex verantwortet technische Analyse, Implementierung, technische Tests und Dokumentation innerhalb des ausdrücklich freigegebenen Arbeitsumfangs. Codex darf technische Lösungswege innerhalb freigegebener Anforderungen selbstständig erarbeiten. Fachliche Entscheidungen, Änderungen bestehender Anforderungen und Erweiterungen des Arbeitsumfangs erfordern eine Freigabe durch den Auftraggeber.
-- Versionsänderungen, Datenmigrationen, Commits, Pull Requests, direkte Pushes auf `main`, Merges und Veröffentlichungen erfordern eine ausdrückliche Freigabe. Ein Roadmap-Eintrag oder eine Befundnummer erteilt keine Implementierungsfreigabe. Für Massenimport gilt die ausdrückliche Freigabe gemäß [Roadmap](ROADMAP.md).
-- Grundsätzlich auf Deutsch berichten.
-- Kann ChatGPT eine notwendige technische Prüfung nicht selbst durchführen, übernimmt Codex diese Prüfung und liefert nachvollziehbare Ergebnisse an die Projektleitung.
+- Entwicklung, Versionsänderungen, Datenmigrationen, Commits, Pushes einschließlich direkter Pushes auf `main`, Pull Requests, Merges, TEST-Bereitstellungen und PROD-Veröffentlichungen erfordern eine ausdrückliche Freigabe für den jeweiligen Umfang. Ein Roadmap-Eintrag oder eine Befundnummer erteilt keine Implementierungsfreigabe. Für Massenimport gilt die ausdrückliche Freigabe gemäß [Roadmap](ROADMAP.md).
+
+## Verbindliche Sprachregelung
+
+Für die weitere Projektarbeit gelten dauerhaft folgende Regeln.
+
+- Die Projektleitung schreibt alle künftigen Codex-Aufträge auf Englisch. Das umfasst Entwicklung, Korrekturen, technische Prüfungen, Dokumentation, Commits, Pushes und Bereitstellungen. Bereits genehmigte deutschsprachige Aufträge bleiben gültig.
+- Codex kommuniziert mit dem Auftraggeber und der Projektleitung auf Deutsch. Das gilt für Fortschrittsmeldungen, Rückfragen, Befunde, Warnungen, Prüfergebnisse, Fehlerbeschreibungen und Abschlussberichte.
+- Die Projektleitung kommuniziert auf Deutsch. Fachkonzepte, Anforderungen, `README.md`, `PFLICHTENHEFT.md`, `ROADMAP.md`, `CHANGELOG.md` und `TESTPLAN.md` bleiben deutschsprachig. Dasselbe gilt für die Bedienoberfläche, Meldungen und Hilfetexte der Anwendung.
+- Neue Bezeichner im Quellcode folgen den bestehenden Konventionen und sollen englisch sein. Bestehende Bezeichner, Dateien, Datenbankfelder, gespeicherte Datensätze und Nutzerdaten nicht allein aus Sprachgründen umbenennen oder ändern. Technische Literale, Pfade, Befehle, Kennungen und originale Fehlermeldungen bei Bedarf unverändert wiedergeben. Die Regel begründet keine nachträgliche Übersetzung oder sonstige Überarbeitung unbeteiligter Teile.
 
 ## Verbindlicher Entwicklungsprozess
 
@@ -15,14 +22,43 @@
 2. Freigabe durch den Auftraggeber.
 3. Technischer Arbeitsauftrag an Codex.
 4. Technische Analyse und Implementierung.
-5. Automatisierte technische Tests.
-6. Auswertung durch die Projektleitung.
-7. Bereitstellung des freigegebenen Teststands.
-8. Manueller Abnahmetest durch den Auftraggeber.
-9. Dokumentation der Abnahme.
+5. Änderungsbezogene technische Prüfung durch Codex, soweit geeignet automatisiert.
+6. Bewertung der Nachweise durch die Projektleitung anhand der genehmigten Anforderungen.
+7. Nach erfolgreicher technischer Prüfung und ausdrücklicher Freigabe Bereitstellung und Kontrolle in TEST.
+8. Praktische Nutzung in TEST und selbst gewählte Stichproben durch den Auftraggeber.
+9. Tatsächliche Rückmeldungen, Prüfungen und Abnahmeentscheidungen dokumentieren.
 10. Ausdrückliche Freigabe des nächsten Entwicklungsschritts.
 
-Automatisierte Tests ersetzen niemals die manuelle Nutzerabnahme.
+## Änderungsbezogene Prüf- und Teststrategie
+
+Diese Regel gilt dauerhaft. Codex führt die notwendigen technischen Prüfungen durch und liefert nachvollziehbare Belege. Das gilt insbesondere, wenn ChatGPT eine erforderliche Prüfung nicht selbst durchführen kann. Die ChatGPT-Projektleitung entscheidet, ob die Belege für die genehmigten Anforderungen ausreichen. Die endgültige Entscheidungs-, Abnahme- und Freigabebefugnis bleibt beim Auftraggeber.
+
+**Prüfumfang**
+
+- Nur neue und geänderte Funktionen sowie unmittelbar betroffene Schnittstellen und Abhängigkeiten im erforderlichen Umfang prüfen. Bereits abgenommene, unberührte Funktionen behalten ihre Abnahme. Keine routinemäßigen Wiederholungen oder vollständigen Regressionstests.
+- Reine Dokumentationsänderungen erfordern keine funktionalen Programmtests. Bei einer Bereitstellung nur den freigegebenen Dateistand, die korrekte Version und die richtige Zielumgebung prüfen.
+- Zusätzliche Prüfungen nur bei einem konkreten Fehlerhinweis oder einem begründeten technischen Risiko durchführen. Anlass und Notwendigkeit ausdrücklich dokumentieren.
+
+**Beteiligung des Auftraggebers**
+
+Nach erfolgreicher technischer Prüfung und genehmigter TEST-Bereitstellung nutzt der Auftraggeber die App im Alltag. Er entscheidet selbst, was er stichprobenartig prüft. Umfangreiche verpflichtende manuelle Prüflisten entfallen als Regelverfahren. Keine Wiederholung technisch ausreichend geprüfter Fälle vom Auftraggeber verlangen.
+
+Eine eng begrenzte manuelle Prüfung nur anfordern, wenn eine wichtige Funktion technisch nicht ausreichend prüfbar ist, ein konkretes gerätespezifisches Problem die Prüfung am Gerät erfordert oder ein relevanter offener Befund die direkte Bestätigung des Auftraggebers braucht. Die Notwendigkeit der konkreten Prüfung erläutern.
+
+**Nachweise und spätere Befunde**
+
+Entwicklungs- und Abnahmeberichte nennen den tatsächlichen Prüfumfang. Quellcodeanalyse, technische Ausführung, Simulation, Nutzerrückmeldung, praktische Stichprobe und ungeprüftes Geräteverhalten getrennt ausweisen. Als manuell geprüft gilt nur, was der Auftraggeber selbst geprüft oder ausdrücklich als geprüft bestätigt hat. Die [Protokollregeln](TESTPLAN.md#vorbereitung-und-protokoll) gelten auch für wiederverwendete Nachweise.
+
+Später entdeckte Fehler erfassen, bewerten und priorisieren. Nur im gesondert freigegebenen Umfang korrigieren und danach gezielt nach dieser Strategie prüfen. Spätere Erweiterungswünsche heben eine abgeschlossene Abnahme nicht automatisch auf.
+
+## Dauerhafte Navigationsgrundsätze
+
+- Orientierung vor Funktionsvielfalt. Die aktuelle Position muss erkennbar bleiben.
+- Menüstrukturen möglichst flach halten.
+- Die Navigation in allen Bereichen einheitlich gestalten.
+- Funktionen direkt erreichbar machen.
+- Die Bildschirmfläche auf Smartphones platzsparend nutzen.
+- Kein Navigationsweg darf bestehende Schutzmechanismen umgehen. Suchtreffer dürfen nur die zugehörige Funktion öffnen und niemals direkt eine destruktive Aktion auslösen.
 
 ## Repository und Prüfungen
 
@@ -40,3 +76,31 @@ Automatisierte Tests ersetzen niemals die manuelle Nutzerabnahme.
 - Den unveränderten Dateibaum in einem Snapshot mit identischer Git-Tree-ID, eigener Commit-ID und datenschutzfreundlicher Autor- und Committer-Identität sichern. Quellrepository, Quellcommit und Tree-ID im Snapshot dokumentieren. Der erste Snapshot hat keinen Elterncommit. Spätere Snapshots können auf dem vorherigen freigegebenen Testsnapshot aufbauen. Die ursprüngliche Entwicklungshistorie bleibt im Quellrepository.
 - Die Identität des übertragenen Trees unabhängig verifizieren und den tatsächlich bereitgestellten Build bei der Geräteprüfung eindeutig zuordnen. Bei Builds mit gleicher App- und Cache-Version kann ein alter Service Worker weiterhin alte Dateien ausliefern.
 - Keine automatische Synchronisierung oder Veröffentlichung einrichten. Bereits dokumentierte Teststände erhalten und auf Force-Pushes verzichten. Die [README](README.md#produktiv--und-testsystem) nennt die getrennten Origins.
+
+## Unmittelbare Sicherung genehmigter Originalquellen
+
+Zukünftige genehmigte Fachkonzeptionen werden unmittelbar als eigenständige Originaldokumente gesichert. Originalkennungen einschließlich Dokumentkontext und Quellbezug bleiben erhalten. Fachliche Zustimmung, Dokumentation, Implementierungsfreigabe, Implementierung, technische Prüfung, TEST-Bereitstellung, Anwenderabnahme und PROD-Freigabe werden getrennt geführt.
+
+## Dauerhafte Projektsicherungsregeln
+
+Genehmigt am 17.12.2026.
+
+| ID | Festlegung |
+|---|---|
+| PS-01 | Jeder abgeschlossene Arbeitsauftrag mit Dateiänderungen erhält eine vollständige Sicherung seines Endstands. |
+| PS-02 | Die Sicherung enthält die tatsächlichen Dateien und nicht lediglich Ergebnisberichte oder Prüfsummen. |
+| PS-03 | Uncommittete Änderungen und neu angelegte Dateien müssen vollständig berücksichtigt werden. |
+| PS-04 | Die Sicherung wird außerhalb der temporären Codex-Arbeitsumgebung dauerhaft verfügbar gehalten. |
+| PS-05 | Dateibestand, Einzelprüfsummen und Gesamtfingerabdruck werden dokumentiert. |
+| PS-06 | Die Wiederherstellbarkeit wird vor der Auftragsabnahme überprüft. |
+| PS-07 | Jeder neue Arbeitsauftrag beginnt mit einer Überprüfung des zuletzt freigegebenen Referenzstands. |
+| PS-08 | Git-Commits bleiben gesondert genehmigungspflichtig. Bis dahin muss eine unabhängige vollständige Sicherung vorliegen. |
+| PS-09 | GitHub ist die maßgebliche dauerhafte Informationsgrundlage des Projekts. |
+| PS-10 | Eine zentrale PROJEKTSTATUS.md dokumentiert jederzeit den verbindlichen Projektstand. |
+| PS-11 | Vor jedem neuen Arbeitsauftrag sind der Projektstatus und die relevanten führenden Dokumente zu lesen. |
+| PS-12 | Nach jedem abgeschlossenen Arbeitsauftrag wird der Projektstatus aktualisiert. |
+| PS-13 | Genehmigte Dokumentations- und Entwicklungsstände werden nach ausdrücklicher Freigabe dauerhaft in Git gesichert. |
+| PS-14 | Bei fehlendem Gesprächskontext erfolgt der Wiedereinstieg anhand der Repository-Dokumentation und nicht anhand vermuteter Erinnerungen. |
+| PS-15 | Nicht sicherheitskritische Dokumentationslücken werden transparent geführt, ohne automatisch die gesamte weitere Entwicklung zu blockieren. |
+
+Die ergänzenden Regeln PS-09 bis PS-15 sind ausdrücklich genehmigt. Der [Projektstatus](PROJEKTSTATUS.md) enthält den Genehmigungswortlaut. Git-Sicherungen nach PS-13 setzen eine ausdrückliche Freigabe der jeweiligen Git-Aktionen voraus.

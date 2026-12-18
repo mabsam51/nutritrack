@@ -1,13 +1,29 @@
 # Testplan
 
-Die fachlichen Abnahmekriterien stehen im [Pflichtenheft](PFLICHTENHEFT.md). Dieser Testplan beschreibt reproduzierbare Prüfungen. Die folgenden Prüffälle ergänzen die historischen Regressionstests. Sie wurden bei der Dokumentationskonsolidierung nicht ausgeführt.
+Die fachlichen Abnahmekriterien stehen im [Pflichtenheft](PFLICHTENHEFT.md). Dieser Testplan enthält reproduzierbare Prüffälle und die Nachweise der einzelnen Entwicklungsstände. Die bei der früheren Dokumentationskonsolidierung ergänzten Fälle wurden damals nicht ausgeführt. Historische Prüflisten gelten für den jeweiligen Stand und begründen keine Wiederholungspflicht.
+
+## Änderungsbezogene Prüf- und Teststrategie
+
+Für künftige Stände gilt dauerhaft der [verbindliche Entwicklungsprozess](AGENTS.md#verbindlicher-entwicklungsprozess). Der Auftraggeber behält die endgültige Entscheidung und Abnahme. Entwicklung, Commit, Push, Bereitstellung, Merge und PROD-Freigabe bedürfen weiterhin seiner ausdrücklichen Genehmigung im jeweiligen Umfang.
+
+| Schritt | Vorgehen und Nachweis |
+|---|---|
+| Prüfbedarf bestimmen | Nur neue oder geänderte Funktionen und die unmittelbar betroffenen Schnittstellen und Abhängigkeiten prüfen. Unberührte Abnahmen bleiben gültig. Keine routinemäßigen Wiederholungen oder Vollregressionen. Bei reinen Dokumentationsänderungen entfallen funktionale Tests. |
+| Technisch prüfen | Codex übernimmt die erforderlichen Prüfungen, insbesondere diejenigen, die ChatGPT nicht selbst durchführen kann. Die ChatGPT-Projektleitung vergleicht die Nachweise mit den genehmigten Anforderungen und entscheidet, ob sie ausreichen. |
+| Zusätzliche Prüfung begründen | Nur bei konkretem Fehlerhinweis oder begründetem technischem Risiko den Umfang erweitern. Den Anlass und die Notwendigkeit der zusätzlichen Prüfung ausdrücklich protokollieren. |
+| Freigegebenen Stand bereitstellen | Nach erfolgreicher technischer Prüfung und ausdrücklicher Genehmigung in TEST bereitstellen. Die Bereitstellungsprüfung beschränkt sich auf Dateistand, Version und Zielumgebung. |
+| Praktisch nutzen | Der Auftraggeber nutzt TEST im Alltag und wählt Stichproben selbst. Umfangreiche manuelle Pflichtlisten entfallen als Standard. Technisch ausreichend belegte Fälle muss er nicht wiederholen. |
+| Spätere Fehler behandeln | Befund erfassen, bewerten und priorisieren. Nach gesonderter Freigabe gezielt korrigieren und die betroffene Änderung nach dieser Strategie prüfen. Neue Erweiterungswünsche ändern frühere Abnahmekriterien und Ergebnisse nicht rückwirkend. |
+
+Eine manuelle Prüfung nur für eine klar abgegrenzte Frage anfordern und die Notwendigkeit erklären. Zulässige Gründe sind eine wichtige technisch nicht ausreichend prüfbare Funktion, ein konkretes Problem, das nur am tatsächlichen Gerät überprüfbar ist, oder ein relevanter offener Befund, den der Auftraggeber selbst bestätigen muss.
 
 ## Vorbereitung und Protokoll
 
 - Testdaten in einem getrennten Browserprofil anlegen. Für den ZIP-Rundlauf ein zweites Profil oder Gerät mit separatem Speicher verwenden. Vor einem Update den Ausgangsstand dokumentieren.
 - Bei lokaler Ausführung die Einrichtung aus der [README](README.md) verwenden und den gewählten Port während aller Prüfungen und Aufrufe beibehalten.
-- Pro Fall Datum, sichtbare App-Version, Commit oder Build-Referenz soweit belegt, Gerät, Betriebssystem, Browser, Installationsmodus, Testdaten, Ist-Ergebnis und Abweichungen erfassen.
-- Status je Fall als bestanden, fehlgeschlagen, blockiert oder nicht ausgeführt angeben. Technische Testergebnisse und manuelle Nutzerabnahme nach dem [Entwicklungsprozess](AGENTS.md) dokumentieren. Tatsächliche Abnahmeergebnisse stehen im [Changelog](CHANGELOG.md).
+- Für technische Prüfungen Datum, sichtbare App-Version, belegte Commit- oder Build-Referenz, Umgebung, Gerät, Betriebssystem, Browser, Installationsmodus, Testdaten, Soll, Ist und Abweichungen festhalten, soweit verfügbar. Den Status je Fall als bestanden, fehlgeschlagen, blockiert oder nicht ausgeführt angeben.
+- In Entwicklungs- und Abnahmeberichten den tatsächlichen Umfang ausweisen. Quellcodeanalyse, ausgeführte technische Prüfungen, simulierte Bedingungen, Bereitstellungsnachweise, Rückmeldungen, praktische Stichproben und ungeprüftes Geräteverhalten getrennt dokumentieren. Nur vom Auftraggeber selbst ausgeführte oder ausdrücklich als geprüft bestätigte Fälle als manuell geprüft ausweisen. Eine Rückmeldung allein belegt keine vollständige Prüfung.
+- Wiederverwendete Nachweise mit Herkunft nennen. Anforderungen, Teilvergleiche und bereits belegte Fälle nicht als zusätzliche neue Tests zählen. Tatsächliche Abnahmeentscheidungen im [Changelog](CHANGELOG.md) festhalten.
 
 ## Historische Regressionen und Dokumentationslücken
 
@@ -602,7 +618,7 @@ Die damalige Workflow-Abfrage der Projektleitung ergab keinen Eintrag. Bei der A
 
 #### P-01 auf dem iPhone
 
-0.4.1 ist fachlich und technisch abgeschlossen. TEST und PROD verwenden `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). Die praktische Prüfung bestätigte die öffentliche Bereitstellung. Der Anwender meldete keine neuen Programmfehler.
+0.4.1 ist fachlich und technisch abgeschlossen. Zum Releaseabschluss von 0.4.1 verwendeten TEST und PROD `0.4.1-b005`. Der Anwender bestätigte am 16.12.2026 auf dem iPhone die erfolgreiche PROD-Funktionskontrolle P-01 (7/7). Die praktische Prüfung bestätigte die öffentliche Bereitstellung. Der Anwender meldete keine neuen Programmfehler.
 
 | Nr. | Bestätigtes Ergebnis | Status |
 |---|---|---|
@@ -636,7 +652,7 @@ Der Anwender bestätigte die erfolgreiche Durchführung. Die Projektleitung unte
 
 #### Folgephase
 
-Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Die technische Umsetzung hat noch nicht begonnen.
+Der Anwender hat die abschließende Fachkonzeption für 0.4.2 – Individuelle Nährwertziele genehmigt. Zum Abschluss von 0.4.1 hatte die technische Umsetzung noch nicht begonnen.
 
 **Historische Prüfprotokolle b001 bis b005.** Angaben zu ausstehenden Prüfungen gelten jeweils zum damaligen Prüfzeitpunkt.
 
@@ -724,3 +740,513 @@ b004 wurde erfolgreich in TEST bereitgestellt. S-B004-01 bis S-B004-05 bestanden
 | --- | --- |
 | T-B005-01 | Bestanden. Isoliertes Chromium bei 375 px im Light- und Dark-Modus. Laufende Prüfung, erfolgreiche echte Service-Worker-Prüfung ohne Update, HTTP-503-Fehler, Offline-Zustand und wartenden lokalen Test-Nachfolger geprüft. Die im Browser gemessenen Ausblendezeiten betrugen 5.000 ms für Erfolg und jeweils 10.000 ms für Fehler und Offline. Wiederholtes Antippen während einer laufenden Prüfung löste nur einen Aufruf von `registration.update()` aus. Alte Timer blendeten neue Meldungen nicht aus. Der Datenbankstatus blieb erhalten. |
 | T-B005-02 | Bestanden. Regulärer Service-Worker-Wechsel b004 → b005 auf derselben lokal nachgebildeten TEST-Origin, Wartezustand und anschließende Aktivierung nach Schließen der alten App-Seiten. Cache und Offline-Neustart mit b005 bestätigt. Synthetische Lebensmittel, Bilddatensätze und -Hashes, Maßeinheiten samt Herkunft sowie Tagebuchdaten blieben erhalten. Ein geschützter Entwurf sperrte den Updatebutton und blieb nach abgelehnter Navigation erhalten. JavaScript-Syntaxprüfung und vollständige Diff-Prüfung einschließlich `git diff --check` ohne Befund. |
+
+## Technische Prüfungen 0.4.2-b001
+
+Lokale Entwicklung auf Basis von `d87e2f39bf84e31123aadb99826e16cec056d8fc`. Alle acht Bereiche wurden in einem isolierten Chromium 156 mit synthetischen Daten unter einer lokalen Loopback-Adresse geprüft. Browseraktionen und direkte Aufrufe der Anwendungsfunktionen sind nachfolgend unterschieden. Die lokalen Entwicklungsprüfungen fanden vor der TEST-Veröffentlichung und der Anwenderabnahme statt.
+
+| ID | Ergebnis und Nachweis |
+|---|---|
+| NZ-T01 | Bestanden. Im Editor Profile angelegt, bearbeitet, dupliziert und archiviert. Standard gesetzt, aufgehoben und gewechselt. Leerer Name, fehlende Ziele, negative, ungültige und nicht endliche Eingaben abgewiesen. Null, Komma und Punkt gespeichert. |
+| NZ-T02 | Bestanden. Vorschau ohne Zieldatensatz, erster Eintrag über die Oberfläche mit Standardkopie, explizite Tagesauswahl sowie „Ohne Zielprofil“ mit anschließendem Eintrag über die Tagebuchfunktion. Veraltete Ziel-, Profil- und Tagebuchrevisionen abgewiesen. Ein absichtlich nicht speicherbarer Eintrag hinterließ kein Tagesziel. |
+| NZ-T03 | Bestanden. Direkte Berechnungsprüfungen für alle drei Arten unter, auf und über dem Ziel, Nullziele und fehlende Makroangabe. Im Editor 122,4 kcal aus Makros bei 100 kcal Ziel, Speichern trotz Abweichung. Anzeige 120 % bei 120 von 100 kcal. |
+| NZ-T04 | Bestanden. Alter Tag ohne automatische Ziele trotz Standard. Umbenennung und Wertänderung ließen gespeicherte Kopien unverändert. Aktualisierte Fassung bewusst nur dem vergangenen Tag zugeordnet. Archivierung und Entfernen des letzten Eintrags über die Tagebuchfunktion ließen die heutige Kopie bestehen. |
+| NZ-T05 | Bestanden. Zink in mg im Editor und in der Bilanz. Direkte Summen- und Statusprüfungen zu Null, fehlenden Werten, Teilangaben, getrennter Behandlung von g und mg, sicher erreichtem Minimum, überschrittenem Maximum und ungewisser Einhaltung. |
+| NZ-T06 | Bestanden. Simuliertes mobiles Browserfenster mit 375 × 812 CSS-Pixeln, Hell- und Dunkeldarstellung, vier Hauptwerte, Energiekreis, drei Balken und ausgeklappte Zusatzwerte. Ersetzungsbestätigung, abgebrochene und bestätigte Navigation bei Änderungen sowie gesperrte Aktualisierungsaktion geprüft. |
+| NZ-T07 | Bestanden. Lokal echte ZIPs mit der jeweiligen Backupfunktion erstellt. Im Offline-Browser nach Löschen der Zieldaten über die Restore-Oberfläche mit Sicherheitsbackup wiederhergestellt. Anschließend unter 0.4.1-b005 erstellte ZIP ohne Ziele wiederhergestellt. Nach jedem Durchlauf alle zwölf exportierten Stores einschließlich Bildbytes mit dem jeweiligen Ausgangsbestand verglichen. |
+| NZ-T08 | Bestanden. Unter derselben lokalen Origin zuerst 0.4.1-b005 mit synthetischen Bestandsdaten, dann Update über die Anwendung. Auf wartenden Worker gewartet, Fenster geschlossen und neu geöffnet. Aktiver Worker, neuer Cache, Buildanzeige und weiterer Neustart mit simulierter Netztrennung bestätigt. Alle zwölf Stores einschließlich Produkt, Nährwertversionen, Produkt- und Nährwertbildern, Bildhistorie, Tagebuch und sonstigen Testdaten unverändert. Keine rückwirkenden Ziele. |
+
+Im ersten Versuchsaufbau wurde das Fenster vor dem wartenden Worker geschlossen. Ein synthetischer Tagebucheintrag ohne Zeitstempel wurde als ungültig erkannt. Der abschließende Lauf wartete auf den Worker und verwendete bereits unter b005 validierte Einträge.
+
+Quellcodeprüfung ergänzend zu den Läufen: unveränderte Datenbank- und Backupversion, Ausschluss von `backups`, beide 512-MiB-Grenzen, unveränderte Umgebungserkennung und Begrenzung der grafischen Füllung. Die lokalen Entwicklungsprüfungen umfassten keine Lastprüfung, keine native iPhone- oder Android-Abnahme und keinen öffentlichen Versionswechsel. Die spätere iPhone-Abnahme ist separat dokumentiert.
+
+### Reproduzierbarer SHA-256-Fingerprint
+
+Im Repository-Stamm mit GNU-Werkzeugen ausführen. Die Liste enthält versionierte und neue, nicht ignorierte Dateien. Die Pfade werden byteweise sortiert und mit Nullbytes getrennt verarbeitet. Der äußere Hash umfasst die nullterminierten SHA-256-Prüfsummen samt relativen Pfaden. Git-Metadaten, Zeitstempel, Berechtigungen und externe Testdateien gehen nicht ein. Der Fingerprint des veröffentlichten b001 bezieht sich auf den unten angegebenen Quellcommit und TEST-Snapshot. Die später ergänzte Dokumentation verändert den Fingerprint des lokalen Dateistands. Dessen Ergebniswert steht zur Vermeidung eines Selbstbezugs im Abschlussbericht.
+
+```sh
+git ls-files -z --cached --others --exclude-standard | LC_ALL=C sort -zu | xargs -0 sha256sum --zero | sha256sum
+```
+
+## TEST-Bereitstellung und Abnahme 0.4.2-b001
+
+### Veröffentlichter Stand
+
+| Referenz | Wert |
+|---|---|
+| Quellcommit auf `develop/0.4.2` | `1b45db87bf6f3761bef23a47c879e5ebe97987c6` |
+| TEST-Snapshot | `cbc88fae546a58625a8bfb1f8115750dcd7b024b` |
+| Gemeinsamer Git-Tree mit 40 Dateien | `adadb4c7e68ae113ad1bddb31d4235935dd1b0d0` |
+| SHA-256-Fingerprint des veröffentlichten b001 | `394949d54f836f99b9b04b6919353ca33674376652b692c1a83b88c782e8d346` |
+
+### TEST-Bereitstellung am 16.12.2026
+
+| ID | Ergebnis und Nachweis |
+|---|---|
+| S-B001-01 | Bestanden. Dateibestand, Tree und Fingerprint waren identisch. Der neutrale Snapshot hatte nur den vorherigen TEST-Commit als Elterncommit. Die Datenschutzprüfung blieb ohne Befund. |
+| S-B001-02 | Bestanden. [Pages-Lauf 49753269315](https://github.com/nutritrack-testing/nutritrack/actions/runs/49753269315) und Deployment `8593884653` für TEST waren erfolgreich. PROD blieb unverändert. |
+| S-B001-03 | Bestanden. Die öffentliche [TEST-Anwendung](https://nutritrack-testing.github.io/nutritrack/) antwortete mit HTTP 200. Buildanzeige, TEST-Kennzeichnung, „Heute“, Hauptnavigation, Aktualisierungsbutton, Datenbankstatus und Menüpunkt „Nährwertziele“ waren vorhanden. |
+| S-B001-04 | Bestanden. Standardprofil und Tageszuordnung gespeichert. Nach einem Eintrag zeigte die Übersicht 100 von 400 kcal (25 %) und die Hauptmakronährstoffe. Im aufgeklappten Bereich waren die Ballaststoffe sichtbar. Die Änderung des Profilnamens und des Energieziels auf 600 kcal ließ die Tageskopie unverändert. |
+| S-B001-05 | Bestanden. TEST-main entsprach dem Snapshot. Draft-PR #13 war offen und nicht gemergt. Der Head entsprach dem Quellcommit, die Basis dem unveränderten PROD-main `d87e2f39bf84e31123aadb99826e16cec056d8fc` (`0.4.1-b005`). |
+
+Codex prüfte S-B001-03 und S-B001-04 in einem isolierten Chromium 156 mit synthetischen Testdaten direkt auf der öffentlichen TEST-Origin. Nur die mobile Fenstergröße von 375 × 812 CSS-Pixeln war simuliert. Die bekannte Node.js-20-Warnung zu `actions/upload-artifact@v4` blockierte den Pages-Lauf nicht und blieb unbearbeitet.
+
+### Anwenderabnahme am 16.12.2026
+
+Der Anwender bestätigte die folgenden Ergebnisse auf dem iPhone in der installierten TEST-PWA. Die Projektleitung schloss damit die native iPhone-Anwenderabnahme für b001 ab.
+
+| ID | Prüfbereich | Bestanden |
+|---|---|---:|
+| U-NZ-01 | Versionswechsel und Bestandsschutz | 7/7 |
+| U-NZ-02 | Zielprofilverwaltung | 12/12 |
+| U-NZ-03 | Tagesübersicht und Zielberechnung | 14/14 |
+| U-NZ-04 | Tageszuordnung und historische Ziele | 12/12 |
+| U-NZ-05 | Datensicherung und Wiederherstellung | 13/13 |
+| **Gesamt** | **5/5 Prüfbereiche** | **58/58** |
+
+### Prüfbilanz und Grenzen
+
+Die 8/8 technischen Entwicklungsprüfungen, 5/5 TEST-Bereitstellungsprüfungen und 58/58 praktischen Anwenderprüfpunkte ergeben **71/71**. Die 16/16 umgesetzten und abgenommenen Anforderungen NZ-001 bis NZ-016 werden nicht zusätzlich gezählt.
+
+Es wurden keine neuen Programmfehler gemeldet. Alle Abnahmekriterien für b001 sind erfüllt. Die Verbesserungsvorschläge E-022 bis E-026 werden als [eigenständige Erweiterungen](PFLICHTENHEFT.md#geplante-erweiterungen-nach-042-b001) geführt. Eine native Android-Anwenderabnahme und eine Extrembelastungsprüfung fanden nicht statt. Die PROD-Freigabe für 0.4.2 steht aus.
+
+## Lokale Prüfungen 0.4.2-b002
+
+Basis der lokalen Entwicklung war der reine Dokumentationscommit `157d8fde6cc64285ee9d3a9203b6bcfa164f21a2` auf `develop/0.4.2`. Die Abnahme von b001 mit 58/58 Anwenderprüfpunkten und insgesamt 71/71 bleibt gültig. Die anschließende [TEST-Bereitstellung und iPhone-Abnahme von b002](#test-bereitstellung-und-abnahme-042-b002) sind getrennt dokumentiert.
+
+Gemäß der [änderungsbezogenen Prüfstrategie](#änderungsbezogene-prüf--und-teststrategie) wurden nur die neuen und geänderten Funktionen und die unmittelbar betroffenen Schnittstellen geprüft. Alle vier Bereiche liefen lokal in Chromium 156 unter einer Loopback-Adresse, jeweils in einem isolierten Browserkontext mit synthetischen Daten. IndexedDB, die Navigation, die Speichervorgänge und die Dialoge liefen tatsächlich im Browser. Die mobilen Fenstergrößen, die Netztrennung und ein Browser-History-Ereignis wurden simuliert.
+
+| Prüfbereich | Anforderungen im [Pflichtenheft](PFLICHTENHEFT.md#042-b002) | Anzahl | Ergebnis |
+|---|---|---:|---|
+| B002-T01 – Menüstruktur | E022-01 bis E022-06 | 6 | Bestanden |
+| B002-T02 – Navigation | E023-01 bis E023-08 | 8 | Lokal bestanden. Die native Darstellung war zum Zeitpunkt des lokalen Laufs noch offen. |
+| B002-T03 – Bildoptimierungsabschluss | E024-01 bis E024-08 | 8 | Bestanden |
+| B002-T04 – Archivverwaltung | E025-01 bis E025-12 | 12 | Bestanden |
+| **Gesamt** | **34 Anforderungen zugeordnet** | **34** | **4/4 lokale Prüfbereiche** |
+
+### B002-T01 – Menüstruktur
+
+In beiden Designs die fünf Menüzweige und ihre elf Einträge bis zur jeweiligen Funktion geöffnet. Die Hauptnavigation behielt ihre fünf Ziele. Die Versionsanzeige lautete `0.4.2-b002`. Versions- und Updatebereich sowie die Kennzeichnung der lokalen Umgebung blieben sichtbar. Beim verwendeten dynamischen Port ist `UNKNOWN` die erwartete Kennzeichnung. Die drei neuen Module waren im Build-Cache vorhanden. Für verschobene Funktionen wurde die Erreichbarkeit geprüft, ohne die fachlichen Abnahmen zu wiederholen.
+
+### B002-T02 – Navigation
+
+- Bei leerem Verlauf waren beide Richtungen gesperrt. Wiederholtes Öffnen der aktuellen Startseite fügte keinen Schritt hinzu. Zurück und Vor führten über Haupt- und Unterseiten. Ein neuer Weg nach „Zurück“ entfernte den Vorwärtszweig.
+- Mit 22 synthetischen Produkten blieben Suchbegriff, Favoritenfilter, Sortierung und Listenposition erhalten. Die Rückkehr stellte das Tagesdatum, die Lebensmittelsuche und den ausgeklappten Nährwertbereich wieder her. Ein gespeicherter Eintrag blieb bestehen. Ein zwischenzeitlich entfernter Produktdatensatz führte zur Liste.
+- Bei der Codeprüfung fiel auf, dass der alternative Rückweg über „Produkte“ die Liste ohne Filter öffnen konnte. Nach der Angleichung an die Verlaufsnavigation wurde dieser Weg mit 16 synthetischen Produkten geprüft. Der erste Vergleich verwendete die Position vor dem automatischen Scrollen zum Bearbeitungsknopf. Beim Abgleich mit der tatsächlichen Klickposition blieb diese ebenso wie Suche, Filter und Sortierung erhalten. Abbruch der Vorwärtsnavigation erhielt Entwurf und Vorwärtsziel.
+- Verbleib im Produkteditor und Verwerfen, offene KI-JSON-Eingabe, geänderter Massenprompt, Zielprofil und Tagebuchmenge geprüft. Abgebrochene Wechsel ließen die Eingaben bestehen. Ein synthetisches `popstate`-Ereignis wechselte die Ansicht nicht. Nach Offline-Neuladen war die Historie leer und die Bildoptimierung erreichbar.
+- Bei 375 × 812 und 812 × 375 CSS-Pixeln blieb die Leiste beim Scrollen sichtbar. Wegen des Überlagerungsrisikos im Querformat wurde zusätzlich die Position eines fokussierten Eingabefelds zwischen Editorleiste und Hauptnavigation geprüft. Die echte iPhone-Tastatur war dabei nicht verfügbar.
+
+### B002-T03 – Bildoptimierungsabschluss
+
+- Mit leerem Bildbestand erschien „Keine Optimierung erforderlich“ ohne Division durch null. Auch ein bereits optimiertes Bild löste keine weitere Übernahme aus.
+- Ein synthetisches PNG durchlief Sicherung, Download, Vorschau und bestätigte Speicherung. Während der Vorschau blieben die Daten unverändert. Nach dem Worker-Abschluss entsprachen die angezeigten Werte den direkt aus IndexedDB gelesenen Blob-Größen. Aus 254.203 Byte wurden 234.532 Byte. Die Ersparnis betrug 19.671 Byte bzw. 7,74 %. Ein Bild wurde geprüft und gespeichert, keines übersprungen, keine Fehler.
+- Ein manueller Abbruch nach der Vorschau und ein durch eine konkurrierende Datenänderung gezielt ausgelöster echter Speicherkonflikt hinterließen jeweils null gespeicherte Optimierungen und null Byte Ersparnis. Der Konflikt wurde als Fehler ausgewiesen. Ein unlesbarer synthetischer Bilddatensatz wurde zur Abgrenzung von einem normalen Überspringen geprüft und als Fehler gezählt. Escape schloss die Ergebnisübersicht nicht. Erst die Bestätigung beendete die Anzeige.
+- Keine erneute umfassende Prüfung des Algorithmus, der Bildqualität oder der Sicherungsfunktion. Der native Teilen-Dialog wurde nicht geprüft.
+
+### B002-T04 – Archivverwaltung
+
+Je zwei archivierte Lebensmittel und Zielprofile mit zugehörigen historischen Einträgen und Tageskopien angelegt. Anzahlen, Wechsel der Datensatzart, Suche, leere Trefferliste, Details, Reaktivierung und einzeln bestätigte Löschung einschließlich Abbruch geprüft. Eine synthetische Rezeptabhängigkeit sperrte die Produktlöschung. Wegen des Risikos einer zwischenzeitlichen Profiländerung wurde ein Löschversuch mit veralteter Revision ausgelöst und abgewiesen.
+
+Nach erfolgreichen Aktionen aktualisierten sich die Zähler. Die reaktivierten Datensätze behielten ihre IDs und erschienen wieder in den aktiven Übersichten. Das reaktivierte Profil war kein Standardprofil. Das zuletzt leere Archiv zeigte einen entsprechenden Hinweis. Der Vorher-Nachher-Vergleich der betroffenen Tagebucheinträge und Tageszielkopien ergab keine Änderung.
+
+### B002-T04-A01 – Beide Lebensmittellöschwege
+
+Am 16.12.2026 wurde ausschließlich die Korrektur E-025-A01 zu E025-08 im lokalen Build `0.4.2-b002` geprüft. Der Lauf erfolgte auf Debian 13 in einem isolierten Chromium 156.0.8078.79 unter `http://127.0.0.1:3000/` mit vier synthetischen Lebensmitteln. Die Bedienung der Dialoge und die IndexedDB-Transaktionen liefen tatsächlich im Browser. Beide Vorschauen nannten Produktname, LM-Code, Nährwertversionen und Bilder und wiesen auf die Unwiderruflichkeit hin.
+
+| Nr. | Prüfpunkt | Tatsächliches Ergebnis |
+|---|---|---|
+| 1 | Aktives Lebensmittel | Bestanden. LM000001 direkt in der Produktliste bestätigt und ohne vorherige Archivierung gelöscht. |
+| 2 | Archiviertes Lebensmittel | Bestanden. LM000002 über das zentrale Archiv bestätigt und gelöscht. Bei beiden Löschungen entfielen nur das gewählte Produkt, seine zwei Nährwertversionen, sein aktuelles und sein historisches Bild sowie sein Bildzähler. |
+| 3 | Abbruch | Bestanden. Nach „Abbrechen“ stimmten auf beiden Wegen die Inhalte aller zehn von der Löschlogik gelesenen Stores einschließlich der Bildbytes mit dem jeweiligen Ausgangsstand überein. |
+| 4 | Löschsperren | Bestanden. Ein Eintrag im Rezept-Store und ein unbekanntes Tagebuchformat blockierten beide Wege jeweils einzeln. Eine erst zwischen Vorschau und Bestätigung eingetragene Rezeptabhängigkeit verhinderte ebenfalls beide Löschungen. Keine Erfolgsmeldung bei Sperre. |
+| 5 | Historische Einträge | Bestanden. Der vollständige gespeicherte Tagebuchtag mit den beiden betroffenen Einträgen und ihren Nährwertmomentaufnahmen blieb nach jeder Löschung unverändert. |
+| 6 | Aktualisierung | Bestanden. Produktliste und Archiv zeigten nach erfolgreichem Löschen jeweils eine Erfolgsmeldung und das verbleibende Kontrollprodukt. Beide Anzahlen sanken von zwei auf eins. |
+
+**6/6 lokal bestanden.** Zwei Anläufe endeten vorzeitig, weil das externe Prüfskript eine Sperrmeldung zu früh auslas und anschließend den Menüeintrag „Archiv“ nicht fand. Das Skript wartet jetzt auf den Dialog und wählt „Archiv“ über den sichtbaren Text aus. Der vollständige Lauf gelang ohne weitere Programmänderung. Die bisherigen Prüfergebnisse und Abnahmen bleiben gültig. Keine erneute Prüfung anderer Funktionen und keine Geräteabnahme.
+
+### Grenzen der lokalen Prüfungen
+
+Der lokalen Prüfung folgte die separate iPhone-Abnahme. Für die Geräteprüfung waren die fixe Leiste, die Erreichbarkeit fokussierter Felder und die Safe Areas bei geöffneter und geschlossener Bildschirmtastatur in Hoch- und Querformat vorgesehen. Auch das tatsächliche Verhalten beim Verlassen der PWA und native Navigationsgesten ließen sich lokal nicht zuverlässig beurteilen. Die Tests im lokalen Browser belegen keine native iPhone- oder Android-Abnahme. Keine vollständige Regression, keine erneute Fachabnahme der Nährwertberechnung, Zielprofile, KI-Importe oder des Tagebuchs.
+
+Die Quellcodekontrolle bestätigt unveränderte IndexedDB-Version 1, Backupformat 1 und beide 512-MiB-Grenzen. Die zwölf regulären Export-Stores bleiben erhalten. Die Syntaxkontrolle beschränkt sich auf geänderte und neue JavaScript-Dateien. Der Fingerprint des vollständigen lokalen Stands folgt dem [dokumentierten Verfahren](#reproduzierbarer-sha-256-fingerprint) und wird im Abschlussbericht angegeben.
+
+## TEST-Bereitstellung und Abnahme 0.4.2-b002
+
+### Veröffentlichter Stand vom 16.12.2026
+
+| Referenz | Wert |
+|---|---|
+| Quellcommit auf `develop/0.4.2` | `a9413a4f83fc404edd55f90e422ffdf4f7b1fade` |
+| TEST-Snapshot | `ee14701aedcf0e6e1a7dd6bf84a688e7b34aab30` |
+| Gemeinsamer Git-Tree mit 43 Dateien | `6cd48243bda8e48db58f93c3e3479739a5d429b9` |
+| SHA-256-Fingerprint des veröffentlichten b002 | `6b722a6fb58e74fad0f801bbfa181d48e3bdd9eaddbdbf8fd9856f908222ce95` |
+
+Der Fingerprint gilt für die in TEST abgenommene Fassung. Der spätere lokale Dokumentationsabschluss erhält einen eigenen Fingerprint im Abschlussbericht.
+
+### Bereitstellungsprüfungen
+
+| ID | Ergebnis und Nachweis |
+|---|---|
+| B002-S01 | Bestanden. Vor und nach dem Entwicklungscommit sowie im TEST-Snapshot stimmten Fingerprint und Dateibestand überein. Quelle und Snapshot hatten denselben Git-Tree. Der neutrale Snapshot hatte nur den vorherigen TEST-Commit `cbc88fae546a58625a8bfb1f8115750dcd7b024b` als Elterncommit. Datenschutzprüfung ohne Befund. |
+| B002-S02 | Bestanden. [Pages-Lauf 49799387760](https://github.com/nutritrack-testing/nutritrack/actions/runs/49799387760) und Deployment `8599919916` waren erfolgreich. Die öffentliche [TEST-Adresse](https://nutritrack-testing.github.io/nutritrack/) antwortete mit HTTP 200 und zeigte `0.4.2-b002`. |
+| B002-S03 | Bestanden. Die Anwendung zeigte die Kennzeichnung TEST. Die Veröffentlichung erfolgte ausschließlich in TEST. PR #13 blieb offen, im Draft-Status und ungemergt. PROD-main blieb auf `d87e2f39bf84e31123aadb99826e16cec056d8fc` (`0.4.1-b005`). |
+
+Codex rief die öffentliche TEST-Adresse direkt in einem isolierten Chromium 156 auf. Die TEST-Origin wurde nicht simuliert. Die Prüfung beschränkte sich auf Dateistand, Version und Zielumgebung. Die bekannte Node.js-20-Warnung zu `actions/upload-artifact@v4` blockierte den Pages-Lauf nicht.
+
+### Native iPhone-Anwenderabnahme am 16.12.2026
+
+Der Anwender schloss die Abnahme in der installierten TEST-PWA ab. Die Tabelle gibt die ursprünglichen Ergebnisse wieder. Der Anwender akzeptierte beide Abweichungen in U-B002-02 anschließend ausdrücklich.
+
+| ID | Prüfbereich | Bestanden | Akzeptierte Abweichungen |
+|---|---|---:|---:|
+| U-B002-01 | Menüstruktur | 9/9 | 0 |
+| U-B002-02 | Vor- und Zurücknavigation | 13/15 | 2 |
+| U-B002-03 | Bildoptimierungsabschluss | 9/9 | 0 |
+| U-B002-04 | Archivverwaltung einschließlich E-025-A01 | 16/16 | 0 |
+| **Gesamt** | **Vier Prüfbereiche** | **47/49** | **2** |
+
+**Akzeptierte Abweichungen in U-B002-02**
+
+- **F-019 – Fixierte untere Hauptnavigation.** Der Anwender nahm die Beanstandung zurück. Die dauerhafte Fixierung ist ausdrücklich gewünscht. F-019 wurde durch Anwenderentscheidung ohne technische Änderung geschlossen.
+- **E-023-A01 – Native iPhone-Navigationsgesten.** Seitliche Wischgesten stehen dem Anwender in der installierten PWA nicht zur Verfügung. Er akzeptiert die vorhandenen Schaltflächen „Zurück“ und „Vor“. Es wird keine zusätzliche Gestensteuerung entwickelt. Der Schutz ungespeicherter Änderungen bleibt verpflichtend.
+
+**Weitere Ergebnisse**
+
+- **F-020 – Flackern bei Texteingaben.** Beim erneuten iPhone-Test trat das Flackern kaum noch auf. Der Anwender meldete den Prüfpunkt als bestanden. Die technische Ursache ist unbestätigt. F-020 bleibt unter Beobachtung und ist nicht blockierend. Es ist keine Korrektur beauftragt. Bei erneutem Auftreten ist eine gezielte Untersuchung gesondert freizugeben.
+- **E-025-A01 – Beide Lebensmittellöschwege.** Vollständig abgenommen. Aktive Lebensmittel können direkt und archivierte über das zentrale Archiv gelöscht werden. Sicherheitsabfragen, Abhängigkeitsprüfungen und Bestandsschutz bleiben für beide Wege verbindlich.
+
+### Gesamtbilanz b002
+
+| Prüfgruppe | Bestanden | Akzeptierte Abweichungen |
+|---|---:|---:|
+| Technische Entwicklungsprüfbereiche B002-T01 bis B002-T04 | 4/4 | 0 |
+| Technische Korrekturprüfpunkte B002-T04-A01 | 6/6 | 0 |
+| TEST-Bereitstellungsprüfbereiche B002-S01 bis B002-S03 | 3/3 | 0 |
+| Anwenderprüfpunkte U-B002-01 bis U-B002-04 | 47/49 | 2 |
+| **Gesamt** | **60/62** | **2** |
+
+Insgesamt wurden **62 Prüfpunkte bzw. Prüfbereiche bewertet**, davon **60 bestanden** und **zwei mit akzeptierter Abweichung**. Die Umsetzung von **34/34 funktionalen Anforderungen** zählt nicht zusätzlich als Prüfung. Es gibt keine blockierenden Fehler. Die PROD-Freigabe für 0.4.2 steht aus.
+
+## Lokale Prüfungen 0.4.2-b003
+
+Am 16.12.2026 lokal geprüft, ausgehend von `3e482e58b0293d71a9e747e615fb1629d35c88a1` auf `develop/0.4.2`. Der Ausgangsfingerprint der 43 Dateien nach dem b002-Dokumentationsabschluss war `30fd30f47d24db877160002a926c4e43dc5280c4be62dd9a24a79b1fd9733554`. Der [veröffentlichte Stand](#test-bereitstellung-und-abnahme-042-b003) hat denselben Fingerprint wie die technisch abgenommene Implementierung.
+
+**Umgebung.** Isolierte Browserkontexte mit synthetischen Daten, Linux x86_64, Playwright und Chromium 156.0.8078.79, lokaler HTTP-Server auf `http://127.0.0.1:3000/`, DEV im Browser mit Service Worker. Rechenprüfungen zusätzlich mit Node.js 24.22.3. Für den Versionswechsel und das ältere ZIP diente eine separate Kopie des unveränderten b002-Ausgangscommits. Die Prüfskripte und Testdaten liegen außerhalb des Projektbestands.
+
+**Endergebnis.** 7/7 gezielte technische Prüfbereiche bestanden. Kein offener Fehler in diesen Prüfbereichen. [38/38 funktionale Anforderungen](PFLICHTENHEFT.md#042-b003) umgesetzt und technisch verifiziert. Die 192/192 bestandenen Grenzvergleiche und 14/14 bestandenen Fälle zu E-026-A01 sind Teil der technischen Prüfungen. Die Anforderungsabdeckung zählt nicht als eigene Prüfgruppe.
+
+| Prüfung | Erwartung | Tatsächlicher Befund |
+|---|---|---|
+| B003-T01 | Sechs Modi, ein dauerhaftes Standardziel, reine Anzeige im Tagebuch und keine Speicherung beim Öffnen. | Bestanden. Neuanlage zeigte Body Recomposition ohne Einstellungsdatensatz. Alle sechs Modi wählbar, nach Moduswechsel identische absolute Profile. Nur das Profil war im Tagebuch auswählbar. Keine Kopie durch Vorschau. Beide neuen Module lagen im Cache und funktionierten nach Offline-Neuladung. |
+| B003-T02 | Vier kopierbare Vorlagen, alle 16 Werte individuell, validiert und geschützt. | Bestanden. Alle Vorlagen feldweise verglichen. Änderungen ließen die Vorlagen intakt. Komma, Punkt, Null und gleiche Grenzen gespeichert. Elf ungültige Eingaben einschließlich leer, negativ, nicht endlich, numerischem Unterlauf, über 100 % unten und vertauschten Grenzen abgewiesen. Abgebrochene Navigation erhielt den Entwurf. Die zweite Seite konnte keine veraltete Revision speichern. |
+| B003-T03 | Grenzen, Farben, Positionen, Mengen und Skalen korrekt. Sofortige Aktualisierung in beiden Designs. | Bestanden nach Korrektur der Ringbreite. 192/192 Vergleiche erfolgreich. Ring und drei Balken mit getrennten Markern. Bei 200 % blieb der Marker am Ende der 150-%-Skala, sichtbar waren 5.000 von 2.500 kcal und der Überlauf. Individuelle Skala bis 205 % blieb nach Mengenänderung stabil. Hinzufügen, Bearbeiten und Löschen aktualisierten die Anzeige ohne Änderung gespeicherter Ziele. |
+| B003-T04 | Alle drei Zielarten, Tagesstatus, unvollständige Angaben, Null und Kompatibilitätsfälle korrekt trennen. | Bestanden. 195 g bei 200 g Minimum waren optimal mit 5 g Rest. 84 g bei 80 g Maximum waren optimal mit 4 g Überschreitung und Warnung. Heute blieb die relevante Unterseite neutral, die Zonen blieben sichtbar. Vergangenheit, Zukunft und leerer Tag wie vorgesehen. Bekannte Null, Teilsumme, unbekannte Aufnahme, sicher erreichtes Minimum und sichere Überschreitung unterschieden. Nullziele ohne Prozentangabe. Ballaststoffe im bisherigen Zusatzbereich ohne Matrix. |
+| B003-T05 | Tageskopien unabhängig und atomar, Alttage und absolute Zuordnungszustände geschützt. | Bestanden. Zielkopien strukturell verglichen, einschließlich Name, Zielarten, Prozentsätzen und Version. Erster Eintrag, vorgezogene Zuordnung, Profilwechsel, Archivierung, letzte Löschung und Neustart verhielten sich wie unten beschrieben. Der provozierte Schreibkonflikt hinterließ keinen Teilbestand. |
+| B003-T06 | Echte ZIP-Rundläufe für b002 und b003 mit vollständig erhaltenen Datensätzen. | Bestanden. Drei ZIP-Dateien mit der Anwendungsfunktion erzeugt und heruntergeladen. Manifest und Datensätze im ZIP verglichen. Jedes ZIP in einem getrennten Kontext über die Wiederherstellungsoberfläche einschließlich Sicherheitsbackup, Bestätigung und Neuladen eingespielt. Alle zwölf regulären Stores stimmten jeweils strukturell mit dem Export überein, einschließlich synthetischer Produkt-, Nährwert-, Kategorie-, Einstellungs- und Tagebuchdaten. |
+| B003-T07 | Nur der zusätzliche Designschalter entfällt. Alle unmittelbar betroffenen Bedienelemente bleiben verfügbar. | Bestanden. Kein Schalter in der Kopfzeile. Hell und Dunkel unter Einstellungen gewählt und nach Neuladen erhalten. DEV und Build b003 sichtbar. Die lokale Aktualisierungsprüfung meldete den neuesten Stand. „Zurück“ und „Vor“ funktionierten, die untere Navigation blieb fixiert. |
+
+### Grenzwerte und Darstellung
+
+Unabhängige Sollwerte je Matrix und Hauptwert. Jedes der vier Intervallenden wurde genau sowie um 0,00000001 Mengeneinheiten darunter und darüber geprüft. Das ergibt 4 Matrizen × 4 Hauptwerte × 4 Grenzen × 3 Positionen. Exakt an der inneren Grenze galt Grün, an der äußeren Gelb. Die Referenz für Body Recomposition ergab folgende Übereinstimmung.
+
+| Ziel | Optimal, Soll und Ist | Äußere Grenzen, Soll und Ist |
+|---|---|---|
+| 2.500 kcal | 2.375–2.625 | 2.250–2.750 |
+| 200 g Eiweiß | 190–230 | 170–260 |
+| 245 g Kohlenhydrate | 208,25–281,75 | 183,75–306,25 |
+| 80 g Fett | 72–88 | 64–96 |
+
+Im Browser wurden die Positionen der vier Zonengrenzen und der beiden Marker je Hauptwert kontrolliert. Der Energiering hatte im ersten schmalen Layout die Breite null. Nach Festlegung der Breite ergaben 320, 375, 390 und 812 CSS-Pixel keine horizontale Überbreite oder Überschneidung zwischen Ring und zugehörigem Text. Hell- und Dunkelansicht wurden per Bildschirmaufnahme kontrolliert. Ein anfänglicher Selektor für den Menübutton und ein Verweis auf einen bereits geschlossenen Prüfkontext wurden ausschließlich im externen Prüfskript korrigiert.
+
+### Fallnachweise E-026-A01
+
+| Nr. | Auslöser | Ergebnis |
+|---|---|---|
+| 1 | Leere Datenbank | Body Recomposition ausgewählt. Keine absoluten Ziele erzeugt. |
+| 2 | Lokaler Service-Worker-Wechsel b002 → b003 auf derselben Origin | Nach Schließen des b002-Fensters neuer Cache und Build b003. Neuer Tag mit Body Recomposition. |
+| 3 | Vorhandene b002-Tage | Alle zwölf Stores beim Wechsel unverändert. Späteres Ergänzen, Bearbeiten und Neuzuordnen erzeugte keine nachträgliche Ernährungskopie. |
+| 4 | Bereits begonnener b002-Tag am Wechseltermin | Keine Ernährungskopie oder neue Bewertung, auch nach weiterem Eintrag. |
+| 5 | Öffnen und Tageswechsel | Nur Vorschau, Daten strukturell unverändert. |
+| 6 | Erster Eintrag ohne Profil | Eigenständige Ernährungskopie mit kompletter Matrix Version 1. Keine absolute Kopie und keine Toleranzbewertung. |
+| 7 | Zentraler Wechsel und spätere individuelle Änderungen | Die zuvor gesicherten Ernährungsziele blieben strukturell gleich. |
+| 8 | Spätere Profilwahl und Neuzuordnung | Die frühere Matrix lieferte 2.375–2.625 kcal bei 2.500 kcal und 1.900–2.100 kcal nach Zuordnung von 2.000 kcal. |
+| 9 | Letzter Eintrag entfernt, danach Standardprofil angelegt und neu gebucht | Die vorhandene Ernährungskopie erlaubte die automatische absolute Standardzuordnung. |
+| 10 | Ausdrücklich „Ohne Zielprofil“ | Die Entscheidung blieb nach Löschung und Neubuchung mit aktivem Standard erhalten. |
+| 11 | Ernährungsziel „Ohne Toleranzbewertung“ | `none` blieb nach Neuladen aktiv und in der Tageskopie nach Standardwechsel erhalten. |
+| 12 | Letzter Eintrag gelöscht | Gespeicherte Tagesziele blieben erhalten. |
+| 13 | Mit b002 erstelltes ZIP ohne neue Einstellung | Kein nachträgliches Ziel für alte Tage, Body Recomposition nur für neue zulässige Tage. |
+| 14 | Je ein b003-ZIP mit `custom` und `none` | Explizite Wahl, eigene Toleranzen und unterschiedliche historische Matrizen blieben erhalten. |
+
+### Schutzmechanismen und Grenzen der Nachweise
+
+- **Historie.** Profilbearbeitung, Umbenennung und Archivierung änderten weder die vorhandene absolute Kopie noch die Ernährungskopie. Nach simuliertem Datumswechsel verwendete ein vergangener Tag weiterhin seine eigene individuelle Matrix. Ernährungskopien erschienen weder als Profile noch im Profilarchiv. Die leere Mahlzeitenstruktur eines neu angelegten Tages könnte mit einem b002-Tag verwechselt werden. Deshalb wurde gezielt geprüft, dass die Vormerkung noch kein Ziel enthält und erst der erste Eintrag den dann gültigen Modus erfasst.
+- **Transaktionen.** Ein im Prüfkontext absichtlich doppelter Schlüssel beim Anlegen der Ernährungskopie löste in IndexedDB einen echten `ConstraintError` aus. Kein Tagebucheintrag, kein absolutes Tagesziel und keine Ernährungskopie blieben zurück. Alle zwölf Export-Stores waren vor und nach dem Versuch strukturell gleich. Die Revisionsprüfung erfolgte mit zwei geöffneten Seiten derselben Datenbank.
+- **Darstellbarkeit.** Fehlerhafte zentrale und historische Matrizen erzeugten Hinweise ohne Bewertung. Bei einer individuellen Obergrenze von 10³⁰⁰ % blieb die Skala stabil. Ein gezielt nicht darstellbares absolutes Ergebnis bei 10³⁰⁸ % erzeugte keine Bewertung. Die berechenbare Aufnahme von 180 % blieb sichtbar. Keine Anzeige von NaN oder Infinity.
+- **Abgrenzung.** Echte lokale Chromium-Ausführung mit IndexedDB, Service Worker und ZIP-Dateien. Ein Teil der Daten- und Konfliktfälle rief Anwendungsfunktionen direkt auf. Mobilgrößen, Datumswechsel, Netzausfall und Fehlerauslösung waren simuliert. Die Offline-Neuladung selbst lief im Browser. Quellcode- und Manifestkontrolle bestätigen IndexedDB 1, 13 Stores, zwölf Export-Stores ohne `backups`, Backupformat 1 und beide 512-MiB-Grenzen. Kein Last- oder Grenzgrößentest.
+- **Grenzen der lokalen Prüfung.** Der lokale Lauf umfasste weder eine öffentliche Bereitstellung noch eine native Geräteabnahme. Insbesondere waren Tastatur, Safe Areas und Lesbarkeit auf dem iPhone lokal nur eingeschränkt beurteilbar. Die spätere öffentliche Prüfung und die iPhone-Abnahme sind unten getrennt dokumentiert. Keine native Android-Abnahme, vollständige Regression oder Wiederholung unberührter Abnahmen.
+
+### Ergänzende technische Abnahme B003-T05-A01
+
+Am 16.12.2026 prüfte Codex gezielt den Lebenszyklus von `nz-pending-v1`. Anlass war die Frage, wie die App neue leere Mahlzeitenstrukturen von leeren b002-Tagen unterscheidet. **6/6 Fälle bestätigt**, davon drei durch vorhandene Ergebnisse und drei durch ergänzende Prüfungen in isolierten Chromium-Kontexten mit synthetischen Daten.
+
+| Fall | Beleg | Ergebnis |
+|---|---|---|
+| A01-01 | B003-T05 wiederverwendet | Die leere Mahlzeitenstruktur erhielt nur eine Vormerkung mit ID, Datum und Datensatzart. |
+| A01-02 | B003-T05 wiederverwendet | Vor dem ersten Eintrag wurde das zentrale Ziel gewechselt. Beim Speichern galt die neue Auswahl. |
+| A01-03 | B003-T05 wiederverwendet | Der erste Eintrag erzeugte eine unabhängige Ernährungskopie einschließlich Matrix und Version. |
+| A01-04 | Ergänzend geprüft | Erster Eintrag ohne Profil und ausdrückliche Zuordnung vor dem ersten Eintrag ersetzten die jeweilige Vormerkung unter demselben Schlüssel. Je Datum genau eine Ernährungskopie, keine verbleibende Vormerkung und nur im zweiten Fall eine absolute Tageskopie. |
+| A01-05 | Ergänzend geprüft | Zwei offene Vormerkungen überstanden einen echten Format-1-ZIP-Rundlauf. Der Strukturvergleich bestätigte identische Ziele, Tagebuchdaten und Einstellung. Nach der Wiederherstellung galt bei beiden Zuordnungen die neu gewählte Gewichtserhaltung mit allen 16 Matrixwerten der Version 1. |
+| A01-06 | Ergänzend geprüft | Ein leerer Tag aus einem b002-Testbackup wurde mit simuliertem Tagesdatum als laufender Tag bearbeitet. Nur Mahlzeitenname und Revision änderten sich. Der Store `targets` blieb leer. |
+
+**Quellcodebefund.** Ohne Zuordnung bleibt die Vormerkung erhalten. Liegt der Tag inzwischen in der Vergangenheit, verhindert die Datumsprüfung eine automatische nachträgliche Zuordnung. Der Code sieht keine zeitgesteuerte Bereinigung vor. Diese Analyse und die drei wiederverwendeten Nachweise sind keine neu ausgeführten Tests.
+
+## TEST-Bereitstellung und Abnahme 0.4.2-b003
+
+### Veröffentlichter Stand vom 16.12.2026
+
+| Referenz | Wert |
+|---|---|
+| Quellcommit auf `develop/0.4.2` | `baf6e2ed9ede7960d552ba650d0cd07cfdcfd802` |
+| TEST-Snapshot | `749cf1cd80b93c274ccb8f879ece4eccc216e3b6` |
+| Gemeinsamer Git-Tree mit 45 Dateien | `c359489f78188fce2ab08c13f21119864cab320c` |
+| SHA-256-Fingerprint des veröffentlichten b003 | `e49871a804bb4a441da73298847e6c72f5a7b87fde5281c884af0f2820ab9144` |
+
+Der Fingerprint gilt für die in TEST abgenommene Fassung. Der spätere Dokumentationsabschluss erhält nach dem [bisherigen Verfahren](#reproduzierbarer-sha-256-fingerprint) einen eigenen Fingerprint im Abschlussbericht.
+
+### Bereitstellungsprüfungen
+
+| ID | Ergebnis und Nachweis |
+|---|---|
+| B003-S01 | Bestanden. Dateibestand, Tree und Fingerprint von Quelle und Snapshot stimmten überein. Neutrale Identität, keine Quellhistorie und ausschließlich der bisherige TEST-Commit `ee14701aedcf0e6e1a7dd6bf84a688e7b34aab30` als Elterncommit. Datenschutzprüfung ohne Befund. |
+| B003-S02 | Bestanden. GitHub Pages veröffentlichte den Snapshot erfolgreich über Workflow `441783474`, [Lauf 49870308448](https://github.com/nutritrack-testing/nutritrack/actions/runs/49870308448) und Deployment `8609182337`. In einem frischen Chromium 156.0.8078.79 erreichte Codex die [öffentliche TEST-Anwendung](https://nutritrack-testing.github.io/nutritrack/) direkt mit HTTP 200. Sichtbar waren `0.4.2-b003` und `TEST`. |
+| B003-S03 | Bestanden. PR #13 zeigte auf den Quellcommit und blieb als Draft offen und ungemergt. PROD-main blieb auf `d87e2f39bf84e31123aadb99826e16cec056d8fc` mit Build `0.4.1-b005`. |
+
+Die **3/3 Bereitstellungsprüfbereiche** umfassten keine erneuten Funktionsprüfungen. Die Warnung zu Node.js 20 bei `actions/upload-artifact@v4` blockierte den Pages-Lauf nicht.
+
+### Anwenderabnahme am 16.12.2026
+
+Der Auftraggeber bestätigte die folgenden Ergebnisse auf seinem iPhone in der öffentlichen TEST-Anwendung mit Build `0.4.2-b003`.
+
+| ID | Prüfbereich | Bestanden |
+|---|---|---:|
+| B003-U01 | Ernährungs- und Trainingsziele | 8/8 |
+| B003-U02 | Individuelle Toleranzeinstellungen | 9/9 |
+| B003-U03 | Grafische Tagesbilanz und Bewertung | 12/12 |
+| B003-U04 | Historischer Bestandsschutz | 8/8 |
+| B003-U05 | Kopfzeile und iPhone-Darstellung | 7/7 |
+| **Gesamt** | **5/5 Prüfbereiche** | **44/44** |
+
+Die Anwenderabnahme ist erfolgreich abgeschlossen. Es gibt keine offenen Anwenderprüfpunkte, neu gemeldeten Programmfehler oder blockierenden Befunde. Die Angaben belegen die bestätigten Gruppen und Prüfzahlen. Darüber hinausgehende gerätespezifische Einzelprüfungen sind nicht ausgewiesen.
+
+Die akzeptierten Navigationsabweichungen aus b002 bleiben gültig. F-019 bleibt durch Anwenderentscheidung geschlossen, F-020 unter Beobachtung. Die [neuen Erweiterungen](PFLICHTENHEFT.md#erweiterungen-nach-der-abnahme-von-042-b003) ändern die Bewertung von b003 nicht. Die PROD-Freigabe für 0.4.2 steht aus.
+
+## Lokale Prüfungen 0.4.2-b004
+
+**17.12.2026 · DEV · 4/4 Prüfbereiche bestanden.** Ausgangsstand auf `develop/0.4.2` war `c82df708fd4891bddca4f93a1cfb310f54319263` mit 45 Dateien und SHA-256 `a0306cda0dae4a382a7149930dbc76d13c941f2776acbe78f150a34c7b88a375`. Die 14 [Anforderungen an die Tageswahl](PFLICHTENHEFT.md#e-026-a02-individuelle-tageszuordnung-des-ernährungs--und-trainingsziels) und 16 [Anforderungen an die Versionshistorie](PFLICHTENHEFT.md#e-028-integrierte-versions--und-änderungshistorie) sind den folgenden Nachweisen zugeordnet. Anforderungen und Teilprüfungen werden nicht als zusätzliche Prüfbereiche gezählt.
+
+**Umgebung.** Lokaler HTTP-Server auf `http://localhost:3000/`, Linux, Playwright 1.62.0 mit Chromium 156.0.8078.79, isolierte Browserkontexte und synthetische Daten. Für den Wechsel diente eine aus dem Ausgangscommit exportierte b003-Fassung. Node.js 24.22.3 für die Generierung und den Abgleich. Nur die beiden Erweiterungen und ihre unmittelbar betroffenen Schnittstellen wurden geprüft.
+
+### B004-T01 – Tageszuordnung und Bedienung
+
+**Soll.** Die bestätigte Auswahl gilt ausschließlich für das angezeigte Datum. Ohne Bestätigung bleiben alle Daten unverändert. Die bisherige Bewertung reagiert sofort auf die neue Matrix.
+
+**Ergebnis im Browser.** Alle sechs Modi über die Tagesbilanz ausgewählt. Historischen bebuchten Tag ohne Ziel geöffnet und vor der Bestätigung unverändert vorgefunden. Leere vergangene, heutige und künftige Tage ohne Profil erhielten ausschließlich die gewählte Ernährungskopie. Ohne absolute Ziele erschienen keine erfundenen Bereiche. Der Dialog zeigte jeweils das ausgewählte Datum. Abbrechen und abgelehnter Datumswechsel ließen den Datenbestand unverändert. Beim Verwerfen der Auswahl und Wechsel auf einen anderen Tag entstand ebenfalls keine Buchung.
+
+Die vier festen Matrizen stimmten mit den vorhandenen Vorlagen überein. Bei einem Ziel von 2.500 kcal wechselte der angezeigte Bereich von 2.375–2.625 auf 2.375–2.575 kcal. Auch die Ringzonen änderten sich. „Ohne Toleranzbewertung“ speicherte `none` mit leerer Matrix und zeigte die bisherige Zielanzeige. Erneute Zuordnung desselben Modus gelang. Eine geänderte individuelle Obergrenze von 8 % wirkte erst nach ausdrücklicher Neuzuordnung. Dann wechselte die Obergrenze auf 2.700 kcal und die Bewertung bei 2.650 kcal von „Tolerierbar“ auf „Optimal“. Fehlende und ungültige individuelle Matrizen wurden mit Hinweis ohne Speicherung abgewiesen.
+
+### B004-T02 – Persistenz, Bestandsschutz und Sicherung
+
+**Soll.** Genau eine unabhängige Ernährungskopie pro Datum. Fehler und konkurrierende Änderungen hinterlassen keine unzulässigen Änderungen. Sicherung und Wiederherstellung erhalten die Zuordnungen.
+
+- **Strukturvergleich.** Vor und nach den bestätigten Zuordnungen stimmten alle zwölf exportierten Stores bis auf den jeweiligen Schlüssel `nz-nutrition:YYYY-MM-DD` überein. Zentraler Standard, eigene Toleranzen, andere Tage, Mahlzeiten, Einträge und absolute Ziele blieben erhalten. Ein erster Eintrag nach Auflösung eines `nz-pending-v1` erhielt weiterhin das Standardprofil. Profilwechsel, letzte Löschung und Neustart erhielten die Ernährungskopie. Die ausdrückliche Zuordnung „Ohne Zielprofil“ blieb wirksam. Für das Anlegen synthetischer Bestände, Profilwechsel und letzte Löschung wurden auch Anwendungsfunktionen direkt im Browser aufgerufen.
+- **Konflikte.** Zwei Seiten derselben Datenbank bestätigten die Ablehnung einer veralteten Tageswahl und einer veralteten individuellen Vorlage. Da ältere Ernährungskopien keine Revision haben, wurde der Konflikt gezielt auch mit einer übernommenen b003-Kopie geprüft. Die jüngere Zuordnung blieb erhalten.
+- **Abbruch.** Im Prüfkontext wurde nach erfolgreichem IndexedDB-`put` vor dem Transaktionsabschluss ein Abbruch ausgelöst. Die Datenbank rollte den Schreibvorgang tatsächlich zurück. Fehlermeldung im Dialogbereich, keine Erfolgsmeldung, alle zwölf Stores unverändert.
+- **ZIP-Rundlauf.** Über die bestehende Backupfunktion erzeugte und heruntergeladene b004- und b003-Dateien geprüft und jeweils in einem getrennten Kontext über die Wiederherstellungsoberfläche mit externer Sicherheitssicherung und Neustart eingespielt. Alle zwölf Stores entsprachen dem jeweiligen Ausgangsstand. In b004 wurden auch die unabhängigen Matrizen und synthetischen Bildbytes verglichen. Die installierte Historie blieb nach beiden Wiederherstellungen die von b004.
+- **Kompatibilität.** Browser und Manifest bestätigten IndexedDB 1 mit 13 Stores, Backupformat 1 und zwölf Export-Stores ohne `backups`. Die unveränderten Grenzen von je 512 MiB für ZIP und entpackte Daten wurden im Quellcode geprüft. Keine Grenzlastprüfung.
+
+### B004-T03 – Historische Zuordnung und Versionsgenauigkeit
+
+**Soll.** Eine reproduzierbare öffentliche Textauswahl aus dem Changelog deckt die belegten App-Stände ohne Doppelungen ab und passt zum installierten Build.
+
+**Ergebnis.** 44 eindeutige Einträge absteigend von 0.4.2-b004 bis 0.1.0, alle sechs Kategorien. 40 frühere Kennungen wurden gegen historische Versionen von `sw.js` und `js/build.js` abgeglichen. Für 0.3.5.4-b001 bis b003 belegen Changelog und Testplan die getrennten lokalen Zwischenstände. Mangels eigenständiger Git-Nachweise fehlen dort exakte Entwicklungsdaten. Hinzu kommt der lokale b004. Der in 0.3.2 dokumentierte „Update 1“-Stand ist separat nachweisbar. Keine erfundenen Zwischenversionen, keine zusätzlichen App-Builds für die damalige Gesamtabnahme 0.3.5.0 auf 0.3.4.11, die externe Fachphase 0.3.5.1, die Abnahme 0.3.5.3 oder reine Dokumentationscommits.
+
+Die fachliche Sichtung der Kurztexte und der automatisierte Abgleich von Versionsfolge, Kategorien und Datumsarten ergaben 31 Entwicklungsstände, acht TEST-Stände und fünf PROD-Stände. Pro Eintrag wird ein belegter Stand gezeigt. Quellen waren das technische Changelog, Pflichtenheft, Abnahmeprotokolle, Git-Historie und die zugeordneten Pages-Läufe. Der erfolgreiche PROD-Lauf 48128958556 belegt den 08.12.2026 für 0.3.4.20-b001. Das Datum von 0.3.4.19 folgt dem dokumentierten Produktivrelease. Ältere Entwicklungsdaten bezeichnen den jeweiligen Entwicklungsstand im Repository. Eine lückenlose Chronik aller jemals lokal verwendeten Fassungen ist nicht belegt.
+
+Die [Generierung](README.md#versionshistorie-pflegen) lieferte in einer getrennten Kopie bytegleiche Daten. Wegen des Risikos einer falschen Buildzuordnung wurden dort auch eine absichtlich veraltete JSON-Datei und eine falsche neueste Buildkennung geprüft. Beide wurden abgewiesen. Sichtung und Musterprüfung ergaben keine vertraulichen Inhalte oder als umgesetzt dargestellten Zukunftsvorhaben. Die Quellcodeanalyse bestätigt reine Textausgabe, Bezug auf die zentrale Buildkennung und Trennung von den persönlichen Stores. Eine spätere Werksrücksetzung wurde ausschließlich architektonisch beurteilt. E-031 ist nicht implementiert.
+
+### B004-T04 – Darstellung, Suche, Navigation und Offline-Aktualisierung
+
+**Soll.** Die Historie ist über Einstellungen erreichbar, durchsuchbar und nach dem Versionswechsel vollständig offline verfügbar. Das Update verändert keine persönlichen Daten.
+
+**Ergebnis im Browser.** Installierter Build und DEV korrekt. Beim Öffnen war nur der installierte Eintrag ausgeklappt. Einzelnes Öffnen und Schließen, Sammelaktionen für alle oder nur die sichtbaren Treffer, Nulltreffermeldung und Zurück/Vor mit Erhalt der Suche bestanden. Die gemischte Schreibweise „bIldFiLtEr“ fand einen Eintrag, „b004“ drei, die Kategorie „Kompatibilität“ neun. Der Titel und der vollständige Build waren ebenfalls auffindbar.
+
+Hell und Dunkel wurden anhand von Bildschirmaufnahmen geprüft. In simulierten Größen von 320 × 640, 375 × 812, 390 × 844 und 812 × 375 CSS-Pixeln wurde kein relevanter horizontaler Überlauf gefunden. Der Suchhinweis war im dunklen Design in der Browser-Standardfarbe schwer lesbar. Mit der vorhandenen Textfarbe für Hinweise ergab die Nachprüfung ein Kontrastverhältnis von 6,14 zu 1 im hellen und 8,19 zu 1 im dunklen Design.
+
+Der tatsächliche Service-Worker-Wechsel unter derselben lokalen Origin ließ das geöffnete b003-Fenster zunächst auf seinem Stand. Nach dem Schließen und erneuten Öffnen war ausschließlich der b004-Cache vorhanden. Alle acht geänderten oder neuen Ressourcen der Anwendung im Cache entsprachen den lokalen Dateien. Die zwölf exportierten Stores blieben strukturell identisch. Bei simulierter Netztrennung wurden die Anwendung tatsächlich neu geladen und die Historie mit allen 44 Einträgen geöffnet. Nach Ergänzung der belegten Veröffentlichungstage und der Kontrastkorrektur wurden der Wechsel, Cache, Offline-Anzeige und unmittelbar betroffene Angaben nachgeprüft.
+
+**Prüfgrenzen und Korrekturen am Prüfablauf.** Im externen Prüfskript wurden die erwartete Abbruchmeldung, der Vergleich eines ZIP ohne Bilder und die Trefferzahl für „b004“ an die belegten Daten angepasst. Kein offener Fehler in den vier Bereichen. Die unveränderte Toleranzrechnung wurde nicht erneut mit 192 Grenzvergleichen geprüft. Die lokale Prüfung umfasste weder eine Vollregression noch eine native Geräteprüfung. Die öffentliche Bereitstellung und die praktische Sichtung folgten getrennt.
+
+## TEST-Bereitstellung und Abnahme 0.4.2-b004
+
+### Veröffentlichter Stand vom 17.12.2026
+
+| Referenz | Wert |
+|---|---|
+| Quellcommit auf `develop/0.4.2` | [`6ace42e8ee0fc622840a7f57c3dcf03c684f08ef`](https://github.com/mabsam51/nutritrack/commit/6ace42e8ee0fc622840a7f57c3dcf03c684f08ef) |
+| TEST-Snapshot | [`2b73dfd652c9b5c23b524b836a3ad1fbd9951c67`](https://github.com/nutritrack-testing/nutritrack/commit/2b73dfd652c9b5c23b524b836a3ad1fbd9951c67) |
+| Gemeinsamer Git-Tree mit 48 Dateien | `98ee6ea7a0ece643e517e3588f57d9fc1a553348` |
+| SHA-256-Fingerprint des veröffentlichten b004 | `10c61930e3e07b6c9e7364d8a8d342ac8c72512daa987357cda1a8aa291519de` |
+
+Die Projektleitung bestätigte **30/30 erfüllte Anforderungen** und **4/4 bestandene [technische Entwicklungsprüfbereiche](#lokale-prüfungen-042-b004)**. Die unabhängigen Repository-Prüfungen ergaben **8/8 vor** und **12/12 nach der Bereitstellung**. Diese Nachweise werden getrennt von den Bereitstellungsprüfungen und der Anwendersichtung ausgewiesen.
+
+### Bereitstellungsprüfungen für b004
+
+| ID | Ergebnis laut Bereitstellungsbericht vom 17.12.2026 |
+|---|---|
+| B004-S01 | Bestanden. Quelle und TEST hatten denselben Git-Tree. Auch nach erneutem Abruf des TEST-Repositorys stimmte der Fingerprint überein. Neutrale Snapshot-Identität, ausschließlich der bisherige TEST-Commit `749cf1cd80b93c274ccb8f879ece4eccc216e3b6` als Elterncommit, keine Quellhistorie und kein Datenschutzbefund. |
+| B004-S02 | Bestanden. GitHub Pages veröffentlichte den Snapshot mit Workflow `441783474`, [Lauf 49977375316](https://github.com/nutritrack-testing/nutritrack/actions/runs/49977375316) und Deployment `8622200240`. Die [öffentliche TEST-Anwendung](https://nutritrack-testing.github.io/nutritrack/) antwortete in Chromium 156.0.8078.79 mit HTTP 200 und zeigte `0.4.2-b004` und `TEST`. Die ausgelieferten Dateien `js/build.js`, `js/releases.json` und `js/version-history.js` waren byteidentisch mit dem Snapshot. |
+| B004-S03 | Bestanden. PR #13 blieb als Draft offen und ungemergt. Sein Head entsprach dem Quellcommit. PROD-main blieb auf `d87e2f39bf84e31123aadb99826e16cec056d8fc` mit Build `0.4.1-b005`. PROD-Workflow, Deployment und Pages-Konfiguration blieben unverändert. |
+
+**3/3 Bereitstellungsprüfbereiche bestanden.** Die bekannte GitHub-Actions-Warnung zu Node.js 20 bei `actions/upload-artifact@v4` blieb ohne blockierende Auswirkung. GitHub führte die Aktion unter Node.js 24 aus. Alle drei Jobs waren erfolgreich.
+
+### Praktische Anwendersichtung und Abnahme am 17.12.2026
+
+Der Auftraggeber sichtete die öffentliche TEST-Version `0.4.2-b004` gemäß der [änderungsbezogenen Prüfstrategie](#änderungsbezogene-prüf--und-teststrategie) und bestätigte seine Entscheidung mit folgender Rückmeldung.
+
+> Die aktuelle Testversion hab ich gesichtet und bin damit zufrieden. Lass uns jetzt die nächsten Schritte einleiten.
+
+Damit sind **E-026-A02 und E-028 abgenommen**. Der Auftraggeber meldete bei der Sichtung keine weiteren Fehler oder Änderungswünsche. Die Rückmeldung belegt die praktische Abnahme. Einzelne manuelle Prüffälle, ein bestimmtes Gerät oder eine vollständige manuelle Prüfliste sind daraus nicht ableitbar.
+
+## Geplante Prüfgruppen für 0.4.2-b005
+
+- E032-T01 – Korrekter hierarchischer Navigationspfad
+- E032-T02 – Direkte Navigation über übergeordnete Ebenen
+- E032-T03 – Zusammenspiel mit Vor- und Zurücknavigation
+- E032-T04 – Menüsuche, Synonyme und Suchergebnisse
+- E032-T05 – Direkter Funktionsaufruf und sichere Rückkehr zur Suche
+- E032-T06 – Navigationsschutz bei ungespeicherten Änderungen
+- E032-T07 – Aufklappbare Bereiche und Menütiefe
+- E032-T08 – Smartphone-Darstellung, Hell-/Dunkelmodus und Offline-Betrieb
+- E030-T01 – Menüintegration und Menüsuche
+- E030-T02 – Auswahlmöglichkeiten und Filter
+- E030-T03 – Dateinamen, Sonderzeichen und Namenskollisionen
+- E030-T04 – ZIP-Struktur, CSV und Manifest
+- E030-T05 – Bildhistorien und archivierte Lebensmittel
+- E030-T06 – Byteidentität und Prüfsummen
+- E030-T07 – ZIP-Erstellung und Validierung
+- E030-T08 – Bestandsschutz und konsistenter Export
+- E030-T09 – Fehlerbehandlung, Abbruch und Speichergrenzen
+- E030-T10 – Smartphone-Darstellung, Offline-Betrieb und beide Erscheinungsbilder
+- E031-T01 – Menüintegration und Auswahlfunktionen
+- E031-T02 – Tagebuchlöschung und Zeitraumgrenzen
+- E031-T03 – Lebensmittellöschung und Abhängigkeiten
+- E031-T04 – Selektive Bild- und Nährwerthistorien
+- E031-T05 – Versionsnummern und aktuelle Versionen
+- E031-T06 – Zielprofile und historische Tageszuordnungen
+- E031-T07 – Selektive Einstellungsrücksetzung
+- E031-T08 – Verwaltung interner Sicherungen
+- E031-T09 – Vollständiger Werksreset
+- E031-T10 – Sicherheitsbackup und Bestätigungsmechanismen
+- E031-T11 – Transaktionsfehler und Rollback
+- E031-T12 – Parallele Änderungen und veraltete Vorschauen
+- E031-T13 – Datenintegrität und Abschlussbericht
+- E031-T14 – Smartphone-Darstellung und Offline-Betrieb
+
+[Zusätzliche Abnahmeszenarien](docs/0.4.2-b005/ABNAHMESZENARIEN/README.md) und [offene technische Nachweise](docs/0.4.2-b005/TECHNISCHE_SCHUTZANFORDERUNGEN.md).
+
+Für die geplanten Sollprüfungen gilt der Wortlaut von [P01–P06](docs/0.4.2-b005/PRAEZISIERUNGEN_DOK-002.md). E030-T03 prüft die Schreibweise des separaten Bildexports. K10-T31 bleibt der dazu dokumentierte Kontext zum Versionszähler.
+
+## Lokaler Teilstand zur Implementierung von 0.4.2-b005
+
+Ausgangsbasis war der freigegebene Dokumentationscommit `1aa8659ca78d8f34350950d9a0e5fa2104607e68`. Die Tests liefen lokal in Chromium mit Playwright, isolierten Browserkontexten und synthetischen Daten. Der lokale Teilstand verwendet weiterhin die Buildkennung `0.4.2-b004`. Die folgende Tabelle ordnet gemeinsame Testabläufe den 32 Sollgruppen zu. Mehrere Zeilen können denselben Testlauf bezeichnen.
+
+| Prüfgruppen | Lokale Prüfevidenz und Grenze |
+| --- | --- |
+| E032-T01–T03 | Menüpfad vom Bildexport zur Datensicherung, direkter Klick auf die übergeordnete Ebene sowie Vor- und Rückkehr einschließlich der vorherigen Suche ausgeführt. |
+| E032-T04–T06 | Getrennte Begriffe, Synonyme und Umlaut-Umschrift getestet. Suchtreffer öffneten Ansichten. Ein geänderter Zieleinstellungsentwurf blieb nach abgelehntem Verlassen über den Menüpfad und die Hauptnavigation erhalten. |
+| E032-T07 | Zwei aufklappbare Einträge der Versionshistorie geprüft. Aufklappen legte keinen Verlaufsschritt an. Menütiefe im zentralen Verzeichnis geprüft. Die für E-031 entworfenen Detailbereiche stehen aus. |
+| E032-T08 | 320 CSS-Pixel, Hell- und Dunkelmodus sowie Neustart mit aktivem Worker und simuliertem Netzausfall. Kein Nachweis auf nativem Safari oder installierter iOS-PWA. |
+| E030-T01–T02 | Aufruf aus der Funktionssuche, vollständige Vorauswahl, Einzelproduktauswahl mit Suche und Favoritenfilter sowie Mengenübersicht geprüft. |
+| E030-T03–T07 | Reales ZIP heruntergeladen und erneut gelesen. Geprüft wurden Umlaute, LM-Kollision, tatsächliches Format, großes V mit vier Ziffern, unbekanntes Datum und Version, aktuelle und historische sowie archivierte Bilder, CSV, Manifest, Fehlerprotokoll und SHA-256 aller exportierten Bilder. Die Inhalte zweier identischer Testbilder blieben separate Dateien. |
+| E030-T08 | Konsistenter IndexedDB-Lesesnapshot. Ein nach der Analyse ersetztes Bild blieb unverändert in der laufenden Datenbank. Das ZIP enthielt die zuvor geprüften Bytes. Der Vollbackupstatus wurde durch den Bildexport nicht aktualisiert. |
+| E030-T09 | Fehlender Inhalt, lesbare Rohdaten, fehlerhafte MIME-Angabe, ausdrückliche Bestätigung, ZIP-Abbruch und verweigerte Ausgabe bei simuliertem Integritätsfehler geprüft. Reale Speichererschöpfung und Plattformgrenzen stehen aus. |
+| E030-T10 | Bildexport mit simuliertem Netzausfall, aktiver Offline-Shell und mobilem Chromium ausgeführt. Systemteilen, Dateispeicherung im nativen iOS-Kontext und große Bestände bleiben ungeprüft. |
+| E031-T01–T10, T13–T14 | Neue Rücksetz- und Löschfunktionen durch K-11/K-12 blockiert. Funktionsnachweise einschließlich Auswahl, Abhängigkeiten, Versionszählern, vollständigem Sicherheitsablauf, Zusatzsicherung und Werksreset stehen aus. |
+| E031-T11 | Isolierte Teilprobe mit absichtlichem Abbruch einer 13-Store-Schreibtransaktion. Der bisherige Einstellungswert blieb erhalten, die neue Markierung fehlte. Das prüft den Mechanismus von IndexedDB und keinen implementierten E-031-Pfad. |
+| E031-T12 | Isolierte Teilprobe mit zwei Clients derselben Origin. Nach erfolgreicher 13-Store-Testtransaktion mit neuer Markierung akzeptierte IndexedDB den verzögerten Schreibauftrag über das unveränderte b004-Datenbankmodul. Ein anschließend geöffneter Client las den wieder eingetragenen Altwert. Altinstanzschutz nicht nachgewiesen. |
+
+Regression an der Backup-Schnittstelle: Die vorhandene Erstellung und Validierung eines kleinen Format-1-ZIP mit synthetischen Datensätzen wurde ausgeführt. Datenbankversion 1, 13 Stores und zwölf gesicherte Stores bestätigt. Die Ablehnung eines synthetischen komprimierten Umfangs über 512 MiB und eines simulierten entpackten Umfangs über 512 MiB wurden separat geprüft. Der zweite Fall simuliert den ZIP-Parserwert ohne ein entsprechend großes ZIP. Vollständiges Restore sowie K-06-Aktualität und externe Bestätigung im E-031-Ablauf stehen aus. Die Prüfungen K-10 C3 und K-12 C3 bleiben für die jeweiligen künftigen Schreibpfade verbindlich.
+
+Eine Generationsprüfung schützt nur Schreibwege, die sie ausführen. Die Schreibtransaktion schützt bis zu ihrem Ende. Danach kann der frühere Client unter Datenbankversion 1 weiterhin direkt schreiben. Eine Clientliste, Benachrichtigung oder freiwillige Sperre ersetzt diese Zugriffskontrolle nicht. Für die spätere Freigabe ist ein technisch erzwungener und praktisch nachgewiesener Ausschluss älterer Schreibwege erforderlich. Eine Schemaänderung wurde nicht durchgeführt. K-05 und die eigenständige Löschung interner Backups bleiben zurückgestellt.
+
+## Lokale Fortsetzung mit M01 bis M12
+
+Verifizierter Ausgangspunkt war der dauerhaft gesicherte 77-Dateien-Stand auf `develop/0.4.2`, HEAD `1aa8659ca78d8f34350950d9a0e5fa2104607e68`. Diese Prüfung ergänzt die historische Teilstandprüfung. Die früheren Befunde bleiben als Referenz erhalten. Die Testläufe verwendeten lokales Chromium, Playwright, unabhängige Browserseiten und ausschließlich synthetische Daten.
+
+| Bezug | Tatsächlicher Nachweis |
+| --- | --- |
+| M01–M05, M10–M11 | Unveränderten b004-Code geladen. Version 1 mit Testdatensätzen in allen 13 Stores einschließlich Binärwerten befüllt. Eine zweite, bewusst offengehaltene v1-Verbindung blockierte den Upgradeversuch. Nach Schließen und Neustart wurde Version 2 erfolgreich geöffnet. Die alten Inhalte einschließlich Binärwerten blieben erhalten. Ein bereits geöffneter b004-Client konnte nicht mehr schreiben. V1-Neuöffnung sowie der unveränderte b004-Bildworker wurden abgewiesen. Neuanlage direkt auf Version 2 geprüft. Eine absichtlich belegte technische Schlüsselkennung löste einen vollständigen Upgradeabbruch aus. Version 1 sowie altes Bild und internes Archiv blieben dabei auslesbar. |
+| M06, K-12 C3 | Seitensynchroner Generationsvergleich im Schreibtransaction-Scope. Zwei unabhängige Verbindungen und ein Worker mit überholter Generation wurden abgewiesen. Die Generation eines vollständigen Restore blieb lokal erhalten. Der Werksreset legte eine neue Generation an. Normaler Neuanlauf verwendete den neuen Zustand. |
+| M07–M08, K-10 C3 | Echte Format-1-Archive aus dem unveränderten v1-Code und dem v2-Code technisch validiert und wiederhergestellt. Unbekannte Quellversion abgewiesen. Die komprimierte und entpackte 512-MiB-Grenze wurden mit synthetischem Größenwert bzw. simuliertem ZIP-Parserwert geprüft. Format-1-Archive enthalten zwölf Stores. Die interne Sicherung und lokale Generation bleiben ausgenommen. |
+| M09 | Oberfläche der KI-Massenerfassung nach aktualisiertem Offline-Neustart geprüft. Den individuellen Prompt bytegleich erhalten. Vollbackup aus der Oberfläche erstellt und einen synthetisch erweiterten v2-ZIP-Datensatz über den eingebauten Ablauf wiederhergestellt. Keine externe KI verwendet. |
+| E032-T01–T08, E030-T01–T10 | Änderungsbezogener Wiederholungslauf auf v2. Menüpfad, Verlauf, Suchzustand und Bearbeitungsschutz, Bildauswahl, ZIP, Hash, Kollision, Fehlerstatus, Abbruch, Datenbeständigkeit und Offline bei 320 CSS-Pixeln mit simuliertem Netzausfall geprüft. Systemteilen, nativer Safari und hohe Speicherlast bleiben offen. |
+| E031-T01–T03, P05 | Über Produktliste und Rücksetzmenü eingestiegen. Einzelne Löschung in der geprüften Vorschau ausgeführt, Produktzähler weiter vorhanden. Ein Zeitraum mit identischem Anfang und Ende wurde als Tag behandelt, nicht ausgewählte Tagesdaten blieben erhalten. |
+| E031-T04–T05, K-10 | Historische Nährwertversion gelöscht, aktiven Datensatz und höchsten bekannten Nährwertversionszähler erhalten. Ein neues Produkt speicherte Anfangsversion und Zähler 1. Bildbytes mit gleicher Länge und verändertem Inhalt lösten eine transaktionale Ablehnung aus. Eine vollständige Einzelprüfung aller historischen Bildketten und Altzählerformen steht aus. |
+| E031-T06–T07, P04/P06 | Standardprofil ohne ausdrückliche Zuordnungsentscheidung gesperrt. Danach zulässig ohne Standardprofil entfernt, unabhängiger Tageszielzustand blieb erhalten. Einzelne Einstellung und vollständige Einstellungsrücksetzung geprüft, inklusive Bestätigungswort und Erhalt unbekannter Einstellungsschlüssel. Nicht jede mögliche Matrixkombination praktisch ausgeführt. |
+| E031-T08–T10, P02/P03, K-06/K-07 | Werksreset mit leerem Store und mit internem Blob archiviert und in Chromium ausgeführt. Separaten Datei-Export erneut extern eingelesen und externe Ablage ausdrücklich bestätigt. File-Bytes und File-Metadaten zusätzlich isoliert rekonstruiert. Ungeeignetes strukturiertes Format führte zum gesperrten Werksreset. Alle fünf Stufen und vier verpflichtende Prüfschritte für Stufen 3–5 beachtet: vollständige Datei, Inhaltsvergleich, externe Ablage, Ausführungsbestätigung. `lastBackupExport` ist beim Vergleich mit einer Datei nur dann ausgenommen, wenn genau ein ISO-Zeitstempel unter dem bekannten technischen Schlüssel vorliegt. Die abschließende Transaktion prüft auch diesen Wert gegen ihre Vorschau. |
+| E031-T11–T13, K-12 | Abbruch nach eingereihten Teilschreibvorgängen im tatsächlichen Worker, ohne Teiländerung. Zweite Verbindung änderte Daten nach der Sicherungsbestätigung und sperrte die Ausführung. Inhaltsvergleich einschließlich gleich langer, veränderter Binärdaten. Prüfung des neuen Zustands in derselben Transaktion sowie explizite Erfolgsmeldung erst nach Commit. |
+| E031-T14 | Der reguläre Service-Worker-Wechsel auf derselben lokalen Origin, der Wartezustand, Schließen der alten Fenster, anschließende Migration und Offline-Neustart wurden in Chromium geprüft. Die maschinelle Prüfung belegt keine gemeinsame Datenbank von Safari und installierter iOS-PWA. |
+
+Wiederherstellungsweg für interne Sicherungen: In einer isolierten Umgebung das externe Archiv mit `inspectInternalBackup` prüfen und in seine ursprünglichen Datensätze dekodieren. Diese Datensätze besitzen die Originalschlüssel und Datentypen. Der Worker-Vergleich wurde mit einem rekonstruierten File einschließlich Metadaten und Binärdaten ausgeführt. Kein allgemeiner Import interner Sicherungen und keine eigenständige Löschfunktion werden angeboten.
+
+Offen bleiben insbesondere native Safari-/PWA-Speicherkontexte, Geräteverhalten bei knappem oder großem Speicher und die praktische Dateifreigabe auf iOS. Die gemeinsame Testbilanz enthält repräsentative Fälle aus den genehmigten Gruppen. Sie ist keine komplette Wiederholung sämtlicher ursprünglicher Zusatzszenarien. K-05 und die eigenständige Löschung interner Sicherungen bleiben verschoben. Die lokale Entwicklungsversion begründet keine fachliche Abnahme oder Bereitstellungsfreigabe.
+
+## Gezielte Abschlussprüfung F01 bis F06
+
+Geprüfter Ausgangspunkt war der bestätigte 82-Dateien-Stand zu `0.4.2-b005` auf `develop/0.4.2`. Der vor der Korrektur reproduzierte K11-T20-Fall ließ nach der Produktlöschung verwaiste Lebensmittel- und Versionsreferenzen in `categories` zurück. Die folgenden Nachprüfungen liefen in isolierten Chromium-Kontexten mit synthetischen Daten.
+
+| Bezug | Ergebnis und Prüfmethode |
+| --- | --- |
+| F01, F05, K11-T20 | Der ursprüngliche Fall mit Lebensmittel- und Nährwert-ID wurde über die Produktliste erneut geprüft. Die korrigierte Oberfläche blockierte bereits die Vorschau. Der vollständig gelesene synthetische Datenbestand blieb identisch. |
+| F02, F03, K11-T19–T21 | Unbekannte nicht leere Kategorien, Rezepte, Rezeptversionen, Zubereitungen, Mahlzeitenvorlagen, Importdaten und unverstandene Strukturen in Produkten, Nährwertversionen, Bildern, Tagebuch, Zielen und Einstellungen führten zur Sperre. Geprüft wurden auch unbekannte verschachtelte Zusatzdaten sowie ein erzwungener Lesefehler in der Abhängigkeitsprüfung. |
+| F04 | Die Schreibtransaktion prüft den vollständigen betroffenen Bestand gegen die Vorschau und wertet die Abhängigkeiten auf den gelesenen Datensätzen erneut aus. Ein Aufruf mit bereits blockierendem Bestand blieb wirkungslos. Eine Kategorie, die eine zweite Browserseite erst nach der Planung hinzufügte, stoppte die Ausführung. Ein gezielt fehlerhafter Schreibplan löste vollständigen Rollback aus. |
+| Direkt betroffene Regression | Reguläre Produktlöschung über die Produktliste und ein unabhängiger historischer Tagebucheintrag wurden praktisch geprüft. Tagebuchdaten, internes Archiv einschließlich Binärinhalt und Produktzähler blieben erhalten. Zusätzliche Planprüfungen bestätigten den Erhalt aktiver Bildversionen und höherer Versionszähler, das Lösen zulässiger historischer Verweise, Sperren bei unbekannten oder zyklischen Vorgängern sowie die Einstufungen nach P04 und P05. Die separaten Nutzerdatenarchive bleiben außerhalb der selektiven Löschung. |
+| F06 und Prüflimits | Build, Offline-Ressourcen und generierte Versionshistorie geprüft. Die vorhandenen Nachweise zu M01–M12 sowie E-030 und E-032 gelten für die unveränderten Schnittstellen fort. Die Git-Synchronisierung ist freigegeben. TEST-Veröffentlichung setzt die separate Datensicherungsbestätigung für persönliche TEST-Daten voraus. Native Safari-, iPhone-PWA- und Anwenderprüfungen stehen aus. |
+
+## Gezielte HEIC/HEIF-Prüfung B01–B08
+
+Für den bereitgestellten Stand 0.4.2-b005 bestätigte der Auftraggeber am 18.12.2026 alle 11 praktischen Prüfpunkte. Die nachfolgenden Prüfungen betreffen die separat beauftragte Korrektur. Das gemeldete Original lag in der autorisierten Prüfumgebung nicht vor. Projektleitungsbefund zum Original: 4284 × 5712 Pixel, 2.684.432 Byte. Die separate Referenzkonvertierung mit 1000 px/75 % ergab 750 × 1000 Pixel, 97.975 Byte und 96,35 % Ersparnis. Dieser Messwert ist keine Vorgabe für den Browserencoder.
+
+Geprüft mit isoliertem Chromium und Playwright, bei mobiler Darstellungsbreite unter lokalem DEV-Ursprung. Chromium konnte die synthetischen HEIC/HEIF-Dateien nativ nicht dekodieren. Für den positiven Pfad ersetzte der Prüfaufbau ausschließlich diesen Decodierschritt durch lokal von libheif dekodierte Pixel. Dateisignatur, HEIF-Strukturprüfung, Orientierung, Canvas, JPEG-Kodierung und -Dekodierung, Dialoge, ZIP-Verarbeitung, IndexedDB und Service Worker liefen in der Anwendung.
+
+| Bereich | Beobachtung |
+| --- | --- |
+| B01–B03 | Beide Eingänge der gemeinsamen Bildauswahl geprüft. Bei den synthetischen HEIC/HEIF-Dateien mit 4284 × 5712 Pixeln und je 297.792 Byte erzeugte das Produktprofil ein JPEG mit 750 × 1000 Pixeln und 22.572 Byte, das Nährwertprofil eines mit 1500 × 2000 Pixeln und 98.660 Byte. Beide Maße und Bytezahlen wurden auch bei der Bestandsübernahme erreicht. |
+| B04–B05 | JPEG-Signatur, erneute Dekodierung, Abmessungen, Seitenverhältnis und Farbfelder geprüft. Sortierte HEIF-Kacheln: 1600 × 2000 → 800 × 1000, 117.545 → 24.062 Byte. HEIF mit Rotation: 1600 × 1200 in Darstellungsrichtung → 1000 × 750, 80.673 → 23.684 Byte. Kleines HEIC blieb bei 320 × 400 Pixeln (6.903 → 4.243 Byte). OCR des synthetischen Beschriftungsbereichs erkannte die Prüfreihe in beiden Profilen, beim Produktprofil mit einzelnen Fehlern in Wiederholungszeilen. Kontrollierte Prüfvarianten mit größerer Ausgabe, ungültigem JPEG oder ausgefallenem Encoder führten zu keinem Ersatz. Transparente oder nicht unterstützte HEIF-Strukturen fielen auf das Original zurück. |
+| B06 | Native Dekodierfehler, nicht unterstützte Struktur, bereits optimierter Datensatz und zyklische Historie im jeweiligen Dialog geprüft. Für größere Ausgabe wurde der Rückgabegrund „Keine kleinere geeignete Fassung gefunden“ geprüft. Ein Dekodierfehler bei einer Neuauswahl ließ die vorherige Auswahl unverändert. |
+| B07 | Vorgeschaltetes validiertes Format-1-Vollbackup, Download und externe Bestätigung waren Voraussetzung. Eine zweite DB-Verbindung änderte nach der Vorschau eine Einstellung. Die atomare Übernahme scheiterte und alle Bild-Hashes blieben erhalten. Der Worker wies zudem ein veraltetes Generationstoken ab. Beim anschließenden erfolgreichen Lauf wurden aktuelles und historisches Produktbild und das Nährwertbild ersetzt. IDs, Verknüpfungen, Versionen, Zähler und Original-Hashes blieben identisch. Zyklische, bereits optimierte und ungeeignete Bilddatensätze blieben bytegleich. Separates Bild-ZIP mit Bild- und CSV-Prüfsummen nach Wiederöffnung geprüft. |
+| B08 | JPEG, PNG und WebP mit nativem Chromium-Canvas geprüft. Transparente PNGs und WebPs blieben erhalten. Offline-Neustart aus dem Service-Worker-Cache einschließlich des neuen Moduls erfolgreich. Die Prüfung umfasst keine native iPhone-Kamera, keine Safari-HEIC-Dekodierung und keine iPhone-Speichergrenzen. |
+
+**Gezielte native Nachprüfung nach freigegebener TEST-Bereitstellung**
+
+1. In der installierten iPhone-PWA ein HEIC-Foto aufnehmen oder aus der Mediathek wählen. JPEG-Vorschau, Ausrichtung, lesbaren Text und die geringere Größe prüfen. Für ein Nährwertbild dieselbe Stichprobe mit dem Nährwertprofil durchführen. Festhalten, wenn iOS dem Dateifeld statt HEIC bereits JPEG liefert.
+2. In TEST eine vollständige Sicherung extern ablegen und prüfen. Unter **Menü → Speicherverwaltung → Bildoptimierung** ein gespeichertes HEIC-Bild optimieren. Falls verfügbar, das ursprünglich gemeldete Bild in TEST verwenden. Vor und nach Übernahme Bildansicht, Größenänderung und Bildhistorie prüfen. Bleibt die Datei unverändert, den angezeigten Grund festhalten. Optional den Neustart der installierten PWA ohne Netz im selben Ablauf prüfen.
+
+### Technische Abschlusskontrolle 0.4.2-b006
+
+- Isoliertes Chromium unter demselben lokalen DEV-Ursprung: bereitgestelltes b005 geladen, App-Aktualisierung ausgelöst und den wartenden b006-Service-Worker beobachtet. Nach Schließen des alten Tabs startete b006. Der neue Cache enthielt das HEIF-Modul, der alte Cache war entfernt. Der Offline-Neustart behielt den synthetischen Bilddatensatz (Bytes, Version und Original-Hash) und die Testeinstellung. IndexedDB 2 und 13 Stores bestätigt.
+- Wiederholte Stichprobe am b006-Stand: native Chromium-Decodergrenze für HEIC/HEIF mit verständlichem Rückfall. Separat von libheif dekodierte Testpixel lieferten für beide Profile erneut 750 × 1000 Pixel mit 22.572 Byte sowie 1500 × 2000 Pixel mit 98.660 Byte aus 297.792 Byte. Nicht sicher konvertierbare Bilder behielten ihre Originalbytes. Dieser technische Lauf umfasste keine native iPhone-Dekodierung. Die spätere Bestätigung durch den Auftraggeber ist separat ausgewiesen.
+- Das Format-1-Vollbackup wurde vor dem Optimierungslauf validiert. Der Start blieb bis zur externen Sicherungsbestätigung gesperrt. Eine parallele Änderung blockierte die Übernahme ohne Bildänderung. Bei erfolgreicher Übernahme blieben Referenzen, Historien, Zähler und Original-Hashes erhalten. Das separate Bild-ZIP bestand seine Bild- und CSV-Prüfsummenprüfung.
+
+## Praktische Prüfung und formale Abnahme 0.4.2-b006
+
+Der Auftraggeber bestätigte am 18.12.2026 die folgenden Ergebnisse. Die ChatGPT-Projektleitung bewertete die technischen und praktischen Nachweise und empfahl die vollständige fachliche Abnahme.
+
+| Build | Praktische Prüfung durch den Auftraggeber |
+| --- | --- |
+| 0.4.2-b005 | 11/11 praktische Prüfpunkte bestanden. Eigenständiges Ergebnis des vorherigen TEST-Stands. |
+| 0.4.2-b006 | 8/8 praktische Prüfpunkte bestanden, einschließlich der gezielten nativen iPhone-Prüfungen für ein neu ausgewähltes oder aufgenommenes HEIC-Bild und für die Optimierung eines gespeicherten HEIC-Bilds. |
+
+Die technische Abschlusskontrolle lief in isoliertem Chromium. Für den positiven HEIC/HEIF-Pfad wurden separat dekodierte Testpixel verwendet. Die TEST-Browserprüfung lief unter nachgebildeter TEST-Origin, nachdem der öffentliche HTTPS-Aufruf aus der Prüfumgebung durch Proxy-CONNECT 403 blockiert war. Die native iPhone-Prüfung wurde vom Auftraggeber bestätigt. Einzelmesswerte und Gerätebeobachtungen wurden dazu nicht berichtet.
+
+Die formale Abnahme umfasst alle implementierten Erweiterungen und Korrekturen im Quellcommit `7276fdb7a11bc501ea291244b171f67d52c4583e` und dem zugehörigen TEST-Snapshot `ccd54e645ab5ee603297d04e3ccd94be2ab9ac93` (Git-Tree `6cfd107afab7e174016a2e6a43a21e36f795027f`, Deployment `8656603153`). Die PROD-Freigabe wurde ausdrücklich zurückgehalten. [Originalerklärung des Auftraggebers](PROJEKTSTATUS.md#formale-abnahme-042-b006-am-18122026)

@@ -1,3 +1,5 @@
+import {readDayTargets} from './target-data.js';
+import {targetOverview} from './targets.js';
 import {calendarDate,localDate,getDiaryDay,readDiaryStore,changeDiary,createSnapshot,diaryUnits,
  calculate,parseQuantity,standard,sumEntries} from './diary-data.js';
 
@@ -39,11 +41,19 @@ function balances(parent,entries,keys){
  }
 }
 
-export function renderDiary(panel,db,setEditorGuard){
+export async function renderDiary(panel,db,route,nav){
+ const setEditorGuard=nav.guard;
  if(!db){add(panel,'p','Lokale Datenbank noch nicht bereit.');return;}
  const content=add(panel,'div');
- let selected=localDate(),view=0;
- const collapsed=new Map();
+ const selected=route.date;
+ const expanded=route.expanded??=new Map();
+ function remember(detail,key){
+  detail.open=expanded.get(key)??false;
+  detail.ontoggle=()=>{if(detail.isConnected)expanded.set(key,detail.open);};
+ }
+ const collapsed=route.collapsed??=new Map();
+ const visit=(view,meal,params={})=>nav.visit({page:'today',date:selected,view,mealId:meal?.id,collapsed,...params});
+ let view=0;
 
  function showError(host,error){host.textContent=error.message||'Die Änderung konnte nicht gespeichert werden.';}
  function mealAnchor(detail){
@@ -57,35 +67,42 @@ export function renderDiary(panel,db,setEditorGuard){
   const rect=detail.getBoundingClientRect();
   const actions=detail.querySelector('.diary-actions').getBoundingClientRect();
   const controlsBottom=detail.open?actions.bottom-rect.top:detail.querySelector('summary').offsetHeight;
-  const top=Math.max(0,Math.min(anchor.top,navTop-controlsBottom-8));
+  const top=Math.max(document.querySelector('.travel').offsetHeight,Math.min(anchor.top,navTop-controlsBottom-8));
   window.scrollBy(0,rect.top-top);
  }
  async function showDay(date=selected,anchor){
-  selected=date;
+  if(date!==selected||route.view){
+   return nav.visit({page:'today',date,anchor,collapsed});
+  }
   const current=++view;
   setEditorGuard(null);
   if(!anchor){content.replaceChildren();add(content,'p','Tagebuch wird geladen …');}
   try{
-   const rows=await readDiaryStore(db,'diary');
+   const targets=await readDayTargets(db,date,localDate());
    if(current!==view||!panel.isConnected)return;
-   renderDay(getDiaryDay(rows,date));
+   renderDay(getDiaryDay(targets.diary?[targets.diary]:[],date),targets);
    restorePosition(anchor);
   }catch(e){if(current===view&&panel.isConnected)showError(content,e);}
  }
- function renderDay(day){
+ function renderDay(day,targets){
   content.replaceChildren();
   const dates=add(content,'div');dates.className='diary-actions';
   button(dates,'Vorheriger Tag',()=>showDay(localDate(calendarDate(day.date,-1))));
   const picker=field(dates,'Datum','input','date');
   picker.value=day.date;
-  picker.onchange=()=>{if(calendarDate(picker.value))showDay(picker.value);else picker.value=day.date;};
+  picker.onchange=()=>{
+   const next=picker.value;
+   picker.value=day.date;
+   if(calendarDate(next))showDay(next);
+  };
   button(dates,'Nächster Tag',()=>showDay(localDate(calendarDate(day.date,1))));
   button(dates,'Heute',()=>showDay(localDate()));
   add(content,'h2',heading.format(calendarDate(day.date)));
   add(content,'h3','Tagesbilanz');
-  balances(content,day.entries,focusKeys);
-  const rest=[...sumEntries(day.entries).keys()].filter(key=>!focusKeys.includes(key));
-  if(rest.length){const more=add(content,'details');add(more,'summary','Weitere Nährwerte');balances(more,day.entries,rest);}
+  targetOverview(content,db,day,targets,()=>{if(dates.isConnected)showDay(day.date);},setEditorGuard);
+  for(const detail of content.querySelectorAll('.nz-overview > details')){
+   remember(detail,detail.querySelector('summary').textContent);
+  }
   const status=add(content,'p');status.setAttribute('role','status');
   const timed=[],untimed=[],empty=[];
   for(const meal of day.meals){
@@ -103,8 +120,8 @@ export function renderDiary(panel,db,setEditorGuard){
    const energy=sumEntries(entries).get('energy_kcal');
    add(detail,'summary',meal.name+' · '+(energy?valueText(energy.value)+' kcal'+(energy.partial?' (unvollständig)':''):'leer'));
    const actions=add(detail,'div');actions.className='diary-actions';
-   button(actions,'Lebensmittel hinzufügen',()=>chooseFood(day,meal,mealAnchor(detail)));
-   button(actions,'Umbenennen',()=>editMeal(day,meal));
+   button(actions,'Lebensmittel hinzufügen',()=>visit('pick',meal,{anchor:mealAnchor(detail)}));
+   button(actions,'Umbenennen',()=>visit('meal',meal));
    if(!entries.length){
     const index=empty.findIndex(item=>item.meal.id===meal.id);
     const move=direction=>changeDay(status,day,row=>{
@@ -132,7 +149,7 @@ export function renderDiary(panel,db,setEditorGuard){
     balances(card,[entry],focusKeys.slice(0,4));
     if(entry.note)add(card,'p',entry.note);
     const controls=add(card,'div');controls.className='diary-actions';
-    button(controls,'Eintrag bearbeiten',()=>editEntry(day,meal,entry.snapshot,entry,null,mealAnchor(detail)));
+    button(controls,'Eintrag bearbeiten',()=>visit('entry',meal,{id:entry.id,anchor:mealAnchor(detail)}));
     button(controls,'Eintrag löschen',()=>{
      if(confirm('Diesen Tagebucheintrag löschen?'))changeDay(status,day,row=>{
       row.entries=row.entries.filter(item=>item.id!==entry.id);
@@ -140,11 +157,11 @@ export function renderDiary(panel,db,setEditorGuard){
     });
    }
    if(entries.length){
-    const more=add(detail,'details');add(more,'summary','Mahlzeitenbilanz');
+    const more=add(detail,'details');add(more,'summary','Mahlzeitenbilanz');remember(more,meal.id);
     balances(more,entries,[...sumEntries(entries).keys()]);
    }
   }
-  button(content,'Weitere Mahlzeit hinzufügen',()=>editMeal(day));
+  button(content,'Weitere Mahlzeit hinzufügen',()=>visit('meal'));
  }
  async function changeDay(status,day,mutate,anchor){
   if(content.inert)return;
@@ -224,14 +241,21 @@ export function renderDiary(panel,db,setEditorGuard){
     if(!matches.length)add(list,'p','Keine passenden Lebensmittel.');
     for(const food of matches){
      const choice=button(list,(food.favorite?'★ ':'')+productName(food),()=>{
-      try{editEntry(day,meal,createSnapshot(food,byId.get(food.nutrientId)),null,food,anchor);}
+      try{
+       createSnapshot(food,byId.get(food.nutrientId));
+       visit('entry',meal,{foodId:food.id,anchor,query:search.value,favorites:favorites.checked});
+      }
       catch(error){choice.title=error.message;alert(error.message);}
      });
      choice.className='diary-food';
      if(food.productImageId)loadPreview(choice,food.productImageId);
     }
    }
-   search.oninput=draw;favorites.onchange=draw;draw();
+   search.value=route.query??'';
+   favorites.checked=route.favorites??false;
+   search.oninput=()=>{route.query=search.value;draw();};
+   favorites.onchange=()=>{route.favorites=favorites.checked;draw();};
+   draw();
   }catch(e){if(list.isConnected)showError(list,e);}
  }
  function loadPreview(choice,id){
@@ -281,7 +305,8 @@ export function renderDiary(panel,db,setEditorGuard){
   if(!entry){more=add(form,'button','Hinzufügen & weiteres Lebensmittel');more.type='submit';}
   const fingerprint=()=>JSON.stringify([amount.value,unit.value,clock.value,note.value,date?.value,targetMeal?.value]);
   const initial=fingerprint();
-  const discard=()=>entry?showDay(day.date,anchor):chooseFood(day,meal,anchor);
+  const pickAgain=()=>visit('pick',meal,{anchor,query:route.query,favorites:route.favorites});
+  const discard=()=>entry?showDay(day.date,anchor):pickAgain();
   const clean=guardForm(form,discard,()=>fingerprint()!==initial,()=>busy);
   function redraw(){
    preview.replaceChildren();
@@ -328,12 +353,35 @@ export function renderDiary(panel,db,setEditorGuard){
     },{food,snapshot});
     clean();
     if(!entry&&event.submitter===more){
-     const days=await readDiaryStore(db,'diary');
-     if(panel.isConnected)await chooseFood(getDiaryDay(days,day.date),meal,anchor);
+     pickAgain();
     }else await showDay(destination.date,destination.date===day.date?{...anchor,id:mealId}:undefined);
    }catch(e){showError(message,e);}
    finally{busy=false;form.inert=false;}
   };
  }
- showDay();
+ if(!route.view){
+  await showDay(selected,route.scroll==null?route.anchor:null);
+  if(route.scroll!=null)nav.restore();
+  return;
+ }
+ const day=getDiaryDay(await readDiaryStore(db,'diary'),selected);
+ if(!panel.isConnected)return;
+ const fallback=()=>nav.fallback({page:'today',date:selected,collapsed});
+ const meal=day.meals.find(item=>item.id===route.mealId);
+ if(route.mealId&&!meal)return fallback();
+ if(route.view==='meal')editMeal(day,meal);
+ else if(route.view==='pick')await chooseFood(day,meal,route.anchor);
+ else if(route.id){
+  const entry=day.entries.find(item=>item.id===route.id&&item.mealId===meal.id);
+  if(!entry)return fallback();
+  editEntry(day,meal,entry.snapshot,entry,null,route.anchor);
+ }else{
+  const [foods,nutrients]=await Promise.all(['foods','nutrients'].map(store=>readDiaryStore(db,store)));
+  if(!panel.isConnected)return;
+  const food=foods.find(item=>item.id===route.foodId&&!item.archived);
+  const nutrient=nutrients.find(item=>item.id===food?.nutrientId);
+  if(!food||!nutrient)return fallback();
+  editEntry(day,meal,createSnapshot(food,nutrient),null,food,route.anchor);
+ }
+ nav.restore();
 }

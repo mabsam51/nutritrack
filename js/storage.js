@@ -1,4 +1,3 @@
-import {renderImageMaintenance} from './image-maintenance.js';
 import {backupLimit, estimateBackup} from './backup.js';
 import {setSetting} from './database.js';
 import {defaults, edges, qualities, readOptimization, optimizationKey, formatBytes} from './image-optimization.js';
@@ -61,9 +60,9 @@ export function summarizeImages(foods,images){
  return {groups,dangling,brokenHistory,cyclicHistory:cyclic.size,total:Object.values(groups).reduce((sum,group)=>sum+group.bytes,0)};
 }
 
-export function renderStorage(panel,db,showBackupCapacity=()=>{}){
+export async function renderStorage(panel,db){
  const section=append(panel,'section');
- append(section,'h2','Speicherverwaltung');
+ append(section,'h2','Speicherübersicht');
  const refresh=append(section,'button','Speicheranalyse aktualisieren');
  refresh.type='button';
  const status=append(section,'p');
@@ -73,12 +72,10 @@ export function renderStorage(panel,db,showBackupCapacity=()=>{}){
  refresh.onclick=async()=>{
   refresh.disabled=true;
   report.replaceChildren();
-  showBackupCapacity(null);
   status.textContent='Speicheranalyse wird geladen …';
   try{
    const estimate=await estimateBackup(db);
    if(!section.isConnected)return;
-   showBackupCapacity(estimate);
    const {foods,images,bytes,ratio,message}=estimate;
    const {groups,dangling,brokenHistory,cyclicHistory,total}=summarizeImages(foods,images);
    const row=(label,value)=>{append(report,'dt',label);append(report,'dd',String(value));};
@@ -99,22 +96,18 @@ export function renderStorage(panel,db,showBackupCapacity=()=>{}){
    status.textContent=message+'. Die tatsächliche komprimierte ZIP-Größe steht beim Export fest. Beide tatsächlichen Archivgrößen bestimmen, ob die Restore-Grenzen eingehalten werden.';
   }catch{
    if(!section.isConnected)return;
-   showBackupCapacity(null);
    status.textContent='Speicheranalyse konnte nicht geladen werden.';
   }finally{
    refresh.disabled=false;
   }
  };
- if(db)refresh.click();
+ if(db)await refresh.onclick();
  else status.textContent='Datenbank nicht verfügbar.';
- renderOptimization(section,db);
- renderImageMaintenance(section,db,()=>refresh.click());
-
 }
 
-function renderOptimization(section,db){
+export function renderOptimization(section,db,guard){
  const form=append(section,'form');
- append(form,'h3','Bildoptimierung');
+ append(form,'h2','Bildoptimierung');
  append(form,'p','Die Einstellungen gelten für neu ausgewählte Bilder.');
  const general=append(form,'label');
  const enabled=append(general,'input');
@@ -147,19 +140,36 @@ function renderOptimization(section,db){
    fields[type].quality.value=settings[type].quality;
   }
  };
+ let dirty=false,saving=false;
+ function unload(event){if(dirty||saving){event.preventDefault();event.returnValue='';}}
+ function protect(){
+  if(!form.isConnected)return;
+  window.removeEventListener('beforeunload',unload);
+  if(!dirty&&!saving){guard(null);return;}
+  window.addEventListener('beforeunload',unload);
+  guard(next=>{
+   if(saving||!confirm('Ungespeicherte Einstellungen verwerfen?'))return;
+   window.removeEventListener('beforeunload',unload);
+   next();
+  });
+ }
  const persist=async value=>{
+  saving=true;
+  protect();
   lock(true);
   try{
    await setSetting(db,optimizationKey,value);
    fill(value);
-   status.textContent='Bildoptimierung gespeichert.';
+   dirty=false;
+   status.textContent='Einstellungen gespeichert.';
   }catch{
    status.textContent='Einstellungen konnten nicht gespeichert werden.';
   }finally{
+   saving=false;protect();
    lock(false);
   }
  };
- form.oninput=()=>{status.textContent='Ungespeicherte Einstellungen.';};
+ form.oninput=()=>{dirty=true;protect();status.textContent='Ungespeicherte Einstellungen.';};
  form.onsubmit=event=>{
   event.preventDefault();
   const value={enabled:enabled.checked};

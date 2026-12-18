@@ -1,0 +1,665 @@
+[
+  {
+    "version": "0.4.2-b006",
+    "title": "Bildoptimierung für HEIC und HEIF",
+    "changes": [
+      {
+        "category": "Korrigiert",
+        "text": "Die Bildauswahl und die Bestandsoptimierung können geeignete Bilder im HEIC- und HEIF-Format als kleinere JPEGs speichern, wenn der Browser die Bilder zuverlässig dekodiert."
+      },
+      {
+        "category": "Verbessert",
+        "text": "Die Bestandsoptimierung erklärt, warum Bilder übersprungen werden. Bei unsicherer Konvertierung bleibt das Original erhalten."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
+    "version": "0.4.2-b005",
+    "title": "Datensicherheit und Datenverwaltung",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Menüpfad und Suche nach lokalen Anwendungsfunktionen."
+      },
+      {
+        "category": "Neu",
+        "text": "Separater, geprüfter Bildexport mit Dateiverzeichnis und Prüfsummen."
+      },
+      {
+        "category": "Neu",
+        "text": "Abgestufte Lösch- und Rücksetzfunktionen mit Vorschau und Schutzprüfungen."
+      },
+      {
+        "category": "Kompatibilität",
+        "text": "Datenbankversion 2 erhält bestehende Daten. Vollbackups der Formatversion 1 bleiben kompatibel."
+      },
+      {
+        "category": "Korrigiert",
+        "text": "Die Löschprüfung sperrt Vorgänge bei ungeklärten Datenabhängigkeiten."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
+    "version": "0.4.2-b004",
+    "title": "Ernährungsziel pro Tag und Versionshistorie",
+    "changes": [
+      {
+        "category": "Erweitert",
+        "text": "In der Tagesbilanz lässt sich das Ernährungsziel nach Bestätigung für genau ein Datum ändern. Die Bewertung aktualisiert sich sofort."
+      },
+      {
+        "category": "Neu",
+        "text": "Unter Einstellungen kannst du die Versionshistorie auch offline durchsuchen."
+      },
+      {
+        "category": "Kompatibilität",
+        "text": "Die Tageswahl lässt dein Standardziel, das Nährwertzielprofil und andere Tage unverändert."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "17.12.2026"
+  },
+  {
+    "version": "0.4.2-b003",
+    "title": "Toleranzen für die Tagesbilanz",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Wähle ein Ernährungs- und Trainingsziel oder lege individuelle Toleranzen fest. Ring und Balken zeigen, wie die Aufnahme zum Ziel passt."
+      },
+      {
+        "category": "Kompatibilität",
+        "text": "Neue Tage behalten ihre eigenen Grenzen. Bereits erfasste Tage erhalten keine nachträgliche Bewertung."
+      },
+      {
+        "category": "Entfernt",
+        "text": "Der zusätzliche Designschalter in der Kopfzeile entfällt. Hell und Dunkel bleiben unter Einstellungen verfügbar."
+      }
+    ],
+    "stage": "TEST",
+    "date": "16.12.2026"
+  },
+  {
+    "version": "0.4.2-b002",
+    "title": "Navigation und Archiv",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Über Zurück und Vor wechselst du zwischen besuchten Ansichten. Im Archiv kannst du Lebensmittel und Zielprofile suchen und reaktivieren."
+      },
+      {
+        "category": "Verbessert",
+        "text": "Das Menü bündelt fünf Verwaltungsbereiche. Die Bildoptimierung zeigt die tatsächlich gespeicherte Ersparnis."
+      },
+      {
+        "category": "Kompatibilität",
+        "text": "Aktive Lebensmittel lassen sich weiterhin direkt löschen. Für archivierte gibt es den Löschweg im Archiv."
+      }
+    ],
+    "stage": "TEST",
+    "date": "16.12.2026"
+  },
+  {
+    "version": "0.4.2-b001",
+    "title": "Individuelle Nährwertziele",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Benenne Zielprofile und ordne sie einzelnen Tagen zu. Die Bilanz zeigt die Aufnahme im Vergleich zu Zielwerten, Mindest- und Höchstmengen."
+      },
+      {
+        "category": "Kompatibilität",
+        "text": "Gesicherte Tagesziele bleiben bei späteren Profiländerungen erhalten."
+      }
+    ],
+    "stage": "TEST",
+    "date": "16.12.2026"
+  },
+  {
+    "version": "0.4.1-b005",
+    "title": "Rückmeldung bei der Aktualisierung",
+    "changes": [
+      {
+        "category": "Verbessert",
+        "text": "Die Kopfzeile meldet laufende Prüfungen, verfügbare Updates und fehlende Verbindung. Ist die App aktuell, verschwindet die Bestätigung nach fünf Sekunden."
+      }
+    ],
+    "stage": "PROD",
+    "date": "16.12.2026"
+  },
+  {
+    "version": "0.4.1-b004",
+    "title": "Aktualisierung in der Kopfzeile",
+    "changes": [
+      {
+        "category": "Verbessert",
+        "text": "Du kannst die App von allen Hauptseiten aus auf Aktualisierungen prüfen."
+      }
+    ],
+    "stage": "TEST",
+    "date": "15.12.2026"
+  },
+  {
+    "version": "0.4.1-b003",
+    "title": "Maßeinheiten und Herkunft",
+    "changes": [
+      {
+        "category": "Erweitert",
+        "text": "Beide KI-Vorlagen erfassen produktspezifische Mengen und die Herkunft von Gewichts- und Volumenangaben getrennt."
+      },
+      {
+        "category": "Verbessert",
+        "text": "Die Kopfzeile zeigt den Build. Produkteditor und Tagebuch weisen auf fehlende Berechnungsgrundlagen hin."
+      }
+    ],
+    "stage": "TEST",
+    "date": "15.12.2026"
+  },
+  {
+    "version": "0.4.1-b002",
+    "title": "Mahlzeiten in zeitlicher Reihenfolge",
+    "changes": [
+      {
+        "category": "Verbessert",
+        "text": "Mahlzeiten mit Uhrzeit erscheinen chronologisch. Die Ansicht bleibt nach Änderungen bei der betroffenen Mahlzeit."
+      },
+      {
+        "category": "Korrigiert",
+        "text": "Die Mengenauswahl berücksichtigt hinterlegte Portionen und zugehörige Einheiten."
+      }
+    ],
+    "stage": "TEST",
+    "date": "15.12.2026"
+  },
+  {
+    "version": "0.4.1-b001",
+    "title": "Ernährungstagebuch",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Auf Heute kannst du Mahlzeiten und Lebensmittel offline erfassen und die Nährwerte des Tages ansehen."
+      },
+      {
+        "category": "Kompatibilität",
+        "text": "Einträge behalten ihre Nährwerte unabhängig von späteren Produktänderungen."
+      },
+      {
+        "category": "Entfernt",
+        "text": "Das frühere Menüwerkzeug zur Bereinigung alter Erkennungsdaten entfällt."
+      }
+    ],
+    "stage": "TEST",
+    "date": "15.12.2026"
+  },
+  {
+    "version": "0.3.5.5-b001",
+    "title": "Gespeicherte Bilder optimieren",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Nach externer Sicherung kannst du vorhandene Bilder in einer Arbeitskopie optimieren."
+      },
+      {
+        "category": "Kompatibilität",
+        "text": "Änderungen am Datenbestand während der Optimierung verhindern die Übernahme einer veralteten Kopie."
+      }
+    ],
+    "stage": "PROD",
+    "date": "14.12.2026"
+  },
+  {
+    "version": "0.3.5.4-b004",
+    "title": "Bildhinweise für die Massenerfassung",
+    "changes": [
+      {
+        "category": "Verbessert",
+        "text": "Die KI-Vorlage erklärt die Übernahme von Bildern und den Erhalt der Bildhistorie genauer."
+      },
+      {
+        "category": "Entfernt",
+        "text": "Die noch gesperrte Bedienoberfläche für die Optimierung vorhandener Bilder entfällt in diesem Stand."
+      }
+    ],
+    "stage": "TEST",
+    "date": "14.12.2026"
+  },
+  {
+    "version": "0.3.5.4-b003",
+    "title": "Bilder bei der KI-Massenerfassung",
+    "changes": [
+      {
+        "category": "Erweitert",
+        "text": "Die Standardvorlage 1.2 ermöglicht die Optimierung neuer Bilder nach der Analyse der Originale."
+      },
+      {
+        "category": "Kompatibilität",
+        "text": "Bisherige Archivbilder und eigene Vorlagen bleiben unverändert."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
+    "version": "0.3.5.4-b002",
+    "title": "Bildformat und Speicheranalyse",
+    "changes": [
+      {
+        "category": "Korrigiert",
+        "text": "Die App erkennt das Originalformat an der Bilddatei und meldet fehlerhafte Verknüpfungen in der Bildhistorie."
+      },
+      {
+        "category": "Verbessert",
+        "text": "Speicheranzeige und Sicherungshinweis verwenden denselben Datenstand."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
+    "version": "0.3.5.4-b001",
+    "title": "Speicherbedarf und neue Bilder",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Die Speicherübersicht zeigt die Auslastung. Vor dem Speichern neuer Bilder kannst du die Optimierung prüfen oder das Original behalten."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
+    "version": "0.3.5.2-b001",
+    "title": "Mehrere Produkte mit KI erfassen",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Die Massenerfassung führt durch Sicherung, Vorlage, externe KI und Wiederherstellung."
+      },
+      {
+        "category": "Erweitert",
+        "text": "Beim Einzelimport kannst du Marke und Hersteller gezielt übernehmen."
+      },
+      {
+        "category": "Kompatibilität",
+        "text": "Eigene Vorlagen für die Massenerfassung sind in der Sicherung enthalten."
+      }
+    ],
+    "stage": "PROD",
+    "date": "14.12.2026"
+  },
+  {
+    "version": "0.3.4.20-b001",
+    "title": "Getrennte App-Umgebungen",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Das Testsystem ist an der orangefarbenen Kennzeichnung und eigenen Symbolen erkennbar. Sicherungen nennen ihre Herkunft."
+      },
+      {
+        "category": "Verbessert",
+        "text": "Eine neue App-Version wartet auf das Schließen offener Fenster."
+      }
+    ],
+    "stage": "PROD",
+    "date": "08.12.2026"
+  },
+  {
+    "version": "0.3.4.19",
+    "title": "Sicherer Wechsel aus der Produktbearbeitung",
+    "changes": [
+      {
+        "category": "Verbessert",
+        "text": "Die Navigation schützt ungespeicherte Produkt- und KI-Daten. Die Zurück-Schaltfläche bleibt beim Scrollen sichtbar."
+      },
+      {
+        "category": "Erweitert",
+        "text": "Vorschaubilder lassen sich als großes Original öffnen."
+      }
+    ],
+    "stage": "PROD",
+    "date": "07.12.2026"
+  },
+  {
+    "version": "0.3.4.18",
+    "title": "Bereinigung der Texterkennung",
+    "changes": [
+      {
+        "category": "Entfernt",
+        "text": "Nicht mehr benötigte Sprachmodelle und Dateien der lokalen Texterkennung entfallen."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "04.12.2026"
+  },
+  {
+    "version": "0.3.4.17",
+    "title": "Auswahl der Nährwertbasis",
+    "changes": [
+      {
+        "category": "Korrigiert",
+        "text": "Bei abweichender Nährwertbasis kannst du vor der KI-Übernahme die Basis auswählen. Ein Wechsel erfordert eine Bestätigung."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "04.12.2026"
+  },
+  {
+    "version": "0.3.4.16",
+    "title": "Lebensmittel endgültig löschen",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Vor dem Löschen aktiver oder archivierter Produkte zeigt eine Vorschau die betroffenen Nährwertversionen und Bilder."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "04.12.2026"
+  },
+  {
+    "version": "0.3.4.15",
+    "title": "Vereinfachte KI-Auswahl",
+    "changes": [
+      {
+        "category": "Verbessert",
+        "text": "Wähle Werte direkt in der KI-Vorschau. Beim Zurückgehen kannst du speichern, verwerfen oder weiterarbeiten."
+      },
+      {
+        "category": "Entfernt",
+        "text": "Die lokale Texterkennung entfällt."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "04.12.2026"
+  },
+  {
+    "version": "0.3.4.14",
+    "title": "Erkannte Werte vergleichen",
+    "changes": [
+      {
+        "category": "Erweitert",
+        "text": "Die gemeinsame Auswahl zeigt bisherige und erkannte Werte nebeneinander und fasst die Übernahme zusammen."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "04.12.2026"
+  },
+  {
+    "version": "0.3.4.13",
+    "title": "Alte Bildversionen verwalten",
+    "changes": [
+      {
+        "category": "Erweitert",
+        "text": "Historische Bilder lassen sich einzeln oder gemeinsam löschen. Aktuell zugeordnete Bilder bleiben geschützt."
+      },
+      {
+        "category": "Verbessert",
+        "text": "Bildgrößen und Versionszähler erleichtern die Auswahl."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "04.12.2026"
+  },
+  {
+    "version": "0.3.4.12",
+    "title": "Produktvorschau und Portionsgewicht",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Die Produktliste zeigt Vorschaubilder. Das Portionsgewicht lässt sich getrennt von der Nährwertbasis speichern."
+      },
+      {
+        "category": "Korrigiert",
+        "text": "Der Designwechsel erhält die geöffnete Eingabemaske."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "04.12.2026"
+  },
+  {
+    "version": "0.3.4.11",
+    "title": "Lesbarkeit der KI-Vorschau",
+    "changes": [
+      {
+        "category": "Korrigiert",
+        "text": "Farben und Rahmen unterscheiden die Zustände der Vorschau wieder sichtbar."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "04.12.2026"
+  },
+  {
+    "version": "0.3.4.10",
+    "title": "Strukturierte KI-Vorschau",
+    "changes": [
+      {
+        "category": "Verbessert",
+        "text": "Die farbige Vorschau macht Konflikte vor der Übernahme sichtbar."
+      },
+      {
+        "category": "Erweitert",
+        "text": "Die Eingabe unterstützt Portionsanzahl und Portionsgewicht."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.3.4.9",
+    "title": "KI-Daten gezielt übernehmen",
+    "changes": [
+      {
+        "category": "Erweitert",
+        "text": "Prüfe erkannte Werte, Warnungen und Konflikte. Du kannst gezielt leere Felder ergänzen."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.3.4.8",
+    "title": "Nährwerte mit externer KI erfassen",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Kopiere eine Vorlage für eine externe KI und lasse die eingefügte Antwort auf ihr Format prüfen."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.3.4.7",
+    "title": "Geführte Wiederherstellung",
+    "changes": [
+      {
+        "category": "Verbessert",
+        "text": "Drei Schritte führen durch Dateiauswahl, Sicherheitskopie und Wiederherstellung."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.3.4.6",
+    "title": "Sicherungen wiederherstellen",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Die App prüft ZIP-Sicherungen vor der Wiederherstellung und zeigt eine Vorschau."
+      },
+      {
+        "category": "Kompatibilität",
+        "text": "Für die ZIP-Datei und den entpackten Inhalt gelten jeweils höchstens 512 MiB."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.3.4.5",
+    "title": "Vollständige Datensicherung",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Exportiere deine lokalen Daten einschließlich der Originalbilder als ZIP-Datei."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.3.4.4",
+    "title": "Dezimalzahlen und Aktualisierungen",
+    "changes": [
+      {
+        "category": "Verbessert",
+        "text": "Zahlen erscheinen mit Dezimalkomma. Die Aktualisierungsprüfung ist auch auf Heute verfügbar."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.3.4.3",
+    "title": "Texterkennung vor dem Speichern",
+    "changes": [
+      {
+        "category": "Erweitert",
+        "text": "Die damalige lokale Erkennung konnte neu ausgewählte Nährwertbilder vor dem Speichern auswerten."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.3.4",
+    "title": "Nährwertvorschläge aus Bildern",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Erkannte Werte wurden zur Prüfung vorgeschlagen und konnten einzeln übernommen werden."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.3.3.3",
+    "title": "Zeilen und Spalten erkennen",
+    "changes": [
+      {
+        "category": "Verbessert",
+        "text": "Die lokale Texterkennung berücksichtigte die Position von Wörtern in der Nährwerttabelle."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.3.3.2",
+    "title": "Bildfilter für die Texterkennung",
+    "changes": [
+      {
+        "category": "Erweitert",
+        "text": "Bildfilter halfen, schwer lesbare Nährwertangaben für die Erkennung aufzubereiten."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.3.3.1",
+    "title": "Bildausschnitt und Drehung",
+    "changes": [
+      {
+        "category": "Erweitert",
+        "text": "Der zu lesende Ausschnitt ließ sich zuschneiden und drehen. Das Originalbild blieb unverändert."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.3.3",
+    "title": "Lokale Texterkennung",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Die damalige Texterkennung für Nährwertbilder unterstützte Deutsch, Englisch und Italienisch."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.3.2 (Update 1)",
+    "title": "Aktualisierung in Safari",
+    "changes": [
+      {
+        "category": "Korrigiert",
+        "text": "Die App lud beim Aktualisieren die neuen Dateien und bot eine manuelle Prüfung im Menü an."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.3.2",
+    "title": "Bildverwaltung",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Bilder erhalten nachvollziehbare Namen und eine Versionshistorie. Du kannst sie ansehen, wiederherstellen und exportieren."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.3.1",
+    "title": "Kamera und Dateiauswahl",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Erfasse Produkt- und Nährwertbilder mit der Kamera oder wähle vorhandene Dateien aus."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.2.0",
+    "title": "Lebensmitteldatenbank",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Lege Lebensmittel und Nährwertversionen an, suche und filtere Produkte und markiere Favoriten."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.1.1",
+    "title": "App-Symbol",
+    "changes": [
+      {
+        "category": "Verbessert",
+        "text": "Das App-Symbol steht in mehreren Größen für den Home-Bildschirm bereit."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  },
+  {
+    "version": "0.1.0",
+    "title": "Erste App-Version",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "NutriTrack startet mit Navigation, lokaler Speicherung, hellem und dunklem Design sowie Offline-Nutzung."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "03.12.2026"
+  }
+]

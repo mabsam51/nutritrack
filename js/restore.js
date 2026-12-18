@@ -1,3 +1,4 @@
+import {generationKey,guardedWrite,loadedGeneration,databaseVersion} from './database.js';
 import {buildBackup,zipEngine} from './backup.js';
 const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -11,7 +12,7 @@ export async function inspectBackup(db,file,progress=()=>{}){
  const checked=await Zip.loadAsync(await file.arrayBuffer(),{checkCRC32:true});
  const read=async p=>{const e=checked.file(p);assert(e,'Datei fehlt: '+p);return JSON.parse(await e.async('string'))};
  const m=await read('manifest.json'),names=Array.from(db.objectStoreNames).filter(n=>n!=='backups');
- assert(object(m)&&m.format==='NutriTrackBackup'&&m.formatVersion===1&&m.databaseVersion===db.version,'Unbekanntes oder inkompatibles Sicherungsformat');
+ assert(object(m)&&m.format==='NutriTrackBackup'&&m.formatVersion===1&&db.version===databaseVersion&&[1,databaseVersion].includes(m.databaseVersion),'Unbekanntes oder inkompatibles Sicherungsformat');
  assert(object(m.counts)&&Array.isArray(m.binary)&&Object.keys(m.counts).length===names.length&&names.every(n=>Object.hasOwn(m.counts,n)),'Datenbanktabellen unvollständig');
  const data={},maps={},used=new Set(),paths=new Map();
  for(const b of m.binary){assert(object(b)&&typeof b.path==='string'&&/^images\/(products|nutrition|imports|other)\/[a-zA-Z0-9._-]+$/.test(b.path)&&!paths.has(b.path)&&names.includes(b.store)&&idOK(b.recordId)&&Array.isArray(b.field)&&Number.isSafeInteger(b.size)&&b.size>=0&&typeof b.mime==='string','Ungültiger Bildverweis');paths.set(b.path,b);}
@@ -42,7 +43,23 @@ function describeOrigin(manifest, filename){
   :source!==target?'Warnung: Die Sicherung stammt aus einer anderen Umgebung.':'';
  return 'Quelle: '+(conflict?'UNKNOWN':source)+' · Ziel: '+target+(warning?'\n'+warning:'');
 }
-function replace(db,data){return new Promise((resolve,reject)=>{const names=Object.keys(data),tx=db.transaction(names,'readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error||Error('Wiederherstellung abgebrochen; Änderungen zurückgerollt'));try{for(const n of names){const s=tx.objectStore(n);s.clear();for(const row of data[n])s.add(row);}}catch(e){tx.abort();reject(e);}});}
+export function replaceBackupData(db,data){
+ const expected=Array.from(db.objectStoreNames).filter(name=>name!=='backups');
+ if(Object.keys(data).length!==expected.length||!expected.every(name=>Array.isArray(data[name])))
+  return Promise.reject(Error('Wiederherstellungsdaten unvollständig.'));
+ return new Promise((resolve,reject)=>{
+  guardedWrite(db,expected,tx=>{
+   tx.oncomplete=resolve;
+   tx.onabort=()=>reject(tx.error||Error('Wiederherstellung abgebrochen; Änderungen zurückgerollt'));
+   for(const name of expected){
+    const store=tx.objectStore(name);
+    store.clear();
+    for(const row of data[name])store.add(row);
+    if(name==='settings')store.add({id:generationKey,value:loadedGeneration(db)});
+   }
+  },reject);
+ });
+}
 export function renderRestore(panel,db,{beforeRestore,beforeReload,onRestoreError}={}){
  const root=document.createElement('section');panel.append(root);
  const make=(parent,tag,t)=>{const e=document.createElement(tag);if(t)e.textContent=t;parent.append(e);return e};
@@ -73,5 +90,5 @@ export function renderRestore(panel,db,{beforeRestore,beforeReload,onRestoreErro
  download.onclick=()=>{if(!backup)return;const u=URL.createObjectURL(backup.blob),a=document.createElement('a');a.href=u;a.download=backup.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);status.textContent='Download angefordert. Bitte gespeicherte Datei prüfen und das Kästchen bestätigen.';};
  share.onclick=async()=>{if(!backup)return;working=true;draw();try{await navigator.share({files:[new File([backup.blob],backup.name,{type:'application/zip'})]});status.textContent='Bitte Ablage prüfen und das Kästchen bestätigen.';}catch(e){status.textContent=e.name==='AbortError'?'Teilen abgebrochen. Sicherheitsbackup bleibt bereit.':'Teilen fehlgeschlagen: '+e.message;}finally{working=false;draw();}};
  check.onchange=()=>{draw();status.textContent=check.checked?'Schritt 3: Du kannst jetzt das ausgewählte Backup wiederherstellen.':'Schritt 2: Bitte externe Ablage bestätigen.';};
- apply.onclick=async()=>{if(working||!candidate||!backup||!check.checked)return;if(!confirm('ACHTUNG: Alle aktuellen Datenbanktabellen außer internen Backups werden durch die ausgewählte Sicherung ersetzt.\n'+candidate.origin+'\nFortfahren?')||beforeRestore?.()===false)return;working=true;draw();try{await replace(db,candidate.data);h3.textContent='✓ 3. Backup wiederherstellen';status.textContent='Wiederherstellung abgeschlossen. App wird neu geladen.';alert('Wiederherstellung abgeschlossen. Bitte Lebensmittel und Bilder kontrollieren.');beforeReload?.();location.reload();}catch(e){status.textContent='Wiederherstellung fehlgeschlagen: '+e.message;working=false;draw();onRestoreError?.();}};
+ apply.onclick=async()=>{if(working||!candidate||!backup||!check.checked)return;if(!confirm('ACHTUNG: Alle aktuellen Datenbanktabellen außer internen Backups werden durch die ausgewählte Sicherung ersetzt.\n'+candidate.origin+'\nFortfahren?')||beforeRestore?.()===false)return;working=true;draw();try{await replaceBackupData(db,candidate.data);h3.textContent='✓ 3. Backup wiederherstellen';status.textContent='Wiederherstellung abgeschlossen. App wird neu geladen.';alert('Wiederherstellung abgeschlossen. Bitte Lebensmittel und Bilder kontrollieren.');beforeReload?.();location.reload();}catch(e){status.textContent='Wiederherstellung fehlgeschlagen: '+e.message;working=false;draw();onRestoreError?.();}};
 }
