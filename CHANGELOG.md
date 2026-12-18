@@ -7,7 +7,8 @@ Rekonstruktion der b005-Dokumentation aus den genehmigten Quellen. Die fachliche
 
 ## 0.4.2-b006 – Korrektur der HEIC/HEIF-Bildoptimierung
 
-- Nach der praktischen Prüfung von b005 genehmigte der Auftraggeber B01–B08 zur gezielten HEIC/HEIF-Korrektur. Lokal verwendet die Bildoptimierung nach Struktur- und Orientierungsprüfung den Browserdecoder und erzeugt mit dem jeweiligen vorhandenen Profil ein kleineres geprüftes JPEG. Bei unsicherer Konvertierung bleibt das Original erhalten. Der Bestandsdialog nennt die Gründe für übersprungene Bilder. Die native Nachprüfung beider Pfade steht aus. [Prüfnachweise](TESTPLAN.md#gezielte-heicheif-prüfung-b01b08)
+- Nach der praktischen Prüfung von b005 genehmigte der Auftraggeber B01–B08 zur gezielten HEIC/HEIF-Korrektur. Lokal verwendet die Bildoptimierung nach Struktur- und Orientierungsprüfung den Browserdecoder und erzeugt mit dem jeweiligen vorhandenen Profil ein kleineres geprüftes JPEG. Bei unsicherer Konvertierung bleibt das Original erhalten. Der Bestandsdialog nennt die Gründe für übersprungene Bilder. Die technische Prüfung und ihre Grenzen sind separat dokumentiert. [Prüfnachweise](TESTPLAN.md#gezielte-heicheif-prüfung-b01b08)
+- Am 18.12.2026 bestätigte der Auftraggeber 8/8 praktische Prüfpunkte für b006 einschließlich der gezielten nativen iPhone-Prüfungen beider Bildpfade. Nach Empfehlung der Projektleitung nahm er den Build mit allen implementierten Erweiterungen und Korrekturen vollständig ab. Die 11/11 praktischen Prüfpunkte für b005 bleiben separat ausgewiesen. Die PROD-Freigabe wurde ausdrücklich zurückgehalten. [Formale Erklärung und Nachweise](PROJEKTSTATUS.md#formale-abnahme-042-b006-am-18122026)
 
 ## 0.4.2-b005 – Lokaler Entwicklungs- und Prüfstand
 

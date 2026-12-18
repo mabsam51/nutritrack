@@ -1235,5 +1235,18 @@ Geprüft mit isoliertem Chromium und Playwright, bei mobiler Darstellungsbreite 
 ### Technische Abschlusskontrolle 0.4.2-b006
 
 - Isoliertes Chromium unter demselben lokalen DEV-Ursprung: bereitgestelltes b005 geladen, App-Aktualisierung ausgelöst und den wartenden b006-Service-Worker beobachtet. Nach Schließen des alten Tabs startete b006. Der neue Cache enthielt das HEIF-Modul, der alte Cache war entfernt. Der Offline-Neustart behielt den synthetischen Bilddatensatz (Bytes, Version und Original-Hash) und die Testeinstellung. IndexedDB 2 und 13 Stores bestätigt.
-- Wiederholte Stichprobe am b006-Stand: native Chromium-Decodergrenze für HEIC/HEIF mit verständlichem Rückfall. Separat von libheif dekodierte Testpixel lieferten für beide Profile erneut 750 × 1000 Pixel mit 22.572 Byte sowie 1500 × 2000 Pixel mit 98.660 Byte aus 297.792 Byte. Nicht sicher konvertierbare Bilder behielten ihre Originalbytes. Native iPhone-Dekodierung bleibt offen.
+- Wiederholte Stichprobe am b006-Stand: native Chromium-Decodergrenze für HEIC/HEIF mit verständlichem Rückfall. Separat von libheif dekodierte Testpixel lieferten für beide Profile erneut 750 × 1000 Pixel mit 22.572 Byte sowie 1500 × 2000 Pixel mit 98.660 Byte aus 297.792 Byte. Nicht sicher konvertierbare Bilder behielten ihre Originalbytes. Dieser technische Lauf umfasste keine native iPhone-Dekodierung. Die spätere Bestätigung durch den Auftraggeber ist separat ausgewiesen.
 - Das Format-1-Vollbackup wurde vor dem Optimierungslauf validiert. Der Start blieb bis zur externen Sicherungsbestätigung gesperrt. Eine parallele Änderung blockierte die Übernahme ohne Bildänderung. Bei erfolgreicher Übernahme blieben Referenzen, Historien, Zähler und Original-Hashes erhalten. Das separate Bild-ZIP bestand seine Bild- und CSV-Prüfsummenprüfung.
+
+## Praktische Prüfung und formale Abnahme 0.4.2-b006
+
+Der Auftraggeber bestätigte am 18.12.2026 die folgenden Ergebnisse. Die ChatGPT-Projektleitung bewertete die technischen und praktischen Nachweise und empfahl die vollständige fachliche Abnahme.
+
+| Build | Praktische Prüfung durch den Auftraggeber |
+| --- | --- |
+| 0.4.2-b005 | 11/11 praktische Prüfpunkte bestanden. Eigenständiges Ergebnis des vorherigen TEST-Stands. |
+| 0.4.2-b006 | 8/8 praktische Prüfpunkte bestanden, einschließlich der gezielten nativen iPhone-Prüfungen für ein neu ausgewähltes oder aufgenommenes HEIC-Bild und für die Optimierung eines gespeicherten HEIC-Bilds. |
+
+Die technische Abschlusskontrolle lief in isoliertem Chromium. Für den positiven HEIC/HEIF-Pfad wurden separat dekodierte Testpixel verwendet. Die TEST-Browserprüfung lief unter nachgebildeter TEST-Origin, nachdem der öffentliche HTTPS-Aufruf aus der Prüfumgebung durch Proxy-CONNECT 403 blockiert war. Die native iPhone-Prüfung wurde vom Auftraggeber bestätigt. Einzelmesswerte und Gerätebeobachtungen wurden dazu nicht berichtet.
+
+Die formale Abnahme umfasst alle implementierten Erweiterungen und Korrekturen im Quellcommit `7276fdb7a11bc501ea291244b171f67d52c4583e` und dem zugehörigen TEST-Snapshot `ccd54e645ab5ee603297d04e3ccd94be2ab9ac93` (Git-Tree `6cfd107afab7e174016a2e6a43a21e36f795027f`, Deployment `8656603153`). Die PROD-Freigabe wurde ausdrücklich zurückgehalten. [Originalerklärung des Auftraggebers](PROJEKTSTATUS.md#formale-abnahme-042-b006-am-18122026)

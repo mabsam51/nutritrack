@@ -1,13 +1,13 @@
 # NutriTrack – Projektstatus
 
-NutriTrack ist eine offline nutzbare Anwendung für Ernährungstagebuch, Lebensmittel, Nährwertziele und die Verwaltung persönlicher Daten. Die Implementierung für 0.4.2-b005 wurde freigegeben. Der lokale Entwicklungsstand enthält Menüorientierung und separaten Bildexport. E-031 ist im lokalen Prüfstand mit der genehmigten IndexedDB-Migration und transaktionalen Schutzprüfungen umgesetzt. Der technische Abnahmestand ist im Testplan ausgewiesen. Der bisherige Stand 0.4.2-b004 ist in TEST abgenommen. Für das in TEST bereitgestellte 0.4.2-b005 bestätigte der Auftraggeber am 18.12.2026 alle 11 praktischen Prüfpunkte. Die danach beauftragte HEIC/HEIF-Korrektur wurde für 0.4.2-b006 technisch geprüft. Die Produktivfreigabe für 0.4.2 steht aus.
+NutriTrack ist eine offline nutzbare Anwendung für Ernährungstagebuch, Lebensmittel, Nährwertziele und die Verwaltung persönlicher Daten. Die Implementierung für 0.4.2-b005 wurde freigegeben. Der lokale Entwicklungsstand enthält Menüorientierung und separaten Bildexport. E-031 ist im lokalen Prüfstand mit der genehmigten IndexedDB-Migration und transaktionalen Schutzprüfungen umgesetzt. Der technische Abnahmestand ist im Testplan ausgewiesen. Der bisherige Stand 0.4.2-b004 ist in TEST abgenommen. Für das in TEST bereitgestellte 0.4.2-b005 bestätigte der Auftraggeber am 18.12.2026 alle 11 praktischen Prüfpunkte. Die danach beauftragte HEIC/HEIF-Korrektur wurde für 0.4.2-b006 technisch geprüft. Der Auftraggeber hat 0.4.2-b006 am 18.12.2026 vollständig fachlich abgenommen. Die PROD-Freigabe wurde ausdrücklich zurückgehalten.
 
 ## Repositorien und Builds
 
 | Umgebung | Build und Referenz | Status |
 | --- | --- | --- |
 | DEV | `0.4.2-b006`, `develop/0.4.2`, freigegebene Dokumentationsbasis `1aa8659ca78d8f34350950d9a0e5fa2104607e68` | Abgenommene Dokumentationsgrundlage für b005. Freigegebener b005-Ausgangscommit `395514a8460ad9de5388eec882da78b9dd81bb58`. Zugelassener b006-Umfang: B01–B08, Buildkennung und Versionshistorie. [PR #13](https://github.com/mabsam51/nutritrack/pull/13) ist offen, Draft und ungemergt. |
-| TEST | `0.4.2-b005`, Snapshot `d6f8131ff57220038148b4d86e046cbfe2cfcc91` | GitHub Pages erfolgreich bereitgestellt. 11/11 praktische Prüfpunkte am 18.12.2026 bestätigt. [TEST](https://nutritrack-testing.github.io/nutritrack/) |
+| TEST | `0.4.2-b006`, Snapshot `ccd54e645ab5ee603297d04e3ccd94be2ab9ac93` | GitHub Pages erfolgreich bereitgestellt. 8/8 praktische Prüfpunkte einschließlich der gezielten nativen iPhone-Prüfungen bestätigt. Am 18.12.2026 vollständig abgenommen. [TEST](https://nutritrack-testing.github.io/nutritrack/) |
 | PROD | `0.4.1-b005`, `main` auf `d87e2f39bf84e31123aadb99826e16cec056d8fc` | Produktiv. |
 
 Der für den vorherigen Dokumentationsabschluss bestätigte 74-Dateien-Ausgangsstand hatte den SHA-256-Gesamtfingerabdruck `bc9d51b44183ed9a6e92e26a029d8a29750fe8c97d064c437d7146d1bef4ea9f`. Die abgenommene DOK-003-Referenz und ihr Prüfergebnis stehen im externen Abschlussnachweis. [Historische Build- und Abnahmenachweise](README.md)
@@ -42,13 +42,39 @@ Der Auftraggeber bestätigte die dauerhafte Sicherung des vorherigen 82-Dateien-
 - Quellcommit `395514a8460ad9de5388eec882da78b9dd81bb58` und TEST-Snapshot `d6f8131ff57220038148b4d86e046cbfe2cfcc91` haben den identischen Git-Tree `517cffacdb212cf12c4cae1539bb84d65748d7a4` mit 82 Dateien. SHA-256 des bereitgestellten Arbeitsstands `9027e01d6811a9fdcbcbf89f6a912558334f7017ff43f125912a4746cdcc12bd`. Der Snapshot verwendet die neutrale Rollenidentität und hat den bisherigen TEST-Stand als einzigen Elterncommit. b004 bleibt in der TEST-Historie als Wiederherstellungsreferenz erhalten. [Voriger TEST-Snapshot](https://github.com/nutritrack-testing/nutritrack/commit/2b73dfd652c9b5c23b524b836a3ad1fbd9951c67)
 - GitHub Pages meldete erfolgreichen Build und erfolgreiches Deployment für genau diesen Snapshot. Workflow `50223207348`, Deployment `8653570399`. Der direkte HTTPS-Zugriff aus der Prüfumgebung wurde beim Proxy-CONNECT mit 403 blockiert. Der Download des Pages-Artefakts wurde mit 403 abgewiesen. [Workflow und Deployment](https://github.com/nutritrack-testing/nutritrack/actions/runs/50223207348)
 - Der exakte Snapshot bestand unter nachgebildeter TEST-Origin im isolierten Chromium die Prüfungen von Buildkennung, TEST-Kennzeichnung, TEST-Manifest, IndexedDB 2 mit 13 Stores, Offline-Neustart und Menüsuche. Die Prüfung belegt den lokal nachgebildeten Betrieb. Native Safari- und iPhone-PWA-Prüfungen sowie die abschließende Anwenderabnahme stehen aus. PROD-main blieb unverändert. PR #13 blieb offen, Draft und ungemergt.
-- Nach diesem Bereitstellungsstand bestätigte der Auftraggeber am 18.12.2026 alle 11 praktischen Prüfpunkte für b005. Die zwei nativen Nachprüfungen der später beauftragten HEIC/HEIF-Korrektur sind separat offen.
+- Nach diesem Bereitstellungsstand bestätigte der Auftraggeber am 18.12.2026 alle 11 praktischen Prüfpunkte für b005. Die zwei nativen Nachprüfungen der später beauftragten HEIC/HEIF-Korrektur sind dem b006-Nachweis zugeordnet.
 
 ### Gezielte HEIC/HEIF-Korrektur B01–B08
 
 Der Auftraggeber genehmigte die Korrektur der automatischen Bildübernahme und Bestandsoptimierung. Das bisherige Programm erkannte HEIC/HEIF anhand des Dateiinhalts, sah dafür aber keine Neukodierung vor. Im gemeldeten Lauf wurden 65 gespeicherte Bilder angezeigt, eines geprüft und 64 vorab ausgeschlossen. Es gab weder Einsparung noch Fehler. Die Projektleitung verifizierte ZIP, Bild und CSV und ermittelte bei der separaten Konvertierung des betroffenen Produktbilds von 4284 × 5712 Pixeln und 2.684.432 Byte ein JPEG mit 750 × 1000 Pixeln und 97.975 Byte (96,35 % Ersparnis).
 
 Lokal sind geeignete HEIC/HEIF-Dateien für beide Bildpfade freigegeben. Die App prüft die Binärstruktur und die Orientierung und verwendet den nativen Browserdecoder sowie die bestehende Canvas-Kodierung. Sie übernimmt nur geprüfte kleinere JPEGs und erhält bei unsicherer Konvertierung das Original. Ein nicht dekodierbares neu ausgewähltes Bild wird mit verständlichem Hinweis abgewiesen. Die vorherige Auswahl bleibt erhalten. Chromium bestätigte den Rückfall ohne HEIC-Decoder. Mit separat dekodierten Testpixeln wurden beide Profile, die Bestandsübernahme nach Sicherungsbestätigung, die Abweisung einer konkurrierenden Änderung und der Offline-Neustart geprüft. Der Auftraggeber bestätigte die dauerhafte externe Ablage des geprüften 83-Dateien-Archivs einschließlich SHA-256-Datei und genehmigte Build `0.4.2-b006`, Abschlusskontrolle, Git-Sicherung auf `develop/0.4.2` und TEST-Snapshot. Die Abschlusskontrolle bestätigte den regulären Wechsel in den neuen Cache und den Offline-Neustart mit erhaltenem synthetischem Bestand. Die native iPhone-Anwenderprüfung und PROD-Freigabe bleiben getrennt. [Anforderungen](PFLICHTENHEFT.md#gezielte-heicheif-korrektur-b01b08) · [Prüfung und native Stichprobe](TESTPLAN.md#gezielte-heicheif-prüfung-b01b08)
+
+### TEST-Bereitstellung 0.4.2-b006
+
+- Der Quellcommit `7276fdb7a11bc501ea291244b171f67d52c4583e` ist auf `develop/0.4.2` bestätigt. [PR #13](https://github.com/mabsam51/nutritrack/pull/13) bleibt offen, Draft und ungemergt.
+- Der TEST-Snapshot `ccd54e645ab5ee603297d04e3ccd94be2ab9ac93` enthält denselben Git-Tree `6cfd107afab7e174016a2e6a43a21e36f795027f` mit 83 Dateien. Der SHA-256-Gesamtfingerabdruck des bereitgestellten Stands lautet `ed6a82b2c1c1b9478c81100a2e2962b167fc8f6af66f5aec5893ef98711054a7`. Der einzige Elterncommit ist der wiederherstellbare TEST-Stand b005 (`d6f8131ff57220038148b4d86e046cbfe2cfcc91`). Die TEST-Historie enthält nur den neutralen Snapshot als neuen Commit. Die Datenschutzprüfung des Dateibaums blieb ohne Befund.
+- GitHub Pages bestätigte für diesen Snapshot den erfolgreichen Build und das erfolgreiche Deployment `8656603153`, Workflow `50247682444`. [GitHub-Pages-Nachweis](https://github.com/nutritrack-testing/nutritrack/actions/runs/50247682444)
+- Der öffentliche HTTPS-Aufruf war aus der Prüfumgebung durch Proxy-CONNECT 403 blockiert. Der exakte Snapshot bestand unter nachgebildeter TEST-Origin im isolierten Chromium den Start mit Build b006, TEST-Kennung und TEST-Manifest, IndexedDB 2 mit 13 Stores und den Offline-Neustart mit HEIF-Modul.
+- PROD blieb auf `d87e2f39bf84e31123aadb99826e16cec056d8fc`. Dieser nach der Bereitstellung ergänzte Status wurde zunächst lokal dokumentiert und ist in der vollständigen Abschlusssicherung enthalten. Die 11/11 praktischen Prüfpunkte des TEST-Stands b005 bleiben separat dokumentiert. Die anschließende native Prüfung und die formale Abnahme sind unten dokumentiert. Die PROD-Freigabe bleibt zurückgehalten.
+
+### Formale Abnahme 0.4.2-b006 am 18.12.2026
+
+Die ChatGPT-Projektleitung bewertete die vorliegenden technischen und praktischen Nachweise und empfahl die vollständige fachliche Abnahme. Der Auftraggeber erklärte am 18.12.2026:
+
+> Ich nehme NutriTrack 0.4.2-b006 einschließlich aller implementierten Erweiterungen und Korrekturen vollständig ab. Ich genehmige die Dokumentation der Abnahme. Eine PROD-Freigabe erteile ich noch nicht.
+
+Die Erklärung bezieht sich auf Quellcommit `7276fdb7a11bc501ea291244b171f67d52c4583e` und TEST-Snapshot `ccd54e645ab5ee603297d04e3ccd94be2ab9ac93` mit identischem Git-Tree `6cfd107afab7e174016a2e6a43a21e36f795027f` (Deployment `8656603153`). Der Auftraggeber bestätigte 11/11 praktische Prüfpunkte für b005 sowie separat 8/8 für b006, einschließlich der gezielten nativen iPhone-Prüfungen zur Auswahl oder Aufnahme eines HEIC-Bilds und zur Optimierung eines gespeicherten HEIC-Bilds. [Prüfbilanz und Nachweisgrenzen](TESTPLAN.md#praktische-prüfung-und-formale-abnahme-042-b006)
+
+Der Auftraggeber bestätigte die dauerhafte externe Ablage des bisherigen Abschlussarchivs `NutriTrack_0.4.2-b006_Abschlussstand.zip` und der zugehörigen SHA-256-Datei. Archiv-SHA-256 `301654322137f5c2f6657a5c4aad3e4339d9a90d5eaedb3151457adf5010922b`. Die nachfolgende Freigabe zur Git-Sicherung ist auf den Dokumentationsstand begrenzt.
+
+### Externe Sicherung und Freigabe des Dokumentationscommits am 18.12.2026
+
+Der Auftraggeber bestätigte die dauerhafte externe Ablage der vollständigen Abnahmedokumentation (`NutriTrack_0.4.2-b006_Abnahmedokumentation.zip`, 83 Dateien) und der zugehörigen SHA-256-Datei. Archiv-SHA-256 `59f091a4c25a06823968df66b756968a03b94629891b3e1feed161854b72ff8e`. Der Auftraggeber erklärte:
+
+> Ich bestätige die dauerhafte externe Sicherung der vollständigen Abnahmedokumentation von NutriTrack 0.4.2-b006 einschließlich SHA-256-Datei. Ich genehmige den abschließenden Dokumentationscommit und Push ausschließlich auf develop/0.4.2 nach erfolgreicher Integritäts- und Datenschutzprüfung. TEST und PROD bleiben unverändert. PR #13 bleibt offen, Draft und ungemergt.
+
+Die PROD-Freigabe bleibt ausdrücklich zurückgehalten.
 
 ### Genehmigte Datenbankänderung M01–M12
 
@@ -81,7 +107,7 @@ Direkte Einzelbezüge fehlen weiterhin unter anderem bei organisatorischen Regel
 - [Pflichtenheft](PFLICHTENHEFT.md), [Testplan](TESTPLAN.md), [Quellenregister](docs/0.4.2-b005/QUELLENREGISTER.md), [genehmigte Präzisierungen](docs/0.4.2-b005/PRAEZISIERUNGEN_DOK-002.md) und [Projektsicherungsregeln](AGENTS.md).
 - Dauerhaft bestätigt ist der bereitgestellte 82-Dateien-Stand `NutriTrack_0.4.2-b005_F01-F06_Gitstand.zip` mit Archiv-SHA-256 `aaf0ba0c09a7cf39d5bdd26934d614dcfd3f52bde57db96267fd91213f1dc4b0`. Ebenfalls dauerhaft bestätigt ist der 77-Dateien-Teilstand `NutriTrack_0.4.2-b005_Gepruefter_Teilstand.zip` mit SHA-256 `112b22b4ef978e84a57924d834ec7f9438502eb0c945be4a2ca4bcdb38f5cd7d`. Frühere bestätigte dauerhafte Sicherung: `NutriTrack_DOK-003_Dokumentationsreferenz.zip`, SHA-256 `71ba64e4dcb6f404ca2cfe2d08e9184f65f4841b6d9b34b9da7cf4b3246e0303`. Die geprüfte Referenz enthält 75 Dateien. Die früheren Sicherungen `NutriTrack_WH-001_Wiederhergestellter_Arbeitsstand.zip` und `NutriTrack_WH-001-F_Fortsetzung_Arbeitsstand.zip` bleiben erhalten.
 
-Die nächsten Prüfungen betreffen nativ Safari und die installierte iPhone-PWA in TEST. Dazu gehören Build und TEST-Kennzeichnung, Bestanderhalt beim Upgrade und Offline-Neustart sowie Dateiablage und Wiederöffnung. Anwenderabnahme und PROD-Freigabe bleiben getrennt.
+Der Auftraggeber bestätigte die gezielten nativen iPhone-Prüfungen für b006. Der Testplan führt technische Nachweisgrenzen und historische offene Prüfpunkte separat. Die nächste Freigabeentscheidung betrifft PROD.
 
 ## Ausdrückliche Genehmigung der ergänzenden Regeln und Kriterien
 

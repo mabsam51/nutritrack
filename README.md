@@ -82,7 +82,7 @@ node scripts/generate-history.mjs --check
 ## Produktiv- und Testsystem
 
 - [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Build `0.4.1-b005`, PROD-main `d87e2f39bf84e31123aadb99826e16cec056d8fc`. Der Release-Merge war `75d4112939699670420a4aed8d469b894d2b916b`.
-- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.2-b004`, Snapshot `2b73dfd652c9b5c23b524b836a3ad1fbd9951c67`.
+- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.2-b006`, Snapshot `ccd54e645ab5ee603297d04e3ccd94be2ab9ac93`. Am 18.12.2026 nach 8/8 praktischen Prüfpunkten einschließlich der gezielten nativen iPhone-Prüfungen vollständig fachlich abgenommen. Die PROD-Freigabe wurde ausdrücklich zurückgehalten. [Abnahme und Prüfgrenzen](TESTPLAN.md#praktische-prüfung-und-formale-abnahme-042-b006)
 
 Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für das Testsystem gibt es eine separat installierte PWA. Die praktischen Nachweise zur Datentrennung, Offline-Nutzung und Persistenz stehen im [Testplan](TESTPLAN.md#technische-nachweise-zur-testbereitstellung). Das genehmigte Verfahren zur Testbereitstellung steht in den [Arbeitsanweisungen](AGENTS.md#testbereitstellung-per-snapshot).
 
