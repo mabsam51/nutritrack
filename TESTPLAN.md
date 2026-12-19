@@ -1250,3 +1250,26 @@ Der Auftraggeber bestätigte am 18.12.2026 die folgenden Ergebnisse. Die ChatGPT
 Die technische Abschlusskontrolle lief in isoliertem Chromium. Für den positiven HEIC/HEIF-Pfad wurden separat dekodierte Testpixel verwendet. Die TEST-Browserprüfung lief unter nachgebildeter TEST-Origin, nachdem der öffentliche HTTPS-Aufruf aus der Prüfumgebung durch Proxy-CONNECT 403 blockiert war. Die native iPhone-Prüfung wurde vom Auftraggeber bestätigt. Einzelmesswerte und Gerätebeobachtungen wurden dazu nicht berichtet.
 
 Die formale Abnahme umfasst alle implementierten Erweiterungen und Korrekturen im Quellcommit `7276fdb7a11bc501ea291244b171f67d52c4583e` und dem zugehörigen TEST-Snapshot `ccd54e645ab5ee603297d04e3ccd94be2ab9ac93` (Git-Tree `6cfd107afab7e174016a2e6a43a21e36f795027f`, Deployment `8656603153`). Die PROD-Freigabe wurde ausdrücklich zurückgehalten. [Originalerklärung des Auftraggebers](PROJEKTSTATUS.md#formale-abnahme-042-b006-am-18122026)
+
+
+## Genehmigte Ausbaustufe 0.4.3 (19.12.2026)
+
+AP-01: 30, UI: 12, AP-02: 28, AP-03: 46, AP-04: 40, AP-05: 52 – insgesamt 208 Anforderungen und 19 Detailentscheidungen. Die unveränderten Originalquellen sind verbindlich; zeitgebundene Statusangaben darin dokumentieren den jeweiligen Genehmigungszeitpunkt. Die nachstehende Freigabe aktualisiert Zielversion und Dokumentationsstatus, nicht den Umsetzungsstatus.
+
+- [NutriTrack_AP01_UI_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP01_UI_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_AP02_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP02_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_AP03_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP03_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_AP04_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP04_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_AP05_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP05_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_Gesamtplanung_Technische_Vorbereitung_20261219.md](docs/0.4.3/NutriTrack_Gesamtplanung_Technische_Vorbereitung_20261219.md)
+
+> Ich genehmige NutriTrack 0.4.3 als nächste Entwicklungsstufe, die vorgeschlagene Gesamtplanung, die Integration der genehmigten Fachkonzeptionen in die verbindliche Git-Projektdokumentation auf einem separaten Branch sowie die anschließende lesende technische Machbarkeitsprüfung. Keine Programmänderungen und keine Veränderungen an PROD oder TEST.
+
+Die Gesamtplanung ist genehmigt. Die ursprüngliche vollständige Rezeptplanung und die übrigen noch offenen Vorhaben bleiben erhalten. Die technische Analyse ist ausschließlich lesend; keine Implementierung, Versionsänderung, Migration, Testbereitstellung oder PROD-Veröffentlichung freigegeben. Jeweilige technische Architektur und erforderliche Migrationen separat bewerten und freigeben.
+
+### Geplante Prüfgruppen (keine ausgeführten Tests)
+- AP-01/UI: Mahlzeiten, historische Snack-Struktur, Einzelprodukt/Plus, Vorschau, Dichte, Design, Navigation, iPhone.
+- AP-02: Gefäßverwaltung, Foto, Tara, fehlerhafte Eingaben, historische Leergewichte.
+- AP-03: Zutaten/Einheiten, Gewicht und Portionen, Entwurf, Verzehr, Nachschlag, Rezeptanlage, Navigation/Fehlerfälle.
+- AP-04: Suche, Favoriten, Kategorien, Bilder, Versionshinweise, Duplikat, Archiv/Wiederherstellung.
+- AP-05: transaktionale Speicherung, Doppelbuchung, Generationen, Abhängigkeiten, Historie, unbekannt vs Null, Sicherung und Restore, Offline/Import/Datenintegrität. Exakte Zuordnung und Prüfumfang nach T0; gemäß AGENTS.md nur geänderte und unmittelbar betroffene Funktionen, keine routinemäßige Vollregression. Keine Tests durch reine Dokumentationsintegration.
