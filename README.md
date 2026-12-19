@@ -3,9 +3,9 @@ Local-first nutrition tracker and nutritional label scanner PWA
 
 NutriTrack ist eine deutschsprachige, lokal arbeitende PWA zur Erfassung und Verwaltung von Lebensmitteln und Nährwerten. Produktdaten und Bilder werden im Browser in IndexedDB gespeichert. Die Produkterfassung unterstützt manuelle Eingabe und den kontrollierten Import von JSON-Antworten einer externen KI.
 
-## Lokale Entwicklung · 0.4.3-b009
+## Entwicklung · 0.4.3-b009
 
-**Nur lokal geprüft.** Vor einem später freigegebenen Wechsel den Bestand vollständig extern sichern. Ältere ZIP-Dateien mit Gerichten und Entwürfen nur mit einem kompatiblen neuen Build öffnen. b001 kann deren Zuordnung beschädigen. Die neue Sperre schützt bereits erzeugte DB3-ZIPs nicht rückwirkend. [Nachweise](TESTPLAN.md#g3).
+**Technisch abgenommen im nachgewiesenen Prüfumfang.** Vor einem später freigegebenen Wechsel den Bestand vollständig extern sichern. Ältere ZIP-Dateien mit Gerichten und Entwürfen nur mit einem kompatiblen neuen Build öffnen. b001 kann deren Zuordnung beschädigen. Die neue Sperre schützt bereits erzeugte DB3-ZIPs nicht rückwirkend. [Nachweise](TESTPLAN.md#g3).
 
 Die [lokale Integration](PROJEKTSTATUS.md) umfasst Tagebuch, Küchengefäße, Zubereitungen und Rezepte. Unter Menü → Einstellungen → Erscheinungsbild ist Kompakt optional. Gefäße unter Menü → Verwaltung erfassen. Im Tagebuch führt das Plus auch bei geschlossener Mahlzeit zu Produkt, gespeicherter Vorlage oder neuem Gericht. Nach der Eingabe „Entwurf gespeichert“ abwarten. Unter „Alle offenen Entwürfe“ weiterarbeiten. Erst „Verzehr buchen“ zählt für die Tagesbilanz. Einen Nachschlag im vorhandenen Eintrag addieren und die Änderung speichern.
 

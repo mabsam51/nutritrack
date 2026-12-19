@@ -1,6 +1,28 @@
 # NutriTrack – Projektstatus
 
-## Maßgeblicher Stand · 0.4.3-b009 lokal · technische Bewertung ausstehend
+## Maßgeblicher Stand · 0.4.3-b009 · technisch abgenommen
+
+Der Auftraggeber bestätigte die dauerhafte externe Ablage des b009-Komplettpakets einschließlich Prüfnachweisen und SHA-256-Prüfsummen. Er nahm b009 im nachgewiesenen technischen Prüfumfang vollständig ab, bestätigte G1, G2 und G3 und genehmigte die Abschlussdokumentation sowie die Git-Integration ausschließlich auf `develop/0.4.3`.
+
+> Ich bestätige die dauerhafte externe Sicherung von NutriTrack 0.4.3-b009 einschließlich sämtlicher Prüfnachweise und SHA-256-Prüfsummen.
+>
+> Ich nehme NutriTrack 0.4.3-b009 im nachgewiesenen technischen Prüfumfang vollständig ab und bestätige die erfolgreiche Umsetzung der Grundsatzentscheidungen G1, G2 und G3.
+>
+> Ich genehmige die verbindliche Abschlussdokumentation sowie die Git-Integration einschließlich Commit und Push ausschließlich auf develop/0.4.3.
+>
+> TEST und PROD bleiben unverändert.
+
+Der abgenommene Implementierungsstand ist Commit `bb44a0ac7cea94cdc6ab59fdb6539a7e9bec8b66` mit Git-Tree `fbe1ef9ba016d356caaff623b37ac323a97fdbe5`. Alle 98 Dateien sind bytegleich mit dem gesicherten Stand. Gesamtfingerabdruck `36941560d272237c3223539c77b40925e61bebe3634b7fc949f5f04af76acf9f`. Das extern gesicherte Komplettpaket hat SHA-256 `42bf85e25f300663390e8c9d2f57b0231a2d7b789e82b81a2c2309ff48b3dcfd`. Die Abschlussdokumentation wird getrennt vom exakten Implementierungsstand geführt. [Prüfbilanz V4-01 bis V4-08](TESTPLAN.md#g3) · [G3-Festlegungen](PFLICHTENHEFT.md#g3)
+
+| Umgebung | Build | Referenz |
+| --- | --- | --- |
+| Entwicklung | 0.4.3-b009 | `develop/0.4.3`, Implementierungscommit oben |
+| TEST | 0.4.3-b001 | `6e85c0c0ab86e01acf3bcf2700b9b569ab58953d` |
+| PROD | 0.4.2-b006 | `d18c23ba59e960c4d6af874d52814f29839891c5` |
+
+Die technische Abnahme gilt für die nachgewiesenen Chromium-Prüfungen mit synthetischen Daten. Safari, installierte iPhone-PWA und F-008 unter realer Speicherlast bleiben offen. TEST-Bereitstellung und PROD-Veröffentlichung erfordern eigene Freigaben. Vor einer tatsächlichen TEST-Migration den vollständigen externen TEST-Datenstand gesondert bestätigen. DB3-Sicherungen aus neueren Fachständen ausschließlich mit einem kompatiblen neuen Build verarbeiten. Bei einer Integritätssperre Daten und Sicherungen unverändert lassen.
+
+## Historischer Stand · G3-Nachweis und lokale Übernahme als b009
 
 Der Auftraggeber bestätigte die externe Sicherung von b008 und genehmigte die [acht G3-Festlegungen](PFLICHTENHEFT.md#g3) der Vorlage vom 19.12.2026. Die unveränderte Vorlage und die nachfolgende Freigabe liegen im Nachweisarchiv. SHA-256 der Vorlage `5190fa76dc75e2f62a915ad5282e9deb51852150e5c944edad8b0d9b336f2e3e`. Wortlaut der Freigabe
 
@@ -135,6 +157,8 @@ Der exakt abgenommene Stand umfasst 90 Dateien. SHA-256-Gesamtfingerabdruck `be7
 Der T1a-Originalbericht ist im verifizierten Nachweisarchiv enthalten. SHA-256 des Berichts `223310eddf0843d5dd9e7812bd74c674174da5b41a1c9407e5c8c8dc177269a6`. Der vollständige Originalbericht zu T0 bleibt als separate Datei nicht verfügbar. Die ursprüngliche T1a-Abnahme und G2-Genehmigung liegen als Originalnachrichten des Auftraggebers vor. Separate Originaldateien dieser beiden Nachrichten wurden nicht gefunden.
 
 Die Anwenderabnahme, native Safari- und iPhone-PWA-Prüfung, tatsächliche Speicherbelastung nahe 512 MiB, Betriebssystem-Prozessabbruch und externe KI-Ausführung stehen aus. Die TEST-Bereitstellung erfordert eine eigene Freigabe und vorherige externe TEST-Datensicherung. Ein erneutes Ausliefern von b006 auf einer bereits zu DB v3 migrierten Origin ist kein Rückfallweg. Für T2 bis T6 und PROD gelten die eigenen Freigabegrenzen.
+
+Die b001-Abnahmedokumentation wurde in `e88bf11be8cd36449cefdf7334cbfeb60682a18d` auf `develop/0.4.3` gesichert. Der Auftraggeber bestätigte die dauerhafte Ablage aller drei Dateien des b001-Git-Integrationspakets. Archiv-SHA-256 `e7b5b481e4a6cf23dbc1c37e31d3c6442b53704ed4fc3421808db8c5b128419f`.
 
 ## Historischer Projektstand 0.4.2
 

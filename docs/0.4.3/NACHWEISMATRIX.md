@@ -16,7 +16,7 @@ Die G3-Freigabe präzisiert E01 und G2-01, -03, -04, -06, -07, -12. Der b008-Hin
 | G3-08 | Bestandsvergleich, Sicherung und Freigabegrenzen | V4-08 und gesonderte Ablagebestätigung |
 
 
-[Ergebnisse für Probe und b009](../../TESTPLAN.md#g3) · [genehmigte Regeln](../../PFLICHTENHEFT.md#g3). Die technische Sperre greift nach erfolgreicher Migration sowie beim Import unveränderter neuer DB4-Archive. Bei abgebrochener Migration bleibt der Altbestand erhalten. Externe Ablage des neuen Pakets offen.
+[Ergebnisse für Probe und b009](../../TESTPLAN.md#g3) · [genehmigte Regeln](../../PFLICHTENHEFT.md#g3). Die technische Sperre greift nach erfolgreicher Migration sowie beim Import unveränderter neuer DB4-Archive. Bei abgebrochener Migration bleibt der Altbestand erhalten. Externe Ablage des b009-Pakets und technische Abnahme im nachgewiesenen Umfang bestätigt.
 
 ## Historische Bewertung b008 und Zuordnung b007
 

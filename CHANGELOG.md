@@ -1,9 +1,11 @@
 # Änderungshistorie
 
-## 0.4.3-b009 – Lokaler Korrekturstand nach G3
+## 0.4.3-b009 – Technisch abgenommener Entwicklungsstand
+
+- Der Auftraggeber bestätigte externe Sicherung, technische Abnahme im dokumentierten Umfang und G1 bis G3. [Abnahme und Git-Freigabe](PROJEKTSTATUS.md).
 
 - PL-B007-01 im [isolierten Versuch und lokalen Build](TESTPLAN.md#g3) abgesichert. Die physische DB4 schließt ältere NutriTrack-Versionen aus. Neue Vollsicherungen tragen die tatsächliche DB4 im Format 1. Ältere DB3-Sicherungen sind nicht rückwirkend geschützt.
-- Fehlende oder mehrdeutige Mahlzeitenzuordnungen führen zur Sperre mit Diagnose. Keine automatische Löschung, Neuzuordnung oder Reparatur. Keine Veröffentlichung oder formale Abnahme.
+- Fehlende oder mehrdeutige Mahlzeitenzuordnungen führen zur Sperre mit Diagnose. Keine automatische Löschung, Neuzuordnung oder Reparatur. Die Veröffentlichung erfordert eine eigene Freigabe.
 
 ## 0.4.3-b008 – Lokaler Korrekturstand ohne Freigabe
 
