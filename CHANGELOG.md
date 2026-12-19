@@ -2,6 +2,8 @@
 
 ## 0.4.3-b001 – Lokale technische Grundlage
 
+- Am 19.12.2026 hat der Auftraggeber b001 im nachgewiesenen technischen Umfang abgenommen und Git ausschließlich für `develop/0.4.3` freigegeben. Die Anwenderabnahme sowie TEST- und PROD-Freigaben stehen aus. [Originalwortlaut und Nachweise](PROJEKTSTATUS.md#technische-abnahme-und-git-freigabe-vom-19122026)
+
 - Kontrollierter Wechsel auf IndexedDB 3 ohne neue Stores. Frühere Clients können die migrierte Datenbank nicht öffnen. Format 1 bleibt für kompatible Sicherungen aus Datenbank 1 bis 3 erhalten.
 - F-007 im Umfang AP05-45 korrigiert. Der Wiederherstellungs-Worker vergleicht den aktuellen Bestand mit der geprüften Sicherheitskopie und prüft das Ergebnis vor dem Transaktionsabschluss.
 - Schutz bei konkurrierender Bearbeitung von Produkten und Einstellungen sowie bei verzögerten Schreibvorgängen. Die KI-Massenerfassung behält die Quellversion der ZIP bei.

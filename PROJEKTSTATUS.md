@@ -38,7 +38,17 @@ Nach G1 und T1a hat der Auftraggeber G2 einschließlich G2-01 bis G2-12 und ansc
 
 > Ich genehmige die vollständige Ausführung des vorliegenden Implementierungsauftrags NutriTrack 0.4.3-b001 einschließlich aller genannten Arbeitspakete, Prüfungen und Sicherungsmaßnahmen unter Einhaltung sämtlicher Freigabegrenzen.
 
-PS-01 bis PS-15 und MK-01 bis MK-15 gelten weiter. Referenz und Zwischenstand sind gesondert gesichert. Endstand und Nachweise mit externen Prüfsummen dauerhaft ablegen und Ablage bestätigen. Danach technische Abnahme und ausdrückliche Git- und TEST-Freigabe einholen. Die native Safari- und PWA-Prüfung, die praktische externe KI-Erprobung und die Anwenderabnahme bleiben offen. T2 bis T6 siehe [Roadmap](ROADMAP.md).
+### Technische Abnahme und Git-Freigabe vom 19.12.2026
+
+> Ich bestätige die dauerhafte externe Sicherung aller sechs Dateien, nehme b001 im nachgewiesenen technischen Prüfumfang ab, bestätige T1a und G2 einschließlich der Implementierungsfreigabe und genehmige Commit und Push ausschließlich auf develop/0.4.3. TEST und PROD bleiben unverändert.
+
+Der Originalwortlaut stammt aus dem Freigabedokument des Auftraggebers. Die technische Abnahme gilt für die 10/10 nachgewiesenen Prüfbereiche. T1a (P01–P08), G2-01 bis G2-12 und die Implementierungsfreigabe sind erneut bestätigt. Der Auftraggeber bestätigte die dauerhafte externe Ablage beider b001-Archive sowie ihrer beiden Archivprüfsummen und beiden Dateiinventare.
+
+Der exakt abgenommene Stand umfasst 90 Dateien. SHA-256-Gesamtfingerabdruck `be7073d60c21363c7ae009023beeed0cf62fc33c09bb9402c6787e575d85e3d0`, Git-Tree `d45455ee5085453d93e42311aecc6545e0e7c633`. Die Abnahmedokumentation wird getrennt vom exakten Stand für `develop/0.4.3` geführt. PS-01 bis PS-15 und MK-01 bis MK-15 gelten weiter.
+
+Der T1a-Originalbericht ist im verifizierten Nachweisarchiv enthalten. SHA-256 des Berichts `223310eddf0843d5dd9e7812bd74c674174da5b41a1c9407e5c8c8dc177269a6`. Der vollständige Originalbericht zu T0 bleibt als separate Datei nicht verfügbar. Die ursprüngliche T1a-Abnahme und G2-Genehmigung liegen als Originalnachrichten des Auftraggebers vor. Separate Originaldateien dieser beiden Nachrichten wurden nicht gefunden.
+
+Die Anwenderabnahme, native Safari- und iPhone-PWA-Prüfung, tatsächliche Speicherbelastung nahe 512 MiB, Betriebssystem-Prozessabbruch und externe KI-Ausführung stehen aus. Die TEST-Bereitstellung erfordert eine eigene Freigabe und vorherige externe TEST-Datensicherung. Ein erneutes Ausliefern von b006 auf einer bereits zu DB v3 migrierten Origin ist kein Rückfallweg. Für T2 bis T6 und PROD gelten die eigenen Freigabegrenzen.
 
 ## Historischer Projektstand 0.4.2
 

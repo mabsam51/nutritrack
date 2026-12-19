@@ -4,6 +4,8 @@ Die fachlichen Abnahmekriterien stehen im [Pflichtenheft](PFLICHTENHEFT.md). Die
 
 ## Integration 0.4.3-b001
 
+Der Auftraggeber nahm den nachgewiesenen technischen Prüfumfang am 19.12.2026 ab. Die Projektleitung führte keine neuen funktionalen Tests aus. Native Safari- und iPhone-PWA-Prüfungen bleiben ausstehend. [Abnahme und Grenzen](PROJEKTSTATUS.md#technische-abnahme-und-git-freigabe-vom-19122026)
+
 Die zehn Gruppen wurden am integrierten lokalen Stand mit Playwright in Chromium 156.0.8078.79 und frischen Browserkontexten auf getrennten Loopback-Ports außerhalb der bestehenden DEV-Origin ausgeführt. Die Umgebungserkennung liefert dort erwartungsgemäß UNKNOWN. Ausschließlich synthetische Daten. Der reguläre App-Wechsel nutzte dieselbe Origin für beide Builds. Die Gruppen teilen Abläufe und beinhalten gezielt ausgelöste Fehler. Sie sind keine Anwenderabnahme. Die nachfolgenden historischen Befunde gelten jeweils für den damaligen Stand.
 
 | Gruppe | Verfahren und Soll | Beobachtung | Ergebnis |
