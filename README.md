@@ -3,6 +3,10 @@ Local-first nutrition tracker and nutritional label scanner PWA
 
 NutriTrack ist eine deutschsprachige, lokal arbeitende PWA zur Erfassung und Verwaltung von Lebensmitteln und Nährwerten. Produktdaten und Bilder werden im Browser in IndexedDB gespeichert. Die Produkterfassung unterstützt manuelle Eingabe und den kontrollierten Import von JSON-Antworten einer externen KI.
 
+## Aktueller Stand · 0.4.2-b006
+
+TEST und PROD verwenden Build `0.4.2-b006`. Am 18.12.2026 wurde [PR #13](https://github.com/mabsam51/nutritrack/pull/13) auf `main` gemergt. Der [GitHub-Pages-Workflow 50267690193](https://github.com/mabsam51/nutritrack/actions/runs/50267690193) bestätigt erfolgreichen Build und erfolgreiches Deployment des Merge-Commits `0401557d07123a81d688884b6778d1e86d58df78`. Die folgenden TEST-Abschnitte dokumentieren historische Zwischenstände; die dort genannten Freigabegrenzen gelten für den jeweiligen damaligen Stand. Eine neue praktische PROD-Geräteprüfung wurde bei der dokumentarischen Nachprüfung am 19.12.2026 nicht durchgeführt.
+
 ## In TEST abgenommen · 0.4.2-b004
 
 Am 17.12.2026 hat der Auftraggeber die Tageszuordnung des Ernährungs- und Trainingsziels (E-026-A02) und die Versionshistorie (E-028) nach praktischer Sichtung in der [öffentlichen TEST-Anwendung](https://nutritrack-testing.github.io/nutritrack/) abgenommen. Er meldete keine weiteren Fehler oder Änderungswünsche. **PROD bleibt auf `0.4.1-b005`.**
@@ -81,8 +85,8 @@ node scripts/generate-history.mjs --check
 
 ## Produktiv- und Testsystem
 
-- [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Build `0.4.1-b005`, PROD-main `d87e2f39bf84e31123aadb99826e16cec056d8fc`. Der Release-Merge war `75d4112939699670420a4aed8d469b894d2b916b`.
-- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.2-b006`, Snapshot `ccd54e645ab5ee603297d04e3ccd94be2ab9ac93`. Am 18.12.2026 nach 8/8 praktischen Prüfpunkten einschließlich der gezielten nativen iPhone-Prüfungen vollständig fachlich abgenommen. Die PROD-Freigabe wurde ausdrücklich zurückgehalten. [Abnahme und Prüfgrenzen](TESTPLAN.md#praktische-prüfung-und-formale-abnahme-042-b006)
+- [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Build `0.4.2-b006`, PROD-main und Release-Merge `0401557d07123a81d688884b6778d1e86d58df78` (18.12.2026). [Erfolgreicher GitHub-Pages-Workflow](https://github.com/mabsam51/nutritrack/actions/runs/50267690193). Vorheriger PROD-Stand: `0.4.1-b005`, `d87e2f39bf84e31123aadb99826e16cec056d8fc`, Release-Merge `75d4112939699670420a4aed8d469b894d2b916b`.
+- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.2-b006`, Snapshot `ccd54e645ab5ee603297d04e3ccd94be2ab9ac93`. Am 18.12.2026 nach 8/8 praktischen Prüfpunkten einschließlich der gezielten nativen iPhone-Prüfungen vollständig fachlich abgenommen. Zum Zeitpunkt dieser TEST-Abnahme wurde die PROD-Freigabe ausdrücklich zurückgehalten; der spätere PROD-Merge und das Deployment sind oben separat belegt. [Abnahme und Prüfgrenzen](TESTPLAN.md#praktische-prüfung-und-formale-abnahme-042-b006)
 
 Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für das Testsystem gibt es eine separat installierte PWA. Die praktischen Nachweise zur Datentrennung, Offline-Nutzung und Persistenz stehen im [Testplan](TESTPLAN.md#technische-nachweise-zur-testbereitstellung). Das genehmigte Verfahren zur Testbereitstellung steht in den [Arbeitsanweisungen](AGENTS.md#testbereitstellung-per-snapshot).
 
@@ -105,6 +109,7 @@ Build `0.3.5.2-b001` integriert unter **Produkte → KI-Massenerfassung** den ex
 - [Changelog](CHANGELOG.md) für Entwicklungshistorie und Abnahmeergebnisse
 - [Testplan](TESTPLAN.md) für reproduzierbare Prüfungen und offene Prüfpunkte
 - [Arbeitsanweisungen](AGENTS.md) für Zuständigkeiten und Entwicklungsprozess
+- [Intelligente Modellauswahl und Nutzungskontingentoptimierung](AGENTS.md#intelligente-modellauswahl-und-nutzungskontingentoptimierung) – verbindliche Regeln MK-01 bis MK-15 für ChatGPT und Codex
 
 
 ## Produktiver Releaseabschluss 0.3.5.5-b001

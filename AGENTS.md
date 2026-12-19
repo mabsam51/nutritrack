@@ -29,6 +29,91 @@ Für die weitere Projektarbeit gelten dauerhaft folgende Regeln.
 9. Tatsächliche Rückmeldungen, Prüfungen und Abnahmeentscheidungen dokumentieren.
 10. Ausdrückliche Freigabe des nächsten Entwicklungsschritts.
 
+## Intelligente Modellauswahl und Nutzungskontingentoptimierung
+
+Diese Regelungen gelten dauerhaft für die ChatGPT-Projektleitung und Codex während sämtlicher Projektphasen und Arbeitsaufträge.
+
+### Verbindliche Regeln
+
+- **MK-01:** Das verfügbare Nutzungskontingent ist möglichst effizient einzusetzen.
+- **MK-02:** Vor jedem Arbeitsauftrag und jedem wesentlichen Arbeitspaket sind Komplexität, Umfang, Abhängigkeiten, Risiken und erforderliche Analyseleistung zu bewerten.
+- **MK-03:** Es ist das voraussichtlich ressourcenschonendste Modell zu empfehlen, das für die jeweilige Aufgabe hinreichend zuverlässig geeignet ist.
+- **MK-04:** Die niedrigste für die Aufgabe ausreichende Denkleistung ist zu bevorzugen.
+- **MK-05:** Ein sinnvoller Modellwechsel ist dem Auftraggeber frühzeitig und unaufgefordert vor Beginn der umfangreichen Bearbeitung zu empfehlen.
+- **MK-06:** Eine erforderliche Erhöhung oder sinnvolle Reduzierung der Denkleistung ist ebenfalls rechtzeitig zu empfehlen.
+- **MK-07:** Bei einem wesentlichen Wechselbedarf ist die umfangreiche Bearbeitung an einem sicheren Punkt auszusetzen, bis der Auftraggeber den Wechsel oder die Fortsetzung mit der bisherigen Einstellung bestätigt.
+- **MK-08:** Bei zunehmender Komplexität, unerwarteten Abhängigkeiten oder wiederholten erfolglosen Lösungsversuchen ist die Modellauswahl erneut zu bewerten. Begonnene Änderungen sind nachvollziehbar zu sichern und dürfen nicht in einem inkonsistenten Zustand zurückgelassen werden.
+- **MK-09:** Nach Abschluss anspruchsvoller Arbeitspakete und bei einem Wechsel der Aufgabenart ist die Rückkehr zu einem ressourcenschonenderen Modell beziehungsweise einer niedrigeren Denkleistung zu prüfen und gegebenenfalls zu empfehlen.
+- **MK-10:** Die ChatGPT-Projektleitung nennt bei jedem technischen Arbeitsauftrag an Codex eine angemessene Modell- und Denkleistungsempfehlung. Codex überprüft diese Empfehlung vor der umfangreichen Bearbeitung anhand der tatsächlichen technischen Anforderungen.
+- **MK-11:** Redundante Analysen, unnötige Werkzeugaufrufe, unverhältnismäßige Quellcodeanalysen, unnötig umfangreiche Ausgaben und routinemäßige Wiederholungen sind zu vermeiden.
+- **MK-12:** Bereits gesicherte und genehmigte Projektergebnisse sind unter Beachtung ihrer Aktualität wiederzuverwenden.
+- **MK-13:** Kontingentoptimierung darf niemals zum Verzicht auf erforderliche Tests, Sicherheitsprüfungen, Dokumentationen, Datensicherungen oder Genehmigungen führen. Alle bestehenden Projektregeln behalten ihre Gültigkeit.
+- **MK-14:** Fehlende Informationen über das aktuell verwendete Modell, die eingestellte Denkleistung, verfügbare Modelle oder das Nutzungskontingent sind offenzulegen. Verbrauchswerte oder Einsparungen dürfen nicht erfunden werden.
+- **MK-15:** Die Modellauswahl ist unabhängig von einzelnen Modellgenerationen zu gestalten. Modellbezeichnungen und Empfehlungen sind an nachweislich verfügbare und geeignete Nachfolgemodelle anzupassen.
+
+### Komplexitätsstufen
+
+**Stufe 0 – Sehr einfache Aufgaben**
+
+Allgemeine Projektbesprechungen, kurze Erläuterungen, Textkorrekturen und einfache Rückfragen.
+
+Richtwert: GPT-6.2 Sol Instant oder ein vergleichbares Modell.
+
+**Stufe 1 – Einfache technische Aufgaben**
+
+Kleine HTML- und CSS-Anpassungen, einfache Dokumentationspflege, geringfügige Programmänderungen und überschaubare Fehlerkorrekturen.
+
+Richtwert: GPT-6 Luna oder GPT-6.1 Terra mit ausreichender niedriger Denkleistung.
+
+**Stufe 2 – Reguläre Entwicklungsaufgaben**
+
+Fachkonzeption, reguläre Programmierung, überschaubare Funktionserweiterungen, technische Analysen und Testplanung.
+
+Richtwert: GPT-6.2 Sol mit mittlerer Denkleistung.
+
+**Stufe 3 – Anspruchsvolle Entwicklungsaufgaben**
+
+Komplexe Programmierung, Architekturentscheidungen, funktionsübergreifende Fehleranalysen, umfangreiches Refactoring und komplexe technische Prüfungen.
+
+Richtwert: GPT-6.2 Sol mit hoher Denkleistung oder GPT-6.3 Astra mit mittlerer Denkleistung.
+
+**Stufe 4 – Besonders anspruchsvolle oder sicherheitskritische Aufgaben**
+
+Datenbankmigrationen, Datenintegrität, Backup und Restore, destruktive Datenoperationen, kritische Systemfehler und komplexe Sicherheitsprüfungen.
+
+Richtwert: GPT-6.3 Astra mit angemessener, gegebenenfalls hoher oder sehr hoher Denkleistung.
+
+Die Modellbezeichnungen gelten als qualitative Richtwerte mit Stand 19.12.2026. Sie stellen keine bestätigte Verbrauchsrangfolge dar. Für ChatGPT und Codex sind die jeweils tatsächlich verfügbaren Modelle zu berücksichtigen. Falls ein genanntes Modell nicht verfügbar ist, ist eine geeignete Alternative zu empfehlen.
+
+### Hinweisformat bei Wechselbedarf
+
+**🔄 MODELLWECHSEL EMPFOHLEN**
+
+- Aufgabe:
+- Komplexitätsstufe:
+- Empfohlenes Modell:
+- Empfohlene Denkleistung:
+- Begründung:
+- Erwarteter Vorteil:
+
+### Hinweisformat zur Kontingenteinsparung
+
+**🟢 RESSOURCENSPARENDER MODELLWECHSEL MÖGLICH**
+
+- Empfohlenes Modell:
+- Empfohlene Denkleistung:
+- Begründung:
+
+### Anwendung im Entwicklungsprozess
+
+Bei ausreichender aktueller Modelleinstellung erfolgt die Bearbeitung ohne zusätzliche Rückfrage.
+
+Wenn die aktuelle Einstellung unbekannt ist, wird nur bei relevantem Wechselbedarf auf die empfohlene Einstellung hingewiesen.
+
+Unnötige Modellwechsel und wiederholte Hinweise sind zu vermeiden.
+
+Die Bestätigung eines Modellwechsels ist keine Genehmigung zur Implementierung, Änderung des Arbeitsumfangs, Git-Sicherung oder Veröffentlichung. Sämtliche bestehenden Freigabegrenzen gelten unverändert.
+
 ## Änderungsbezogene Prüf- und Teststrategie
 
 Diese Regel gilt dauerhaft. Codex führt die notwendigen technischen Prüfungen durch und liefert nachvollziehbare Belege. Das gilt insbesondere, wenn ChatGPT eine erforderliche Prüfung nicht selbst durchführen kann. Die ChatGPT-Projektleitung entscheidet, ob die Belege für die genehmigten Anforderungen ausreichen. Die endgültige Entscheidungs-, Abnahme- und Freigabebefugnis bleibt beim Auftraggeber.
