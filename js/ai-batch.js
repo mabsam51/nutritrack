@@ -102,7 +102,7 @@ export function renderBatchImport(panel, db, back, setEditorGuard) {
     restore.querySelector('input[type=file]').focus();
   });
 
-  let standard, custom, editing = false, saving = false;
+  let original, standard, custom, editing = false, saving = false;
   const active = () => custom ?? standard;
   const dirty = () => editing && area.value !== active();
   const unload = event => {
@@ -147,7 +147,8 @@ export function renderBatchImport(panel, db, back, setEditorGuard) {
     reset.disabled = true;
     updateUnloadGuard();
     try {
-      await setSetting(db, setting, value);
+      await setSetting(db, setting, value, original);
+      original = value;
       custom = value;
       editing = false;
       status.textContent = value === null ? 'Standardprompt wiederhergestellt.' : 'Individueller Prompt gespeichert.';
@@ -158,7 +159,7 @@ export function renderBatchImport(panel, db, back, setEditorGuard) {
       area.disabled = save.disabled = cancel.disabled = false;
       reset.disabled = custom == null || editing;
       updateUnloadGuard();
-      status.textContent = 'Die Prompt-Einstellung konnte nicht gespeichert werden.';
+      status.textContent = 'Die Prompt-Einstellung konnte nicht gespeichert werden. Bitte neu laden.';
     }
   }
   async function copyPrompt() {
@@ -193,6 +194,7 @@ export function renderBatchImport(panel, db, back, setEditorGuard) {
   ]).then(([text, stored]) => {
     if (!panel.contains(copy)) return;
     standard = text;
+    original = stored;
     custom = typeof stored === 'string' && stored.trim() ? stored : null;
     status.textContent = '';
     draw();

@@ -1,5 +1,12 @@
 # Änderungshistorie
 
+## 0.4.3-b001 – Lokale technische Grundlage
+
+- Kontrollierter Wechsel auf IndexedDB 3 ohne neue Stores. Frühere Clients können die migrierte Datenbank nicht öffnen. Format 1 bleibt für kompatible Sicherungen aus Datenbank 1 bis 3 erhalten.
+- F-007 im Umfang AP05-45 korrigiert. Der Wiederherstellungs-Worker vergleicht den aktuellen Bestand mit der geprüften Sicherheitskopie und prüft das Ergebnis vor dem Transaktionsabschluss.
+- Schutz bei konkurrierender Bearbeitung von Produkten und Einstellungen sowie bei verzögerten Schreibvorgängen. Die KI-Massenerfassung behält die Quellversion der ZIP bei.
+- Zehn gezielte [Integrationsprüfungen](TESTPLAN.md#integration-043-b001) in Chromium. Keine Veröffentlichung oder Anwenderabnahme von b001.
+
 ## Dokumentationsereignis – MK-01 bis MK-15 (19.12.2026)
 
 - Der Auftraggeber genehmigte die dauerhafte intelligente Modellauswahl und Nutzungskontingentoptimierung für ChatGPT-Projektleitung und Codex. [Verbindliche Regeln MK-01 bis MK-15](AGENTS.md#intelligente-modellauswahl-und-nutzungskontingentoptimierung) · [Projektstatus und Genehmigungswortlaut](PROJEKTSTATUS.md#dauerhafte-modellauswahl-und-kontingentoptimierung).
@@ -15,6 +22,8 @@ Rekonstruktion der b005-Dokumentation aus den genehmigten Quellen. Die fachliche
 
 - Nach der praktischen Prüfung von b005 genehmigte der Auftraggeber B01–B08 zur gezielten HEIC/HEIF-Korrektur. Lokal verwendet die Bildoptimierung nach Struktur- und Orientierungsprüfung den Browserdecoder und erzeugt mit dem jeweiligen vorhandenen Profil ein kleineres geprüftes JPEG. Bei unsicherer Konvertierung bleibt das Original erhalten. Der Bestandsdialog nennt die Gründe für übersprungene Bilder. Die technische Prüfung und ihre Grenzen sind separat dokumentiert. [Prüfnachweise](TESTPLAN.md#gezielte-heicheif-prüfung-b01b08)
 - Am 18.12.2026 bestätigte der Auftraggeber 8/8 praktische Prüfpunkte für b006 einschließlich der gezielten nativen iPhone-Prüfungen beider Bildpfade. Nach Empfehlung der Projektleitung nahm er den Build mit allen implementierten Erweiterungen und Korrekturen vollständig ab. Die 11/11 praktischen Prüfpunkte für b005 bleiben separat ausgewiesen. Die PROD-Freigabe wurde ausdrücklich zurückgehalten. [Formale Erklärung und Nachweise](PROJEKTSTATUS.md#formale-abnahme-042-b006-am-18122026)
+
+- Am 18.12.2026 erteilte der Auftraggeber nach Bestätigung der externen Sicherung seiner bisherigen PROD-Daten die gesonderte Produktivfreigabe. PR #13 wurde per Merge-Commit `0401557d07123a81d688884b6778d1e86d58df78` übernommen. GitHub Pages bestätigte Deployment `8659166526` für `0.4.2-b006`. TEST blieb unverändert. Die native PROD-Prüfung steht aus. [Freigabe und Bereitstellungsnachweis](PROJEKTSTATUS.md#prod-freigabe-und-bereitstellung-042-b006-am-18122026)
 
 ## 0.4.2-b005 – Lokaler Entwicklungs- und Prüfstand
 
@@ -385,6 +394,12 @@ Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/a
 Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funktionen beschreiben den damaligen Stand. „Entwicklung“ bezeichnet einen belegten Entwicklungsstand, „TEST“ eine Testbereitstellung und „PROD“ eine Produktivveröffentlichung. Fehlt ein verlässliches Datum für das jeweilige Ereignis, bleibt es offen. [Pflege und Prüfung](README.md#versionshistorie-pflegen)
 
 <!-- begin app-history -->
+
+### 0.4.3-b001 – Sicherer Wechsel des lokalen Datenbestands
+Entwicklung
+- **Verbessert** Die Datenbank schützt deine Daten vor Schreibzugriffen älterer App-Versionen.
+- **Korrigiert** Die Wiederherstellung bricht ab, wenn sich dein Bestand seit der Sicherheitskopie geändert hat.
+- **Kompatibilität** Vorhandene vollständige Sicherungen bleiben lesbar. Neue Sicherungen benötigen eine App mit Unterstützung für Datenbankversion 3.
 
 ### 0.4.2-b006 – Bildoptimierung für HEIC und HEIF
 Entwicklung

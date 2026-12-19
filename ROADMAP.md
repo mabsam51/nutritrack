@@ -14,13 +14,15 @@ Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenhef
 | 0.3.5.5 | Bestandsoptimierung E-011 | Build b001 am 14.12.2026 produktiv veröffentlicht. E-009 bis E-014 abgenommen, F-010 bis F-015 abgeschlossen. F-007 für den allgemeinen Restore und F-008 bleiben offen. |
 | 0.4.1 | Ernährungstagebuch, chronologische Anzeige, Maßeinheiten, KI-Import und Aktualisierungsanzeige | In PROD veröffentlicht und fachlich wie technisch abgeschlossen. [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041) |
 | 0.4.2 | Individuelle Nährwertziele und Bedienungsoptimierungen | NZ-001 bis NZ-016 in b001 umgesetzt und abgenommen (16/16). b002 mit zwei akzeptierten Abweichungen und b003 mit 44/44 Prüfpunkten in TEST abgenommen. [b004 nach praktischer Sichtung abgenommen](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004). Für b005 sind 11/11 praktische Prüfpunkte bestätigt. b006 wurde am 18.12.2026 nach 8/8 praktischen Prüfpunkten vollständig fachlich abgenommen. Die PROD-Freigabe wurde zunächst zurückgehalten; am 18.12.2026 anschließend produktiv veröffentlicht (siehe PROJEKTSTATUS.md). [Abnahme b006](TESTPLAN.md#praktische-prüfung-und-formale-abnahme-042-b006) [Prüfbilanz b001](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b001) · [Prüfbilanz b002](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b002) · [Prüfbilanz b003](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b003) · [Weitere Reihenfolge](#entwicklungsreihenfolge-042) |
-| 0.4.3 | Bedienungskomfort, Gerichtszubereitung, Küchengefäße, Gerichte- und Rezeptmanager (erste Ausbaustufe), Datenintegration | 208 Anforderungen und Gesamtplanung am 19.12.2026 genehmigt; technische Analyse freigegeben, Implementierung noch nicht. |
+| 0.4.3 | Bedienungskomfort, Gerichtszubereitung, Küchengefäße, Gerichte- und Rezeptmanager (erste Ausbaustufe), Datenintegration | 208 Anforderungen und Gesamtplanung am 19.12.2026 genehmigt; T0 und T1a abgenommen. G1 und G2 genehmigt. Datenfundament b001 lokal geprüft, keine Veröffentlichung. |
 | 0.4.4 | KI-Mahlzeitenerfassung | Folgeschritt. |
 | 0.4.5 | Gesamtabnahme Ernährungstagebuch | Nach den vorangehenden Schritten. |
 | 0.5.x | Weiterführende Rezeptfunktionen | Erste Ausbaustufe nach 0.4.3 vorgezogen; verbleibende Funktionen einschließlich KI-Rezeptimport, Skalierung, Verschachtelung und Mahlzeitenvorlagen bleiben vorgesehen. Konkrete Zuordnung später. |
 | 0.6.x | Statistik und Auswertung | Nach dem Rezeptmanager. |
 | 0.7.x bis 0.9.x | Optimierung und Stabilisierung | Nach Bedarf. |
 | 1.0 | Erste vollständige Anwendung | Abschließende Abnahme. |
+
+**Modulfolge 0.4.3.** Nach T0 und T1a ist der freigegebene Teil von T1 in b001 lokal integriert. Nach gesonderter Freigabe folgen T2 Tagebuch und Darstellung, T3 Küchengefäße, T4 Gerichte, Entwürfe und Verzehr, T5 Rezeptverwaltung und T6 durchgängige Integration. Keine feste Buildanzahl. Die G1-Entscheidungen E02, E03 und E05 bis E10 bleiben für die jeweiligen Folgemodule verbindlich.
 
 0.3.5.3 war auf das Zusammenspiel bereits abgenommener Funktionen begrenzt.
 
@@ -75,7 +77,7 @@ Die folgenden Punkte sind zur späteren Entscheidung erfasst. Eine technische Um
 
 - **E-002-A01 bis E-002-A03:** [Akzeptierte Einschränkungen](TESTPLAN.md#fachliche-gesamtabnahme-am-05122026) bei geöffneter iPhone-Tastatur optional optimieren. Keine Zielversion festgelegt.
 - Appinterner Massenimport und persistente Importwarteschlangen sind zurückgestellt. Ihre endgültige Streichung kann nach erfolgreichem Nachweis des externen Arbeitsprozesses entschieden werden.
-- F-005 bis F-009 behalten den in [TESTPLAN.md](TESTPLAN.md) dokumentierten Status. F-007 und F-008 bleiben offen.
+- F-005 bis F-009 behalten den in [TESTPLAN.md](TESTPLAN.md) dokumentierten Status. Für b006 bleiben F-007 und F-008 offen. F-007 ist lokal in 0.4.3-b001 für AP05-45 korrigiert.
 
 ## Genehmigte Reihenfolge für 0.4.2-b005
 
@@ -99,6 +101,8 @@ Die eigenständige Löschung interner Backups (E-031-36/-37) und eine neue Backu
 
 ## Genehmigte Ausbaustufe 0.4.3 (19.12.2026)
 
+*Historischer Freigabestand vor T0. Für die spätere lokale Implementierung gilt der [Projektstatus](PROJEKTSTATUS.md).*
+
 AP-01: 30, UI: 12, AP-02: 28, AP-03: 46, AP-04: 40, AP-05: 52 – insgesamt 208 Anforderungen und 19 Detailentscheidungen. Die unveränderten Originalquellen sind verbindlich; zeitgebundene Statusangaben darin dokumentieren den jeweiligen Genehmigungszeitpunkt. Die nachstehende Freigabe aktualisiert Zielversion und Dokumentationsstatus, nicht den Umsetzungsstatus.
 
 - [NutriTrack_AP01_UI_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP01_UI_Genehmigte_Fachkonzeption.md)
@@ -113,3 +117,8 @@ AP-01: 30, UI: 12, AP-02: 28, AP-03: 46, AP-04: 40, AP-05: 52 – insgesamt 208 
 Die Gesamtplanung ist genehmigt. Die ursprüngliche vollständige Rezeptplanung und die übrigen noch offenen Vorhaben bleiben erhalten. Die technische Analyse ist ausschließlich lesend; keine Implementierung, Versionsänderung, Migration, Testbereitstellung oder PROD-Veröffentlichung freigegeben. Jeweilige technische Architektur und erforderliche Migrationen separat bewerten und freigeben.
 
 Reihenfolge T0 lesende Prüfung, T1 Datenfundament, T2 Tagebuch/UI, T3 Gefäße, T4 Zubereitung, T5 Manager, T6 Integration. Build-Aufteilung nach T0; keine feste Anzahl von Builds. Integrität und Sicherung ab jedem datenverändernden Build gewährleisten.
+
+### Historischer Planungsstand nach der PROD-Bereitstellung von b006
+
+7. **0.4.2** – Nach der fachlichen Abnahme wurde b006 am 18.12.2026 gesondert freigegeben und in PROD bereitgestellt. Ausstehend sind die native PROD-Funktionsprüfung und die Freigabe der abschließenden Release-Dokumentation.
+8. **Ab 0.4.3** – Der Auftraggeber hat Variante B gewählt. Die Projektleitung legt die Spezifikation nach Abschluss des PROD-Releases separat vor.

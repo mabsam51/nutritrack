@@ -3,7 +3,7 @@ NutriTrack – Universal AI Food Batch Import
 Prompt version: 1.3
 Reference application: NutriTrack 0.4.1-b003
 Backup format: NutriTrackBackup, formatVersion 1
-Database: NutriTrackDB, source databaseVersion 1 or 2. Preserve the supported input databaseVersion in the output manifest.
+Database: NutriTrackDB, source databaseVersion 1, 2 or 3. Preserve the supported input databaseVersion in the output manifest.
 
 1. MANDATORY EXECUTION COMMAND
 
@@ -773,7 +773,7 @@ This is a synthetic example containing one food and one image:
   "buildId": "0.3.4.20-b001",
   "sourceEnvironment": "TEST",
   "sourceAddress": "https://nutritrack-testing.github.io/nutritrack/",
-  "databaseVersion": 2,
+  "databaseVersion": 1,
   "createdAt": "2026-12-09T12:05:00.000Z",
   "counts": {
     "categories": 0,
@@ -870,7 +870,7 @@ The actual NutriTrack restore validator requires:
 * Safe archive paths.
 * Exact format name NutriTrackBackup.
 * formatVersion 1.
-* databaseVersion matches the input manifest and is the integer 1 or 2. The example uses 2. Never insert a local database generation into the archive.
+* databaseVersion matches the input manifest and is the integer 1, 2 or 3. The historical example uses 1. Reject contradictory source versions. Never insert a local database generation into the archive.
 * Exactly twelve exported store arrays.
 * Matching manifest counts.
 * Nonempty unique string IDs within each store.

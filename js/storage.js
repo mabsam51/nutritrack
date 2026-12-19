@@ -1,6 +1,6 @@
 import {backupLimit, estimateBackup} from './backup.js';
-import {setSetting} from './database.js';
-import {defaults, edges, qualities, readOptimization, optimizationKey, formatBytes} from './image-optimization.js';
+import {getSetting,setSetting} from './database.js';
+import {defaults, edges, qualities, normalizeOptimization, optimizationKey, formatBytes} from './image-optimization.js';
 
 function append(parent,tag,text){
  const element=document.createElement(tag);
@@ -153,17 +153,19 @@ export function renderOptimization(section,db,guard){
    next();
   });
  }
+ let original;
  const persist=async value=>{
   saving=true;
   protect();
   lock(true);
   try{
-   await setSetting(db,optimizationKey,value);
+   await setSetting(db,optimizationKey,value,original);
+   original=value;
    fill(value);
    dirty=false;
    status.textContent='Einstellungen gespeichert.';
   }catch{
-   status.textContent='Einstellungen konnten nicht gespeichert werden.';
+   status.textContent='Einstellungen konnten nicht gespeichert werden. Bitte neu laden.';
   }finally{
    saving=false;protect();
    lock(false);
@@ -186,7 +188,7 @@ export function renderOptimization(section,db,guard){
  reset.onclick=()=>persist(defaults);
  fill(defaults);
  lock(true);
- if(db)readOptimization(db).then(value=>{fill(value);lock(false);}).catch(()=>{
+ if(db)getSetting(db,optimizationKey).then(value=>{original=value;fill(normalizeOptimization(value));lock(false);}).catch(()=>{
   status.textContent='Einstellungen konnten nicht geladen werden.';
  });
 }

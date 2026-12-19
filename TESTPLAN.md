@@ -2,6 +2,31 @@
 
 Die fachlichen Abnahmekriterien stehen im [Pflichtenheft](PFLICHTENHEFT.md). Dieser Testplan enthält reproduzierbare Prüffälle und die Nachweise der einzelnen Entwicklungsstände. Die bei der früheren Dokumentationskonsolidierung ergänzten Fälle wurden damals nicht ausgeführt. Historische Prüflisten gelten für den jeweiligen Stand und begründen keine Wiederholungspflicht.
 
+## Integration 0.4.3-b001
+
+Die zehn Gruppen wurden am integrierten lokalen Stand mit Playwright in Chromium 156.0.8078.79 und frischen Browserkontexten auf getrennten Loopback-Ports außerhalb der bestehenden DEV-Origin ausgeführt. Die Umgebungserkennung liefert dort erwartungsgemäß UNKNOWN. Ausschließlich synthetische Daten. Der reguläre App-Wechsel nutzte dieselbe Origin für beide Builds. Die Gruppen teilen Abläufe und beinhalten gezielt ausgelöste Fehler. Sie sind keine Anwenderabnahme. Die nachfolgenden historischen Befunde gelten jeweils für den damaligen Stand.
+
+| Gruppe | Verfahren und Soll | Beobachtung | Ergebnis |
+| --- | --- | --- | --- |
+| T-B001-01 | Original b006 befüllen, mit b001 auf v3 öffnen, Schema und alle Inhalte einschließlich Bilder, interner Sicherung, Historien und Zähler vergleichen. | 22 Datensätze in 13 Stores unverändert. SHA-256 der kanonischen Daten vor und nach dem Upgrade sowie nach Altzugriffen gleich, siehe unten. | PASS |
+| T-B001-02 | Neue Datenbank und b004 mit v1 direkt öffnen. Nur die fehlende technische Generation darf hinzukommen. | Neuinitialisierung mit 13 Stores und einem lokalen Datensatz. Bei v1 unveränderte Nutzdaten und neue Generation. Schlüsselpfad überall id, keine Indizes oder automatischen Schlüssel. | PASS |
+| T-B001-03 | Upgrade blockieren, Worker unterbrechen, Transaktion nach Löschanforderung abbrechen, ungültige Generationen prüfen und erneut öffnen. | Kein verspäteter Wechsel nach Blockierung, v2 nach Abbruch vollständig erhalten, erneuter Wechsel erfolgreich. Zwei beschädigte v2-Varianten abgewiesen. Fehler wurden injiziert, die IndexedDB-Transaktionen liefen tatsächlich. | PASS |
+| T-B001-04 | Original b006 mit zwei offenen Fenstern und beiden Schreib-Workern sowie beim Neustart gegen v3 prüfen. DB-3-ZIP mit PROD- und NW-Bildern auf unabhängiger v2-Installation auswählen. | Laufende Alttransaktion vor Wechsel abgeschlossen. Spätere Schreibversuche gesperrt, beim Wiederöffnen VersionError. Frischer und befüllter Altclient lehnten das ZIP vor der Sicherheitskopie ab. | PASS |
+| T-B001-05 | Gültige ZIP aus b004, b006 und b001 zulassen, falsche Versionen, Pfade, CRC, Tabellen, IDs, Referenzen, Bildgrößen und Größenüberschreitungen abweisen. | Alle drei Quellen angenommen. 15 ungültige Fälle abgelehnt, Ziel unverändert. Für beide Grenzen von 512 MiB wurden Größenangaben simuliert. | PASS |
+| T-B001-06 | ZIP erzeugen, prüfen und wiederherstellen, alle zwölf exportierten Stores und Binärdaten unabhängig vergleichen. | Drei ZIP mit je vier Binärdateien und 7.833, 7.835 bzw. 7.836 Byte, erneuter v3-Rundlauf erfolgreich. Lokale Generation und interne Sicherungen erhalten. | PASS |
+| T-B001-07 | F-007 mit geänderter Einstellung, Rückänderung, gleich großem geänderten Bild und direktem Schreiben ohne Revisionswechsel reproduzieren. Zwei Restores starten. | Veraltete Kopien jeweils gesperrt, alle 13 Stores nach Ablehnung unverändert. Nach neuer Sicherung genau ein paralleler Restore erfolgreich. KI-Maske verlangte neue Sicherung und Bestätigung. Simulierter Ausfall von FileReaderSync sperrte die Übernahme. | PASS |
+| T-B001-08 | Veraltete Bearbeitungen, konkurrierende Einstellungen, alte Fenster und Worker nach Restore oder Reset, fehlerhafte Schreibanforderungen und Nachkontrolle prüfen. | Konflikte bei Tag, Produkt trotz gleichen Zeitstempels, Design, Bildprofil und Prompt abgefangen. ConstraintError nach Löschanforderungen und erzwungene Abweichung der Restore-Nachkontrolle hinterließen keine Teiländerungen. | PASS |
+| T-B001-09 | Internes Vollarchiv, Historien, Löschabhängigkeiten, Versionszähler und Generation an den betroffenen Daten- und Worker-Schnittstellen prüfen. | Internes ZIP bytegleich und erneut lesbar. Ungeklärte Abhängigkeiten sperrten die Produktlöschung. Zulässige Löschung erhielt unabhängiges Tagebuch, Einstellungen samt Zählern und Ziele. Bild-Worker mit gültigem Kontext erfolgreich. Synthetischer Werksreset wechselte die Generation. | PASS |
+| T-B001-10 | Update b006 auf b001 über den Service Worker, Offline-Neustart, Sicherung und Restore, Navigationsschutz, KI-Bearbeitung einer ZIP, Versionshistorie, Syntax und vollständiger Dateivergleich. | Wartezustand und Aktivierung mit Cache `nutritrack-shell-0.4.3-b001`, Daten erhalten, Offline-Restore erfolgreich. Ungespeicherter Prompt geschützt. Synthetisch ergänzte Einheit übernommen, persönlicher Prompt erhalten. 47 Historieneinträge, Syntax und neue Änderungen ohne Befund. Zum Quellenvergleich siehe unten. | PASS |
+
+**Integritätsnachweis.** Die Bestandsprüfsumme aus T-B001-01 lautet `b72af6a8e165f34ac4d3f70e0cca1b46697bcc417f27e0453009e0aeb165557c`. Der externe Prüfsatz enthält 79 unabhängig nachgerechnete Bestandsaufnahmen. Für Binärfelder wurden Länge, MIME und SHA-256 der Bytes erfasst. ZIP-Prüfung mit Python einschließlich CRC und Zuordnung der Binärfelder zu den Datensätzen. Die Messwerte gelten für die synthetischen Testdateien.
+
+**Zusatzfall zu T-B001-07.** Ein unverändert gespeichertes File konnte beim ersten Versuch den Vergleich mit dem Blob aus Format 1 fälschlich sperren. Nach Ergänzung der lokalen Vergleichsmetadaten wurde der unveränderte Fall erfolgreich wiederhergestellt. Eine nachträgliche Namensänderung blieb gesperrt. Die Vorprobe ist im separaten Nachweis als solche gekennzeichnet.
+
+**Quellenvergleich.** Gegen die genehmigte Dokumentationsbasis gibt es keine neuen Leerzeichenfehler. Der vollständige Vergleich gegen den älteren 83-Dateien-Stand meldet vier Zeilen mit abschließenden Leerzeichen in den unverändert übernommenen Originalquellen AP05 (Zeilen 3 und 4) und Gesamtplanung (73 und 81). Die Git-Objektkennungen bestätigen den übernommenen Wortlaut. Keine automatische Bereinigung.
+
+**Offene Prüfungen.** Safari und installierte iPhone-PWA mit blockiertem Versionswechsel, erneutem Öffnen, Offline-Verfügbarkeit, echter Dateiauswahl und externer Ablage prüfen. Native Speichergrenzen, Abbruch des gesamten Betriebssystemprozesses, große Bestände nahe 512 MiB und echte externe KI-Verarbeitung sind ungeprüft. Keine Prüfung persönlicher oder veröffentlichter Daten, keine erneute Vollabnahme der Löschoberfläche oder anderer unbeteiligter Funktionen.
+
 ## Änderungsbezogene Prüf- und Teststrategie
 
 Für künftige Stände gilt dauerhaft der [verbindliche Entwicklungsprozess](AGENTS.md#verbindlicher-entwicklungsprozess). Der Auftraggeber behält die endgültige Entscheidung und Abnahme. Entwicklung, Commit, Push, Bereitstellung, Merge und PROD-Freigabe bedürfen weiterhin seiner ausdrücklichen Genehmigung im jeweiligen Umfang.
@@ -1252,7 +1277,26 @@ Die technische Abschlusskontrolle lief in isoliertem Chromium. Für den positive
 Die formale Abnahme umfasst alle implementierten Erweiterungen und Korrekturen im Quellcommit `7276fdb7a11bc501ea291244b171f67d52c4583e` und dem zugehörigen TEST-Snapshot `ccd54e645ab5ee603297d04e3ccd94be2ab9ac93` (Git-Tree `6cfd107afab7e174016a2e6a43a21e36f795027f`, Deployment `8656603153`). Die PROD-Freigabe wurde ausdrücklich zurückgehalten. [Originalerklärung des Auftraggebers](PROJEKTSTATUS.md#formale-abnahme-042-b006-am-18122026)
 
 
+## PROD-Bereitstellung und technische Abschlussprüfung 0.4.2-b006
+
+Die gesonderte Produktivfreigabe vom 18.12.2026 erfolgte nach der bestätigten vollständigen, geprüften und dauerhaft externen Sicherung der persönlichen PROD-Daten aus `0.4.1-b005`. Der Merge-Commit `0401557d07123a81d688884b6778d1e86d58df78` hat den freigegebenen Git-Tree `4e5eb6823fa915b5ed4f421e25243782de978351` mit 83 Dateien. Die Anwendungsdateien entsprechen dem abgenommenen b006-Stand in TEST bytegenau. [Originalfreigabe](PROJEKTSTATUS.md#prod-freigabe-und-bereitstellung-042-b006-am-18122026)
+
+| Prüfebene | Beobachtung |
+| --- | --- |
+| GitHub Pages | Workflow `50267690193`, Build und Deployment `8659166526` für den exakten Merge-Commit erfolgreich. Ziel laut Deployment-Status ist https://mabsam51.github.io/nutritrack/. |
+| Öffentlicher HTTPS-Aufruf | Der öffentliche HTTPS-Aufruf war aus der Prüfumgebung durch Proxy-CONNECT 403 blockiert. Der Download des Pages-Artefakts wurde mit HTTP 403 abgewiesen. Der Dateiabgleich erfolgte am exakten Merge-Tree. |
+| Isoliertes Chromium mit nachgebildeter PROD-Origin | Unveränderter bisheriger PROD-Stand `d87e2f39bf84e31123aadb99826e16cec056d8fc` (0.4.1-b005) als Ausgangspunkt. Regulärer Wechsel auf den exakten Merge-Stand 0.4.2-b006 mit wartendem Service Worker, Aktivierung nach Schließen, PROD-Manifest ohne TEST-Kennzeichnung, neuer Cache mit HEIF-Modul und Offline-Neustart erfolgreich. |
+| Migration und Bestand | `NutriTrackDB` physisch von IndexedDB 1 auf 2 aktualisiert. Synthetische Inhalte aller 13 Stores einschließlich Bildbytes, Historien, Zählern und internem Backup bytegenau beziehungsweise datensatzgenau abgeglichen. Der Zugriff auf Version 1 und ein Schreibversuch mit veralteter Generation wurden abgewiesen. Ein absichtlich abgebrochener Schreibvorgang hinterließ keine Teiländerungen. |
+| Sicherungsformat und Limits | Echte Format-1-Archive aus beiden Datenbankversionen im b006-Validator geprüft. Die 512-MiB-Grenzen für ZIP und entpackte Daten im Quellcode unverändert. Die vorherigen Grenzfall- und Migrationsnachweise bleiben separat dokumentiert. |
+| TEST | Snapshot `ccd54e645ab5ee603297d04e3ccd94be2ab9ac93` und Deployment `8656603153` unverändert. |
+| Native PROD-Prüfung | Bestätigung durch den Auftraggeber steht aus. Die separaten praktischen TEST-Ergebnisse 11/11 für b005 und 8/8 für b006 bleiben gültig. |
+
+Gezielte native PROD-Stichprobe: Bestehende installierte PROD-PWA auf `0.4.2-b006` aktualisieren und die fehlende TEST-Kennzeichnung prüfen. Danach einige bestehende Lebensmittel mit Bild und Historie, Tagebuchdaten und Ziele sowie den Eintrag einer vorhandenen internen Sicherung stichprobenartig auf Sichtbarkeit prüfen. Die PWA offline vollständig neu öffnen und Build und Datenanzeige kontrollieren. Bei einer Update- oder Datenbankmeldung Wortlaut und Zeitpunkt festhalten. Bei blockiertem Update nach dem dokumentierten Hinweis andere NutriTrack-Fenster schließen und erneut öffnen. Die gesicherte Version-1-Sicherung für den vorgesehenen Wiederherstellungsweg aufbewahren.
+
+
 ## Genehmigte Ausbaustufe 0.4.3 (19.12.2026)
+
+*Historischer Freigabestand vor T0. Für die spätere lokale Implementierung gilt der [Projektstatus](PROJEKTSTATUS.md).*
 
 AP-01: 30, UI: 12, AP-02: 28, AP-03: 46, AP-04: 40, AP-05: 52 – insgesamt 208 Anforderungen und 19 Detailentscheidungen. Die unveränderten Originalquellen sind verbindlich; zeitgebundene Statusangaben darin dokumentieren den jeweiligen Genehmigungszeitpunkt. Die nachstehende Freigabe aktualisiert Zielversion und Dokumentationsstatus, nicht den Umsetzungsstatus.
 

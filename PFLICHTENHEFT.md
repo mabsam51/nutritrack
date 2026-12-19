@@ -3,6 +3,29 @@ Ursprünglicher Stand: 03.12.2026
 
 Dieses Pflichtenheft ist die führende Quelle für fachliche und technische Anforderungen. Es beschreibt das Soll einschließlich noch nicht implementierter Anforderungen. Die [Roadmap](ROADMAP.md) führt die aktuelle Entwicklungsreihenfolge und Freigabegrenzen. Das [Changelog](CHANGELOG.md) dokumentiert Umsetzung und Abnahmen. Der [Testplan](TESTPLAN.md) beschreibt die Prüfabläufe.
 
+## Technische Grundlage 0.4.3-b001
+
+G2 konkretisiert G1 E01 und E04 für das Datenfundament. Frühere Versionsangaben gelten für ihre jeweiligen Stände. Das [Prüfprotokoll](TESTPLAN.md#integration-043-b001) beschreibt den isolierten Nachweis.
+
+| Freigabe | Verbindliches Verhalten | T-B001 |
+| --- | --- | --- |
+| G2-01 | Physische IndexedDB-Version 3 für die Anwendung. Worker dürfen kein Upgrade anstoßen. | 01–04 |
+| G2-02 | NutriTrackDB, 13 Stores, Schlüsselpfad id, keine neuen Tabellen oder Indizes. | 01–02 |
+| G2-03 | Bei Erstanlage Schema und Generation anlegen. Bei v1 nur die fehlende Generation ergänzen. Bei v2 Schema und Generation in der Upgrade-Transaktion prüfen. Bei Blockierung abbrechen, andere Fenster schließen und neu laden. | 01–03 |
+| G2-04 | Alte Verbindungen schließen, niedrigere Öffnungsversionen durch IndexedDB sperren. | 04 |
+| G2-05 | NutriTrackBackup Format 1, zwölf exportierte Stores, je 512 MiB für Archiv und entpackte Summe. | 05–06 |
+| G2-06 | Numerische Quellversionen 1, 2 und 3 bei sonst gültiger ZIP zulassen. Widersprüche bei explizit bekannten Quellbuilds ablehnen. | 04–06 |
+| G2-07 | Im Manifest die tatsächliche Quelldatenbankversion führen. Bei externer Erweiterung die Quelle erhalten. | 05, 10 |
+| G2-08 | AP05-45 und F-007. Vor dem Ersetzen alle zwölf Stores mit der validierten Sicherheitskopie in derselben Schreibtransaktion vergleichen. Bei Abweichung oder technischem Fehler vollständig abbrechen und neu sichern. | 06–08 |
+| G2-09 | Generation, Wiederherstellungskennung, fachliche Revisionen und erforderliche Ausgangswerte transaktional prüfen. | 07–09 |
+| G2-10 | Interne Sicherungen, Historien, Referenzen, unbekannte kompatible Daten und dauerhafte Zähler schützen. | 01, 06, 09 |
+| G2-11 | Ein ZIP, unveränderte Bestätigungen, kompatible KI-Massenerfassung ohne Überschreiben persönlicher Prompts. | 06, 10 |
+| G2-12 | Keine automatische Rückstufung oder Löschung. Bei unprüfbarem Zustand betroffene Vorgänge sperren. | 03–04, 07–09 |
+
+**Transaktionsgrenze.** Der vorhandene lokale Generationsdatensatz bleibt außerhalb des ZIP. Sein Wert bleibt bei Migration aus v2 und Restore erhalten. Der Werksreset wechselt ihn weiterhin. Ein optionales lokales `writeId` markiert jeden geschützten Schreibvorgang, auch eine spätere Rückänderung. Ein neues `restoreId` nach erfolgreichem Restore sperrt veraltete Fenster und deren verzögerte Worker bis zum Neuladen. Beides sind technische Zusatzfelder desselben lokalen Datensatzes. Tage und Ziele behalten ihre Revisionskontrolle. Produkte und betroffene Einstellungen werden gegen ihren gelesenen Ausgangswert geprüft.
+
+**Sicherheitskopie.** Daten und Schreibmarke werden zusammen gelesen. Die erzeugte ZIP wird erneut validiert. Der Worker vergleicht alle persönlichen Felder und die tatsächlichen Binärbytes, schreibt und kontrolliert den Zielbestand in derselben Transaktion. Auch `lastBackupExport` wird verglichen. Die Sicherheitskopie selbst aktualisiert dieses Feld nicht. Format 1 liefert Binärdaten als Blob zurück. Für den Vergleich eines lokalen File-Objekts werden nur dessen Name und Änderungszeit aus dem gleichzeitig gelesenen Bestand ergänzt. Bytes und MIME-Typ stammen aus der geprüften ZIP. Diese lokalen Attribute ändern das Sicherungsformat nicht. Ohne sicheren synchronen Binärvergleich im Worker bleibt der Restore gesperrt. Der lokale Store `backups` wird dabei weder geleert noch ersetzt.
+
 ## 1. Ziel und Umfang
 Installierbare, deutschsprachige, mobile-first PWA zur persönlichen Ernährungserfassung, insbesondere auf dem iPhone, außerdem Android und Desktop. Local First, Privacy First, offene Exportformate, modulare Architektur, keine laufenden obligatorischen API-Kosten. Manuell umschaltbarer heller/dunkler Modus. Offline nach vollständigem Download der App. Keine Registrierung, kein eigener Datenbankserver.
 
@@ -663,6 +686,8 @@ Die Datenbank öffnet `NutriTrackDB` mit Version 2. Die 13 Stores und der Inline
 
 
 ## Genehmigte Ausbaustufe 0.4.3 (19.12.2026)
+
+*Historischer Freigabestand vor T0. Für die spätere lokale Implementierung gilt der [Projektstatus](PROJEKTSTATUS.md).*
 
 AP-01: 30, UI: 12, AP-02: 28, AP-03: 46, AP-04: 40, AP-05: 52 – insgesamt 208 Anforderungen und 19 Detailentscheidungen. Die unveränderten Originalquellen sind verbindlich; zeitgebundene Statusangaben darin dokumentieren den jeweiligen Genehmigungszeitpunkt. Die nachstehende Freigabe aktualisiert Zielversion und Dokumentationsstatus, nicht den Umsetzungsstatus.
 

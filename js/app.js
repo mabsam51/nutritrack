@@ -12,7 +12,7 @@ if(environment!=='PROD'){
  badge.textContent=environment;
  badge.hidden=false;
 }
-const main=document.querySelector('#main'),status=document.querySelector('#status');let db,theme='light';const labels={today:'Heute',foods:'Produkte',recipes:'Rezepte',stats:'Statistik',menu:'Menü'};const descriptions={foods:'Lebensmitteldatenbank, Bilder und KI-Erkennung.',recipes:'Rezeptverwaltung und Zubereitungen folgen.',stats:'Ernährungsberichte und Auswertungen folgen.'};
+const main=document.querySelector('#main'),status=document.querySelector('#status');let db,storedTheme,theme='light';const labels={today:'Heute',foods:'Produkte',recipes:'Rezepte',stats:'Statistik',menu:'Menü'};const descriptions={foods:'Lebensmitteldatenbank, Bilder und KI-Erkennung.',recipes:'Rezeptverwaltung und Zubereitungen folgen.',stats:'Ernährungsberichte und Auswertungen folgen.'};
 function themeLabel(){
  return theme==='dark'?'Helles Design aktivieren':'Dunkles Design aktivieren';
 }
@@ -25,9 +25,10 @@ async function toggleTheme(event){
  event.currentTarget.disabled=true;
  try{
   const next=theme==='dark'?'light':'dark';
-  await setSetting(db,'theme',next);
+  await setSetting(db,'theme',next,storedTheme);
+  storedTheme=next;
   theme=next;
- }catch{status.textContent='Einstellung konnte nicht gespeichert werden';}
+ }catch{status.textContent='Einstellung konnte nicht gespeichert werden. Bitte neu laden.';}
  finally{syncTheme();}
 }
 syncTheme();
@@ -145,4 +146,4 @@ for(const button of document.querySelectorAll('nav button')){
  };
 }
 navigation.visit({page:'today',date:localDate()});
-try{db=await openDatabase();theme=(await getSetting(db,'theme'))==='dark'?'dark':'light';syncTheme();status.textContent='Lokale Datenbank bereit';navigation.refresh()}catch(e){status.textContent='Lokaler Speicher nicht verfügbar. '+e.message;console.error(e)}if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(e=>{console.error(e);status.textContent+=' · Offline-Einrichtung fehlgeschlagen'})}
+try{db=await openDatabase();storedTheme=await getSetting(db,'theme');theme=storedTheme==='dark'?'dark':'light';syncTheme();status.textContent='Lokale Datenbank bereit';navigation.refresh()}catch(e){status.textContent='Lokaler Speicher nicht verfügbar. '+e.message;console.error(e)}if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(e=>{console.error(e);status.textContent+=' · Offline-Einrichtung fehlgeschlagen'})}

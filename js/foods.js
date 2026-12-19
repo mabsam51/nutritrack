@@ -1,3 +1,4 @@
+import {equal} from './snapshot-equality.js';
 import {guardedWrite} from './database.js';
 import {diaryUnits} from './diary-data.js';
 import {renderBatchImport} from './ai-batch.js';
@@ -111,7 +112,7 @@ function save(db,old,data,values,pictures={},provenance=null){
    if(old){
     const request=foods.get(old.id);
     request.onsuccess=()=>{
-     if(!request.result||request.result.updatedAt!==old.updatedAt)
+     if(!request.result||!equal(request.result,old))
       fail(Error('Datensatz wurde inzwischen geändert. Bitte neu öffnen.'));
      else write(request.result);
     };
@@ -136,7 +137,7 @@ export function archive(db,f,archived){
   let error;
   read.onsuccess=()=>{
    const current=read.result;
-   if(!current||current.updatedAt!==f.updatedAt||Boolean(current.archived)===archived){
+   if(!current||!equal(current,f)||Boolean(current.archived)===archived){
     error=Error('Produkt wurde inzwischen geändert. Bitte Liste neu öffnen.');
     tx.abort();
     return;

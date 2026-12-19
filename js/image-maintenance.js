@@ -1,4 +1,4 @@
-import {loadedGeneration} from './database.js';
+import {writeContext} from './database.js';
 import {buildBackupFromSnapshot,estimateBackup,readBackupSnapshot} from './backup.js';
 import {inspectBackup} from './restore.js';
 import {detectImageMime,formatBytes,imageSkipReasons,isHeifMime,normalizeOptimization,preparePicture} from './image-optimization.js';
@@ -330,7 +330,7 @@ export function renderImageMaintenance(section,db){
    applying=true;
    run(async()=>{
     info.textContent='Übernahme · Datenbestand wird atomar geprüft und gespeichert …';
-    await applyImageMaintenance(source,replacements,loadedGeneration(db));
+    await applyImageMaintenance(source,replacements,writeContext(db));
     await report('stored',errors?'Nicht verarbeitbare Bilddaten blieben unverändert.':'');
    });
   };

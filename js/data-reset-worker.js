@@ -80,11 +80,45 @@ function apply(db,generation,before,after,reset,reader){
     }
     const checkGeneration=tx.objectStore('settings').get(generationKey);
     checkGeneration.onsuccess=()=>{
-     if(checkGeneration.result?.value!==(generationRow?.value??generation))
+     if(checkGeneration.result?.value!==(generationRow?.value??generation.generation))
       fail(Error('Datenbankgeneration konnte nicht bestätigt werden.'));
     };
     verifyTransaction(tx,after,reader,names,()=>{},fail);
    },fail,live);
+  },reject,generation);
+ });
+}
+
+// Full restore replaces only export stores. Unlike reset it must preserve the
+// local generation and compare every setting, including backup bookkeeping.
+function restore(db,{generation,revision,before,after},reader){
+ const names=stores.filter(name=>name!=='backups');
+ for(const data of [before,after]){
+  if(!data||Object.keys(data).length!==names.length)throw Error('Sicherungsdaten unvollständig.');
+  for(const name of names)indexed(data[name]);
+ }
+ return new Promise((resolve,reject)=>{
+  guardedWrite(db,names,(tx,previous,next)=>{
+   if((previous.writeId??null)!==revision)throw Error('Seit der Sicherung wurden Daten geändert.');
+   let reason;
+   const fail=error=>{reason=error;tx.abort();};
+   tx.onabort=()=>reject(reason||tx.error||Error('Wiederherstellung abgebrochen.'));
+   tx.oncomplete=resolve;
+   verifyTransaction(tx,before,reader,names,()=>{
+    const local={...next,restoreId:crypto.randomUUID()};
+    for(const name of names){
+     const store=tx.objectStore(name);
+     store.clear();
+     for(const row of after[name])store.add(row);
+    }
+    const settings=tx.objectStore('settings');
+    settings.add(local);
+    const check=settings.get(generationKey);
+    check.onsuccess=()=>{
+     if(!equal(check.result,local,reader))fail(Error('Lokale Schreibsperre konnte nicht geprüft werden.'));
+    };
+    verifyTransaction(tx,after,reader,names,()=>{},fail);
+   },fail);
   },reject,generation);
  });
 }
@@ -102,9 +136,11 @@ self.onmessage=async({data:request})=>{
    }
   }else if(request.operation==='compareInternal'){
    check(request.before,request.backup,reader,'backups');
-  }else if(request.operation==='apply'){
+  }else if(request.operation==='apply'||request.operation==='restore'){
+   if(!request.generation)throw Error('Schreibkontext fehlt.');
    db=await openDatabase({allowUpgrade:false});
-   await apply(db,request.generation,request.before,request.after,request.reset,reader);
+   if(request.operation==='restore')await restore(db,request,reader);
+   else await apply(db,request.generation,request.before,request.after,request.reset,reader);
   }else throw Error('Unbekannter Vorgang.');
   self.postMessage({ok:true});
  }catch(error){self.postMessage({error:error.message});}

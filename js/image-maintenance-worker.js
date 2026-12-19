@@ -7,7 +7,7 @@ self.onmessage=async({data:{baseline,replacements,generation}})=>{
   send({error:'Dieser Browser unterstützt den sicheren Bildvergleich nicht.'});
   return;
  }
- if(typeof generation!=='string'||Object.keys(baseline).length!==stores.length||!stores.every(name=>Array.isArray(baseline[name]))){
+ if(typeof generation?.generation!=='string'||Object.keys(baseline).length!==stores.length||!stores.every(name=>Array.isArray(baseline[name]))){
   send({error:'Die Sicherung enthält nicht alle vorgesehenen Tabellen.'});
   return;
  }

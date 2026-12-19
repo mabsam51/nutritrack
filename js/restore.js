@@ -1,9 +1,23 @@
-import {generationKey,guardedWrite,loadedGeneration,databaseVersion} from './database.js';
-import {buildBackup,zipEngine} from './backup.js';
+import {databaseVersion,writeContext} from './database.js';
+import {workerRequest} from './safety-worker-client.js';
+import {captureBackup,buildBackupFromSnapshot,zipEngine} from './backup.js';
 const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const idOK=v=>typeof v==='string'&&v.length>0;
 const LIMIT=512*1024*1024;
+// Build metadata is optional in format 1. Reject contradictions for known
+// releases without inferring a database version for an unknown producer.
+function compatibleVersions(m){
+ if(!object(m)||m.format!=='NutriTrackBackup'||m.formatVersion!==1||
+    ![1,2,3].includes(m.databaseVersion))return false;
+ const known=new Map([
+  ['0.3.4.20-b001',1],['0.4.1-b005',1],
+  ['0.4.2-b001',1],['0.4.2-b002',1],['0.4.2-b003',1],['0.4.2-b004',1],
+  ['0.4.2-b005',2],['0.4.2-b006',2],['0.4.3-b001',3]
+ ]);
+ return !known.has(m.buildId)||(known.get(m.buildId)===m.databaseVersion&&
+  (m.appVersion===undefined||m.appVersion===m.buildId.split('-')[0]));
+}
 export async function inspectBackup(db,file,progress=()=>{}){
  assert(file.size>0&&file.size<=LIMIT,'ZIP leer oder größer als 512 MiB');
  const Zip=await zipEngine(),zip=await Zip.loadAsync(await file.arrayBuffer());
@@ -12,7 +26,7 @@ export async function inspectBackup(db,file,progress=()=>{}){
  const checked=await Zip.loadAsync(await file.arrayBuffer(),{checkCRC32:true});
  const read=async p=>{const e=checked.file(p);assert(e,'Datei fehlt: '+p);return JSON.parse(await e.async('string'))};
  const m=await read('manifest.json'),names=Array.from(db.objectStoreNames).filter(n=>n!=='backups');
- assert(object(m)&&m.format==='NutriTrackBackup'&&m.formatVersion===1&&db.version===databaseVersion&&[1,databaseVersion].includes(m.databaseVersion),'Unbekanntes oder inkompatibles Sicherungsformat');
+ assert(db.version===databaseVersion&&compatibleVersions(m),'Unbekanntes oder inkompatibles Sicherungsformat');
  assert(object(m.counts)&&Array.isArray(m.binary)&&Object.keys(m.counts).length===names.length&&names.every(n=>Object.hasOwn(m.counts,n)),'Datenbanktabellen unvollständig');
  const data={},maps={},used=new Set(),paths=new Map();
  for(const b of m.binary){assert(object(b)&&typeof b.path==='string'&&/^images\/(products|nutrition|imports|other)\/[a-zA-Z0-9._-]+$/.test(b.path)&&!paths.has(b.path)&&names.includes(b.store)&&idOK(b.recordId)&&Array.isArray(b.field)&&Number.isSafeInteger(b.size)&&b.size>=0&&typeof b.mime==='string','Ungültiger Bildverweis');paths.set(b.path,b);}
@@ -43,23 +57,39 @@ function describeOrigin(manifest, filename){
   :source!==target?'Warnung: Die Sicherung stammt aus einer anderen Umgebung.':'';
  return 'Quelle: '+(conflict?'UNKNOWN':source)+' · Ziel: '+target+(warning?'\n'+warning:'');
 }
-export function replaceBackupData(db,data){
- const expected=Array.from(db.objectStoreNames).filter(name=>name!=='backups');
- if(Object.keys(data).length!==expected.length||!expected.every(name=>Array.isArray(data[name])))
-  return Promise.reject(Error('Wiederherstellungsdaten unvollständig.'));
- return new Promise((resolve,reject)=>{
-  guardedWrite(db,expected,tx=>{
-   tx.oncomplete=resolve;
-   tx.onabort=()=>reject(tx.error||Error('Wiederherstellung abgebrochen; Änderungen zurückgerollt'));
-   for(const name of expected){
-    const store=tx.objectStore(name);
-    store.clear();
-    for(const row of data[name])store.add(row);
-    if(name==='settings')store.add({id:generationKey,value:loadedGeneration(db)});
-   }
-  },reject);
- });
+// Format 1 decodes files as blobs. Keep local File metadata solely for
+// the pre-write comparison. Bytes and MIME always come from the validated ZIP.
+function retainFileMetadata(checked,source){
+ if(checked instanceof Blob){
+  return source instanceof File
+   ?new File([checked],source.name,{type:checked.type,lastModified:source.lastModified})
+   :checked;
+ }
+ if(checked&&typeof checked==='object'){
+  for(const key of Object.keys(checked)){
+   if(source&&Object.hasOwn(source,key))checked[key]=retainFileMetadata(checked[key],source[key]);
+  }
+ }
+ return checked;
 }
+
+// The safety ZIP is generated from one consistent snapshot, then read back
+// through the regular validator. The revision is local and never exported.
+export async function createSafetyBackup(db,progress){
+ const {data,revision}=await captureBackup(db);
+ const archive=await buildBackupFromSnapshot(data,db.version,progress);
+ const checked=await inspectBackup(db,archive.blob);
+ const before=retainFileMetadata(checked.data,data);
+ return {...archive,before,revision,generation:writeContext(db)};
+}
+
+export function replaceBackupData(db,data,safety){
+ if(!safety?.before||safety.generation!==writeContext(db))
+  return Promise.reject(Error('Bitte zuerst die aktuellen Daten erneut sichern.'));
+ const {generation,revision,before}=safety;
+ return workerRequest({operation:'restore',generation,revision,before,after:data});
+}
+
 export function renderRestore(panel,db,{beforeRestore,beforeReload,onRestoreError}={}){
  const root=document.createElement('section');panel.append(root);
  const make=(parent,tag,t)=>{const e=document.createElement(tag);if(t)e.textContent=t;parent.append(e);return e};
@@ -82,13 +112,35 @@ export function renderRestore(panel,db,{beforeRestore,beforeReload,onRestoreErro
  const status=make(root,'p');status.setAttribute('role','status');
  for(const b of [safety,download,share,apply])b.type='button';
  let candidate=null,backup=null,canShare=false,working=false;
- function draw(){input.disabled=working||!db;two.hidden=!candidate;three.hidden=!candidate||!backup||!check.checked;options.hidden=!backup;share.hidden=!canShare;summary.hidden=!candidate;safety.disabled=working||!candidate;download.disabled=share.disabled=check.disabled=working;apply.disabled=working||!candidate||!backup||!check.checked;h1.textContent=(candidate?'✓ ':'')+'1. Backup auswählen';h2.textContent=(backup&&check.checked?'✓ ':'')+'2. Aktuelle Daten vorsorglich sichern';}
+ function draw(){check.disabled=working||!backup;input.disabled=working||!db;two.hidden=!candidate;three.hidden=!candidate||!backup||!check.checked;options.hidden=!backup;share.hidden=!canShare;summary.hidden=!candidate;safety.disabled=working||!candidate;download.disabled=share.disabled=working;apply.disabled=working||!candidate||!backup||!check.checked;h1.textContent=(candidate?'✓ ':'')+'1. Backup auswählen';h2.textContent=(backup&&check.checked?'✓ ':'')+'2. Aktuelle Daten vorsorglich sichern';}
  function reset(){candidate=backup=null;canShare=false;check.checked=false;summary.textContent=filename.textContent='';draw();}
  reset();status.textContent='Schritt 1: Bitte ein Backup auswählen.';
  input.onchange=async()=>{reset();const f=input.files?.[0];if(!f){status.textContent='Schritt 1: Bitte ein Backup auswählen.';return;}working=true;draw();status.textContent='Backup wird geprüft …';try{candidate=await inspectBackup(db,f,n=>status.textContent='Prüfe '+n+' …');const m=candidate.manifest;candidate.origin=describeOrigin(m,f.name);summary.textContent='Datei: '+f.name+'\nSicherung: '+new Date(m.createdAt).toLocaleString('de-DE')+'\n'+candidate.origin+'\nApp-Version: '+m.appVersion+'\n'+Object.entries(m.counts).map(([k,v])=>({foods:'Lebensmittel',nutrients:'Nährwertversionen',images:'Bilder',settings:'Einstellungen',recipes:'Rezepte',recipeVersions:'Rezeptversionen',preparations:'Zubereitungen',mealTemplates:'Mahlzeitenvorlagen',diary:'Tagebucheinträge',targets:'Ziele',categories:'Kategorien',importQueue:'Importwarteschlange'}[k]||k)+': '+v).join('\n');status.textContent='Backup erfolgreich geprüft. Weiter mit Schritt 2: aktuelle Daten sichern.';}catch(e){status.textContent='Backup abgelehnt: '+e.message;}finally{working=false;draw();}};
- safety.onclick=async()=>{backup=null;canShare=false;check.checked=false;working=true;draw();try{backup=await buildBackup(db,p=>status.textContent='Sicherheitsbackup wird erstellt: '+Math.round(p)+' %');filename.textContent=backup.name;try{canShare=Boolean(navigator.share&&navigator.canShare?.({files:[new File([backup.blob],backup.name,{type:'application/zip'})]}));}catch{canShare=false;}status.textContent='Sicherheitsbackup bereit. Bitte herunterladen oder in Dateien sichern und anschließend das Kästchen bestätigen.';}catch(e){status.textContent='Sicherheitsbackup fehlgeschlagen: '+e.message;}finally{working=false;draw();}};
+ safety.onclick=async()=>{backup=null;canShare=false;check.checked=false;working=true;draw();try{backup=await createSafetyBackup(db,p=>status.textContent='Sicherheitsbackup wird erstellt: '+Math.round(p)+' %');filename.textContent=backup.name;try{canShare=Boolean(navigator.share&&navigator.canShare?.({files:[new File([backup.blob],backup.name,{type:'application/zip'})]}));}catch{canShare=false;}status.textContent='Sicherheitsbackup bereit. Bitte herunterladen oder in Dateien sichern und anschließend das Kästchen bestätigen.';}catch(e){backup=null;status.textContent='Sicherheitsbackup fehlgeschlagen: '+e.message;}finally{working=false;draw();}};
  download.onclick=()=>{if(!backup)return;const u=URL.createObjectURL(backup.blob),a=document.createElement('a');a.href=u;a.download=backup.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);status.textContent='Download angefordert. Bitte gespeicherte Datei prüfen und das Kästchen bestätigen.';};
  share.onclick=async()=>{if(!backup)return;working=true;draw();try{await navigator.share({files:[new File([backup.blob],backup.name,{type:'application/zip'})]});status.textContent='Bitte Ablage prüfen und das Kästchen bestätigen.';}catch(e){status.textContent=e.name==='AbortError'?'Teilen abgebrochen. Sicherheitsbackup bleibt bereit.':'Teilen fehlgeschlagen: '+e.message;}finally{working=false;draw();}};
  check.onchange=()=>{draw();status.textContent=check.checked?'Schritt 3: Du kannst jetzt das ausgewählte Backup wiederherstellen.':'Schritt 2: Bitte externe Ablage bestätigen.';};
- apply.onclick=async()=>{if(working||!candidate||!backup||!check.checked)return;if(!confirm('ACHTUNG: Alle aktuellen Datenbanktabellen außer internen Backups werden durch die ausgewählte Sicherung ersetzt.\n'+candidate.origin+'\nFortfahren?')||beforeRestore?.()===false)return;working=true;draw();try{await replaceBackupData(db,candidate.data);h3.textContent='✓ 3. Backup wiederherstellen';status.textContent='Wiederherstellung abgeschlossen. App wird neu geladen.';alert('Wiederherstellung abgeschlossen. Bitte Lebensmittel und Bilder kontrollieren.');beforeReload?.();location.reload();}catch(e){status.textContent='Wiederherstellung fehlgeschlagen: '+e.message;working=false;draw();onRestoreError?.();}};
+ apply.onclick=async()=>{
+  if(working||!candidate||!backup||!check.checked)return;
+  if(!confirm('ACHTUNG: Alle aktuellen Datenbanktabellen außer internen Backups werden durch die ausgewählte Sicherung ersetzt.\n'+candidate.origin+'\nFortfahren?')||beforeRestore?.()===false)return;
+  working=true;
+  draw();
+  status.textContent='Sicherungsstand wird verglichen und Wiederherstellung geprüft …';
+  try{
+   await replaceBackupData(db,candidate.data,backup);
+  }catch(error){
+   working=false;
+   backup=null;
+   check.checked=false;
+   draw();
+   status.textContent='Wiederherstellung abgebrochen. '+error.message+' Bitte aktuelle Daten erneut sichern.';
+   onRestoreError?.();
+   return;
+  }
+  h3.textContent='✓ 3. Backup wiederherstellen';
+  status.textContent='Wiederherstellung abgeschlossen. App wird neu geladen.';
+  alert('Wiederherstellung abgeschlossen. Bitte Lebensmittel und Bilder kontrollieren.');
+  beforeReload?.();
+  location.reload();
+ };
 }

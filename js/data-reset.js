@@ -1,27 +1,12 @@
+import {workerRequest} from './safety-worker-client.js';
 import {createInternalBackup,inspectInternalBackup} from './internal-backup.js';
 import {buildBackupFromSnapshot,readBackupSnapshot} from './backup.js';
-import {loadedGeneration} from './database.js';
+import {writeContext} from './database.js';
 import {inspectBackup} from './restore.js';
 import {eligibleHistory,options,planReset} from './data-reset-plan.js';
 import {modes,presets} from './tolerance.js';
 import {matchesFoodQuery} from './foods.js';
 import {formatBytes} from './image-optimization.js';
-
-function workerRequest(request){
- return new Promise((resolve,reject)=>{
-  const worker=new Worker(new URL('./data-reset-worker.js',import.meta.url),{type:'module'});
-  const fail=error=>{worker.terminate();reject(error);};
-  worker.onmessage=({data})=>{
-   worker.terminate();
-   if(data.ok)resolve();
-   else reject(Error(data.error??'Sicherheitsprüfung fehlgeschlagen.'));
-  };
-  worker.onerror=()=>fail(Error('Sicherheitsprüfung konnte nicht ausgeführt werden.'));
-  worker.onmessageerror=()=>fail(Error('Sicherheitsdaten konnten nicht übertragen werden.'));
-  try{worker.postMessage(request);}
-  catch(error){fail(error);}
- });
-}
 
 function node(parent,tag,text){
  const element=document.createElement(tag);
@@ -148,7 +133,7 @@ function selectionUI(host,before,route){
 
 export async function renderDataReset(panel,db,route,nav){
  const {view}=route;
- const generation=loadedGeneration(db);
+ const generation=writeContext(db);
  const before=await readBackupSnapshot(db,{includeInternal:true});
  if(!panel.isConnected)return;
  panel.classList.add('data-reset');

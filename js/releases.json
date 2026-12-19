@@ -1,5 +1,24 @@
 [
   {
+    "version": "0.4.3-b001",
+    "title": "Sicherer Wechsel des lokalen Datenbestands",
+    "changes": [
+      {
+        "category": "Verbessert",
+        "text": "Die Datenbank schützt deine Daten vor Schreibzugriffen älterer App-Versionen."
+      },
+      {
+        "category": "Korrigiert",
+        "text": "Die Wiederherstellung bricht ab, wenn sich dein Bestand seit der Sicherheitskopie geändert hat."
+      },
+      {
+        "category": "Kompatibilität",
+        "text": "Vorhandene vollständige Sicherungen bleiben lesbar. Neue Sicherungen benötigen eine App mit Unterstützung für Datenbankversion 3."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
     "version": "0.4.2-b006",
     "title": "Bildoptimierung für HEIC und HEIF",
     "changes": [

@@ -1,5 +1,47 @@
 # NutriTrack – Projektstatus
 
+## Aktueller Arbeitsstand 0.4.3-b001
+
+Die technische Grundlage A–E ist in einer separaten lokalen Kopie umgesetzt und in Chromium mit synthetischen Daten geprüft. [Zehn Prüfgruppen und Grenzen](TESTPLAN.md#integration-043-b001) und [G2-01 bis G2-12](PFLICHTENHEFT.md#technische-grundlage-043-b001) dokumentieren den Umfang. Keine produktive Migration, keine Veröffentlichung und keine b001-Anwenderabnahme. F-007 ist in dieser Kopie für AP05-45 korrigiert und bleibt in b006 bestehen.
+
+| Bezug | Maßgeblicher Stand |
+| --- | --- |
+| Unveränderte Entwicklungsbasis | `develop/0.4.2`, `cb7aa30ca700759fb284bce6015a36149d24e5e1`, 83 Dateien einschließlich fünf lokaler Dokumentationsänderungen, SHA-256 `5acfc4e4c96e1cbd0ccc77af2913a18f88fe33de41417d2a115e69a749eef5e4` |
+| Genehmigte Fachkonzeption | `docs/0.4.3-fachkonzeption`, `6571073b027063f7034f9b9aba81a747dd4859b2`, sechs unveränderte [Originaldokumente](docs/0.4.3/). 208 Anforderungen und 19 Detailentscheidungen bleiben stufenweise verbindlich. |
+| TEST | 0.4.2-b006, `ccd54e645ab5ee603297d04e3ccd94be2ab9ac93` |
+| PROD | 0.4.2-b006, aktueller main `d18c23ba59e960c4d6af874d52814f29839891c5`. Der frühere Release-Merge ist unten separat belegt. |
+
+Der Auftraggeber nahm T0 und den isolierten technischen Nachweis T1a (P01–P08) ausdrücklich ab. Er bestätigte die dauerhafte externe Ablage des T1a-Nachweisarchivs mit SHA-256 `e4927431ede00a6c6772f53786559c20198891a497863a67b071540dec8639a7` samt Prüfsummendatei. Die vollständige T0-Originalausgabe ist weiterhin nicht separat verfügbar und wurde nicht rekonstruiert. T1a belegte die Machbarkeit und reproduzierte F-007 in b006. Der Testplan weist die eigenständige Integrationsprüfung aus.
+
+### G1 – Verbindliche Entscheidungen
+
+| ID | Festlegung |
+|---|---|
+| E01 | Physische IndexedDB-Version 3 bei unveränderten Stores und Sicherungsformat 1 bevorzugen. Zuerst isolierter Nachweis. Die reale Migration erfordert gesonderte Freigabe. Version 2 kommt ausschließlich mit nachgewiesen gleichwertigem Schutz einschließlich fremder Altinstallationen infrage. |
+| E02 | Küchengefäße und Rezeptkategorien als getrennt typisierte Datensätze im bestehenden Store `categories` führen. |
+| E03 | Für bestehende Nutzer bleibt die Darstellungsdichte „Standard“ voreingestellt. „Kompakt“ ist ausdrücklich wählbar. |
+| E04 | F-007 im für AP05-45 erforderlichen Umfang beheben. Der bestehende Bedienablauf bleibt einfach. |
+| E05 | Offene zugeordnete Zubereitungsentwürfe sperren das Löschen der Mahlzeit oder des Tages bis zum bewussten Verwerfen oder einer zulässigen Neuzuordnung. |
+| E06 | Benötigte Produktabhängigkeiten archivierter Rezepte bleiben geschützt. |
+| E07 | Physische Bilddatensätze wiederverwenden, alle erforderlichen historischen Referenzen schützen, Benennung beibehalten und neue Kennungen sorgfältig festlegen. |
+| E08 | Für Gefäß-, Rezept- und Zubereitungsfotos gilt das bestehende Produktbildprofil. |
+| E09 | Historische Unabhängigkeit bei den genehmigten Kopiervorgängen erhalten. Keine weiteren Kopierfunktionen einführen. |
+| E10 | Bestehenden Datensätzen keine angenommenen Bildverweise zuweisen. Tatsächliche Referenzen in neuen Daten schützen. |
+
+### Vollsicherung
+
+Eine vollständige ZIP-Datei in Format 1 umfasst alle persönlichen Anwendungsdaten einschließlich Bilder, Historien, Entwürfe, archivierter Daten und individueller Einstellungen. Zwölf von dreizehn Stores werden exportiert. Rekursive interne Sicherungen, temporäre Caches und die lokale Schreibgeneration bleiben außen vor. Interne Sicherungen sind auf dem Gerät separat geschützt. Beide Grenzen von je 512 MiB gelten weiterhin für ZIP und entpackte Summe. Ältere unterstützte Sicherungen, alle bestehenden Prüfungen, Sicherheitskopie und Bestätigungen bleiben erhalten. Es bleibt beim Erstellen einer einzigen ZIP und bei Auswahl, Prüfung und Wiederherstellung einer vollständigen ZIP. Keine Sicherungsprofile, Teilarchive, obligatorischen Zusatzexporte oder weiteren regulären Bedienschritte. Der separate Bildexport bleibt unabhängig.
+
+### Gesonderte Freigabe und nächster Schritt
+
+Nach G1 und T1a hat der Auftraggeber G2 einschließlich G2-01 bis G2-12 und anschließend die lokale Umsetzung ausdrücklich genehmigt. Damit ist die Bedingung E01 für den isolierten b001-Auftrag erfüllt.
+
+> Ich genehmige die vollständige Ausführung des vorliegenden Implementierungsauftrags NutriTrack 0.4.3-b001 einschließlich aller genannten Arbeitspakete, Prüfungen und Sicherungsmaßnahmen unter Einhaltung sämtlicher Freigabegrenzen.
+
+PS-01 bis PS-15 und MK-01 bis MK-15 gelten weiter. Referenz und Zwischenstand sind gesondert gesichert. Endstand und Nachweise mit externen Prüfsummen dauerhaft ablegen und Ablage bestätigen. Danach technische Abnahme und ausdrückliche Git- und TEST-Freigabe einholen. Die native Safari- und PWA-Prüfung, die praktische externe KI-Erprobung und die Anwenderabnahme bleiben offen. T2 bis T6 siehe [Roadmap](ROADMAP.md).
+
+## Historischer Projektstand 0.4.2
+
 NutriTrack ist eine offline nutzbare Anwendung für Ernährungstagebuch, Lebensmittel, Nährwertziele und die Verwaltung persönlicher Daten. Die Implementierung für 0.4.2-b005 wurde freigegeben. Der lokale Entwicklungsstand enthält Menüorientierung und separaten Bildexport. E-031 ist im lokalen Prüfstand mit der genehmigten IndexedDB-Migration und transaktionalen Schutzprüfungen umgesetzt. Der technische Abnahmestand ist im Testplan ausgewiesen. Der bisherige Stand 0.4.2-b004 ist in TEST abgenommen. Für das in TEST bereitgestellte 0.4.2-b005 bestätigte der Auftraggeber am 18.12.2026 alle 11 praktischen Prüfpunkte. Die danach beauftragte HEIC/HEIF-Korrektur wurde für 0.4.2-b006 technisch geprüft. Der Auftraggeber hat 0.4.2-b006 am 18.12.2026 vollständig fachlich abgenommen. Zu diesem Zeitpunkt wurde die PROD-Freigabe ausdrücklich zurückgehalten. Anschließend wurde PR #13 auf `main` gemergt und der Merge-Commit `0401557d07123a81d688884b6778d1e86d58df78` am 18.12.2026 erfolgreich durch GitHub Pages bereitgestellt. Stand der lesenden Bestandsprüfung: 19.12.2026. Historische Nachweise und damalige Freigabegrenzen bleiben unten erhalten.
 
 ## Repositorien und Builds
@@ -11,6 +53,13 @@ NutriTrack ist eine offline nutzbare Anwendung für Ernährungstagebuch, Lebensm
 | PROD | `0.4.2-b006`, `main` auf `0401557d07123a81d688884b6778d1e86d58df78` | Produktiv: erfolgreicher [Build und Deployment](https://github.com/mabsam51/nutritrack/actions/runs/50267690193) am 18.12.2026. Vorheriger Stand: `0.4.1-b005` auf `d87e2f39bf84e31123aadb99826e16cec056d8fc`. |
 
 Der für den vorherigen Dokumentationsabschluss bestätigte 74-Dateien-Ausgangsstand hatte den SHA-256-Gesamtfingerabdruck `bc9d51b44183ed9a6e92e26a029d8a29750fe8c97d064c437d7146d1bef4ea9f`. Die abgenommene DOK-003-Referenz und ihr Prüfergebnis stehen im externen Abschlussnachweis. [Historische Build- und Abnahmenachweise](README.md)
+
+
+### Historischer Stand der Bereitstellung vor dem Nachtrag
+
+| Umgebung | Build und Referenz | Status |
+| --- | --- | --- |
+| PROD | `0.4.2-b006`, `main` auf `0401557d07123a81d688884b6778d1e86d58df78` | GitHub Pages erfolgreich bereitgestellt. Native PROD-Prüfung ausstehend. [PROD](https://mabsam51.github.io/nutritrack/) |
 
 ## PROD-Bereitstellung 0.4.2-b006 – dokumentarischer Nachtrag
 
@@ -87,6 +136,18 @@ Der Auftraggeber bestätigte die dauerhafte externe Ablage der vollständigen Ab
 
 Zum Zeitpunkt der vorstehenden Genehmigung blieb die PROD-Freigabe ausdrücklich zurückgehalten. Der nachfolgende PROD-Merge ist im Abschnitt „PROD-Bereitstellung 0.4.2-b006 – dokumentarischer Nachtrag“ belegt.
 
+### PROD-Freigabe und Bereitstellung 0.4.2-b006 am 18.12.2026
+
+Nach der fachlichen Abnahme und auf Empfehlung der Projektleitung erteilte der Auftraggeber am 18.12.2026 die gesonderte Produktivfreigabe:
+
+> Ich bestätige die vollständige, geprüfte und dauerhaft externe Sicherung meiner aktuellen PROD-Daten aus 0.4.1-b005. Ich erteile die ausdrückliche Produktivfreigabe für NutriTrack 0.4.2-b006 einschließlich der erforderlichen Abschlussprüfung, Freigabe und Merge von PR #13 sowie GitHub-Pages-Bereitstellung. Das TEST-System bleibt unverändert. Bereite den englischsprachigen Codex-Auftrag vor.
+
+- PR #13 wurde aus dem Draft-Status freigegeben und am 18.12.2026 per Merge-Commit in `main` übernommen. PROD-main steht auf `0401557d07123a81d688884b6778d1e86d58df78` mit Git-Tree `4e5eb6823fa915b5ed4f421e25243782de978351` (83 Dateien). Der Tree entspricht vollständig dem freigegebenen Dokumentationscommit `cb7aa30ca700759fb284bce6015a36149d24e5e1`. Gegenüber dem abgenommenen TEST-Tree ändern sich ausschließlich fünf genehmigte Dokumentationsdateien. Der Entwicklungsbranch bleibt erhalten.
+- GitHub Pages bestätigte erfolgreichen Build und Deployment `8659166526` für den Merge-Commit. Der öffentliche HTTPS-Aufruf war aus der Prüfumgebung durch Proxy-CONNECT 403 blockiert. Der Download des Pages-Artefakts wurde mit HTTP 403 abgewiesen. Der Dateiabgleich erfolgte am exakten Merge-Tree. [Workflow 50267690193](https://github.com/mabsam51/nutritrack/actions/runs/50267690193)
+- Auf nachgebildeter PROD-Origin wurde der exakte Merge-Stand im isolierten Chromium erfolgreich gestartet und nach einem regulären Service-Worker-Update von `0.4.1-b005` offline neu geöffnet. PROD-Manifest und Cache für b006 waren korrekt. Die Migration von IndexedDB 1 auf 2 erhielt den synthetischen Bestand in allen 13 Stores einschließlich interner Sicherungen. Die Datenschutzprüfung blieb ohne Befund. [Prüfnachweise](TESTPLAN.md#prod-bereitstellung-und-technische-abschlussprüfung-042-b006)
+- TEST blieb auf Snapshot `ccd54e645ab5ee603297d04e3ccd94be2ab9ac93`, Git-Tree `6cfd107afab7e174016a2e6a43a21e36f795027f` und Deployment `8656603153`. Die 11/11 praktischen Prüfpunkte für b005 und 8/8 für b006 bleiben separat dokumentiert.
+- Die native Prüfung der Produktiv-PWA durch den Auftraggeber steht aus. Die Release-Dokumentation bleibt bis zur gesonderten Freigabe lokal. Variante B ist für den nachfolgenden Entwicklungsabschnitt gewählt. Die Projektleitung spezifiziert sie nach Releaseabschluss separat.
+
 ### Genehmigte Datenbankänderung M01–M12
 
 > Ich bestätige die dauerhafte Ablage des geprüften 77-Dateien-Teilstands. Ich genehmige Variante B einschließlich der zwölf Detailfestlegungen M01 bis M12 zur gezielten Erhöhung der IndexedDB-Version von 1 auf 2. Die bestehenden Datenstrukturen, 13 Stores, das Backupformat 1 und sämtliche Sicherheitsanforderungen bleiben verbindlich. Ich genehmige die anschließende Fortsetzung der Implementierung von E-031 einschließlich der erforderlichen technischen Prüfungen. Bereite die direkt kopierbare Anweisung für Codex ohne zusätzliches Übergabepaket vor.
@@ -149,6 +210,8 @@ Die Genehmigung erfasst die genannten Dokumentationsänderungen und die dauerhaf
 
 
 ## Genehmigte Ausbaustufe 0.4.3 (19.12.2026)
+
+*Historischer Freigabestand vor T0. Für die spätere lokale Implementierung gilt der [Projektstatus](PROJEKTSTATUS.md).*
 
 AP-01: 30, UI: 12, AP-02: 28, AP-03: 46, AP-04: 40, AP-05: 52 – insgesamt 208 Anforderungen und 19 Detailentscheidungen. Die unveränderten Originalquellen sind verbindlich; zeitgebundene Statusangaben darin dokumentieren den jeweiligen Genehmigungszeitpunkt. Die nachstehende Freigabe aktualisiert Zielversion und Dokumentationsstatus, nicht den Umsetzungsstatus.
 
