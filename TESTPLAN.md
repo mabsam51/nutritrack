@@ -1,5 +1,77 @@
 # Testplan
 
+<a id="g3"></a>
+## G3 · V4-01 bis V4-08 · isolierter Nachweis und lokale Abschlussprüfung b009
+
+**Technisch bestanden im geprüften Umfang.** Getrennter Versuch `0.4.3-v4-probe`, danach lokale Übernahme als `0.4.3-b009`. Die Nachweise liegen im Archiv unter `worktree/trial/` und `worktree/b009/`. Skripte und synthetische Quellen liegen eine Ebene darüber. Chromium 156.0.8078.79, Playwright, 375 × 812, frische Browserkontexte auf lokalen Loopback-Ports. Je Versuch gleiche Origin für parallele Builds oder zeitlich aufeinanderfolgende Updates. Für parallele Clients getrennte URL-Pfade ohne aktiven Service Worker, für Updates reguläre Registrierung und Aktivierung. Keine echte Benutzermigration.
+
+| Gruppe | Prüfanspruch und Methode | Tatsächliches Ergebnis im lokalen b009 | Beleg |
+| --- | --- | --- | --- |
+| V4-01 | Neuinstallation und DB1/2/3 auf DB4 bringen und erneut öffnen. Schema, Datensätze, Binärinhalte und lokale Daten vergleichen. | PASS. DB1 von 21 auf 22 nur durch Erstanlage der Generation. DB2 und b001 jeweils 22 unverändert. b008 mit 27 Datensätzen, fünf Bildern, Entwurf, Rezeptversionen, unbekannten Feldern und interner Sicherung inhaltsgleich. 13 Stores mit id ohne Indizes. | migrate.log, Bestandsdateien vor/nach/erneut |
+| V4-02 | Bestehende Altfenster, bereits begonnene und verzögerte Schreibvorgänge, Mahlzeitenlöschung über die alte Oberfläche, Rücksetz- und Bildworker, erneutes Öffnen. | PASS. 0.4.2-b006 sowie 0.4.3-b001/b007/b008 jeweils mit zwei Fenstern. Laufender Schreibvorgang erhalten. Altverbindung meldet InvalidStateError, erneutes Öffnen VersionError. Keine Änderung durch die späteren Versuche. | legacy.log, completed/up und saved/after-attempts |
+| V4-03 | Gesperrte, unterbrochene und fehlerhafte Upgrades ohne Teiländerungen. | PASS. Verbindung offen gehalten, Worker abgebrochen, Schlüsselverletzung nach vorläufigem Schreiben ausgelöst. Reale Transaktionsabbrüche. Vor und nach den Fehlern identische DB3, erfolgreicher Neuversuch. Fehlende und fehlerhafte Generation abgewiesen. | fail.log |
+| V4-04 | Zwei echte DB4-Vollsicherungen mit offenem Entwurf auf unabhängigen alten Installationen anbieten. | PASS. Mit fünf Bildern und ohne Bild je vier alte Builds, frisch und befüllt. 16 Ablehnungen durch die Originaldialoge vor Sicherheitskopie oder Ersetzung. Alle Bestände unverändert. | bis-F007.log, DB4-Bilder.zip und DB4-ohne-Bild.zip |
+| V4-05 | Gültige ZIP-Dateien per Anwendung und Worker einlesen, Inhalte separat in Python vergleichen. Fehler und konkurrierende Änderung provozieren. | PASS. Sieben Wiederherstellungen aus DB1, DB2, DB3 (b001/b007/b008) und DB4 (beide Varianten). Zwölf Stores samt Binärinhalten identisch zur Quelle. Lokale Generation und interne Archive erhalten, Wiederherstellungskennung erneuert. Elf widersprüchliche Manifestvarianten abgelehnt. F-007 sperrt nach Einstellungswechsel, neue Sicherheitskopie ermöglicht Wiederherstellung. | bis-F007.log, load-*.json, archives.py |
+| V4-06 | Verwaister Entwurf in DB3, DB4 und DB3-ZIP. Separate Gegenprobe am Worker. | PASS. DB3 bleibt DB3, DB4 verweigert Freigabe, ZIP und direkter Schreibversuch abgewiesen. Diagnose nennt Entwurfsname, ID, Datum und Mahlzeitenkennung. Daten unverändert. Ein Entwurf vor erstmaligem Speichern des Tages mit zulässiger Standardkennung bleibt verwendbar. | fail.log, zipfinal.log |
+| V4-07 | Reguläre Updates von b001 und 0.4.2-b006, Offline-Neustart, Buchung, ZIP und Wiederherstellung. | PASS. Beide Male wartender Worker und Aktivierung, 54 Cache-Ressourcen, Bestand vor/nach Wechsel und offline gleich. Jeweils Gericht mit 56,5 kcal gebucht und offline einschließlich Sicherheitskopie wiederhergestellt. | update.log |
+| V4-08 | Bestände, sechs Originaldokumente, Änderungen, Build, Matrix, Referenzen und Sicherungen prüfen. | Technische Prüfung bestanden. Arbeitsstand und Belege getrennt gesichert. Prüfsummen und Entpackvergleich stehen im externen Verifikationsprotokoll. Die dauerhafte externe Ablage durch den Auftraggeber ist noch zu bestätigen. | audit.log, delta.diff, refs.log und Paketprotokoll |
+
+**Gezielte Anschlussprüfungen.** Die echte KI-Massenmaske exportierte und importierte eine DB4-ZIP nach simulierter Ergänzung einer Maßeinheit. Sicherheitskopie, persönlicher Prompt und die Nutzdaten der Eingabe-ZIP geprüft. Der technische Eintrag lastBackupExport entstand erst nach dem Export und gehört daher nicht zu dessen Inhalt. Kein externer KI-Dienst. Die Löschplanung sperrte sowohl unbekannte Abhängigkeiten als auch separat einen offenen Entwurf ohne solche Fremddaten. Eine simulierte ZIP-Größe von 512 MiB plus einem Byte verhinderte die Freigabe im regulären Export. Die übrigen Größen- und Exportnachweise PL-B007-02 und der Rezeptdialog PL-B007-03 wurden aus b008 übernommen.
+
+**Protokollgrenzen.** Der b009-Lauf bis-F007.log endete nach den bestandenen V4-04/05, weil die defekte Test-ZIP zu diesem Zeitpunkt noch fehlte. zipfinal.log belegt die anschließende gezielte Fortsetzung mit dieser Datei. In targeted.log folgt auf den erfolgreichen KI-Test eine zu enge Erwartung des Prüfskripts. Die unbekannten Einträge in mealTemplates und importQueue sperrten die Löschung bereits vor der Entwurfsprüfung. guard.log trennt beide Fälle und weist jeweils unveränderte Bestände nach. Keine Anwendungskorrektur für diese beiden Prüfabläufe.
+
+**Grenzen.** Das Ergebnis gilt für Nutzer der geprüften Altversionen nach erfolgreicher Migration und für unveränderte DB4-ZIPs. Keine nachträgliche Sperre alter DB3-ZIPs, keine Garantie gegen beliebigen Fremdcode oder absichtlich umetikettierte Sicherungen. Bei abgebrochener Migration bleibt der alte Bestand grundsätzlich für die alte Version erreichbar. Keine weiteren Altzugriffe zulassen. Rohdaten bewahren und die Projektleitung vor einer Rettung oder Reparatur entscheiden lassen. Native Safari-/iPhone-PWA-Wechsel, Betriebssystemabbruch und tatsächliche Speicherlast nahe 512 MiB (F-008) bleiben offen. Keine vollständige Wiederholungsprüfung, keine Veröffentlichung.
+
+## Historische Nachweise bis b008
+
+<a id="abschlusspruefung-b008"></a>
+## Abschlussprüfung PL-B007-01 bis PL-B007-03 · 0.4.3-b008
+
+Anlass ist die projektseitige Bewertung vom 19.12.2026. Nur diese drei Punkte. Wiederverwendet wurden die synthetische Rundlauf-ZIP und die Nachweise 7–10 zu Aktualisierung, ZIP, UNKNOWN-Sperre, Löschplanung und Rollback. Die folgende Dialogprüfung ergänzt die früher offene Bedienprüfung für den Rezeptfall. Chromium 156.0.8078.79, Playwright, frische isolierte Kontexte, lokale Loopback-Origin http://127.0.0.1:3000/, nur synthetische Daten. Belegdateien im separaten Nachweisarchiv.
+
+### PL-B007-01 · FAIL · Abnahmeblocker
+
+Erwartet ist der Schutz einer leeren Mahlzeit mit offenem Entwurf. Die unveränderten b001-Dateien aus TEST-Snapshot `6e85c0c0ab86e01acf3bcf2700b9b569ab58953d` wurden lokal unter /legacy/ ausgeliefert, b007 unter /. Verschiedene Pfade ermöglichen absichtlich parallele Builds mit gleicher Origin und derselben NutriTrackDB. Dies prüft die Schreibpfade bei Koexistenz. Es ist keine Aussage darüber, wie häufig ein regulärer Service-Worker-Wechsel diese Situation erzeugt.
+
+- **legacy.py, pl01-7.log.** Bereits gespeicherter synthetischer Tag, vier leere Mahlzeiten. b007 speicherte den Entwurf zur ersten Mahlzeit ohne Änderung der Tagesrevision. Der ursprüngliche b001-Rücksetzworker sperrte einen vorher vorbereiteten Tageslöschplan wegen geänderter preparations. Auch b007 changeDiary wies das Entfernen ab. Nach beiden Sperren alle 13 Stores unverändert. Über die b001-Oberfläche mit Bestätigung sank die Mahlzeitenzahl von vier auf drei, sowohl im geöffneten als auch im neu gestarteten Altfenster. Der Entwurf blieb gespeichert. Erneutes Speichern in b007 scheiterte mit „Mahlzeit des Entwurfs fehlt.“ Keine pauschale Aussage über alle Worker.
+- **transfer.py, pl01-8.log.** Nach Offline-Neustart aus nutritrack-shell-0.4.3-b008 echte Vollsicherung mit Entwurf ohne Bilder, 2.724 Byte im Versuch. Separate frische Installation mit b001-Modulen für Prüfung, Sicherheitskopie und Wiederherstellung per Worker. Sie akzeptierte Format 1 mit DB 3. Danach löschte b001 über die Oberfläche eine von sechs Mahlzeiten. b008 erkannte den verwaisten Entwurf und verweigerte die Freigabe einer neuen ZIP.
+- b001 und b007 verwenden dasselbe database.js. Eine gültige Generation und restoreId belegen keine fachliche Kompatibilität. b001 prüft in changeDiary keine preparations. Höhere Tagesrevisionen schützen nicht vor erneut geöffneten Altclients. Neue Protokollregeln allein in b008 würden den unveränderten b001-Code nicht verpflichten. Keine neue DB-Version, keine Änderung der Generation und keine automatische Reparatur.
+
+### PL-B007-02 · b007 FAIL, b008 PASS im geprüften Umfang
+
+**export.py, pl02-7.log und pl02-8.log.** Erwartet ist die Freigabe zum Speichern nur nach erfolgreicher Wiederherstellungsprüfung. Originale b007-Rundlauf-ZIP mit Rezept, Entwurf und fünf PNG über die Restore-Module eingelesen. Im Menü die Vollsicherung erstellt. Gültige ZIP-Dateien beider Builds heruntergeladen und unabhängig in Python CRC und alle Nutzdateien außer dem jeweils neu erzeugten Manifest bytegleich zur Quelle bestätigt. Zwölf exportierte Stores, Format 1, DB 3. In b008 umfasste die Datei im Versuch 17.762 Byte.
+
+Simuliert wurden einzeln eine gemeldete Blob-Größe von 536.870.913 Byte und eine überschrittene entpackte Größe im ZIP-Verzeichnis. Zusätzlich wurden ein ZIP-CRC manipuliert und in der synthetischen DB eine Entwurfsreferenz ungültig gemacht. b007 zeigte viermal „ZIP bereit“. Die heruntergeladene Sicherung mit falschem Mahlzeitenbezug wies der echte Restore ab. b008 blockierte alle vier Fälle ohne Download, Teilen oder geänderten Exportvermerk. Nach jedem Fehler blieben alle 13 Stores unverändert. Der Offline-Export gelang ebenfalls. Das Auslesen kostet zusätzlich Arbeitsspeicher. F-008 bleibt für reale Last und Gerätegrenzen offen. Keine vollständige Wiederherstellung jeder erzeugten Datei und kein Lasttest mit 512 MiB.
+
+### PL-B007-03 · PASS für Rezeptlöschung
+
+**dialog.py, pl03-8.log.** Auf DEV über Rezepte → Penne → Löschen. Erwartet wurden vollständige Vorschau und Bestätigungszwang. Sichtbar waren Stufe 3, ein Rezept und zwei Versionen. Ausführen blieb vor gültiger Sicherung und bis zur Bestätigung von Ablage und Umfang gesperrt. Drei echte Downloads im Prüflabor mit Herkunfts-, Inhalts- und CRC-Kontrolle. Eine frühere Testskriptprüfung der leeren Checkbox erfolgte irrtümlich nach deren Aktivierung und wurde vor das Setzen verlegt.
+
+1. Abbruch nach vollständiger Bestätigung. Vorher und nachher identischer 13-Store-Bestand.
+2. Nach Sicherung und Bestätigung in einem zweiten Fenster den Favoritenstatus geändert. Worker meldete „Inhaltsabweichung in recipes.“ Alle 13 Stores einschließlich dieser Änderung blieben erhalten.
+3. Neu geladen, Umfang erneut geprüft, aktuelle Sicherung erzeugt, heruntergeladen und bestätigt. Nur das Rezept und zwei Versionen entfielen. Die lokale writeId wechselte. Alle übrigen Inhalte einschließlich fünf Bildern, Entwurf, Tagebuch und interner Sicherung blieben erhalten. Kein Werksreset.
+
+Keine persönliche Datenbank, Geräteprüfung, externe KI-Ausführung, Veröffentlichung oder vollständige Regression. Die früheren Nachweise und noch offenen Geräteprüfungen bleiben gültig.
+
+## Integration 0.4.3-b007
+
+Prüfungen im getrennten Arbeitsbereich mit Playwright und Chromium 156.0.8078.79, frischen Profilen, zufälligen Loopback-Ports und synthetischen Daten. Die Anwendung klassifiziert diese Origins korrekt als UNKNOWN. Keine Verwendung einer persönlichen DEV-, TEST- oder PROD-Datenbank. Nummern im Nachweisarchiv entsprechen den unten genannten Abläufen. Die Meilensteine 2–6 sind unter „Lokale Prüfung“ am Ende dieses Dokuments protokolliert. Das sind gezielte Gruppen mit gemeinsamen Testabläufen, keine Einzelabnahmen aller 208 Positionen.
+
+| Ablauf | Erwartung, Methode und Ergebnis |
+| --- | --- |
+| 7 · Integration | Echter b001-Service-Worker, identische lokale Origin, b007 bereitgestellt, regulär auf Aktualisierung geprüft, Meldung zum Schließen abgewartet, letztes Fenster geschlossen und neu geöffnet. Nur Cache nutritrack-shell-0.4.3-b007 aktiv. Alt-Snack und vorhandene Produkte erhalten. Ein Einzelprodukt und zwei Zubereitungen in einer Mahlzeit ergeben im synthetischen Beispiel 718,05054 kcal. Zwei Rezeptversionen, eine Vorlage und unveränderte Zielkopie mit 2.100 kcal. Vorschau, Produkterfassung aus Entwurf und Rückkehr, offline neu gestartet, Rezept und unvollständigen Entwurf geöffnet. Vollsicherung und separater Export mit fünf realen PNG-Binärdateien. CRC und Exportprüfsummen zusätzlich in Python geprüft. PASS. |
+| 8 · Datenintegrität | Echte ZIP-Wiederherstellungen der b001-Prüfarchive aus DB 1, 2 und 3 sowie des gemischten b007-Bestands. Inhaltsvergleich über Worker, inklusive Binärvergleich der zwölf exportierten Stores, unveränderte lokale Generation und interne Sicherung, neuer Restore-Kontext. Schreibversuch mit altem Kontext abgewiesen. Änderung am Entwurf nach Sicherheitskopie sperrte Restore (F-007). Neun manipulierte ZIPs abgewiesen: Produkt, Nährwertinhalt, Mahlzeit, Foto-ID, Größe, Bildkette, Versionsbezug, Verzehr, Tara. PASS. |
+| 8 · E-031 | Die veraltete Löschvorschau wurde nach paralleler Änderung abgewiesen. Echte Ausführung des Transaktionsworkers mit synthetischen Daten unterhalb der Bedienebene. Rezept, Gefäß und Entwurf separat gelöscht. Geteiltes Bild, Tagebuch, frühere Tara und Ziele blieben erhalten. Tagebuchbild und unbekannte Kategorie sperrten die Produktlöschung, unabhängige Momentaufnahme blieb nach zulässiger Produktlöschung verwendbar. PASS. |
+| 9 · Import | Eine synthetisch ergänzte ZIP über die KI-Massenerfassungsmaske und den bestehenden Sicherheitskopie- und Bestätigungsablauf eingelesen. Ergänzte Einheit, persönlicher Prompt, Dichte, Bildverweise und offener Entwurf erhalten. Speichergruppen 1 PROD, 2 GEF, 2 GER, keine Anomalien. Archivierte Zutat erst nach Bestätigung verwendet, Variante eigenständig, archiviertes Rezept nicht verwendbar. Aktualisierung während der Bearbeitung gesperrt. Rücksetzoberfläche auf unbekannter Origin gesperrt. PASS, keine externe KI. |
+| 10 · Parallelität | Reales IndexedDB. Veraltete Vorlagenaktualisierung abgewiesen, einmalige Zubereitung möglich. Konkurrierende Buchungen sowie Entwurfsänderungen jeweils genau einmal erfolgreich. Künstlicher Fehler nach Ausgabe des Entwurfs-Löschauftrags. Rücknahme aller Schreibaufträge per Vergleich aller zwölf exportierten Stores belegt. Werksreset im Plan auf Stufe 5, kein tatsächlicher Werksreset. PASS. |
+| 11 · Darstellung | 320 CSS-Pixel kompakt und dunkel, 390 Standard und hell. Mahlzeiten, Plusdialog, Rezeptansicht und Editor ohne horizontales Dokument-Scrollen. Weitere Abläufe bei 375 Pixeln. PASS für Chromium. |
+
+Anlass für gezielte Nachprüfungen waren die geänderte Referenzprüfung, gemeinsam genutzte Fotos sowie das Risiko teilweiser Schreibvorgänge. Beim ersten Bildtest sperrte ein temporärer Verarbeitungshinweis die Löschplanung pauschal. Seit b004 wird dieser Hinweis nicht als fachliches Bildfeld gespeichert. Im Prüfharness wurden Auswahl und Sichtbarkeit von Dialogen präzisiert. Der Konfliktnachweis aus Ablauf 10 wurde vor der getrennt ausgeführten Darstellungsprüfung protokolliert.
+
+Die beiden 512-MiB-Grenzen, Migrationsabbruch und Ablehnung von DB-v2-Clients sind übernommene b001-Nachweise. Keine erneute Lastprüfung, kein erzwungener Betriebssystemabbruch. Keine Aussage zu älteren 0.4.3-Zwischenbuilds als sicheren Rückfallversionen. Die bestehenden Sicherheitsstufen bleiben bestehen. Der neue Löschweg wurde als Plan, Worker und gesperrte Oberfläche auf UNKNOWN geprüft. Der komplette interaktive Löschablauf auf einer freigegebenen Origin ist offen.
+
+**Noch am Gerät:** Nach gesonderter TEST-Freigabe eine vorhandene Installation mit externer Sicherung aktualisieren, eine Altbuchung und ein Foto ansehen, eine Zubereitung nach App-Wechsel offline fortsetzen und die Darstellung mit Tastatur sowie die native Kamera prüfen. Eine vollständige Sicherung und Wiederherstellung nur mit entbehrlichem Testbestand durchführen. Bei blockierter Migration schließen und neu starten, niemals Bestände löschen. Keine pauschale Wiederholung früherer Abnahmen.
+
 Die fachlichen Abnahmekriterien stehen im [Pflichtenheft](PFLICHTENHEFT.md). Dieser Testplan enthält reproduzierbare Prüffälle und die Nachweise der einzelnen Entwicklungsstände. Die bei der früheren Dokumentationskonsolidierung ergänzten Fälle wurden damals nicht ausgeführt. Historische Prüflisten gelten für den jeweiligen Stand und begründen keine Wiederholungspflicht.
 
 ## Integration 0.4.3-b001
@@ -1319,3 +1391,27 @@ Die Gesamtplanung ist genehmigt. Die ursprüngliche vollständige Rezeptplanung 
 - AP-03: Zutaten/Einheiten, Gewicht und Portionen, Entwurf, Verzehr, Nachschlag, Rezeptanlage, Navigation/Fehlerfälle.
 - AP-04: Suche, Favoriten, Kategorien, Bilder, Versionshinweise, Duplikat, Archiv/Wiederherstellung.
 - AP-05: transaktionale Speicherung, Doppelbuchung, Generationen, Abhängigkeiten, Historie, unbekannt vs Null, Sicherung und Restore, Offline/Import/Datenintegrität. Exakte Zuordnung und Prüfumfang nach T0; gemäß AGENTS.md nur geänderte und unmittelbar betroffene Funktionen, keine routinemäßige Vollregression. Keine Tests durch reine Dokumentationsintegration.
+
+## Lokale Prüfung 0.4.3-b002
+
+Chromium 375 px mit synthetischen Daten: sechs geschlossene Mahlzeiten, Öffnen und Schließen, Produkt über Plus, gespeicherte Snack-Struktur und kompakte Darstellung im dunklen Design nach Neuladen bestätigt. Gerichtswege folgen mit den zugehörigen Modulen.
+
+## Lokale Prüfung 0.4.3-b003
+
+Chromium, Mobilformat: negative Tara abgewiesen, Favorit und Foto gespeichert, Vorschau und ZIP-Validierung erfolgreich. 2.385 g brutto bei 1.000 bzw. 1.020 g Tara ergeben 1.385 bzw. 1.365 g netto. Direkte 1.385 g, Konflikt bei veralteter Revision und Namensduplikat geprüft. Die Verwendung im Gericht folgt ab b004.
+
+## Lokale Prüfung 0.4.3-b004
+
+Chromium: zwei Entwürfe derselben Mahlzeit, Neustart, Zutaten und Foto, Teilsumme Eiweiß bei Nullwert Fett und fehlendem Salz, 385/1385, keine Buchung, ZIP mit unfertigem Gewicht, Revisions- und Löschsperren geprüft. Im Erstlauf sperrte ein temporärer Bildhinweis zu breit. Nach Begrenzung auf Bildmetadaten wurden die konkreten Produkt- und Tagesabhängigkeiten bestätigt.
+
+## Lokale Prüfung 0.4.3-b005
+
+Chromium: Gewichtsanteil 385/1.385, Nachschlag auf 535 g (38,63 %), Referenzbestätigung gesperrt bis bestätigt, 1,5 von 6 Portionen = 25 %, teilweise Nährwerte fortgepflanzt. Gezielter Abbruch nach Tagebuch-Schreibauftrag rollte zurück. Bei zwei konkurrierenden Buchungen genau eine erfolgreich.
+
+## Lokale Prüfung 0.4.3-b006
+
+Chromium: Anlage unabhängig vom Tagebuch, Kategorie, EL, Foto, Referenz, Anleitung, Variante mit geteiltem Bild, Favorit, bewusste Übernahme der neuen Nährwertversion (40 → 60 kcal je 100 g), Archiv und Reaktivierung. Löschplanung erhält das geteilte Bild. Kein Verzehr, zwei Rezepte und drei Versionen.
+
+### Abschlusskontrolle des lokalen b007-Stands
+
+97 Dateien einschließlich sechs bytegleicher genehmigter Quelldokumente. 41 JavaScript- und Moduldateien mit Node syntaktisch geprüft, 53 eindeutige Offline-Pfade vorhanden, 53 Einträge der Versionshistorie reproduzierbar generiert. Vollständiger Vergleich ohne Git-Index gegen den 90-Dateien-Ausgangsstand ohne neue Leerzeichenbefunde. Gegenüber der Quelle 27 geänderte und sieben neue Dateien, keine Entfernung. Kein Staging, keine Änderung der Git-Referenzen. Endfingerabdruck und Archivprüfsummen werden außerhalb des Arbeitsstands geführt.

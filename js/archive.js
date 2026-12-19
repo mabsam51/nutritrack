@@ -1,3 +1,4 @@
+import {flagRecipe,recipeKind} from './dish-data.js';
 import {archive} from './foods.js';
 import {standard,readDiaryStore} from './diary-data.js';
 import {readTargets,changeArchivedProfile,format} from './target-data.js';
@@ -15,6 +16,14 @@ function button(parent,label,click){
  return node;
 }
 const kinds={
+ archivedRecipes:{
+  label:'Archivierte Rezepte',
+  load:async db=>(await readDiaryStore(db,'recipes')).filter(r=>r.kind===recipeKind),
+  describe:r=>r.name,
+  details(db,r,row){row('Zutaten',r.ingredients.map(i=>i.snapshot.name).join(', '));},
+  restore:(db,r)=>flagRecipe(db,r,'archived',false),
+  resetView:'resetKitchen'
+ },
  archivedFoods:{
   label:'Archivierte Lebensmittel',
   load:db=>readDiaryStore(db,'foods'),

@@ -3,15 +3,21 @@ Local-first nutrition tracker and nutritional label scanner PWA
 
 NutriTrack ist eine deutschsprachige, lokal arbeitende PWA zur Erfassung und Verwaltung von Lebensmitteln und Nährwerten. Produktdaten und Bilder werden im Browser in IndexedDB gespeichert. Die Produkterfassung unterstützt manuelle Eingabe und den kontrollierten Import von JSON-Antworten einer externen KI.
 
-## Lokale Entwicklung · 0.4.3-b001
+## Lokale Entwicklung · 0.4.3-b009
 
-Die isolierte Entwicklungskopie enthält die technische Grundlage für 0.4.3. Beim ersten Öffnen wechselt NutriTrackDB auf Version 3. Bei einer Blockierung andere NutriTrack-Fenster schließen und die App erneut öffnen. Die Version 0.4.2-b006 kann danach weder diese Datenbank öffnen noch eine neue Sicherung mit Datenbankversion 3 einlesen. Es gibt keine automatische Rückstufung.
+**Nur lokal geprüft.** Vor einem später freigegebenen Wechsel den Bestand vollständig extern sichern. Ältere ZIP-Dateien mit Gerichten und Entwürfen nur mit einem kompatiblen neuen Build öffnen. b001 kann deren Zuordnung beschädigen. Die neue Sperre schützt bereits erzeugte DB3-ZIPs nicht rückwirkend. [Nachweise](TESTPLAN.md#g3).
 
-Die vollständige Datensicherung bleibt eine ZIP-Datei im Format 1. Gültige Sicherungen aus den Datenbankversionen 1, 2 und 3 werden unterstützt. Bei zwischenzeitlichen Änderungen während der Wiederherstellung bitte den aktuellen Bestand erneut sichern und die externe Ablage bestätigen. Nach erfolgreicher Wiederherstellung andere offene Fenster neu laden. [Stand und Prüfgrenzen](PROJEKTSTATUS.md)
+Die [lokale Integration](PROJEKTSTATUS.md) umfasst Tagebuch, Küchengefäße, Zubereitungen und Rezepte. Unter Menü → Einstellungen → Erscheinungsbild ist Kompakt optional. Gefäße unter Menü → Verwaltung erfassen. Im Tagebuch führt das Plus auch bei geschlossener Mahlzeit zu Produkt, gespeicherter Vorlage oder neuem Gericht. Nach der Eingabe „Entwurf gespeichert“ abwarten. Unter „Alle offenen Entwürfe“ weiterarbeiten. Erst „Verzehr buchen“ zählt für die Tagesbilanz. Einen Nachschlag im vorhandenen Eintrag addieren und die Änderung speichern.
 
-## Veröffentlichter Stand · 0.4.2-b006
+Die Rezeptliste erlaubt eine Anlage ohne Verzehr. Die vollständige ZIP enthält auch Gefäße, Küchenfotos, Entwürfe, archivierte Vorlagen und deren Versionen. Der Bildexport ist optional. Nach der Umstellung nur kompatible Builds verwenden. [Prüfumfang](TESTPLAN.md#integration-043-b007) und [Matrix](docs/0.4.3/NACHWEISMATRIX.md).
 
-TEST und PROD verwenden Build `0.4.2-b006`. Am 18.12.2026 wurde [PR #13](https://github.com/mabsam51/nutritrack/pull/13) auf `main` gemergt. Der [GitHub-Pages-Workflow 50267690193](https://github.com/mabsam51/nutritrack/actions/runs/50267690193) bestätigt erfolgreichen Build und erfolgreiches Deployment des Merge-Commits `0401557d07123a81d688884b6778d1e86d58df78`. Die folgenden TEST-Abschnitte dokumentieren historische Zwischenstände; die dort genannten Freigabegrenzen gelten für den jeweiligen damaligen Stand. Eine neue praktische PROD-Geräteprüfung wurde bei der dokumentarischen Nachprüfung am 19.12.2026 nicht durchgeführt.
+Beim ersten Öffnen wechselt NutriTrackDB auf Version 4. Bei einer Blockierung andere NutriTrack-Fenster schließen und die App erneut öffnen. Bei einem Hinweis auf eine fehlende Mahlzeit oder ungültige Schreibgeneration die Daten unverändert lassen und die Diagnose an die Projektleitung geben. Keine alte Version öffnen, keine App-Daten löschen. Nach erfolgreicher Umstellung können b001 bis b008 und 0.4.2-b006 weder die Datenbank öffnen noch neue DB4-Sicherungen einlesen. Es gibt keine automatische Rückstufung.
+
+Die vollständige Datensicherung bleibt eine ZIP-Datei im Format 1. Gültige Sicherungen aus den Datenbankversionen 1, 2, 3 und 4 werden unterstützt. Bei zwischenzeitlichen Änderungen während der Wiederherstellung bitte den aktuellen Bestand erneut sichern und die externe Ablage bestätigen. Nach erfolgreicher Wiederherstellung andere offene Fenster neu laden. [Stand und Prüfgrenzen](PROJEKTSTATUS.md)
+
+## Veröffentlichte Stände
+
+TEST verwendet 0.4.3-b001. PROD verwendet Build `0.4.2-b006`. Am 18.12.2026 wurde [PR #13](https://github.com/mabsam51/nutritrack/pull/13) auf `main` gemergt. Der [GitHub-Pages-Workflow 50267690193](https://github.com/mabsam51/nutritrack/actions/runs/50267690193) bestätigt erfolgreichen Build und erfolgreiches Deployment des Merge-Commits `0401557d07123a81d688884b6778d1e86d58df78`. Die folgenden TEST-Abschnitte dokumentieren historische Zwischenstände; die dort genannten Freigabegrenzen gelten für den jeweiligen damaligen Stand. Eine neue praktische PROD-Geräteprüfung wurde bei der dokumentarischen Nachprüfung am 19.12.2026 nicht durchgeführt.
 
 ## In TEST abgenommen · 0.4.2-b004
 
@@ -92,7 +98,7 @@ node scripts/generate-history.mjs --check
 ## Produktiv- und Testsystem
 
 - [Produktivsystem](https://mabsam51.github.io/nutritrack/) – Build `0.4.2-b006`, Merge-Commit `0401557d07123a81d688884b6778d1e86d58df78`, Deployment `8659166526`. Vorheriger PROD-Stand war `0.4.1-b005` mit `d87e2f39bf84e31123aadb99826e16cec056d8fc` und Release-Merge `75d4112939699670420a4aed8d469b894d2b916b`. Die native PROD-Prüfung steht aus. [Freigabe und Nachweise](PROJEKTSTATUS.md#prod-freigabe-und-bereitstellung-042-b006-am-18122026)
-- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.2-b006`, Snapshot `ccd54e645ab5ee603297d04e3ccd94be2ab9ac93`. Am 18.12.2026 nach 8/8 praktischen Prüfpunkten einschließlich der gezielten nativen iPhone-Prüfungen vollständig fachlich abgenommen. Die spätere PROD-Freigabe ist separat dokumentiert. [Abnahme und Prüfgrenzen](TESTPLAN.md#praktische-prüfung-und-formale-abnahme-042-b006)
+- [Testsystem](https://nutritrack-testing.github.io/nutritrack/) – Build `0.4.3-b001`, Snapshot `6e85c0c0ab86e01acf3bcf2700b9b569ab58953d`. Zuvor Build `0.4.2-b006`, Snapshot `ccd54e645ab5ee603297d04e3ccd94be2ab9ac93`. Am 18.12.2026 nach 8/8 praktischen Prüfpunkten einschließlich der gezielten nativen iPhone-Prüfungen vollständig fachlich abgenommen. Die spätere PROD-Freigabe ist separat dokumentiert. [Abnahme und Prüfgrenzen](TESTPLAN.md#praktische-prüfung-und-formale-abnahme-042-b006)
 
 Die Systeme verwenden getrennte Browser-Origins und lokale Datenspeicher. Für das Testsystem gibt es eine separat installierte PWA. Die praktischen Nachweise zur Datentrennung, Offline-Nutzung und Persistenz stehen im [Testplan](TESTPLAN.md#technische-nachweise-zur-testbereitstellung). Das genehmigte Verfahren zur Testbereitstellung steht in den [Arbeitsanweisungen](AGENTS.md#testbereitstellung-per-snapshot).
 

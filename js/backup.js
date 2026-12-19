@@ -44,7 +44,7 @@ function encodeBackup(data,databaseVersion,date,source,writeEntry){
  let originalBinaryBytes=0;
  function encode(value,store,record,path=[]){
   if(value instanceof Blob){
-   const folder=store==='images'?(record.type==='PROD'?'products':'nutrition'):store==='importQueue'?'imports':'other';
+   const folder=store==='images'?(record.type==='PROD'?'products':record.type==='NW'?'nutrition':'other'):store==='importQueue'?'imports':'other';
    const name='images/'+folder+'/'+String(binary.length+1).padStart(6,'0')+'_'+safe(record.filename||record.originalName||record.id||'file');
    writeEntry(name,value);
    binary.push({path:name,store,recordId:record.id,field:path,size:value.size,mime:value.type});
@@ -85,7 +85,16 @@ export async function estimateBackup(db){
 }
 
 export async function buildBackup(db,progress=()=>{}){
- return buildBackupFromSnapshot(await readBackupSnapshot(db),db.version,progress);
+ const archive=await buildBackupFromSnapshot(await readBackupSnapshot(db),db.version,progress);
+ // Use the restore validator on the exact output before exposing any download.
+ const {inspectBackup}=await import('./restore.js');
+ try{
+  await inspectBackup(db,archive.blob);
+ }catch(error){
+  const reason=error.message?.includes('CRC32')?'Prüfsummenfehler in der ZIP-Datei.':error.message;
+  throw Error('ZIP konnte nicht für die Wiederherstellung bestätigt werden. '+(reason||'Prüfung fehlgeschlagen.'));
+ }
+ return archive;
 }
 
 export async function buildBackupFromSnapshot(data,databaseVersion,progress=()=>{}){
@@ -109,7 +118,7 @@ const showCapacity=estimate=>{
 };
 if(db&&!sharedAnalysis)estimateBackup(db).then(showCapacity).catch(()=>{});
 if(db)getSetting(db,'lastBackupExport').then(v=>{if(v)last.textContent='Letzter erstellter Export: '+new Date(v).toLocaleString('de-DE')}).catch(()=>{});
-start.onclick=async()=>{if(busy)return;busy=true;start.disabled=true;download.hidden=share.hidden=true;result=null;progress.hidden=false;progress.value=0;status.textContent='Datensicherung wird erstellt. App geöffnet lassen.';try{const original=await getSetting(db,'lastBackupExport');result=await buildBackup(db,p=>progress.value=p);status.textContent='ZIP bereit: '+result.name+' · '+formatBytes(result.blob.size)+'. Bitte außerhalb der App sichern.';download.hidden=false;const file=new File([result.blob],result.name,{type:'application/zip'});share.hidden=!(navigator.share&&navigator.canShare?.({files:[file]}));const now=new Date().toISOString();try{await setSetting(db,'lastBackupExport',now,original);last.textContent='Letzter erstellter Export: '+new Date(now).toLocaleString('de-DE')}catch{} }catch(e){status.textContent='Datensicherung fehlgeschlagen: '+e.message;}finally{busy=false;start.disabled=false;progress.hidden=true;}};
+start.onclick=async()=>{if(busy)return;busy=true;start.disabled=true;download.hidden=share.hidden=true;result=null;progress.hidden=false;progress.value=0;status.textContent='Datensicherung wird erstellt und geprüft. App geöffnet lassen.';try{const original=await getSetting(db,'lastBackupExport');result=await buildBackup(db,p=>progress.value=p);status.textContent='ZIP bereit: '+result.name+' · '+formatBytes(result.blob.size)+'. Bitte außerhalb der App sichern.';download.hidden=false;const file=new File([result.blob],result.name,{type:'application/zip'});share.hidden=!(navigator.share&&navigator.canShare?.({files:[file]}));const now=new Date().toISOString();try{await setSetting(db,'lastBackupExport',now,original);last.textContent='Letzter erstellter Export: '+new Date(now).toLocaleString('de-DE')}catch{} }catch(e){status.textContent='Datensicherung fehlgeschlagen: '+e.message;}finally{busy=false;start.disabled=false;progress.hidden=true;}};
 download.onclick=()=>{if(!result)return;const url=URL.createObjectURL(result.blob),a=document.createElement('a');a.href=url;a.download=result.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent='Download angefordert. Bitte prüfen, ob die ZIP-Datei gespeichert wurde.';};
 share.onclick=async()=>{if(!result)return;try{await navigator.share({files:[new File([result.blob],result.name,{type:'application/zip'})]});status.textContent='Teilen beendet. Bitte Zielordner prüfen.'}catch(e){status.textContent=e.name==='AbortError'?'Teilen abgebrochen. ZIP weiterhin bereit.':'Teilen fehlgeschlagen: '+e.message;}};
 return showCapacity;

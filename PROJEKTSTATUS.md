@@ -1,6 +1,92 @@
 # NutriTrack – Projektstatus
 
-## Aktueller Arbeitsstand 0.4.3-b001
+## Maßgeblicher Stand · 0.4.3-b009 lokal · technische Bewertung ausstehend
+
+Der Auftraggeber bestätigte die externe Sicherung von b008 und genehmigte die [acht G3-Festlegungen](PFLICHTENHEFT.md#g3) der Vorlage vom 19.12.2026. Die unveränderte Vorlage und die nachfolgende Freigabe liegen im Nachweisarchiv. SHA-256 der Vorlage `5190fa76dc75e2f62a915ad5282e9deb51852150e5c944edad8b0d9b336f2e3e`. Wortlaut der Freigabe
+
+> Ich bestätige die dauerhafte externe Sicherung von NutriTrack 0.4.3-b008 einschließlich sämtlicher Prüfnachweise und SHA-256-Prüfsummen.
+>
+> Ich genehmige die technische Grundsatzentscheidung G3 einschließlich aller acht Festlegungen G3-01 bis G3-08 sowie den isolierten technischen Nachweis V4-01 bis V4-08.
+>
+> Bei vollständig erfolgreichem Machbarkeitsnachweis genehmige ich unmittelbar die anschließende lokale Umsetzung als NutriTrack 0.4.3-b009 einschließlich der erforderlichen gezielten Abschlussprüfungen und vollständigen Sicherungsmaßnahmen.
+>
+> Keine Änderung des Backupformats, keine Erweiterung der Object Stores, keine automatische Datenlöschung oder Reparatur.
+>
+> Git, TEST und PROD bleiben unverändert.
+
+1. Ausgangsstand b008 gesichert und verifiziert, 97 Dateien, Gesamtfingerabdruck `ae9af10901e8b0b4291bd972ed32142db5653cf2bc20cef21f3557db54deab5c`. Das bisherige Komplettpaket und die Nachweise bleiben erhalten.
+2. Isolierter Versuch 0.4.3-v4-probe mit synthetischen Daten. Alle acht technischen [Nachweisgruppen](TESTPLAN.md#g3) bestanden. Versuch und Nachweise vor Übernahme getrennt archiviert und durch Entpacken geprüft.
+3. Damit war die Bedingung für die lokale Übernahme erfüllt. b009 liegt separat in `/workspace/v4/b009` mit 98 Dateien vor. PL-B007-01 ist für migrierte Bestände und unveränderte neue DB4-ZIPs technisch behoben. Die Nachweise für PL-B007-02 und -03 bleiben gültig. Keine Reparatur beschädigter Bestände. Ältere DB3-ZIPs aus neueren Fachständen niemals mit b001 einspielen. Bei Diagnose Daten und Sicherungen unverändert lassen, Altclient nicht weiterverwenden und gesonderte Entscheidung einholen.
+4. Git-Referenzen unverändert. develop/0.4.3 `e88bf11be8cd36449cefdf7334cbfeb60682a18d`, TEST 0.4.3-b001 `6e85c0c0ab86e01acf3bcf2700b9b569ab58953d`, PROD 0.4.2-b006 `d18c23ba59e960c4d6af874d52814f29839891c5`. Keine Git-Integration, Veröffentlichung oder Änderung an persönlichen Daten.
+
+**Als Nächstes** das neue Komplettpaket mit SHA-256-Datei dauerhaft extern ablegen und bestätigen. Die Dateinachweise und Endfingerabdrücke stehen außerhalb des gesicherten Bestands. Danach Bewertung durch die Projektleitung. Keine Gesamtabnahme oder Folgefreigabe. Git und TEST benötigen gesonderte Genehmigungen. Vor einer tatsächlichen TEST-Migration vollständiges externes TEST-Backup bestätigen. Native Safari-/PWA-Prüfung einschließlich direktem DB2-Wechsel und F-008 bleiben offen. PROD bleibt gesperrt. Die folgenden Stände dokumentieren jeweils die damalige Entscheidungslage.
+
+## Historischer Stand · 0.4.3-b008 lokal · Abnahme gesperrt
+
+Der Auftraggeber bestätigte die dauerhafte externe Ablage des b007-Pakets. Die projektseitige Gesamtbewertung vom 19.12.2026 hält die technische Abnahme zurück. Das Original liegt im getrennten Nachweisarchiv zu b008 (SHA-256 `44a568439d11278911ad727367a627fe2e1bbbb25616461eda9e5f4d257c6633`). Freigabe des Auftraggebers im Wortlaut
+
+> Ich nehme die projektseitige technische Gesamtbewertung von NutriTrack 0.4.3-b007 zur Kenntnis und genehmige die gezielte technische Abschlussprüfung der Befunde PL-B007-01 bis PL-B007-03 einschließlich gegebenenfalls unmittelbar erforderlicher, eng begrenzter Korrekturen.
+>
+> Bereits erfolgreich geprüfte Funktionen und Nachweise sind wiederzuverwenden. Eine vollständige Wiederholungsprüfung ist nicht erforderlich.
+>
+> Der bisherige b007-Stand bleibt vollständig gesichert. Ein erforderlicher Korrekturbuild ist eindeutig zu kennzeichnen und erneut vollständig zu sichern.
+>
+> Eine weitere Datenbankmigration, Backupformatänderung, Git-Integration, TEST-Bereitstellung oder PROD-Veröffentlichung ist hiermit nicht genehmigt.
+
+Ausgangsbasis ist der unveränderte lokale b007-Stand mit 97 Dateien, Gesamtfingerabdruck `acaf7f4265a68b9da93d826252a7b02a2db9fa5d59d4c55ad8de574f2af2e3e3`. Korrekturkopie unter `/workspace/nt043/pl/b008`. Der [Prüfbericht](TESTPLAN.md#abschlusspruefung-b008) ergänzt die früheren Belege.
+
+- **PL-B007-01 offen, sicherheitskritisch.** b001 kann über dieselbe DB 3 und nach Übernahme einer bildlosen neuen Sicherung die Mahlzeit eines offenen Entwurfs entfernen. Die Zuordnung fehlt danach. Abnahme und Veröffentlichung zurückhalten. Keine neue Migration oder Änderung des Schreibprotokolls durchgeführt.
+- **PL-B007-02 lokal korrigiert.** Die reguläre Vollsicherung prüft das erzeugte Archiv vor der Freigabe mit dem Restore-Validator. Kein Beleg für große reale Speicherlast.
+- **PL-B007-03 nachgewiesen.** Rezeptlöschung über den DEV-Dialog der Stufe 3 mit Abbruch, Konfliktsperre und Erfolg nach erneuter Sicherung.
+- Unverändert gelten die unten genannten Git-, TEST- und PROD-Stände. Native Geräteprüfung und externe Bestätigung der b008-Sicherung stehen aus. Keine Abnahme, Git- oder Veröffentlichungsfreigabe. Die bisherige Datenschutz-Ausnahme gilt nur für den b001-TEST-Snapshot.
+
+**Nächste Entscheidung der Projektleitung und des Auftraggebers.** Einen wirksamen Ausschluss von b001 auch bei erneutem Öffnen und bei unabhängigem ZIP-Import gesondert freigeben. Empfohlen wird die isolierte Prüfung von DB 4 mit wahrheitsgemäßer Quellversion und Format 1. Dabei die Verträglichkeit bestehender DB-3-Sicherungen, möglicher bereits beschädigter Referenzen und der KI-Massenverarbeitung gesondert behandeln. Ein neuer Versionswechsel schützt keine alten ZIP-Dateien rückwirkend. Bis zur Klärung b001 und neuere Fachstände nicht auf gemeinsamen Daten verwenden und keine neueren Sicherungen in b001 einspielen.
+
+## Historischer Stand · 0.4.3-b007 lokal
+
+Der Auftraggeber bestätigte die externe Ablage der drei b001-TEST-Nachweise und genehmigte die zusammenhängende lokale Umsetzung vom 19.12.2026. Wortlaut des Gesamtauftrags gemäß Freigabedokument:
+
+> Alle Dateien gesichert! Jetzt trödeln wir aber nicht mehr. Jetzt wird b002 bis b007 in einem Zug fertiggestellt
+
+Der vollständige Arbeitsauftrag vom 19.12.2026 und der frühere TEST-Nachtrag sind im getrennten Nachweisarchiv enthalten. Die Abschnitte ab „Historischer Arbeitsstand“ dokumentieren frühere Freigabestufen. T0 und T1a sind abgenommen. Die separate T0-Originalausgabe fehlt weiterhin. Keine Rekonstruktion. Die G1-Entscheidungen, G2, PS-01 bis PS-15 und MK-01 bis MK-15 gelten weiter.
+
+| Bereich | Tatsächlicher Stand |
+| --- | --- |
+| Quelle | mabsam51/nutritrack, develop/0.4.3 auf `e88bf11be8cd36449cefdf7334cbfeb60682a18d`, Tree `b42a246986866f68c24db1acdc7398fc7de579d9`, 90 Dateien. Technisch abgenommener b001-Code `5afcf0fccadf0e24aa793b1fd80db62f81c9140d`. |
+| TEST | b001, `6e85c0c0ab86e01acf3bcf2700b9b569ab58953d`, Tree `70c9a0a7e876c5304a7dc74640620515d31ccaf0`. Laut früherem Nachweis erfolgreicher Workflow 50505688804, Deployment 8689505938. HTTPS über Proxy 403, Browserprüfung damals unter nachgebildeter Origin. Nur AP05 Zeile 4 wurde einmalig anonymisiert. 89/90 Dateien bytegleich. Die Ausnahme gilt ausschließlich für diesen Snapshot. |
+| PROD | 0.4.2-b006, main `d18c23ba59e960c4d6af874d52814f29839891c5`. |
+| Entwicklung | Separate Kopie unter /workspace/nt043/work, b002–b007 umgesetzt. Die folgenden Meilensteine bezeichnen lokale Arbeitsstände. Keine Änderung der Git-Arbeitsbäume. |
+| Nachweise | [Prüfprotokoll](TESTPLAN.md#integration-043-b007), [Matrix](docs/0.4.3/NACHWEISMATRIX.md). Die Nachweise betreffen synthetische Daten und Chromium. Die ursprüngliche Versionsmigration bleibt durch b001 abgedeckt. |
+| Sicherung | Wiederherstellbare Meilensteine und getrennte Prüfnachweise. Die Bestätigung der dauerhaften externen Ablage des neuen Arbeitsstands und Nachweispakets steht aus. |
+| Nächste Entscheidung | Technische Bewertung durch die Projektleitung, externe Sicherung bestätigen und gesondert über Git-Integration und TEST entscheiden. Originalquellen vor öffentlicher Übertragung erneut auf Datenschutz prüfen. Keine b007-Veröffentlichung, keine Anwenderabnahme von b001 oder b007. |
+
+Die ausstehende native Prüfung umfasst Safari und installierte iPhone-PWA. Vor einem späteren Umstieg vorhandene persönliche Daten extern vollständig sichern. Eine alte App der DB-Version 2 kann die migrierte Version 3 nicht mehr öffnen. Auch b001 mit DB-Version 3 kennt die neuen Fachstrukturen nicht vollständig. Für einen Rückfall einen kompatiblen Korrekturbuild verwenden, keine automatische Rückstufung oder Löschung. Vor einer Aktualisierung andere Fenster schließen. Bei Auffälligkeiten Originalbestand sichern und nicht überschreiben.
+
+## Lokaler Meilenstein 0.4.3-b007 · Tagebuch, Küche und Datensicherung
+
+Sichere Rezepte, Entwürfe und Fotos mit der vollständigen ZIP. Bildexport und Löschschutz berücksichtigen gemeinsame Bilder. Nur isolierte Entwicklung. Technische Nachweise im TESTPLAN, Geräteprüfung und Abnahme offen.
+
+## Lokaler Meilenstein 0.4.3-b006 · Gerichte und Rezepte
+
+Verwalte Rezepte mit Fotos, Kategorien und Favoriten. Neue Nährwertversionen übernimmst du bewusst. Nur isolierte Entwicklung. Technische Nachweise im TESTPLAN, Geräteprüfung und Abnahme offen.
+
+## Lokaler Meilenstein 0.4.3-b005 · Gerichte buchen
+
+Buche deinen Anteil nach Gewicht oder Portionen, ergänze Nachschlag und verwende eine Vorlage erneut. Nur isolierte Entwicklung. Technische Nachweise im TESTPLAN, Geräteprüfung und Abnahme offen.
+
+## Lokaler Meilenstein 0.4.3-b004 · Zubereitungen planen
+
+Halte Zutaten, Mengen und Fotos in mehreren Entwürfen fest. Erst die Buchung zählt für den Tag. Nur isolierte Entwicklung. Technische Nachweise im TESTPLAN, Geräteprüfung und Abnahme offen.
+
+## Lokaler Meilenstein 0.4.3-b003 · Küchengefäße
+
+Speichere Leergewichte, Favoriten und Fotos unter Menü → Verwaltung. Nur isolierte Entwicklung. Technische Nachweise im TESTPLAN, Geräteprüfung und Abnahme offen.
+
+## Lokaler Meilenstein 0.4.3-b002 · Tagebuch und Darstellung
+
+Öffne Mahlzeiten einzeln oder gemeinsam und wechsle in den Einstellungen zur kompakten Darstellung. Nur isolierte Entwicklung. Technische Nachweise im TESTPLAN, Geräteprüfung und Abnahme offen.
+
+## Historischer Arbeitsstand 0.4.3-b001
 
 Die technische Grundlage A–E ist in einer separaten lokalen Kopie umgesetzt und in Chromium mit synthetischen Daten geprüft. [Zehn Prüfgruppen und Grenzen](TESTPLAN.md#integration-043-b001) und [G2-01 bis G2-12](PFLICHTENHEFT.md#technische-grundlage-043-b001) dokumentieren den Umfang. Keine produktive Migration, keine Veröffentlichung und keine b001-Anwenderabnahme. F-007 ist in dieser Kopie für AP05-45 korrigiert und bleibt in b006 bestehen.
 

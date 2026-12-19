@@ -43,6 +43,15 @@ function candidates(foods,images){
    }
   }
  }
+ for(const image of images.filter(i=>['GEF','GER'].includes(i.type))){
+  const prev=byId.get(image.previousImageId);
+  if(!image.ownerId||!Number.isSafeInteger(image.version)||image.version<1||
+   image.previousImageId!=null&&!(prev?.ownerId===image.ownerId&&prev.type===image.type&&prev.version<image.version)){
+   countSkip(skips,'history');
+  }else if(image.optimization)countSkip(skips,'alreadyOptimized');
+  else if(image.blob instanceof Blob&&image.blob.size&&/\.[a-z0-9]+$/i.test(image.filename))eligible.push(image);
+  else countSkip(skips,'invalid');
+ }
  const unassigned=images.length-eligible.length-[...skips.values()].reduce((sum,count)=>sum+count,0);
  if(unassigned>0)countSkip(skips,'history',unassigned);
  return {eligible,skips};
@@ -63,9 +72,10 @@ async function optimize(image,profiles,signal){
    throw error;
   }
   signal.throwIfAborted();
+  const profile=image.type==='NW'?'NW':'PROD';
   const longest=Math.max(decoded.naturalWidth,decoded.naturalHeight);
-  if(mime==='image/jpeg'&&longest<=profiles[image.type].maxEdge)return {skipReason:'withinProfile'};
-  const result=await preparePicture(original,decoded,profiles,image.type,signal,{strict:true,hashOriginal:false});
+  if(mime==='image/jpeg'&&longest<=profiles[profile].maxEdge)return {skipReason:'withinProfile'};
+  const result=await preparePicture(original,decoded,profiles,profile,signal,{strict:true,hashOriginal:false});
   signal.throwIfAborted();
   if(!result.blob)return {skipReason:result.skipReason??'smaller'};
   return {replacement:{...image,blob:result.blob,mime:result.blob.type,size:result.blob.size,
@@ -287,7 +297,7 @@ export function renderImageMaintenance(section,db){
    progress.hidden=false;
    progress.max=list.length;
    progress.value=0;
-   const profileText='Produkt: '+profiles.PROD.maxEdge+' px / '+profiles.PROD.quality+' %, Nährwerte: '+
+   const profileText='Produkt, Gefäß und Gericht: '+profiles.PROD.maxEdge+' px / '+profiles.PROD.quality+' %, Nährwerte: '+
     profiles.NW.maxEdge+' px / '+profiles.NW.quality+' %.';
    const update=()=>{info.textContent='Optimierung · Vorschau (noch nicht gespeichert) · '+progress.value+' / '+list.length+' geprüft · '+output.size+' vorbereitet · '+
     skipped+' übersprungen · '+formatBytes(savedBytes)+' mögliche Ersparnis. '+profileText;};

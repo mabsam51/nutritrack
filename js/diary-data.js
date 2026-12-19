@@ -1,3 +1,5 @@
+import {calendarDate,dayId,emptyDay,localDate,draftKind} from './meal-reference.js';
+export {calendarDate,emptyDay,localDate};
 import {guardedWrite} from './database.js';
 import {captureDefault} from './target-data.js';
 export const standard={
@@ -6,41 +8,33 @@ export const standard={
  saturated_fat_g:'Gesättigte Fettsäuren (g)',monounsaturated_fat_g:'Einfach ungesättigte Fettsäuren (g)',
  polyunsaturated_fat_g:'Mehrfach ungesättigte Fettsäuren (g)'
 };
-const defaultNames=['Frühstück','Mittagessen','Abendessen','Snacks'];
-const dayId=date=>'diary-day:'+date;
-export const localDate=(date=new Date())=>[
- String(date.getFullYear()).padStart(4,'0'),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')
-].join('-');
-export function calendarDate(value,shift=0){
- if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;
- const [year,month,day]=value.split('-').map(Number);
- const date=new Date(2000,0,1,12);
- date.setFullYear(year,month-1,day);
- if(localDate(date)!==value)return null;
- date.setDate(date.getDate()+shift);
- return date;
-}
-export function emptyDay(date){
- return {id:dayId(date),kind:'diary-day-v1',date,revision:null,
-  meals:defaultNames.map((name,index)=>({id:'default-'+index,name})),entries:[]};
-}
 const text=value=>typeof value==='string';
 const positive=value=>Number.isFinite(value)&&value>0;
 const known=value=>Number.isFinite(value)&&value>=0;
 const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const only=(value,keys)=>Object.keys(value).every(key=>keys.includes(key));
 const plainList=rows=>Object.keys(rows).length===rows.length&&Object.keys(rows).every((key,index)=>key===String(index));
-const snapshotKeys=['foodId','nutrientId','name','brand','variant','basis','portionWeightG','units','values','additional'];
+const snapshotKeys=['productImageId','foodId','nutrientId','name','brand','variant','basis','portionWeightG','units','values','additional'];
 const entryKeys=['id','mealId','amount','unitId','unitLabel','time','note','snapshot','calculated','createdAt','updatedAt'];
 const validValues=values=>record(values)&&Object.keys(standard).every(key=>Object.hasOwn(values,key))&&
  Object.values(values).every(value=>value===null||known(value));
 const validAdditional=rows=>Array.isArray(rows)&&rows.every(row=>record(row)&&text(row.name)&&text(row.unit)&&
  (row.value===null||known(row.value)));
+export function validIngredientBase(s){
+ return record(s)&&only(s,snapshotKeys)&&[s.foodId,s.nutrientId,s.name,s.brand,s.variant].every(text)&&
+  (s.productImageId==null||text(s.productImageId))&&record(s.basis)&&only(s.basis,['type','grams'])&&
+  ['100g','100ml','portion'].includes(s.basis.type)&&(s.basis.grams===null||positive(s.basis.grams))&&
+  (s.portionWeightG===null||positive(s.portionWeightG))&&Array.isArray(s.units)&&
+  s.units.every(u=>record(u)&&only(u,['name','grams','ml'])&&text(u.name)&&(u.grams===null||positive(u.grams))&&(u.ml===null||positive(u.ml)))&&
+  validValues(s.values)&&validAdditional(s.additional)&&s.additional.every(a=>only(a,['name','unit','value']));
+}
 function validEntry(entry){
  if(!record(entry)||!['id','mealId','unitId','unitLabel','note','createdAt','updatedAt'].every(key=>text(entry[key]))||
   !(entry.time==null||text(entry.time))||
   !positive(entry.amount))return false;
  const s=entry.snapshot,c=entry.calculated;
+ if(s?.kind==='dish-v1')return text(s.name)&&Array.isArray(s.ingredients)&&positive(s.total)&&
+  record(c)&&validValues(c.values)&&validAdditional(c.additional)&&Array.isArray(c.partial);
  return record(s)&&['foodId','nutrientId','name','brand','variant'].every(key=>text(s[key]))&&
   record(s.basis)&&['100g','100ml','portion'].includes(s.basis.type)&&Array.isArray(s.units)&&
   s.units.every(u=>record(u)&&text(u.name)&&(u.grams===null||positive(u.grams))&&(u.ml===null||positive(u.ml)))&&
@@ -60,7 +54,8 @@ export function isIndependentDiaryDay(row){
   plainList(row.meals)&&plainList(row.entries)&&
   row.meals.every(m=>only(m,['id','name']))&&row.entries.every(e=>{
    const s=e.snapshot,c=e.calculated;
-   return text(e.time)&&only(e,entryKeys)&&only(s,snapshotKeys)&&only(s.basis,['type','grams'])&&
+   if(s.kind==='dish-v1')return only(e,entryKeys);
+   return (s.productImageId==null||text(s.productImageId))&&text(e.time)&&only(e,entryKeys)&&only(s,snapshotKeys)&&only(s.basis,['type','grams'])&&
     (s.basis.grams==null||positive(s.basis.grams))&&(s.portionWeightG==null||positive(s.portionWeightG))&&only(c,['values','additional'])&&
     [s.units,s.additional,c.additional].every(plainList)&&
     s.units.every(u=>only(u,['name','grams','ml']))&&[...s.additional,...c.additional].every(a=>only(a,['name','value','unit']));
@@ -84,7 +79,7 @@ export function createSnapshot(food,nutrient){
   .map(({name,value,unit})=>({name,value:known(value)?value:null,unit}));
  const units=(Array.isArray(food.units)?food.units:[]).filter(u=>text(u?.name)&&u.name.trim()&&(positive(u.grams)||positive(u.ml)))
   .map(({name,grams,ml})=>({name,grams:positive(grams)?grams:null,ml:positive(ml)?ml:null}));
- return {foodId:food.id,nutrientId:nutrient.id,name:food.name,brand:food.brand??'',variant:food.variant??'',
+ return {productImageId:food.productImageId??null,foodId:food.id,nutrientId:nutrient.id,name:food.name,brand:food.brand??'',variant:food.variant??'',
   basis:{type:nutrient.basis.type,grams:positive(nutrient.basis.grams)?nutrient.basis.grams:null},
   portionWeightG:positive(food.portionWeightG)?food.portionWeightG:null,units,values,additional};
 }
@@ -153,6 +148,7 @@ export function sumEntries(entries){
    const key=JSON.stringify([name.trim().toLowerCase(),unit.trim()]);
    add(key,name+' ('+unit+')',value);
   }
+  for(const key of entry.calculated.partial??[])if(sums.has(key))sums.get(key).missing=true;
   index++;
  }
  return new Map([...sums].map(([key,{label,total,count,missing,seen}])=>[key,{label,
@@ -170,11 +166,11 @@ export function readDiaryStore(db,store){
 export function changeDiary(db,expected,mutate,{food,snapshot}={}){
  return new Promise((resolve,reject)=>{
   const stores=food?['diary','foods','nutrients']:['diary'];
-  stores.push('targets','settings');
+  stores.push('targets','settings','preparations');
   guardedWrite(db,stores,tx=>{
   const store=tx.objectStore('diary');
   const days=new Map();
-  let pending=expected.length+(food?2:0),error,currentFood,nutrient;
+  let pending=expected.length+(food?2:0)+1,drafts,error,currentFood,nutrient;
   tx.oncomplete=resolve;
   tx.onabort=()=>reject(error||tx.error||Error('Die Änderung konnte nicht gespeichert werden.'));
   const ready=()=>{
@@ -185,13 +181,20 @@ export function changeDiary(db,expected,mutate,{food,snapshot}={}){
      throw Error('Das Lebensmittel wurde geändert. Bitte erneut auswählen.');
     }
     const empty=[...days.values()].filter(day=>!day.entries.length);
+    const prior=[...days.values()].flatMap(d=>d.meals.map(m=>[d.date,m.id]));
     mutate(days);
+    if(prior.some(([date,id])=>!days.get(date).meals.some(m=>m.id===id)&&
+     drafts.some(d=>d.kind!==draftKind||d.date===date&&d.mealId===id))){
+     throw Error('Mahlzeit durch Entwurf geschützt. Bitte zuerst buchen oder ausdrücklich verwerfen.');
+    }
     for(const day of empty){
      if(day.entries.length||day.revision===null)captureDefault(tx,day,localDate());
     }
     for(const day of days.values())store.put({...day,revision:crypto.randomUUID()});
    }catch(e){error=e;tx.abort();}
   };
+  const prep=tx.objectStore('preparations').getAll();
+  prep.onsuccess=()=>{drafts=prep.result;ready();};
   if(food){
    const f=tx.objectStore('foods').get(food.id);
    f.onsuccess=()=>{currentFood=f.result;ready();};

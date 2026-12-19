@@ -1,5 +1,6 @@
 import {assertDeletionDependencies} from './data-reset-plan.js';
 import {generationKey,guardedWrite,isGenerationRecord,newGeneration,openDatabase,stores} from './database.js';
+import {draftKind,checkDraftMeal,dayId} from './meal-reference.js';
 import {equal} from './snapshot-equality.js';
 
 function indexed(rows){
@@ -59,13 +60,13 @@ function apply(db,generation,before,after,reset,reader){
    const generationRow=reset?newGeneration():null;
    const names=reset?stores:stores.filter(name=>name!=='backups');
    // Determine dependency relevance from the actual removals, not the caller's claimed operation.
-   const removesDomainRows=!reset&&['foods','nutrients','images','diary','targets'].some(name=>{
+   const removesDomainRows=!reset&&['foods','nutrients','images','diary','targets','categories','recipes','recipeVersions','preparations'].some(name=>{
     const remaining=indexed(after[name]);
     return before[name].some(row=>!remaining.has(row.id));
    });
    const live=removesDomainRows?{}:null;
    verifyTransaction(tx,before,reader,names,()=>{
-    if(live)assertDeletionDependencies(live);
+    if(live){assertDeletionDependencies(live);assertDeletionDependencies(after);}
     for(const name of names){
      const store=tx.objectStore(name);
      if(reset){
@@ -96,6 +97,10 @@ function restore(db,{generation,revision,before,after},reader){
  for(const data of [before,after]){
   if(!data||Object.keys(data).length!==names.length)throw Error('Sicherungsdaten unvollständig.');
   for(const name of names)indexed(data[name]);
+  const days=indexed(data.diary);
+  for(const draft of data.preparations)if(draft.kind===draftKind){
+   checkDraftMeal(draft,days.get(dayId(draft.date)));
+  }
  }
  return new Promise((resolve,reject)=>{
   guardedWrite(db,names,(tx,previous,next)=>{

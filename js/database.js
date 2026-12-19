@@ -1,6 +1,7 @@
 import {equal} from './snapshot-equality.js';
+import {checkDraftMeal,dayId,draftKind} from './meal-reference.js';
 export const databaseName='NutriTrackDB';
-export const databaseVersion=3;
+export const databaseVersion=4;
 export const stores=Object.freeze(['foods','nutrients','images','recipes','recipeVersions','preparations','mealTemplates','diary','targets','categories','settings','importQueue','backups']);
 // This out-of-band key cannot collide with the string IDs in format 1.
 export const generationKey=Object.freeze(['nutritrack','local-write-generation']);
@@ -30,35 +31,57 @@ function compatibleSchema(tx){
  });
 }
 
+// Queue the validation inside the opening transaction. Read only the
+// diary days referenced by drafts. Unknown historical record kinds survive.
+function checkDraftLinks(tx,fail){
+ const cursor=tx.objectStore('preparations').openCursor();
+ cursor.onsuccess=()=>{
+  const entry=cursor.result;
+  if(!entry)return;
+  try{
+   const draft=entry.value;
+   if(draft?.kind!==draftKind){entry.continue();return;}
+   if(typeof draft.date!=='string')checkDraftMeal(draft);
+   const request=tx.objectStore('diary').get(dayId(draft.date));
+   request.onsuccess=()=>{
+    try{checkDraftMeal(draft,request.result);entry.continue();}
+    catch(error){fail(error);}
+   };
+  }catch(error){fail(error);}
+ };
+}
+
 export function openDatabase({allowUpgrade=true}={}){
  return new Promise((resolve,reject)=>{
   const request=indexedDB.open(databaseName,databaseVersion);
-  let interrupted=false;
+  let interrupted=false,reason;
+  const fail=(tx,error)=>{reason=error;tx.abort();};
   request.onblocked=()=>{
    interrupted=true;
    reject(Error('Datenbank-Update blockiert. Andere NutriTrack-Fenster schließen und diese App neu laden.'));
   };
   request.onupgradeneeded=event=>{
    const tx=request.transaction;
-   if(interrupted||!allowUpgrade||![0,1,2].includes(event.oldVersion)){
+   if(interrupted||!allowUpgrade||![0,1,2,3].includes(event.oldVersion)){
     tx.abort();
     return;
    }
    if(!event.oldVersion)for(const name of stores)request.result.createObjectStore(name,{keyPath:'id'});
    if(!compatibleSchema(tx)){
-    tx.abort();
+    fail(tx,Error('Datenbankstruktur unbekannt. Aktualisierung abgebrochen.'));
     return;
    }
-   if(event.oldVersion===2){
-    // Validate before the version change commits. Never replace a v2 generation.
+   checkDraftLinks(tx,error=>fail(tx,error));
+   if(event.oldVersion>=2){
+    // Validate inside the upgrade. Never replace a v2 or v3 generation.
     const current=tx.objectStore('settings').get(generationKey);
-    current.onsuccess=()=>{if(!validGeneration(current.result))tx.abort();};
+    current.onsuccess=()=>{if(!validGeneration(current.result))fail(tx,Error('Lokale Schreibgeneration fehlt oder ist ungültig. Aktualisierung abgebrochen.'));};
     return;
    }
    // add(), rather than put(), protects any existing unknown record using this key.
    tx.objectStore('settings').add(newGeneration());
   };
-  request.onerror=()=>reject(request.error);
+  request.onerror=()=>reject(reason||Error('Datenbank konnte nicht geöffnet oder aktualisiert werden. Bitte andere Fenster schließen und erneut versuchen. '+(request.error?.name||'')));
   request.onsuccess=()=>{
    const db=request.result;
    db.onversionchange=()=>db.close();
@@ -71,7 +94,8 @@ export function openDatabase({allowUpgrade=true}={}){
    const tx=db.transaction(stores,'readonly');
    const compatibleSchemaAtOpen=compatibleSchema(tx);
    const requestGeneration=tx.objectStore('settings').get(generationKey);
-   tx.onabort=()=>{db.close();reject(tx.error||generationError());};
+   tx.onabort=()=>{db.close();reject(reason||tx.error||generationError());};
+   if(compatibleSchemaAtOpen)checkDraftLinks(tx,error=>fail(tx,error));
    tx.oncomplete=()=>{
     if(!compatibleSchemaAtOpen||!validGeneration(requestGeneration.result)){
      db.close();

@@ -40,7 +40,7 @@ const names={
  importQueue:'Importwarteschlange',backups:'Interne Sicherungen'
 };
 export const resetViews={
- resetDiary:'Tagebuch',resetFoods:'Lebensmittel',resetHistory:'Historien',
+ resetKitchen:'Küchendaten',resetDiary:'Tagebuch',resetFoods:'Lebensmittel',resetHistory:'Historien',
  resetProfiles:'Zielprofile',resetSettings:'Einstellungen zurücksetzen',resetFactory:'Werkseinstellungen'
 };
 
@@ -75,6 +75,14 @@ function listPicker(host,inventory,initial=[]){
 
 function selectionUI(host,before,route){
  const {view,id}=route;
+ if(view==='resetKitchen'){
+  const items=before.categories.filter(row=>['vessel','recipe-category'].includes(row.kind));
+  for(const r of before.recipes)if(r.kind==='recipe-v1'&&(!r.archived||id===r.id))items.push(r);
+  for(const d of before.preparations)if(d.kind==='preparation-draft-v1')items.push({...d,name:d.date+' · '+(d.name||'Ohne Titel')});
+  const select=choices(host,'Eintrag',[['','Bitte wählen'],...items.map(r=>[r.id,(r.kind==='vessel'?'Gefäß':r.kind==='recipe-category'?'Kategorie':r.kind==='recipe-v1'?'Rezept':'Entwurf verwerfen')+' · '+r.name])]);
+  if(id)select.value=id;
+  return ()=>({area:'kitchen',id:select.value});
+ }
  if(view==='resetDiary'){
   const mode=choices(host,'Umfang',[['day','Einzelner Tag'],['range','Zeitraum'],['all','Gesamtes Tagebuch']]);
   const dates=node(host,'div');

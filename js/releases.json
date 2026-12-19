@@ -1,5 +1,101 @@
 [
   {
+    "version": "0.4.3-b009",
+    "title": "Schutz offener Entwürfe beim Versionswechsel",
+    "changes": [
+      {
+        "category": "Korrigiert",
+        "text": "Die lokale Datenbank schließt inkompatible ältere App-Versionen nach dem Wechsel aus."
+      },
+      {
+        "category": "Verbessert",
+        "text": "Eine fehlende Mahlzeit eines offenen Entwurfs wird vor dem Zugriff und bei der Wiederherstellung gemeldet."
+      },
+      {
+        "category": "Kompatibilität",
+        "text": "Neue Vollsicherungen verwenden Datenbankversion 4 und weiterhin Sicherungsformat 1. Ältere kompatible Sicherungen bleiben lesbar."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
+    "version": "0.4.3-b008",
+    "title": "Geprüfter ZIP-Export",
+    "changes": [
+      {
+        "category": "Korrigiert",
+        "text": "Vor dem Herunterladen oder Teilen einer vollständigen Sicherung wird die ZIP mit der Wiederherstellungsprüfung kontrolliert."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
+    "version": "0.4.3-b007",
+    "title": "Tagebuch, Küche und Datensicherung",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Sichere Rezepte, Entwürfe und Fotos mit der vollständigen ZIP. Bildexport und Löschschutz berücksichtigen gemeinsame Bilder."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
+    "version": "0.4.3-b006",
+    "title": "Gerichte und Rezepte",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Verwalte Rezepte mit Fotos, Kategorien und Favoriten. Neue Nährwertversionen übernimmst du bewusst."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
+    "version": "0.4.3-b005",
+    "title": "Gerichte buchen",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Buche deinen Anteil nach Gewicht oder Portionen, ergänze Nachschlag und verwende eine Vorlage erneut."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
+    "version": "0.4.3-b004",
+    "title": "Zubereitungen planen",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Halte Zutaten, Mengen und Fotos in mehreren Entwürfen fest. Erst die Buchung zählt für den Tag."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
+    "version": "0.4.3-b003",
+    "title": "Küchengefäße",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Speichere Leergewichte, Favoriten und Fotos unter Menü → Verwaltung."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
+    "version": "0.4.3-b002",
+    "title": "Tagebuch und Darstellung",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Öffne Mahlzeiten einzeln oder gemeinsam und wechsle in den Einstellungen zur kompakten Darstellung."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
     "version": "0.4.3-b001",
     "title": "Sicherer Wechsel des lokalen Datenbestands",
     "changes": [

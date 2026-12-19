@@ -1,5 +1,20 @@
 # Änderungshistorie
 
+## 0.4.3-b009 – Lokaler Korrekturstand nach G3
+
+- PL-B007-01 im [isolierten Versuch und lokalen Build](TESTPLAN.md#g3) abgesichert. Die physische DB4 schließt ältere NutriTrack-Versionen aus. Neue Vollsicherungen tragen die tatsächliche DB4 im Format 1. Ältere DB3-Sicherungen sind nicht rückwirkend geschützt.
+- Fehlende oder mehrdeutige Mahlzeitenzuordnungen führen zur Sperre mit Diagnose. Keine automatische Löschung, Neuzuordnung oder Reparatur. Keine Veröffentlichung oder formale Abnahme.
+
+## 0.4.3-b008 – Lokaler Korrekturstand ohne Freigabe
+
+- PL-B007-02 korrigiert. Vollständige Sicherungen werden vor Download oder Teilen geprüft. Beide 512-MiB-Grenzen, DB 3 und Format 1 bleiben unverändert.
+- PL-B007-03 im DEV-Dialog für Rezepte bestätigt. PL-B007-01 reproduziert. Ein b001-Altclient kann die Zuordnung einer Mahlzeit zu einem offenen Entwurf zerstören. Technische Abnahme zurückgestellt. [Nachweise](TESTPLAN.md#abschlusspruefung-b008).
+
+## 0.4.3-b002 bis b007 – Lokale Integration
+
+- Der Auftraggeber bestätigte die externe Ablage der drei b001-TEST-Nachweise. Das TEST-System bleibt auf b001 (Workflow 50505688804, Deployment 8689505938). Die damalige Proxy-Sperre und die einmalige Datenschutzabweichung sind im [Projektstatus](PROJEKTSTATUS.md) dokumentiert.
+- b002 ergänzt Tagebuch und Dichte, b003 Gefäße, b004 Entwürfe, b005 die atomare Buchung und b006 die Rezeptverwaltung. b007 integriert Bildverwaltung, Löschschutz und ZIP-Validierung. [Technische Ergebnisse](TESTPLAN.md#integration-043-b007). Keine neue Veröffentlichung oder Anwenderabnahme.
+
 ## 0.4.3-b001 – Lokale technische Grundlage
 
 - Am 19.12.2026 hat der Auftraggeber b001 im nachgewiesenen technischen Umfang abgenommen und Git ausschließlich für `develop/0.4.3` freigegeben. Die Anwenderabnahme sowie TEST- und PROD-Freigaben stehen aus. [Originalwortlaut und Nachweise](PROJEKTSTATUS.md#technische-abnahme-und-git-freigabe-vom-19122026)
@@ -396,6 +411,40 @@ Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/a
 Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funktionen beschreiben den damaligen Stand. „Entwicklung“ bezeichnet einen belegten Entwicklungsstand, „TEST“ eine Testbereitstellung und „PROD“ eine Produktivveröffentlichung. Fehlt ein verlässliches Datum für das jeweilige Ereignis, bleibt es offen. [Pflege und Prüfung](README.md#versionshistorie-pflegen)
 
 <!-- begin app-history -->
+
+### 0.4.3-b009 – Schutz offener Entwürfe beim Versionswechsel
+Entwicklung
+- **Korrigiert** Die lokale Datenbank schließt inkompatible ältere App-Versionen nach dem Wechsel aus.
+- **Verbessert** Eine fehlende Mahlzeit eines offenen Entwurfs wird vor dem Zugriff und bei der Wiederherstellung gemeldet.
+- **Kompatibilität** Neue Vollsicherungen verwenden Datenbankversion 4 und weiterhin Sicherungsformat 1. Ältere kompatible Sicherungen bleiben lesbar.
+
+### 0.4.3-b008 – Geprüfter ZIP-Export
+Entwicklung
+- **Korrigiert** Vor dem Herunterladen oder Teilen einer vollständigen Sicherung wird die ZIP mit der Wiederherstellungsprüfung kontrolliert.
+
+### 0.4.3-b007 – Tagebuch, Küche und Datensicherung
+Entwicklung
+- **Neu** Sichere Rezepte, Entwürfe und Fotos mit der vollständigen ZIP. Bildexport und Löschschutz berücksichtigen gemeinsame Bilder.
+
+### 0.4.3-b006 – Gerichte und Rezepte
+Entwicklung
+- **Neu** Verwalte Rezepte mit Fotos, Kategorien und Favoriten. Neue Nährwertversionen übernimmst du bewusst.
+
+### 0.4.3-b005 – Gerichte buchen
+Entwicklung
+- **Neu** Buche deinen Anteil nach Gewicht oder Portionen, ergänze Nachschlag und verwende eine Vorlage erneut.
+
+### 0.4.3-b004 – Zubereitungen planen
+Entwicklung
+- **Neu** Halte Zutaten, Mengen und Fotos in mehreren Entwürfen fest. Erst die Buchung zählt für den Tag.
+
+### 0.4.3-b003 – Küchengefäße
+Entwicklung
+- **Neu** Speichere Leergewichte, Favoriten und Fotos unter Menü → Verwaltung.
+
+### 0.4.3-b002 – Tagebuch und Darstellung
+Entwicklung
+- **Neu** Öffne Mahlzeiten einzeln oder gemeinsam und wechsle in den Einstellungen zur kompakten Darstellung.
 
 ### 0.4.3-b001 – Sicherer Wechsel des lokalen Datenbestands
 Entwicklung

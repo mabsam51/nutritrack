@@ -292,7 +292,9 @@ export function targetOverview(parent,db,day,{state,nutrition},reload,guard){
   const row=add(host,'div',null,'nz-row');
   const text=add(row,'div',null,'nz-text');
   const title=goal?goal.name+' ('+goal.unit+')':sum?.label??standard[key];
-  add(text,'strong',title);
+  const short={energy_kcal:'kcal',protein_g:'E',carbohydrates_g:'KH',fat_g:'F'};
+  const heading=add(text,'strong',short[key]??title);
+  heading.title=title;heading.setAttribute('aria-label',title);
   add(text,'span',(actual===null?'unbekannt':format(actual))+(goal?' / '+format(goal.value):''));
   if(goal){
    const {percent,message,warning}=evaluateGoal(goal,actual,sum?.partial);

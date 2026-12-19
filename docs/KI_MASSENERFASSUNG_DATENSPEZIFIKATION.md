@@ -127,7 +127,7 @@ Die Optimierungseinstellung liegt als `{id:"imageOptimization",value:{enabled,PR
 
 | Feld | Typ und Prüfung |
 | --- | --- |
-| `format`, `formatVersion`, `databaseVersion` | Restore-Pflicht: exakt `"NutriTrackBackup"`, Formatversion 1 und unterstützte Quell-Datenbankversion 1, 2 oder 3. Neue Exporte aus b001 verwenden 3. Die lokale Generation samt technischen Revisionsmarken bleibt ausgeschlossen. Bei KI-Verarbeitung bleibt die Quell-Datenbankversion aus dem Eingabemanifest erhalten. |
+| `format`, `formatVersion`, `databaseVersion` | Restore-Pflicht: exakt `"NutriTrackBackup"`, Formatversion 1 und unterstützte Quell-Datenbankversion 1, 2, 3 oder 4. Neue Exporte aus 0.4.3-b009 verwenden 4, aus 0.4.3-b001 bis b008 die Version 3. Die lokale Generation samt technischen Revisionsmarken bleibt ausgeschlossen. Bei KI-Verarbeitung bleibt die Quell-Datenbankversion aus dem Eingabemanifest erhalten. |
 | `counts` | Restore-Pflicht. Objekt mit genau den zwölf exportierten Store-Namen und den tatsächlichen Arraylängen. |
 | `binary` | Restore-Pflicht. Array, bei fehlenden Binärdateien leer. Eintrag mit eindeutigem `path`, exportiertem `store`, nicht leerer `recordId`, `field` als Pfadarray aus Objektschlüsseln und ggf. Arrayindizes, `size` als nichtnegative sichere Ganzzahl und `mime` als String. |
 | `appVersion`, `buildId` | App-Exportwerte am Referenzstand `0.3.4.20` und `0.3.4.20-b001`. Beide Felder bleiben optional. Bei explizit bekannten Quellbuilds werden widersprüchliche Angaben zur App- oder Datenbankversion abgelehnt. Die tatsächliche Quellversion ist unabhängig von der Zielinstallation. Externe Erweiterung erhält die Angaben des Ausgangsbackups. |
@@ -457,3 +457,9 @@ Der Ausgangsbericht verglich die Pilotbefunde und die damals vorliegenden Prompt
 Der Restore-Validator garantiert keine fachliche Plausibilität der Etikettwerte, keine Bilddekodierbarkeit und keine Vollständigkeit optionaler, vom Validator nicht geprüfter Felder. Eine ausschließlich je volumetrischer Portion deklarierte Tabelle lässt sich ohne bekanntes Grammgewicht nicht über den nativen Einzelimport als `portion` übernehmen. Der manuelle Editor und der ZIP-Validator akzeptieren dagegen `grams:null`.
 
 Die synthetischen Beispiele sind aus dem Quellcode abgeleitet und wurden nicht als Gerätetest importiert. Die Pilotarchive wurden bei der Quellcodeanalyse nicht untersucht. Die vom Anwender bestätigten Abnahmen und verbleibenden Einschränkungen stehen im [Testplan](../TESTPLAN.md#fachliche-abnahme-der-externen-ki-massenerfassung-0351).
+
+## Ergänzung 0.4.3-b007
+
+Neben den oben beschriebenen Lebensmittelbildern existieren Gefäßfotos (GEF) und Gerichtsfotos (GER) unter `images/other/`. Hier gilt `ownerId` für die ursprüngliche Quelle anstelle von `foodId`. Mehrere Versionen, Vorlagen und Zubereitungen können dieselben IDs verwenden. Bilddaten, Vorläufer und Verweise unverändert erhalten. Eine Küchenaufnahme ist kein KI-Produktbild. Die historischen Schemabeschreibungen für Lebensmittel gelten weiter für PROD/NW.
+
+Unverändert durchreichen sind insbesondere die typisierten Kategorien und Gefäße, Rezepte und Rezeptversionen, offene Entwürfe auch ohne Namen oder vollständige Mengen, Tagesdaten mit historischen Zubereitungen und die Dichte in den Einstellungen. Neue Produktversionen überschreiben keine Momentaufnahmen. Weiterhin eine ZIP mit zwölf Tabellen, Format 1 und korrekter Quellversion. Keine neuen Promptfelder, keine automatische Änderung persönlicher Prompts.

@@ -1,3 +1,4 @@
+import {renderRecipes} from './recipes.js';
 import {createNavigation} from './navigation.js';
 import {renderMenu} from './menu.js';
 import {localDate} from './diary-data.js';
@@ -12,7 +13,7 @@ if(environment!=='PROD'){
  badge.textContent=environment;
  badge.hidden=false;
 }
-const main=document.querySelector('#main'),status=document.querySelector('#status');let db,storedTheme,theme='light';const labels={today:'Heute',foods:'Produkte',recipes:'Rezepte',stats:'Statistik',menu:'Menü'};const descriptions={foods:'Lebensmitteldatenbank, Bilder und KI-Erkennung.',recipes:'Rezeptverwaltung und Zubereitungen folgen.',stats:'Ernährungsberichte und Auswertungen folgen.'};
+const main=document.querySelector('#main'),status=document.querySelector('#status');let db,storedTheme,theme='light';const labels={today:'Heute',foods:'Produkte',recipes:'Rezepte',stats:'Statistik',menu:'Menü'};const descriptions={foods:'Lebensmitteldatenbank, Bilder und KI-Erkennung.',stats:'Ernährungsberichte und Auswertungen folgen.'};
 function themeLabel(){
  return theme==='dark'?'Helles Design aktivieren':'Dunkles Design aktivieren';
 }
@@ -132,6 +133,7 @@ function render(route,controls){
  main.replaceChildren(title,panel);
  const nav=controls(panel);
  if(!db){panel.textContent='Lokale Datenbank noch nicht bereit.';return;}
+ if(page==='recipes')return renderRecipes(panel,db,route,nav);
  if(page==='foods')return renderFoods(panel,db,route,nav);
  if(page==='today')return renderDiary(panel,db,route,nav);
  if(page==='menu')return renderMenu(panel,db,route,nav,{build,environment,themeLabel,toggleTheme});
@@ -146,4 +148,4 @@ for(const button of document.querySelectorAll('nav button')){
  };
 }
 navigation.visit({page:'today',date:localDate()});
-try{db=await openDatabase();storedTheme=await getSetting(db,'theme');theme=storedTheme==='dark'?'dark':'light';syncTheme();status.textContent='Lokale Datenbank bereit';navigation.refresh()}catch(e){status.textContent='Lokaler Speicher nicht verfügbar. '+e.message;console.error(e)}if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(e=>{console.error(e);status.textContent+=' · Offline-Einrichtung fehlgeschlagen'})}
+try{db=await openDatabase();document.documentElement.dataset.density=(await getSetting(db,'density'))==='compact'?'compact':'standard';storedTheme=await getSetting(db,'theme');theme=storedTheme==='dark'?'dark':'light';syncTheme();status.textContent='Lokale Datenbank bereit';navigation.refresh()}catch(e){status.textContent='Lokaler Speicher nicht verfügbar. '+e.message;console.error(e)}if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(e=>{console.error(e);status.textContent+=' · Offline-Einrichtung fehlgeschlagen'})}

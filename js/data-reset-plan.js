@@ -1,3 +1,5 @@
+import {validRecipe,validVersion,validDraft,checkDishes} from './dish-data.js';
+import {checkKitchen,photoTypes,validCategory} from './kitchen-data.js';
 import {stores} from './database.js';
 import {calendarDate,isIndependentDiaryDay} from './diary-data.js';
 import {optimizationKey,defaults} from './image-optimization.js';
@@ -7,14 +9,14 @@ const dayTypes=new Map([['nz-day-v1','nz-day:'],['nz-nutrition-v1','nz-nutrition
 const isProfile=row=>row.kind==='nz-profile-v1'&&row.id.startsWith('nz-profile:')&&typeof row.name==='string'&&Array.isArray(row.goals);
 const currentImages=foods=>new Set(foods.flatMap(row=>[row.productImageId,row.nutritionImageId]).filter(Boolean));
 const uncheckedStores={
- categories:'Kategorien',recipes:'Rezepte',recipeVersions:'Rezeptversionen',
- preparations:'Zubereitungen',mealTemplates:'Mahlzeitenvorlagen',importQueue:'Importwarteschlange'
+
+ mealTemplates:'Mahlzeitenvorlagen',importQueue:'Importwarteschlange'
 };
 const own=(record,keys)=>Object.keys(record).every(key=>keys.includes(key));
 const positiveVersion=value=>Number.isSafeInteger(value)&&value>=1;
 
 export const options={
- theme:'Erscheinungsbild',enabled:'Bildoptimierung aktivieren',
+ density:'Darstellungsdichte',theme:'Erscheinungsbild',enabled:'Bildoptimierung aktivieren',
  'PROD.maxEdge':'Produktbilder: Auflösung','PROD.quality':'Produktbilder: Qualität',
  'NW.maxEdge':'Nährwertbilder: Auflösung','NW.quality':'Nährwertbilder: Qualität',
  optimization:'Alle Bildoptimierungseinstellungen',goal:'Ernährungsziel',matrix:'Individuelle Toleranzmatrix',
@@ -51,7 +53,7 @@ const knownNutrient=shape({
  extraction:shape({source:text,basis,imported:scalarMap,product_state:token})
 });
 const knownImage=shape({
- id:text,foodId:text,type:text,version:number,createdAt:token,previousImageId:token,
+ ownerId:text,ownerName:text,id:text,foodId:text,type:text,version:number,createdAt:token,previousImageId:token,
  blob:value=>value instanceof Blob,originalName:text,mime:text,size:number,filename:text,originalSha256:text,
  optimization:shape({format:text,maxEdge:number,quality:number,originalWidth:number,originalHeight:number,originalSize:number})
 });
@@ -76,6 +78,7 @@ function knownTarget(row){
 function knownSetting(row){
  if(!shape({id:text,value:()=>true})(row)||!Object.hasOwn(row,'value'))return false;
  const {id,value}=row;
+ if(id==='density')return ['compact','standard'].includes(value);
  if(id==='theme'||id==='lastBackupExport'||id==='aiBatchPrompt')return token(value);
  if(id===optimizationKey)return optimization(value);
  if(id===settingId)return tolerance(value);
@@ -86,12 +89,13 @@ function knownSetting(row){
 // Only recognized independent records may remain alongside a selective deletion.
 // The internal backup store is an independent, protected archive, never a live reference source.
 const classifiedStores={
- foods:['Lebensmittel',knownFood],nutrients:['Nährwertversionen',knownNutrient],
- images:['Bilder',knownImage],diary:['Tagebuch',isIndependentDiaryDay],
+ recipes:['Rezepte',validRecipe],recipeVersions:['Rezeptversionen',validVersion],preparations:['Zubereitungen',validDraft],categories:['Kategorien',validCategory],foods:['Lebensmittel',knownFood],nutrients:['Nährwertversionen',knownNutrient],
+ images:['Bilder',row=>knownImage(row)&&(photoTypes.includes(row.type)||!('ownerId' in row||'ownerName' in row))],diary:['Tagebuch',isIndependentDiaryDay],
  targets:['Ziele und Tageszielwerte',knownTarget],settings:['Einstellungen',knownSetting]
 };
 
 export function assertDeletionDependencies(data){
+ checkKitchen(data);checkDishes(data);
  const blocked=[];
  for(const [name,label] of Object.entries(uncheckedStores)){
   if(!Array.isArray(data[name])||data[name].length)blocked.push(label+' ('+name+')');
@@ -129,6 +133,11 @@ function preserveCounter(after,id,versions){
  if(value>0&&value!==prior?.value)after.settings=upsert(after.settings,{...prior,id,value});
 }
 
+function protectPhotos(data,ids){
+ for(const day of data.diary)for(const entry of day.entries){
+  if(ids.has(entry.snapshot.productImageId))throw Error('Löschung gesperrt: Das Tagebuch vom '+day.date+' benötigt das Produktbild.');
+ }
+}
 function foodChanges(before,after,selection){
  const foods=selected(before.foods,selection.ids,selection.all);
  const ids=new Set(foods.map(row=>row.id));
@@ -137,11 +146,12 @@ function foodChanges(before,after,selection){
  const images=before.images.filter(row=>ids.has(row.foodId));
  const nutrients=before.nutrients.filter(row=>ids.has(row.foodId));
  const imageIds=new Set(images.map(row=>row.id));
+ protectPhotos(before,imageIds);
  if(foods.some(food=>[[food.productImageId,images,'PROD'],[food.nutritionImageId,images,'NW'],[food.nutrientId,nutrients]].some(([id,rows,type])=>
   id!=null&&!rows.some(row=>row.id===id&&row.foodId===food.id&&(!type||row.type===type))))||
   images.some(row=>activeImages.has(row.id))||nutrients.some(row=>activeNutrients.has(row.id))||
   before.images.some(row=>!imageIds.has(row.id)&&imageIds.has(row.previousImageId))||
-  selection.all&&(images.length!==before.images.length||nutrients.length!==before.nutrients.length))
+  selection.all&&(images.length!==before.images.filter(i=>!photoTypes.includes(i.type)).length||nutrients.length!==before.nutrients.length))
   throw Error('Gemeinsam genutzte, verwaiste oder widersprüchliche Zuordnungen sperren den Vorgang.');
  for(const food of foods){
   for(const type of ['PROD','NW'])preserveCounter(after,'imageVersion:'+food.id+':'+type,
@@ -166,6 +176,7 @@ function historicalChanges(before,after,selection){
  const eligible=eligibleHistory(before,type);
  const rows=selected(eligible,selection.ids,selection.all);
  const ids=new Set(rows.map(row=>row.id));
+ if(name==='images')protectPhotos(before,ids);
  const owners=new Set(rows.map(row=>row.foodId));
  if([...owners].some(id=>!before.foods.some(row=>row.id===id)))throw Error('Eine historische Version hat keine eindeutig zugeordnete Produktidentität.');
  const other=before[name].filter(row=>!ids.has(row.id));
@@ -224,10 +235,10 @@ function resetSettings(before,after,{option,replacement}){
  };
  const put=(id,value)=>{after.settings=upsert(after.settings,{...row(id),id,value});};
  if(option==='all'){
-  for(const id of ['theme',optimizationKey,settingId,'aiBatchPrompt'])del(id);
+  for(const id of ['theme','density',optimizationKey,settingId,'aiBatchPrompt'])del(id);
   return 4;
  }
- if(option==='theme'){del('theme');return 1;}
+ if(option==='theme'||option==='density'){del(option);return 1;}
  if(option==='prompt'){del('aiBatchPrompt');return 2;}
  if(option==='optimization'){del(optimizationKey);return 3;}
  if(option==='goalAndMatrix'){del(settingId);return 3;}
@@ -260,14 +271,37 @@ function resetSettings(before,after,{option,replacement}){
 }
 
 export function planReset(before,selection){
- if(['foods','history','profiles','diary'].includes(selection.area))assertDeletionDependencies(before);
+ if(['foods','history','profiles','diary','kitchen'].includes(selection.area))assertDeletionDependencies(before);
  const after={...before};
  let level,word,reset=false;
  switch(selection.area){
+  case 'kitchen':{
+   if(!selection.id||[...before.preparations,...before.categories,...before.recipes].filter(r=>r.id===selection.id).length!==1)
+    throw Error('Bitte einen eindeutigen Eintrag wählen.');
+   if(before.recipes.some(r=>r.id===selection.id)){
+    if(before.preparations.some(r=>r.recipeId===selection.id))throw Error('Offene Zubereitung benötigt dieses Rezept.');
+    after.recipes=before.recipes.filter(r=>r.id!==selection.id);
+    after.recipeVersions=before.recipeVersions.filter(v=>v.recipeId!==selection.id);
+    level=3;
+    break;
+   }
+   if(before.preparations.some(r=>r.id===selection.id)){
+    const row=before.preparations.find(r=>r.id===selection.id);
+    after.preparations=remove(before.preparations,[row]);
+    level=row.photos.length?3:2;
+    break;
+   }
+   const [item]=selected(before.categories,[selection.id],false);
+   after.categories=remove(before.categories,[item]);
+   after.images=before.images.filter(i=>i.type!=='GEF'||i.ownerId!==item.id);
+   level=after.images.length===before.images.length?2:3;
+   break;
+  }
   case 'diary':{
    const {all,start,end}=selection;
    if(!all&&(!calendarDate(start)||!calendarDate(end)||start>end))throw Error('Bitte einen gültigen inklusiven Zeitraum wählen.');
    const matches=row=>all||row.date>=start&&row.date<=end;
+   if(before.preparations.some(matches))throw Error('Offene Gerichtsentwürfe zuerst buchen oder bewusst verwerfen.');
    after.diary=before.diary.filter(row=>!matches(row));
    after.targets=before.targets.filter(row=>!dayTypes.has(row.kind)||!matches(row));
    level=all?4:start===end?2:3;
@@ -288,6 +322,20 @@ export function planReset(before,selection){
    reset=true;
    break;
   default:throw Error('Unbekannter Rücksetzbereich.');
+ }
+ // Remove a photo family only when the approved selection removes its last
+ // reference. Keep all predecessors while any consumer still needs the chain.
+ if(['kitchen','diary'].includes(selection.area)){
+  const referenced=d=>new Set([...d.recipeVersions,...d.preparations,
+   ...d.diary.flatMap(day=>day.entries.map(entry=>entry.snapshot))].flatMap(row=>row.photos??[]));
+  const old=referenced(before),used=referenced(after);
+  const owners=ids=>new Set(before.images.filter(i=>i.type==='GER'&&ids.has(i.id)).map(i=>i.ownerId));
+  const lost=owners(old),kept=owners(used);
+  after.images=after.images.filter(i=>i.type!=='GER'||!lost.has(i.ownerId)||kept.has(i.ownerId));
+  if(after.images.length!==before.images.length)level=Math.max(3,level);
+ }
+ if(!reset&&selection.area!=='settings'){
+  checkDishes(after);checkKitchen(after);
  }
  const changes=stores.map(name=>{
   const previous=new Map(before[name].map(row=>[row.id,row]));

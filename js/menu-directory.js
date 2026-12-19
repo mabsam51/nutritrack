@@ -1,4 +1,7 @@
 const entries = [
+ ['manage','Verwaltung',null,'Küche'],
+ ['vessels','Küchengefäße','manage','Töpfe Pfanne Schüssel Tara Leergewicht'],
+ ['resetKitchen','Küchendaten','reset','Gefäße Kategorien löschen'],
  ['goals', 'Nährwertziele', null, 'Makros Kalorien Ziele'],
  ['profiles', 'Zielprofile verwalten', 'goals', 'Ziele Profile'],
  ['profile', 'Neues Zielprofil', 'goals', 'Ziele anlegen'],
@@ -18,6 +21,7 @@ const entries = [
  ['resetSettings', 'Einstellungen zurücksetzen', 'reset', 'Löschen Matrix Prompt'],
  ['resetFactory', 'Werkseinstellungen', 'reset', 'Werksreset Löschen zurücksetzen'],
  ['archive', 'Archiv', null, 'Archivierung reaktivieren löschen'],
+ ['archivedRecipes','Archivierte Rezepte','archive','Gerichte reaktivieren'],
  ['archivedFoods', 'Archivierte Lebensmittel', 'archive', 'Produkte reaktivieren'],
  ['archivedProfiles', 'Archivierte Zielprofile', 'archive', 'Ziele reaktivieren'],
  ['settings', 'Einstellungen', null, 'Optionen'],

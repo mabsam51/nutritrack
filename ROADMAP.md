@@ -14,7 +14,7 @@ Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenhef
 | 0.3.5.5 | Bestandsoptimierung E-011 | Build b001 am 14.12.2026 produktiv veröffentlicht. E-009 bis E-014 abgenommen, F-010 bis F-015 abgeschlossen. F-007 für den allgemeinen Restore und F-008 bleiben offen. |
 | 0.4.1 | Ernährungstagebuch, chronologische Anzeige, Maßeinheiten, KI-Import und Aktualisierungsanzeige | In PROD veröffentlicht und fachlich wie technisch abgeschlossen. [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041) |
 | 0.4.2 | Individuelle Nährwertziele und Bedienungsoptimierungen | NZ-001 bis NZ-016 in b001 umgesetzt und abgenommen (16/16). b002 mit zwei akzeptierten Abweichungen und b003 mit 44/44 Prüfpunkten in TEST abgenommen. [b004 nach praktischer Sichtung abgenommen](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004). Für b005 sind 11/11 praktische Prüfpunkte bestätigt. b006 wurde am 18.12.2026 nach 8/8 praktischen Prüfpunkten vollständig fachlich abgenommen. Die PROD-Freigabe wurde zunächst zurückgehalten; am 18.12.2026 anschließend produktiv veröffentlicht (siehe PROJEKTSTATUS.md). [Abnahme b006](TESTPLAN.md#praktische-prüfung-und-formale-abnahme-042-b006) [Prüfbilanz b001](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b001) · [Prüfbilanz b002](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b002) · [Prüfbilanz b003](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b003) · [Weitere Reihenfolge](#entwicklungsreihenfolge-042) |
-| 0.4.3 | Bedienungskomfort, Gerichtszubereitung, Küchengefäße, Gerichte- und Rezeptmanager (erste Ausbaustufe), Datenintegration | 208 Anforderungen und Gesamtplanung am 19.12.2026 genehmigt; T0 und T1a abgenommen. G1 und G2 genehmigt. Datenfundament b001 lokal geprüft, keine Veröffentlichung. |
+| 0.4.3 | Bedienungskomfort, Gerichtszubereitung, Küchengefäße, Gerichte- und Rezeptmanager (erste Ausbaustufe), Datenintegration | 208 Anforderungen und Gesamtplanung am 19.12.2026 genehmigt; T0 und T1a abgenommen. G1 und G2 genehmigt. b001 technisch abgenommen und in TEST. b002–b007 lokal integriert und gezielt geprüft. b008 mit lokaler Exportkorrektur. G3 genehmigt. PL-B007-01 in b009 lokal abgesichert und gezielt geprüft. Abnahme und Bereitstellung offen. |
 | 0.4.4 | KI-Mahlzeitenerfassung | Folgeschritt. |
 | 0.4.5 | Gesamtabnahme Ernährungstagebuch | Nach den vorangehenden Schritten. |
 | 0.5.x | Weiterführende Rezeptfunktionen | Erste Ausbaustufe nach 0.4.3 vorgezogen; verbleibende Funktionen einschließlich KI-Rezeptimport, Skalierung, Verschachtelung und Mahlzeitenvorlagen bleiben vorgesehen. Konkrete Zuordnung später. |
@@ -22,7 +22,7 @@ Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenhef
 | 0.7.x bis 0.9.x | Optimierung und Stabilisierung | Nach Bedarf. |
 | 1.0 | Erste vollständige Anwendung | Abschließende Abnahme. |
 
-**Modulfolge 0.4.3.** Nach T0 und T1a ist der freigegebene Teil von T1 in b001 lokal integriert. Nach gesonderter Freigabe folgen T2 Tagebuch und Darstellung, T3 Küchengefäße, T4 Gerichte, Entwürfe und Verzehr, T5 Rezeptverwaltung und T6 durchgängige Integration. Keine feste Buildanzahl. Die G1-Entscheidungen E02, E03 und E05 bis E10 bleiben für die jeweiligen Folgemodule verbindlich.
+**Modulfolge 0.4.3.** T1 ist mit b001 und den gemeinsamen Schutzregeln der Folgemodule umgesetzt. T2 Tagebuch und Darstellung (b002), T3 Gefäße (b003), T4a Entwürfe (b004), T4b Buchungen (b005), T5 Rezeptverwaltung (b006) und T6 Integration (b007) liegen lokal vor. Die Bewertung zur [Nachweismatrix](docs/0.4.3/NACHWEISMATRIX.md) führte zur [gezielten Prüfung](TESTPLAN.md#abschlusspruefung-b008). Der G3-Nachweis und die bedingt genehmigte lokale Übernahme als b009 sind abgeschlossen. Nach externer Sicherung folgt die projektseitige Bewertung. Keine Freigabe zur Folgeentwicklung.
 
 0.3.5.3 war auf das Zusammenspiel bereits abgenommener Funktionen begrenzt.
 
@@ -46,7 +46,7 @@ Der Anwender hat folgende Reihenfolge genehmigt. Die [Erweiterungen und ihre Fre
 5. **0.4.2-b005** – E-030, E-031 und E-032 einschließlich der genehmigten Präzisierungen und der M01–M12-Migration wurden umgesetzt, technisch geprüft und in TEST bereitgestellt. Der Auftraggeber bestätigte 11/11 praktische Prüfpunkte.
 6. **0.4.2-b006** – HEIC/HEIF-Korrektur B01–B08 technisch geprüft und in TEST bereitgestellt. Der Auftraggeber bestätigte 8/8 praktische Prüfpunkte einschließlich der gezielten nativen iPhone-Prüfungen und nahm den Build am 18.12.2026 vollständig ab. [Prüfnachweise](TESTPLAN.md#praktische-prüfung-und-formale-abnahme-042-b006)
 7. **0.4.2** – Nach zunächst zurückgehaltener PROD-Freigabe am 18.12.2026 produktiv veröffentlicht, Merge-Commit 0401557d07123a81d688884b6778d1e86d58df78.
-8. **Ab 0.4.3** – Die am 19.12.2026 genehmigte Gesamtplanung der AP-01 bis AP-05 und UI umsetzen, erst nach gesonderter Implementierungsfreigabe.
+8. **Ab 0.4.3** – Die am 19.12.2026 genehmigte Gesamtplanung der AP-01 bis AP-05 und UI umsetzen, lokal bis b007 ausgeführt und um die Korrekturen b008 und b009 ergänzt. Die Freigaben zur Übernahme und Bereitstellung sind getrennt.
 
 ### Genehmigte Umsetzungsschritte für 0.4.2-b005
 

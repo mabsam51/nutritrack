@@ -1,3 +1,4 @@
+import {categories} from './kitchen-ui.js';
 import {renderDataReset,resetViews} from './data-reset.js';
 import {renderToleranceSettings} from './tolerance-settings.js';
 import {renderVersionHistory} from './version-history.js';
@@ -6,7 +7,7 @@ import {renderBackup,estimateBackup} from './backup.js';
 import {renderRestore} from './restore.js';
 import {renderStorage,renderOptimization} from './storage.js';
 import {renderImageMaintenance} from './image-maintenance.js';
-import {getSetting} from './database.js';
+import {getSetting,setSetting} from './database.js';
 import {formatBytes} from './image-optimization.js';
 import {renderImageExport} from './image-export.js';
 import {renderArchive} from './archive.js';
@@ -29,7 +30,7 @@ export async function renderMenu(panel,db,route,nav,app){
   breadcrumb.setAttribute('role','navigation');
   breadcrumb.setAttribute('aria-label','Menüpfad');
   const path=menuPath(view);
-  if(route.id!=null && ['archivedFoods','archivedProfiles'].includes(view)){
+  if(route.id!=null && ['archivedFoods','archivedProfiles','archivedRecipes'].includes(view)){
    path.push({label:'Details'});
   }
   path.forEach(({view:level,label},index)=>{
@@ -72,7 +73,9 @@ export async function renderMenu(panel,db,route,nav,app){
   };
   input.oninput=draw;
   draw();
- }else if(view==='archive'||view==='archivedFoods'||view==='archivedProfiles'){
+ }else if(view==='vessels'){
+  await categories(panel,db,nav);
+ }else if(view==='archive'||view==='archivedRecipes'||view==='archivedFoods'||view==='archivedProfiles'){
   await renderArchive(panel,db,route,nav);
  }else if(menuChildren(view).length){
   add(panel,'h2',menuPath(view).at(-1).label);
@@ -109,6 +112,19 @@ export async function renderMenu(panel,db,route,nav,app){
   const toggle=add(panel,'button',app.themeLabel());
   toggle.id='appearance';
   toggle.onclick=app.toggleTheme;
+  let previous=await getSetting(db,'density');
+  const select=add(add(panel,'label','Darstellungsdichte'),'select','');
+  select.setAttribute('aria-label','Darstellungsdichte');
+  for(const [id,title] of [['standard','Standard'],['compact','Kompakt']])add(select,'option',title).value=id;
+  select.value=previous==='compact'?'compact':'standard';
+  select.onchange=async()=>{
+   select.disabled=true;
+   try{
+    await setSetting(db,'density',select.value,previous);
+    document.documentElement.dataset.density=previous=select.value;
+   }catch(error){select.value=previous??'standard';alert(error.message);}
+   finally{select.disabled=false;}
+  };
  }else if(view==='versions'){
   await renderVersionHistory(panel,route,app);
  }else if(view==='about'){

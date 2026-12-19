@@ -7,15 +7,17 @@ const formats = {
  'image/bmp':'bmp', 'image/tiff':'tif', 'image/vnd.microsoft.icon':'ico',
  'image/avif':'avif', 'image/heic':'heic', 'image/heif':'heif', 'image/svg+xml':'svg'
 };
-const typeNames={PROD:'Produktbilder',NW:'Naehrwertbilder',UNBEKANNT:'Unbekannter_Bildtyp'};
+const typeNames={GEF:'Kuechengefaesse',GER:'Gerichte',PROD:'Produktbilder',NW:'Naehrwertbilder',UNBEKANNT:'Unbekannter_Bildtyp'};
 const references={PROD:'productImageId',NW:'nutritionImageId'};
 
 function readImages(db) {
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction(['foods','images'],'readonly');
+  const tx=db.transaction(['foods','images','categories','recipes','preparations','diary'],'readonly');
   const foods=tx.objectStore('foods').getAll();
   const images=tx.objectStore('images').getAll();
-  tx.oncomplete=()=>resolve({foods:foods.result,images:images.result});
+  const extra=['categories','recipes','preparations','diary'].map(n=>tx.objectStore(n).getAll());
+  tx.oncomplete=()=>resolve({foods:foods.result,images:images.result,owners:extra.flatMap(q=>q.result).flatMap(r=>
+   r.kind==='diary-day-v1'?r.entries.map(e=>e.snapshot):[r])});
   tx.onabort=()=>reject(tx.error||Error('Bildbestand konnte nicht gelesen werden.'));
  });
 }
@@ -38,6 +40,14 @@ export function selectImages(snapshot,scope) {
   }
  }
  for(const image of snapshot.images){
+  if(['GEF','GER'].includes(image.type)){
+   const active=(snapshot.owners||[]).filter(r=>r?.photoId===image.id);
+   const current=active.length>0;
+   if(!scope.ids&&scope.types.includes(image.type)&&(current||scope.history)&&(scope.archived||!active.length||active.some(r=>!r.archived))){
+    rows.push({image,type:image.type,current,food:{id:image.ownerId,name:image.ownerName,code:image.ownerId,archived:!!active[0]?.archived}});
+   }
+   continue;
+  }
   const active=owners.get(image.id)||[];
   const food=foods.get(image.foodId)??(active.length===1?active[0].food:undefined);
   const known=Object.hasOwn(references,image.type);
@@ -168,7 +178,8 @@ function record(row){
  const {food,image,type,current,details,mime,kind,reason,path,checksum,collision}=row;
  return {
   product:food?.name??null,brand:food?.brand??null,variant:food?.variant??null,
-  foodId:image.foodId??food?.id??null,foodCode:food?.code??null,imageId:image.id,
+  foodId:image.ownerId?null:image.foodId??food?.id??null,foodCode:image.ownerId?null:food?.code??null,imageId:image.id,
+  ...(image.ownerId?{ownerId:image.ownerId}:{}),
   type:image.type??null,exportType:type,current,archived:food?Boolean(food.archived):null,
   createdAt:image.createdAt??null,version:image.version??null,filename:image.filename??null,
   storedMime:image.mime??image.blob?.type??null,mime:mime??null,storedSize:image.size??null,
@@ -181,7 +192,7 @@ const csvFields={
  product:'Produktname',brand:'Marke',variant:'Variante',exportType:'Bildtyp',type:'Gespeicherter Bildtyp',
  version:'Bildversion',current:'Status',archived:'Produktstatus',createdAt:'Erfassungsdatum',
  mime:'Dateiformat',storedMime:'Gespeichertes Format',size:'Dateigröße',path:'Dateipfad',
- foodId:'Lebensmittel-ID',foodCode:'Lebensmittelkennung',imageId:'Bild-ID',sha256:'SHA-256',
+ ownerId:'Gefäß- oder Gerichts-ID',foodId:'Lebensmittel-ID',foodCode:'Lebensmittelkennung',imageId:'Bild-ID',sha256:'SHA-256',
  metadataMissing:'Fehlende Metadaten',collision:'Namenskollision',kind:'Prüfstatus',reason:'Befund'
 };
 function csvValue(value){
@@ -306,6 +317,7 @@ export async function renderImageExport(panel,db,nav) {
  }
  const product=checkbox(choice,'Produktbilder',true);
  const nutrition=checkbox(choice,'Nährwertbilder',true);
+ const kitchen=checkbox(choice,'Gefäß- und Gerichtsfotos (Gesamtauswahl)',true);
  const history=checkbox(choice,'Frühere Bildversionen einschließen',true);
  const archived=checkbox(choice,'Archivierte Lebensmittel einschließen',true);
  const individual=checkbox(choice,'Einzelne Lebensmittel auswählen',false);
@@ -339,7 +351,7 @@ export async function renderImageExport(panel,db,nav) {
  let active;
  const create=button(panel,'Bilddateien prüfen',()=>start('inspect'));
  function scope(){
-  return {types:[product.checked&&'PROD',nutrition.checked&&'NW'].filter(Boolean),history:history.checked,
+  return {types:[product.checked&&'PROD',nutrition.checked&&'NW',...kitchen.checked&&!individual.checked?['GEF','GER']:[]].filter(Boolean),history:history.checked,
    archived:archived.checked,ids:individual.checked?[...selected].sort():null};
  }
  function showList(){
@@ -358,7 +370,7 @@ export async function renderImageExport(panel,db,nav) {
   }
  }
  function overview(keepList=false){
-  picker.hidden=!individual.checked;
+  picker.hidden=!individual.checked;kitchen.disabled=individual.checked;
   if(keepList!==true)showList();
   analysis.replaceChildren();
   status.textContent='';
@@ -367,7 +379,7 @@ export async function renderImageExport(panel,db,nav) {
   const bytes=rows.reduce((sum,row)=>sum+(row.image.blob?.size??0),0);
   const foods=new Set(rows.map(row=>row.food?.id).filter(Boolean)).size;
   const incomplete=rows.filter(row=>metadata(row).missing.length).length;
-  setup.textContent=rows.length?foods+' Lebensmittel · '+current+' aktuelle · '+(rows.length-current)+
+  setup.textContent=rows.length?foods+' Bildquellen · '+current+' aktuelle · '+(rows.length-current)+
    ' historische Bilder · '+formatBytes(bytes)+' Bilddaten · '+incomplete+' mit fehlenden Metadaten.':
    'Keine Bilder in der Auswahl.';
   create.disabled=!rows.length;
@@ -430,7 +442,7 @@ export async function renderImageExport(panel,db,nav) {
      'MIT-WARNUNGEN':'Vollständig mit Warnungen'})[result.result]+' · '+result.verified+'/'+result.records.length+
      ' Bilder verifiziert · '+formatBytes(result.blob.size)+' · '+result.name;
     const current=exported.filter(row=>row.current).length;
-    add(analysis,'p',new Set(exported.map(row=>row.foodId).filter(Boolean)).size+' Lebensmittel · '+current+
+    add(analysis,'p',new Set(exported.map(row=>row.foodId).filter(Boolean)).size+' Bildquellen · '+current+
      ' aktuelle · '+(exported.length-current)+' historische Bilder.');
     button(analysis,'ZIP-Datei speichern',()=>{
      const url=URL.createObjectURL(result.blob);
