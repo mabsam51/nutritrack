@@ -146,3 +146,21 @@ Genehmigung des Auftraggebers am 19.12.2026 (Originalwortlaut):
 > Bereite die genehmigten Dokumentationsänderungen einschließlich Integritätsprüfung und dauerhafter Sicherung vor. Bestehende Vorgaben bleiben vollständig erhalten. Keine Commits, Pushes, Pull Requests, Merges oder Veröffentlichungen ohne gesonderte Freigabe.
 
 Die Genehmigung erfasst die genannten Dokumentationsänderungen und die dauerhafte Sicherung des vorbereiteten Arbeitsstands. Die Anwendungsversion bleibt unverändert. ChatGPT-Projekteinstellungen sind nicht durch diesen Arbeitsstand technisch geändert; der genehmigte Projektanweisungsverweis ist zur Übernahme vorgesehen. Alle Git-Aktionen und Veröffentlichungen bleiben gesondert genehmigungspflichtig.
+
+
+## Genehmigte Ausbaustufe 0.4.3 (19.12.2026)
+
+AP-01: 30, UI: 12, AP-02: 28, AP-03: 46, AP-04: 40, AP-05: 52 – insgesamt 208 Anforderungen und 19 Detailentscheidungen. Die unveränderten Originalquellen sind verbindlich; zeitgebundene Statusangaben darin dokumentieren den jeweiligen Genehmigungszeitpunkt. Die nachstehende Freigabe aktualisiert Zielversion und Dokumentationsstatus, nicht den Umsetzungsstatus.
+
+- [NutriTrack_AP01_UI_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP01_UI_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_AP02_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP02_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_AP03_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP03_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_AP04_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP04_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_AP05_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP05_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_Gesamtplanung_Technische_Vorbereitung_20261219.md](docs/0.4.3/NutriTrack_Gesamtplanung_Technische_Vorbereitung_20261219.md)
+
+> Ich genehmige NutriTrack 0.4.3 als nächste Entwicklungsstufe, die vorgeschlagene Gesamtplanung, die Integration der genehmigten Fachkonzeptionen in die verbindliche Git-Projektdokumentation auf einem separaten Branch sowie die anschließende lesende technische Machbarkeitsprüfung. Keine Programmänderungen und keine Veränderungen an PROD oder TEST.
+
+Die Gesamtplanung ist genehmigt. Die ursprüngliche vollständige Rezeptplanung und die übrigen noch offenen Vorhaben bleiben erhalten. Die technische Analyse ist ausschließlich lesend; keine Implementierung, Versionsänderung, Migration, Testbereitstellung oder PROD-Veröffentlichung freigegeben. Jeweilige technische Architektur und erforderliche Migrationen separat bewerten und freigeben.
+
+Referenz: main vor Dokumentationsintegration d18c23ba59e960c4d6af874d52814f29839891c5; tatsächlicher PROD-Release-Commit 0401557d07123a81d688884b6778d1e86d58df78, TEST ccd54e645ab5ee603297d04e3ccd94be2ab9ac93. Dokumentationsbranch docs/0.4.3-fachkonzeption. Die technische Machbarkeitsprüfung ist noch nicht abgeschlossen. Keine Änderungen an Hauptbranch, Anwendung, TEST oder PROD.
