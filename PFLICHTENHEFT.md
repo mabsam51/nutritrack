@@ -660,3 +660,19 @@ Die [genehmigten Präzisierungen P01–P06](docs/0.4.2-b005/PRAEZISIERUNGEN_DOK-
 ### Genehmigte Änderung M01–M12 zur physischen Datenbankversion
 
 Die Datenbank öffnet `NutriTrackDB` mit Version 2. Die 13 Stores und der Inline-Schlüsselpfad bleiben erhalten. Die lokale Generationskennung wird separat innerhalb von `settings` geführt und beim Vollbackup nicht als Nutzdatensatz exportiert. Bei Restore bleibt die aktuelle Generation bestehen, beim Werksreset wird sie atomar ersetzt. Alte v1-Clients können die aktualisierte Datenbank nicht öffnen. Format 1 akzeptiert weiterhin kompatible Datenbankversionen 1 und 2 als Quelle sowie je 512 MiB für die komprimierte und entpackte Gesamtgröße. Ein vollständiger Restore rekonstruiert die im Backup bekannten fachlichen Zählerstände. Für fehlende alte Zähler ermittelt NutriTrack vor abhängigen Versionsvorgängen den höchsten nachweisbar bekannten Stand. [Genehmigung und Status](PROJEKTSTATUS.md#genehmigte-datenbankänderung-m01m12)
+
+
+## Genehmigte Ausbaustufe 0.4.3 (19.12.2026)
+
+AP-01: 30, UI: 12, AP-02: 28, AP-03: 46, AP-04: 40, AP-05: 52 – insgesamt 208 Anforderungen und 19 Detailentscheidungen. Die unveränderten Originalquellen sind verbindlich; zeitgebundene Statusangaben darin dokumentieren den jeweiligen Genehmigungszeitpunkt. Die nachstehende Freigabe aktualisiert Zielversion und Dokumentationsstatus, nicht den Umsetzungsstatus.
+
+- [NutriTrack_AP01_UI_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP01_UI_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_AP02_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP02_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_AP03_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP03_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_AP04_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP04_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_AP05_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP05_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_Gesamtplanung_Technische_Vorbereitung_20261219.md](docs/0.4.3/NutriTrack_Gesamtplanung_Technische_Vorbereitung_20261219.md)
+
+> Ich genehmige NutriTrack 0.4.3 als nächste Entwicklungsstufe, die vorgeschlagene Gesamtplanung, die Integration der genehmigten Fachkonzeptionen in die verbindliche Git-Projektdokumentation auf einem separaten Branch sowie die anschließende lesende technische Machbarkeitsprüfung. Keine Programmänderungen und keine Veränderungen an PROD oder TEST.
+
+Die Gesamtplanung ist genehmigt. Die ursprüngliche vollständige Rezeptplanung und die übrigen noch offenen Vorhaben bleiben erhalten. Die technische Analyse ist ausschließlich lesend; keine Implementierung, Versionsänderung, Migration, Testbereitstellung oder PROD-Veröffentlichung freigegeben. Jeweilige technische Architektur und erforderliche Migrationen separat bewerten und freigeben.
