@@ -1,5 +1,11 @@
 # Änderungshistorie
 
+## Dokumentationsereignis – MK-01 bis MK-15 (19.12.2026)
+
+- Der Auftraggeber genehmigte die dauerhafte intelligente Modellauswahl und Nutzungskontingentoptimierung für ChatGPT-Projektleitung und Codex. [Verbindliche Regeln MK-01 bis MK-15](AGENTS.md#intelligente-modellauswahl-und-nutzungskontingentoptimierung) · [Projektstatus und Genehmigungswortlaut](PROJEKTSTATUS.md#dauerhafte-modellauswahl-und-kontingentoptimierung).
+- Die Dokumentationslücke zur PROD-Bereitstellung von 0.4.2-b006 wurde berichtigt: [PR #13](https://github.com/mabsam51/nutritrack/pull/13) wurde am 18.12.2026 auf `main` gemergt, Merge-Commit `0401557d07123a81d688884b6778d1e86d58df78`, [Workflow 50267690193](https://github.com/mabsam51/nutritrack/actions/runs/50267690193) mit erfolgreichem Build und Deployment. Keine neue PROD-Geräteprüfung; frühere Abnahme- und Freigabenachweise bleiben erhalten.
+- Reine Dokumentationsänderung: kein neuer Anwendungsbuild, keine Änderung an Quellcode, Datenbank, Backupformat oder App-Versionshistorie. Git-Aktionen und Veröffentlichungen sind nicht freigegeben.
+
 ## Dokumentationsereignis WH-001
 
 Rekonstruktion der b005-Dokumentation aus den genehmigten Quellen. Die fachliche Vollprüfung der Matrix bleibt offen.

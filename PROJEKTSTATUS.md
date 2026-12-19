@@ -1,16 +1,27 @@
 # NutriTrack – Projektstatus
 
-NutriTrack ist eine offline nutzbare Anwendung für Ernährungstagebuch, Lebensmittel, Nährwertziele und die Verwaltung persönlicher Daten. Die Implementierung für 0.4.2-b005 wurde freigegeben. Der lokale Entwicklungsstand enthält Menüorientierung und separaten Bildexport. E-031 ist im lokalen Prüfstand mit der genehmigten IndexedDB-Migration und transaktionalen Schutzprüfungen umgesetzt. Der technische Abnahmestand ist im Testplan ausgewiesen. Der bisherige Stand 0.4.2-b004 ist in TEST abgenommen. Für das in TEST bereitgestellte 0.4.2-b005 bestätigte der Auftraggeber am 18.12.2026 alle 11 praktischen Prüfpunkte. Die danach beauftragte HEIC/HEIF-Korrektur wurde für 0.4.2-b006 technisch geprüft. Der Auftraggeber hat 0.4.2-b006 am 18.12.2026 vollständig fachlich abgenommen. Die PROD-Freigabe wurde ausdrücklich zurückgehalten.
+NutriTrack ist eine offline nutzbare Anwendung für Ernährungstagebuch, Lebensmittel, Nährwertziele und die Verwaltung persönlicher Daten. Die Implementierung für 0.4.2-b005 wurde freigegeben. Der lokale Entwicklungsstand enthält Menüorientierung und separaten Bildexport. E-031 ist im lokalen Prüfstand mit der genehmigten IndexedDB-Migration und transaktionalen Schutzprüfungen umgesetzt. Der technische Abnahmestand ist im Testplan ausgewiesen. Der bisherige Stand 0.4.2-b004 ist in TEST abgenommen. Für das in TEST bereitgestellte 0.4.2-b005 bestätigte der Auftraggeber am 18.12.2026 alle 11 praktischen Prüfpunkte. Die danach beauftragte HEIC/HEIF-Korrektur wurde für 0.4.2-b006 technisch geprüft. Der Auftraggeber hat 0.4.2-b006 am 18.12.2026 vollständig fachlich abgenommen. Zu diesem Zeitpunkt wurde die PROD-Freigabe ausdrücklich zurückgehalten. Anschließend wurde PR #13 auf `main` gemergt und der Merge-Commit `0401557d07123a81d688884b6778d1e86d58df78` am 18.12.2026 erfolgreich durch GitHub Pages bereitgestellt. Stand der lesenden Bestandsprüfung: 19.12.2026. Historische Nachweise und damalige Freigabegrenzen bleiben unten erhalten.
 
 ## Repositorien und Builds
 
 | Umgebung | Build und Referenz | Status |
 | --- | --- | --- |
-| DEV | `0.4.2-b006`, `develop/0.4.2`, freigegebene Dokumentationsbasis `1aa8659ca78d8f34350950d9a0e5fa2104607e68` | Abgenommene Dokumentationsgrundlage für b005. Freigegebener b005-Ausgangscommit `395514a8460ad9de5388eec882da78b9dd81bb58`. Zugelassener b006-Umfang: B01–B08, Buildkennung und Versionshistorie. [PR #13](https://github.com/mabsam51/nutritrack/pull/13) ist offen, Draft und ungemergt. |
+| DEV | `0.4.2-b006`, `develop/0.4.2`, freigegebene Dokumentationsbasis `1aa8659ca78d8f34350950d9a0e5fa2104607e68` | Abgenommene Dokumentationsgrundlage für b005. Freigegebener b005-Ausgangscommit `395514a8460ad9de5388eec882da78b9dd81bb58`. Zugelassener b006-Umfang: B01–B08, Buildkennung und Versionshistorie. Aktueller Branch-HEAD `cb7aa30ca700759fb284bce6015a36149d24e5e1`; Git-Tree identisch mit PROD. [PR #13](https://github.com/mabsam51/nutritrack/pull/13) wurde am 18.12.2026 gemergt. |
 | TEST | `0.4.2-b006`, Snapshot `ccd54e645ab5ee603297d04e3ccd94be2ab9ac93` | GitHub Pages erfolgreich bereitgestellt. 8/8 praktische Prüfpunkte einschließlich der gezielten nativen iPhone-Prüfungen bestätigt. Am 18.12.2026 vollständig abgenommen. [TEST](https://nutritrack-testing.github.io/nutritrack/) |
-| PROD | `0.4.1-b005`, `main` auf `d87e2f39bf84e31123aadb99826e16cec056d8fc` | Produktiv. |
+| PROD | `0.4.2-b006`, `main` auf `0401557d07123a81d688884b6778d1e86d58df78` | Produktiv: erfolgreicher [Build und Deployment](https://github.com/mabsam51/nutritrack/actions/runs/50267690193) am 18.12.2026. Vorheriger Stand: `0.4.1-b005` auf `d87e2f39bf84e31123aadb99826e16cec056d8fc`. |
 
 Der für den vorherigen Dokumentationsabschluss bestätigte 74-Dateien-Ausgangsstand hatte den SHA-256-Gesamtfingerabdruck `bc9d51b44183ed9a6e92e26a029d8a29750fe8c97d064c437d7146d1bef4ea9f`. Die abgenommene DOK-003-Referenz und ihr Prüfergebnis stehen im externen Abschlussnachweis. [Historische Build- und Abnahmenachweise](README.md)
+
+## PROD-Bereitstellung 0.4.2-b006 – dokumentarischer Nachtrag
+
+Am 19.12.2026 wurden folgende bereits erfolgte Vorgänge lesend anhand der GitHub-Referenzen nachgeprüft:
+
+- [PR #13](https://github.com/mabsam51/nutritrack/pull/13): geschlossen und gemergt am 18.12.2026; Merge-Commit `0401557d07123a81d688884b6778d1e86d58df78`.
+- `main` und `develop/0.4.2` (`cb7aa30ca700759fb284bce6015a36149d24e5e1`) haben den identischen Git-Tree `4e5eb6823fa915b5ed4f421e25243782de978351` mit 83 Dateien.
+- `js/build.js` des Merge-Commits weist Build `0.4.2-b006` aus.
+- [Workflow 50267690193](https://github.com/mabsam51/nutritrack/actions/runs/50267690193) bezieht sich auf genau diesen Merge-Commit. Die Jobs build, report-build-status und deploy sowie der Schritt Deploy to GitHub Pages wurden erfolgreich abgeschlossen.
+- TEST-main bleibt auf `ccd54e645ab5ee603297d04e3ccd94be2ab9ac93`.
+- Nachweisgrenze: Die Prüfung bestätigt Git- und Deployment-Ereignisse, nicht eine neue praktische PROD-Funktionsprüfung. Ein zusätzlicher PROD-Anwenderprüfnachweis wurde nicht erhoben. Frühere Genehmigungswortlaute und historische Prüfberichte bleiben unverändert.
 
 ## Arbeitsaufträge und Freigaben
 
@@ -74,7 +85,7 @@ Der Auftraggeber bestätigte die dauerhafte externe Ablage der vollständigen Ab
 
 > Ich bestätige die dauerhafte externe Sicherung der vollständigen Abnahmedokumentation von NutriTrack 0.4.2-b006 einschließlich SHA-256-Datei. Ich genehmige den abschließenden Dokumentationscommit und Push ausschließlich auf develop/0.4.2 nach erfolgreicher Integritäts- und Datenschutzprüfung. TEST und PROD bleiben unverändert. PR #13 bleibt offen, Draft und ungemergt.
 
-Die PROD-Freigabe bleibt ausdrücklich zurückgehalten.
+Zum Zeitpunkt der vorstehenden Genehmigung blieb die PROD-Freigabe ausdrücklich zurückgehalten. Der nachfolgende PROD-Merge ist im Abschnitt „PROD-Bereitstellung 0.4.2-b006 – dokumentarischer Nachtrag“ belegt.
 
 ### Genehmigte Datenbankänderung M01–M12
 
@@ -107,7 +118,7 @@ Direkte Einzelbezüge fehlen weiterhin unter anderem bei organisatorischen Regel
 - [Pflichtenheft](PFLICHTENHEFT.md), [Testplan](TESTPLAN.md), [Quellenregister](docs/0.4.2-b005/QUELLENREGISTER.md), [genehmigte Präzisierungen](docs/0.4.2-b005/PRAEZISIERUNGEN_DOK-002.md) und [Projektsicherungsregeln](AGENTS.md).
 - Dauerhaft bestätigt ist der bereitgestellte 82-Dateien-Stand `NutriTrack_0.4.2-b005_F01-F06_Gitstand.zip` mit Archiv-SHA-256 `aaf0ba0c09a7cf39d5bdd26934d614dcfd3f52bde57db96267fd91213f1dc4b0`. Ebenfalls dauerhaft bestätigt ist der 77-Dateien-Teilstand `NutriTrack_0.4.2-b005_Gepruefter_Teilstand.zip` mit SHA-256 `112b22b4ef978e84a57924d834ec7f9438502eb0c945be4a2ca4bcdb38f5cd7d`. Frühere bestätigte dauerhafte Sicherung: `NutriTrack_DOK-003_Dokumentationsreferenz.zip`, SHA-256 `71ba64e4dcb6f404ca2cfe2d08e9184f65f4841b6d9b34b9da7cf4b3246e0303`. Die geprüfte Referenz enthält 75 Dateien. Die früheren Sicherungen `NutriTrack_WH-001_Wiederhergestellter_Arbeitsstand.zip` und `NutriTrack_WH-001-F_Fortsetzung_Arbeitsstand.zip` bleiben erhalten.
 
-Der Auftraggeber bestätigte die gezielten nativen iPhone-Prüfungen für b006. Der Testplan führt technische Nachweisgrenzen und historische offene Prüfpunkte separat. Die nächste Freigabeentscheidung betrifft PROD.
+Der Auftraggeber bestätigte die gezielten nativen iPhone-Prüfungen für b006. Der Testplan führt technische Nachweisgrenzen und historische offene Prüfpunkte separat. Die nächste Freigabeentscheidung betraf zu diesem damaligen Zeitpunkt PROD. Die anschließende Veröffentlichung ist im dokumentarischen Nachtrag oben belegt.
 
 ## Ausdrückliche Genehmigung der ergänzenden Regeln und Kriterien
 
@@ -119,3 +130,19 @@ Die organisatorische Ergänzung hebt die flächendeckende direkte Einzelverknüp
 ## Ausdrückliche Abnahme und Freigabe zur Git-Sicherung
 
 > Ich bestätige die dauerhafte Sicherung des verifizierten DOK-003-Arbeitsstands mit 75 Dateien. Ich nehme WH-001 einschließlich WH-001-F und DOK-003 gemäß den genehmigten risikoorientierten Abnahmekriterien ab. Gleichzeitig genehmige ich den abschließenden Dokumentationscommit einschließlich Aktualisierung von PROJEKTSTATUS.md und Push ausschließlich auf develop/0.4.2 nach erfolgreicher Integritäts- und Datenschutzprüfung. Bereite die direkt kopierbare Anweisung für Codex ohne zusätzliches Übergabepaket vor.
+
+
+## Dauerhafte Modellauswahl und Kontingentoptimierung
+
+Die Regeln MK-01 bis MK-15 zur intelligenten Modellauswahl und Nutzungskontingentoptimierung gelten verbindlich für die ChatGPT-Projektleitung und Codex. Führende Quelle ist die [AGENTS.md](AGENTS.md#intelligente-modellauswahl-und-nutzungskontingentoptimierung). Sämtliche bisherigen Projekt- und Sicherheitsregeln bleiben unverändert gültig.
+
+Genehmigung des Auftraggebers am 19.12.2026 (Originalwortlaut):
+
+> Ich genehmige folgende Maßnahmen:
+> - Vollständige Einführung MK-01 bis MK-15 gemäß vorgelegtem Wortlaut.
+> - Ergänzung der verbindlichen Projektdokumentation.
+> - Korrektur der festgestellten Dokumentationslücke zu PROD 0.4.2-b006.
+> - Verbindliche Anwendung durch die ChatGPT-Projektleitung.
+> Bereite die genehmigten Dokumentationsänderungen einschließlich Integritätsprüfung und dauerhafter Sicherung vor. Bestehende Vorgaben bleiben vollständig erhalten. Keine Commits, Pushes, Pull Requests, Merges oder Veröffentlichungen ohne gesonderte Freigabe.
+
+Die Genehmigung erfasst die genannten Dokumentationsänderungen und die dauerhafte Sicherung des vorbereiteten Arbeitsstands. Die Anwendungsversion bleibt unverändert. ChatGPT-Projekteinstellungen sind nicht durch diesen Arbeitsstand technisch geändert; der genehmigte Projektanweisungsverweis ist zur Übernahme vorgesehen. Alle Git-Aktionen und Veröffentlichungen bleiben gesondert genehmigungspflichtig.
