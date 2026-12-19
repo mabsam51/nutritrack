@@ -13,11 +13,11 @@ Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenhef
 | 0.3.5.4 | Bildoptimierung und Speicherverwaltung | Build b004 am 14.12.2026 mit 15/15 abgenommen und vollständig in 0.3.5.5-b001 enthalten. |
 | 0.3.5.5 | Bestandsoptimierung E-011 | Build b001 am 14.12.2026 produktiv veröffentlicht. E-009 bis E-014 abgenommen, F-010 bis F-015 abgeschlossen. F-007 für den allgemeinen Restore und F-008 bleiben offen. |
 | 0.4.1 | Ernährungstagebuch, chronologische Anzeige, Maßeinheiten, KI-Import und Aktualisierungsanzeige | In PROD veröffentlicht und fachlich wie technisch abgeschlossen. [PROD-Nachweise und Prüfbilanz](TESTPLAN.md#releaseabschluss-041) |
-| 0.4.2 | Individuelle Nährwertziele und Bedienungsoptimierungen | NZ-001 bis NZ-016 in b001 umgesetzt und abgenommen (16/16). b002 mit zwei akzeptierten Abweichungen und b003 mit 44/44 Prüfpunkten in TEST abgenommen. [b004 nach praktischer Sichtung abgenommen](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004). Für b005 sind 11/11 praktische Prüfpunkte bestätigt. b006 wurde am 18.12.2026 nach 8/8 praktischen Prüfpunkten vollständig fachlich abgenommen. Die PROD-Freigabe wurde ausdrücklich zurückgehalten. [Abnahme b006](TESTPLAN.md#praktische-prüfung-und-formale-abnahme-042-b006) [Prüfbilanz b001](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b001) · [Prüfbilanz b002](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b002) · [Prüfbilanz b003](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b003) · [Weitere Reihenfolge](#entwicklungsreihenfolge-042) |
-| 0.4.3 | Bedienungskomfort | Folgeschritt. |
+| 0.4.2 | Individuelle Nährwertziele und Bedienungsoptimierungen | NZ-001 bis NZ-016 in b001 umgesetzt und abgenommen (16/16). b002 mit zwei akzeptierten Abweichungen und b003 mit 44/44 Prüfpunkten in TEST abgenommen. [b004 nach praktischer Sichtung abgenommen](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004). Für b005 sind 11/11 praktische Prüfpunkte bestätigt. b006 wurde am 18.12.2026 nach 8/8 praktischen Prüfpunkten vollständig fachlich abgenommen. Die PROD-Freigabe wurde zunächst zurückgehalten; am 18.12.2026 anschließend produktiv veröffentlicht (siehe PROJEKTSTATUS.md). [Abnahme b006](TESTPLAN.md#praktische-prüfung-und-formale-abnahme-042-b006) [Prüfbilanz b001](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b001) · [Prüfbilanz b002](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b002) · [Prüfbilanz b003](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b003) · [Weitere Reihenfolge](#entwicklungsreihenfolge-042) |
+| 0.4.3 | Bedienungskomfort, Gerichtszubereitung, Küchengefäße, Gerichte- und Rezeptmanager (erste Ausbaustufe), Datenintegration | 208 Anforderungen und Gesamtplanung am 19.12.2026 genehmigt; technische Analyse freigegeben, Implementierung noch nicht. |
 | 0.4.4 | KI-Mahlzeitenerfassung | Folgeschritt. |
 | 0.4.5 | Gesamtabnahme Ernährungstagebuch | Nach den vorangehenden Schritten. |
-| 0.5.x | Rezeptmanager | Nach dem Ernährungstagebuch. |
+| 0.5.x | Weiterführende Rezeptfunktionen | Erste Ausbaustufe nach 0.4.3 vorgezogen; verbleibende Funktionen einschließlich KI-Rezeptimport, Skalierung, Verschachtelung und Mahlzeitenvorlagen bleiben vorgesehen. Konkrete Zuordnung später. |
 | 0.6.x | Statistik und Auswertung | Nach dem Rezeptmanager. |
 | 0.7.x bis 0.9.x | Optimierung und Stabilisierung | Nach Bedarf. |
 | 1.0 | Erste vollständige Anwendung | Abschließende Abnahme. |
@@ -43,8 +43,8 @@ Der Anwender hat folgende Reihenfolge genehmigt. Die [Erweiterungen und ihre Fre
 4. **0.4.2-b004** – E-026-A02 und E-028 am 17.12.2026 umgesetzt, in TEST bereitgestellt und vom Auftraggeber nach praktischer Sichtung abgenommen. 30/30 Anforderungen erfüllt, [4/4 technische Prüfbereiche](TESTPLAN.md#lokale-prüfungen-042-b004) und [3/3 Bereitstellungsprüfbereiche](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004) bestanden.
 5. **0.4.2-b005** – E-030, E-031 und E-032 einschließlich der genehmigten Präzisierungen und der M01–M12-Migration wurden umgesetzt, technisch geprüft und in TEST bereitgestellt. Der Auftraggeber bestätigte 11/11 praktische Prüfpunkte.
 6. **0.4.2-b006** – HEIC/HEIF-Korrektur B01–B08 technisch geprüft und in TEST bereitgestellt. Der Auftraggeber bestätigte 8/8 praktische Prüfpunkte einschließlich der gezielten nativen iPhone-Prüfungen und nahm den Build am 18.12.2026 vollständig ab. [Prüfnachweise](TESTPLAN.md#praktische-prüfung-und-formale-abnahme-042-b006)
-7. **0.4.2** – Die PROD-Freigabe bleibt nach der fachlichen Abnahme ausdrücklich zurückgehalten.
-8. **Ab 0.4.3** – Die bisherige Roadmap mit dem Bedienungskomfort fortsetzen.
+7. **0.4.2** – Nach zunächst zurückgehaltener PROD-Freigabe am 18.12.2026 produktiv veröffentlicht, Merge-Commit 0401557d07123a81d688884b6778d1e86d58df78.
+8. **Ab 0.4.3** – Die am 19.12.2026 genehmigte Gesamtplanung der AP-01 bis AP-05 und UI umsetzen, erst nach gesonderter Implementierungsfreigabe.
 
 ### Genehmigte Umsetzungsschritte für 0.4.2-b005
 
@@ -95,3 +95,21 @@ K-05 führt separat in dieser Reihenfolge
 Ein skalierbares alternatives Vollbackup bleibt Rückfalloption. Das abschließende PDF-Handbuch E-029 bleibt vorgesehen.
 
 Die eigenständige Löschung interner Backups (E-031-36/-37) und eine neue Backupverwaltung sind für b005 zurückgestellt. Schutz interner Sicherungen und separate verlustfreie Sicherung vor einem zulässigen Werksreset bleiben Teil der b005-Nachweispflichten. [P02](docs/0.4.2-b005/PRAEZISIERUNGEN_DOK-002.md#dok-002-p02--eigenständige-löschung-interner-sicherungen)
+
+
+## Genehmigte Ausbaustufe 0.4.3 (19.12.2026)
+
+AP-01: 30, UI: 12, AP-02: 28, AP-03: 46, AP-04: 40, AP-05: 52 – insgesamt 208 Anforderungen und 19 Detailentscheidungen. Die unveränderten Originalquellen sind verbindlich; zeitgebundene Statusangaben darin dokumentieren den jeweiligen Genehmigungszeitpunkt. Die nachstehende Freigabe aktualisiert Zielversion und Dokumentationsstatus, nicht den Umsetzungsstatus.
+
+- [NutriTrack_AP01_UI_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP01_UI_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_AP02_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP02_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_AP03_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP03_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_AP04_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP04_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_AP05_Genehmigte_Fachkonzeption.md](docs/0.4.3/NutriTrack_AP05_Genehmigte_Fachkonzeption.md)
+- [NutriTrack_Gesamtplanung_Technische_Vorbereitung_20261219.md](docs/0.4.3/NutriTrack_Gesamtplanung_Technische_Vorbereitung_20261219.md)
+
+> Ich genehmige NutriTrack 0.4.3 als nächste Entwicklungsstufe, die vorgeschlagene Gesamtplanung, die Integration der genehmigten Fachkonzeptionen in die verbindliche Git-Projektdokumentation auf einem separaten Branch sowie die anschließende lesende technische Machbarkeitsprüfung. Keine Programmänderungen und keine Veränderungen an PROD oder TEST.
+
+Die Gesamtplanung ist genehmigt. Die ursprüngliche vollständige Rezeptplanung und die übrigen noch offenen Vorhaben bleiben erhalten. Die technische Analyse ist ausschließlich lesend; keine Implementierung, Versionsänderung, Migration, Testbereitstellung oder PROD-Veröffentlichung freigegeben. Jeweilige technische Architektur und erforderliche Migrationen separat bewerten und freigeben.
+
+Reihenfolge T0 lesende Prüfung, T1 Datenfundament, T2 Tagebuch/UI, T3 Gefäße, T4 Zubereitung, T5 Manager, T6 Integration. Build-Aufteilung nach T0; keine feste Anzahl von Builds. Integrität und Sicherung ab jedem datenverändernden Build gewährleisten.
