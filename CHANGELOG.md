@@ -1,5 +1,10 @@
 # Änderungshistorie
 
+## 0.4.4-b004 · TEST-Veröffentlichung am 20.12.2026
+
+Der integrierte Kandidat wurde nach bestätigten Sicherungen auf develop/0.4.4 übernommen und einmalig in TEST veröffentlicht. [Bereitstellungsprüfung](TESTPLAN.md#nt044-test) und [Referenzen](PROJEKTSTATUS.md). Die praktische Gesamtabnahme steht aus. PROD bleibt auf 0.4.3-b012.
+
+
 ## 0.4.4-b004 – Integrierter TEST-Kandidat
 
 - b001 ergänzt den gemeinsamen Produkteditor in fünf Auswahlwegen und trennt Datensicherung und KI-Massenerfassung. b002 ergänzt historische Berichte samt lokalem PDF. b003 integriert das Benutzerhandbuch und Kontexthilfen. b004 führt alle vier Pakete mit [gezielten Nachweisen](TESTPLAN.md#nt044) zusammen.

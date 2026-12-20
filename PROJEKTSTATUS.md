@@ -1,6 +1,26 @@
 # NutriTrack – Projektstatus
 
-## Maßgeblicher Stand · 0.4.4-b004 · lokal technisch geprüft
+## Maßgeblicher Stand · 0.4.4-b004 · TEST veröffentlicht am 20.12.2026
+
+Der Auftraggeber bestätigte vor der Git-Integration und TEST-Veröffentlichung die dauerhafte externe Ablage des vollständigen b004-Komplettpakets einschließlich SHA-256-Datei sowie die vollständige aktuelle externe Sicherung seiner persönlichen TEST-Daten. Die Genehmigung aus dem [Gesamtauftrag](docs/0.4.4/Gesamtauftrag.md) umfasst den integrierten Kandidaten. Keine Zwischenbuilds veröffentlicht.
+
+| Referenz | Geprüfter Stand |
+| --- | --- |
+| Extern gesichertes Komplettpaket | SHA-256 `76bdf423972dba7a42e5952bb05b1ea96a7211ac95e738bf6272e79df9d59c92` |
+| Implementierung auf develop/0.4.4 | `eb574dbb4b59f4e73491e1fbe7cd6e13a31ef98c`, Tree `542ca45f02943010609ed9d4815a285293f9ef66` |
+| Geprüfter Entwicklungsstand vor dem Dokumentationsnachtrag | 104 Dateien, Gesamtfingerabdruck `c1cdfa13ffae5731b4960a21ba56c3d9f80a704fb0a27ac6af59853e88f16209` |
+| TEST main | `4bb6fe569240eeb6c64ece500ef0717219f396b0`, Tree `27c2938299e3e766d3603edee580474e6b8a103a` |
+| TEST einziger Elterncommit | `f2a469302a54562545bf12f4fc437a6e7e8abf4b` (0.4.3-b010) |
+| TEST-Dateibaum | 104 Dateien, Gesamtfingerabdruck `750f4f5fc26db1ea331dec6c4e18dd5038ced4278030f87650e0adc34a20a20f` |
+| [GitHub Pages](https://nutritrack-testing.github.io/nutritrack/) | [Workflow 50636980388](https://github.com/nutritrack-testing/nutritrack/actions/runs/50636980388), Build 1485497626, Deployment 8705956722 erfolgreich für genau den TEST-Commit |
+| PROD unverändert | 0.4.3-b012, prod-pages `dfd6f044784057fc8362065cb8a6305448344573`. main `d18c23ba59e960c4d6af874d52814f29839891c5` |
+
+GitHub bestätigt beide Dateibäume. Alle 103 übrigen Dateien einschließlich Handbuch sind identisch. Nur in AP05 Zeile 4 steht in TEST die bisherige anonymisierte Rollenangabe. Das genehmigte Original bleibt in der Quelle unverändert. Neutrale Snapshot-Identität, ausschließlich TEST-Abstammung, keine privaten Sicherungen oder Prüfpakete im Snapshot. Der nachträgliche Abschlussvermerk verbleibt im Entwicklungsbranch.
+
+[Technische Nachweise](TESTPLAN.md#nt044-test) und [Fachkonzeption](docs/0.4.4/Fachkonzeption.md). Der direkte öffentliche HTTPS-Abruf war aus der Prüfumgebung gesperrt. Die praktische Gesamtabnahme in TEST steht aus. Native Wiederherstellung und F-008 unter echter Speicherlast bleiben offen. Erst nach Rückmeldung und eigenständiger PROD-Freigabe darf eine Produktivveröffentlichung erfolgen.
+
+
+## Historischer Prüfstand · 0.4.4-b004 vor Git und TEST
 
 Der [verbindliche Gesamtauftrag](docs/0.4.4/Gesamtauftrag.md) genehmigt AP-06 bis AP-09, die Git-Integration auf `develop/0.4.4` und die einmalige bedingte Veröffentlichung in TEST. Der Auftraggeber bestätigte die erfolgreiche praktische Abnahme des produktiven b012. Der folgende frühere Bericht beschreibt den Stand zum damaligen Veröffentlichungszeitpunkt.
 

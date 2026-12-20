@@ -1,5 +1,20 @@
 # Testplan
 
+<a id="nt044-test"></a>
+## Bereitstellungsprüfung 0.4.4-b004 · 20.12.2026
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Integration | PASS. Komplettpaket und inneres Archiv samt Prüfsummen, 104 Dateien einzeln und Gesamtfingerabdruck bestätigt. GitHub meldet für beide Commits sämtliche Pfade, Modi und Blob-IDs wie lokal. |
+| Datenschutz und Snapshot | PASS. Nur die genehmigte AP05-Abweichung. Vorgänger b010 als einziger Elterncommit. Neutrale Identität für Autor und Committer. |
+| Pages | PASS. Build, Statusmeldung und Deployment für 4bb6fe5 erfolgreich. GitHub weist auf die Ausführung der für Node.js 20 vorgesehenen Aktion upload-artifact v4 unter Node.js 24 hin. Keine Konfigurationsänderung. |
+| Öffentliche HTTPS-Prüfung | NOT RUN im Browser. Proxy verweigert bereits CONNECT mit HTTP 403 für Startseite, Build und Service Worker. Direkter Artefaktabruf ebenfalls verweigert. Builddatei über GitHub-API bytegleich. |
+| Simulierte TEST-Origin | PASS. Exakter TEST-Commit lokal per HTTPS, frischer Chromium-Kontext, 390 × 750 Pixel. Build b004, TEST-Kennung, TEST-Manifest, Start, IndexedDB 4 mit 13 Stores, 58 von 58 Cache-Antworten mit SHA-256, Offline-Neustart, Monatsbericht und 16 Kapitel. Der erste Selektor erwartete den zugänglichen Namen ohne Menü-Pfeil. Nach Kontrolle des Namens mit Pfeil war der Aufruf über den sichtbaren Text erfolgreich. Keine App-Änderung. |
+| Bestandsschutz | PASS. PROD-Branch, main und develop/0.4.3 unverändert. Keine persönlichen Daten verwendet. Praktische iPhone-Abnahme ausstehend. |
+
+Auf dem iPhone die aktualisierte TEST-App und den Offline-Neustart prüfen. Ein Produkt im Gericht anlegen, Hilfe öffnen und zur Eingabe zurückkehren. Monats- und Wochenbericht kombiniert sowie vollständiges Handbuch als PDF sichern, teilen und Druckvorschau prüfen. Menüwege für Sicherung und KI unterscheiden. Keine probeweise Ersetzung persönlicher Daten.
+
+
 <a id="nt044"></a>
 ## 0.4.4-b004 · Integrierte technische Prüfung
 
