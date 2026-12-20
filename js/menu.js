@@ -1,3 +1,5 @@
+import {renderManual} from './manual.js';
+import {renderBatchImport} from './ai-batch.js';
 import {categories} from './kitchen-ui.js';
 import {renderDataReset,resetViews} from './data-reset.js';
 import {renderToleranceSettings} from './tolerance-settings.js';
@@ -73,12 +75,17 @@ export async function renderMenu(panel,db,route,nav,app){
   };
   input.oninput=draw;
   draw();
+ }else if(view==='manual'){
+  renderManual(panel,route);
+ }else if(view==='batch'){
+  renderBatchImport(add(panel,'div',''),db,()=>open(undefined),nav.guard,'Zurück zum Menü');
  }else if(view==='vessels'){
   await categories(panel,db,nav);
  }else if(view==='archive'||view==='archivedRecipes'||view==='archivedFoods'||view==='archivedProfiles'){
   await renderArchive(panel,db,route,nav);
  }else if(menuChildren(view).length){
   add(panel,'h2',menuPath(view).at(-1).label);
+  if(view==='backup')add(panel,'p','Schütze deine persönlichen Daten vor Verlust. Sichere den vollständigen Bestand extern oder stelle ihn aus einer ZIP-Datei wieder her.');
   for(const entry of menuChildren(view))link(entry);
  }else if(view==='profiles'||view==='profile'){
   await targetMenu(panel,db,route,nav);

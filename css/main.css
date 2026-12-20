@@ -308,3 +308,56 @@ dialog { max-height:85dvh; overflow:auto; overflow-wrap:anywhere; }
 .kitchen button {max-width:calc(100% - 6px)}
 .diary-meal summary small {display:block}
 dialog:not(.image-lightbox) > button {display:block;width:100%;margin-block:5px}
+
+.product-dialog {width:min(720px,96vw);max-width:96vw;padding:0;overscroll-behavior:contain}
+.product-dialog .panel {margin:0;border:0}
+.product-dialog .editor-actions {top:0}
+html:has(.product-dialog[open]) {overflow:hidden}
+
+.report-controls, .pdf-actions, .pdf-actions div {display:grid;gap:.55rem;min-width:0}
+.report-controls label:has(input[type=checkbox]) {display:flex;align-items:center;gap:.6rem;min-height:44px}
+.report-controls input[type=checkbox] {width:22px;height:22px;flex-shrink:0}
+.report-controls input[type=date] {min-width:0;max-width:100%;width:100%}
+.pdf-actions a {display:block;color:var(--accent);padding:12px 0}
+.pdf-actions :empty {display:none}
+.report-sheet {border-top:2px solid var(--accent);padding-top:1rem;margin-top:1.2rem}
+.report-sheet strong {display:block;line-height:1.5}
+.report-sheet p {margin:.45rem 0}
+.report-sheet h3 {border-top:1px solid var(--line);padding-top:.75rem}
+.report-sheet figure {margin:1rem 0 2.4rem}
+.report-bars {display:flex;height:92px;margin-top:.7rem;align-items:end;border-bottom:1px solid var(--line)}
+.report-bars div {flex:1;position:relative;height:100%}
+.report-bars span {position:absolute;bottom:0;background:var(--accent);width:74%;left:13%;min-height:2px}
+.report-bars small {position:absolute;top:100%;left:0;font-size:.75rem}
+
+button.manual-info, .travel button.manual-info, dialog:not(.image-lightbox) > button.manual-info {
+ display:inline-grid;place-items:center;min-width:44px;width:44px;height:44px;flex:none;
+ border-radius:50%;font:bold 1.15rem Georgia,serif;color:var(--accent);background:var(--panel);
+ border:1px solid var(--accent);padding:0;margin:0;
+}
+.product-dialog > button.manual-info {margin:.45rem}
+.manual-help {width:min(94vw,680px);max-width:94vw;overscroll-behavior:contain}
+.manual-bar {position:sticky;top:0;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-bottom:1px solid var(--line);padding:.35rem 0}
+html:has(.manual-help[open]) {overflow:hidden}
+.manual-index {display:grid;gap:.3rem}
+.manual-index button {text-align:left}
+.manual-chapter {margin-block:1.2rem;line-height:1.55;border-top:1px solid var(--line);padding-top:1rem}
+.manual-chapter h3 {color:var(--accent);margin-bottom:.4rem}
+.manual-chapter p {margin:.4rem 0 .85rem}
+.manual-chapter[hidden],.manual-index [hidden] {display:none}
+:is(h2,h3) > button.manual-info {margin-inline-start:.5rem;vertical-align:middle}
+
+.report-table {overflow-x:auto;margin:.9rem 0}
+.report-table table {border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.report-table caption {text-align:left;font-weight:bold;padding:.3rem 0}
+.report-table th,.report-table td {padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:left}
+.report-table td {white-space:nowrap}
+
+.estimate-editor fieldset {margin:.8rem 0;min-width:0;border:1px solid var(--line);border-radius:.5rem}
+.estimate-editor label {display:block;margin:.5rem 0}
+.estimate-editor label[hidden] {display:none}
+.estimate-editor textarea {width:100%;min-height:6rem}
+.estimate-photos {display:flex;flex-wrap:wrap;gap:.65rem}
+.estimate-photos div {display:grid;gap:.3rem}
+.estimate-photos img {display:block;width:76px;height:76px;object-fit:contain}
+.estimate-editor dialog img {display:block;max-width:100%;max-height:70vh;object-fit:contain}

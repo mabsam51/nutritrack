@@ -3,7 +3,7 @@ NutriTrack – Universal AI Food Batch Import
 Prompt version: 1.3
 Reference application: NutriTrack 0.4.1-b003
 Backup format: NutriTrackBackup, formatVersion 1
-Database: NutriTrackDB, source databaseVersion 1, 2, 3 or 4. Preserve the supported input databaseVersion in the output manifest.
+Database: NutriTrackDB, source databaseVersion 1, 2, 3, 4 or 5. Preserve the supported input databaseVersion in the output manifest.
 
 Compatibility note for 0.4.3: Preserve all typed kitchen records in categories, recipes, recipeVersions and preparations, every diary snapshot, and display density unchanged. GEF (vessel) and GER (dish) are existing non-food photos in images/other/ with ownerId and shared historical references. Preserve their bytes, identifiers, chains, metadata and manifest entries exactly. Never interpret them as food images or require foodId for them. The food image rules below apply only to PROD and NW.
 
@@ -872,7 +872,7 @@ The actual NutriTrack restore validator requires:
 * Safe archive paths.
 * Exact format name NutriTrackBackup.
 * formatVersion 1.
-* databaseVersion matches the input manifest and is the integer 1, 2, 3 or 4. The historical example uses 1. Reject contradictory source versions. Never insert a local database generation into the archive.
+* databaseVersion matches the input manifest and is the integer 1, 2, 3, 4 or 5. The historical example uses 1. Reject contradictory source versions. Never insert a local database generation into the archive.
 * Exactly twelve exported store arrays.
 * Matching manifest counts.
 * Nonempty unique string IDs within each store.

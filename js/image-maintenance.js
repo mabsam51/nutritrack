@@ -1,3 +1,4 @@
+import {helpButton} from './manual.js';
 import {writeContext} from './database.js';
 import {buildBackupFromSnapshot,estimateBackup,readBackupSnapshot} from './backup.js';
 import {inspectBackup} from './restore.js';
@@ -130,6 +131,7 @@ export function renderImageMaintenance(section,db){
  open.onclick=()=>{
   const dialog=add(section,'dialog');
   dialog.setAttribute('aria-label','Gespeicherte Bilder optimieren');
+  helpButton(dialog,'optimization');
   add(dialog,'h2','Gespeicherte Bilder optimieren');
   add(dialog,'p','Die Optimierung ist verlustbehaftet. Die ursprünglichen Bildbytes bleiben in der externen Sicherung. Erst die bestätigte Übernahme ersetzt die Bildbytes in NutriTrack.');
   const info=add(dialog,'p');

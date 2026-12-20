@@ -1,3 +1,5 @@
+import {topic,helpButton} from './manual.js';
+import {renderReports} from './reports.js';
 import {renderRecipes} from './recipes.js';
 import {createNavigation} from './navigation.js';
 import {renderMenu} from './menu.js';
@@ -13,7 +15,7 @@ if(environment!=='PROD'){
  badge.textContent=environment;
  badge.hidden=false;
 }
-const main=document.querySelector('#main'),status=document.querySelector('#status');let db,storedTheme,theme='light';const labels={today:'Heute',foods:'Produkte',recipes:'Gerichte & Rezepte',stats:'Statistik',menu:'Menü'};const descriptions={foods:'Lebensmitteldatenbank, Bilder und KI-Erkennung.',stats:'Ernährungsberichte und Auswertungen folgen.'};
+const main=document.querySelector('#main'),status=document.querySelector('#status');let db,storedTheme,theme='light';const labels={today:'Heute',foods:'Produkte',recipes:'Gerichte & Rezepte',stats:'Statistik',menu:'Menü'};
 function themeLabel(){
  return theme==='dark'?'Helles Design aktivieren':'Dunkles Design aktivieren';
 }
@@ -132,12 +134,15 @@ function render(route,controls){
  panel.className='panel';
  main.replaceChildren(...(page==='today'?[panel]:[title,panel]));
  const nav=controls(panel);
+ const bar=document.querySelector('.travel');
+ bar.querySelector('.manual-info')?.remove();
+ helpButton(bar,()=>topic(route,panel));
  if(!db){panel.textContent='Lokale Datenbank noch nicht bereit.';return;}
  if(page==='recipes')return renderRecipes(panel,db,route,nav);
  if(page==='foods')return renderFoods(panel,db,route,nav);
  if(page==='today')return renderDiary(panel,db,route,nav);
  if(page==='menu')return renderMenu(panel,db,route,nav,{build,environment,themeLabel,toggleTheme});
- panel.textContent=descriptions[page];
+ if(page==='stats')return renderReports(panel,db,route);
 }
 
 const navigation=createNavigation(render,setEditorGuard,()=>leaveEditor);
