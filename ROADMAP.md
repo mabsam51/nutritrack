@@ -1,6 +1,6 @@
 # Roadmap
 
-Für 0.4.4-b005 sind B005-01 bis B005-05 lokal umgesetzt und [gezielt geprüft](TESTPLAN.md#nt044-b005). Git-Integration und aktualisierte TEST-Bereitstellung folgen nach Bestätigung der externen Sicherungen. Die gesonderte PROD-Freigabe steht aus.
+Für 0.4.4-b005 sind B005-01 bis B005-05 umgesetzt, [gezielt geprüft](TESTPLAN.md#nt044-b005) und [in TEST veröffentlicht](TESTPLAN.md#nt044-b005-test). Die gesonderte PROD-Freigabe steht aus.
 
 Diese Roadmap führt die verbindliche Entwicklungsreihenfolge. Das [Pflichtenheft](PFLICHTENHEFT.md) enthält die fachlichen und technischen Anforderungen, der [Testplan](TESTPLAN.md) die Prüfabläufe und das [Changelog](CHANGELOG.md) die tatsächlich erzielten Abnahmen.
 

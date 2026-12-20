@@ -1,5 +1,9 @@
 # Änderungshistorie
 
+## 0.4.4-b005 · TEST-Veröffentlichung
+
+Die genehmigte PDF-Korrektur ist auf develop/0.4.4 integriert und in TEST veröffentlicht. Die praktische PDF-Prüfung auf dem iPhone steht aus. [Bereitstellungsprüfung](TESTPLAN.md#nt044-b005-test).
+
 ## 0.4.4-b005 – Kompakte PDF-Berichte
 
 - B005-01 bis B005-05 vereinheitlichen Vorschau und PDF. Sechs Nährwerte, kompakte Tabellen, optionale Diagramme und Lebensmittelanhänge sowie historische Zielvergleiche. Der betroffene Handbuchabschnitt beschreibt die neue Darstellung.

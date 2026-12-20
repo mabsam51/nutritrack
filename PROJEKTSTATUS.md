@@ -1,5 +1,21 @@
 # NutriTrack – Projektstatus
 
+## 0.4.4-b005 · TEST veröffentlicht
+
+Der Auftraggeber bestätigte vor der Integration die dauerhafte externe Ablage des b005-Komplettpakets einschließlich SHA-256-Datei und die vollständige aktuelle externe Sicherung seines persönlichen TEST-Datenbestands.
+
+| Referenz | Geprüfter Stand |
+| --- | --- |
+| Freigegebenes Komplettpaket | SHA-256 `412dff16ed502238b8af49ac2592b51f889a3043a541e670f52c934f35f77b30` |
+| Implementierung | `94236953c6f64a4f66c79186b235b0edd22b71d9` auf develop/0.4.4, Tree `d51a42888cf118563762354447650f9ac67a3ebb`, 104 Dateien |
+| TEST | `bc44c6c842b5d767495e8294ff1427abc3aabc91`, Tree `04c16a46659cc1c0d61cdbfb2d9641572acc1237`, 104 Dateien, einziger Elterncommit `4bb6fe569240eeb6c64ece500ef0717219f396b0` |
+| GitHub Pages | [Workflow 50640866003](https://github.com/nutritrack-testing/nutritrack/actions/runs/50640866003), Build 1485592653, Deployment 8706458132 erfolgreich |
+| PROD | 0.4.3-b012, prod-pages `dfd6f044784057fc8362065cb8a6305448344573` |
+
+TEST enthält die bisherige AP05-Anonymisierung. Die übrigen 103 Dateien stimmen bytegenau mit dem Implementierungscommit überein. Das Original bleibt in der Quelle erhalten. Der Eintrag nach der Veröffentlichung ist ein eigener Dokumentationsstand auf dem Entwicklungsbranch.
+
+[Geprüfte Bereitstellung](TESTPLAN.md#nt044-b005-test). Die praktische iPhone-Prüfung der PDF-Berichte und die separate PROD-Freigabe stehen aus.
+
 ## 0.4.4-b005 · PDF-Berichte
 
 Der Auftraggeber meldete eine grundsätzlich erfolgreiche praktische b004-Prüfung und genehmigte B005-01 bis B005-05 für kompaktere PDF-Berichte. [Verbindlicher Umfang](PFLICHTENHEFT.md) und [gezielte Prüfung](TESTPLAN.md#nt044-b005). Git und TEST folgen nach bestätigter externer Projektsicherung und bestätigtem aktuellem externem TEST-Datenbackup. PROD bleibt auf 0.4.3-b012.
