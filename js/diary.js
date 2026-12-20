@@ -37,10 +37,9 @@ function macros(parent,entries){
  ['kcal','E','KH','F'].forEach((label,i)=>{
   const item=sums.get(focusKeys[i]);
   const value=!entries.length?'0':item?.value==null?'–':number.format(item.value);
-  const cell=add(line,'span',label+' '+value+(item?.partial?'*':''));
+  const cell=add(line,'span',label+' '+(item?.partial&&item.value!==null?'≥ ':'')+value);
   cell.title=standard[focusKeys[i]];
  });
- if([...sums.values()].some(item=>item.partial))add(line,'small','* unvollständig');
 }
 function balances(parent,entries,keys){
  if(!entries.length){add(parent,'p','Keine Lebensmittel erfasst.');return;}
@@ -96,11 +95,14 @@ export async function renderDiary(panel,db,route,nav){
    if(current!==view||!panel.isConnected)return;
    const drafts=(await readDiaryStore(db,'preparations')).filter(d=>d.kind===draftKind);
    if(current!==view||!panel.isConnected)return;
-   renderDay(getDiaryDay(targets.diary?[targets.diary]:[],date),targets,drafts);
+   const day=getDiaryDay(targets.diary?[targets.diary]:[],date);
+   const recipes=day.entries.some(e=>e.snapshot.kind==='dish-v1')?await readDiaryStore(db,'recipes'):[];
+   if(current!==view||!panel.isConnected)return;
+   renderDay(day,targets,drafts,recipes);
    restorePosition(anchor);
   }catch(e){if(current===view&&panel.isConnected)showError(content,e);}
  }
- function renderDay(day,targets,drafts){
+ function renderDay(day,targets,drafts,recipes){
   content.replaceChildren();
   const dates=add(content,'div');dates.className='diary-actions';
   button(dates,'Vorheriger Tag',()=>showDay(localDate(calendarDate(day.date,-1))));
@@ -200,7 +202,18 @@ export async function renderDiary(panel,db,route,nav){
     macros(card,[entry]);
     if(entry.note)add(card,'p',entry.note);
     const controls=add(card,'div');controls.className='diary-actions';
-    button(controls,'Eintrag bearbeiten',()=>visit('entry',meal,{id:entry.id,anchor:mealAnchor(detail)}));
+    button(controls,dish?'Gericht bearbeiten':'Eintrag bearbeiten',()=>visit('entry',meal,{id:entry.id,anchor:mealAnchor(detail)}));
+    if(dish){
+     const saved=recipes.find(r=>r.kind==='recipe-v1'&&r.sourceDishId===entry.id);
+     const linked=recipes.find(r=>r.kind==='recipe-v1'&&r.id===snapshot.recipeId);
+     if(saved||linked){
+      const recipe=saved??linked;
+      button(controls,recipe.archived?'Rezept im Archiv':'Rezept öffnen',()=>nav.visit(recipe.archived?
+       {page:'menu',view:'archivedRecipes'}:{page:'recipes',view:'detail',id:recipe.id}));
+     }
+     if(!saved)button(controls,snapshot.recipeId?'Als neue Variante speichern':'Als Rezept speichern',()=>
+      nav.visit({page:'recipes',view:'fromDish',date:day.date,id:entry.id,revision:day.revision,collapsed}));
+    }
     button(controls,'Eintrag löschen',()=>{
      if(confirm('Diesen Tagebucheintrag löschen?'))changeDay(status,day,row=>{
       row.entries=row.entries.filter(item=>item.id!==entry.id);
@@ -428,7 +441,7 @@ export async function renderDiary(panel,db,route,nav){
  else if(route.id){
   const entry=day.entries.find(item=>item.id===route.id&&item.mealId===meal.id);
   if(!entry)return fallback();
-  if(entry.snapshot.kind==='dish-v1')editServing(content,db,nav,day,entry,()=>showDay(day.date,route.anchor));
+  if(entry.snapshot.kind==='dish-v1')await editServing(content,db,nav,day,entry,()=>showDay(day.date,route.anchor));
   else editEntry(day,meal,entry.snapshot,entry,null,route.anchor);
  }else{
   const [foods,nutrients]=await Promise.all(['foods','nutrients'].map(store=>readDiaryStore(db,store)));

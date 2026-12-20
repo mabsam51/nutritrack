@@ -295,7 +295,7 @@ export function targetOverview(parent,db,day,{state,nutrition},reload,guard){
   const short={energy_kcal:'kcal',protein_g:'E',carbohydrates_g:'KH',fat_g:'F'};
   const heading=add(text,'strong',short[key]??title);
   heading.title=title;heading.setAttribute('aria-label',title);
-  add(text,'span',(actual===null?'unbekannt':format(actual))+(goal?' / '+format(goal.value):''));
+  add(text,'span',(actual===null?'unbekannt':format(actual)+(sum?.partial?' (Teilsumme)':''))+(goal?' / '+format(goal.value):''));
   if(goal){
    const {percent,message,warning}=evaluateGoal(goal,actual,sum?.partial);
    if(main.includes(key)&&dailyGoal?.matrix&&goal.value>0){
@@ -310,7 +310,6 @@ export function targetOverview(parent,db,day,{state,nutrition},reload,guard){
    }
    add(text,'small',types[goal.type]+' · '+message,warning?'nz-warning':'');
   }
-  if(sum?.partial)add(text,'small','Unvollständige Teilsumme – tatsächliche Aufnahme kann höher sein.');
  }
  for(const key of main)display(root,key);
  if(root.querySelector('.tol-ring,.tol-bar')){

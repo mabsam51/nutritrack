@@ -29,6 +29,12 @@ Für die weitere Projektarbeit gelten dauerhaft folgende Regeln.
 9. Tatsächliche Rückmeldungen, Prüfungen und Abnahmeentscheidungen dokumentieren.
 10. Ausdrückliche Freigabe des nächsten Entwicklungsschritts.
 
+### Risikoorientierte Freigabe ab b011
+
+Der Auftraggeber genehmigte am 20.12.2026 die risikoorientierte Anwendung der Schritte 7 bis 10. Bei eindeutigen technischen Nachweisen für die geänderten Funktionen und die Datenintegrität kann die Projektleitung eine direkte PROD-Veröffentlichung ohne erneute öffentliche TEST-Stufe empfehlen. Bei fehlendem Nachweis oder einem offenen Fehler bleibt die Veröffentlichung gesperrt. Den konkreten Befund melden und erforderlichenfalls gezielt TEST beantragen. Frühere Abnahmen gelten nur im belegten Umfang.
+
+Vor der Veröffentlichung sind der aktuelle externe PROD-Vollbackupstand, die externe Ablage der geprüften Arbeitsstandsicherung und die konkrete PROD-Freigabe ausdrücklich zu bestätigen. Git-Integration bleibt gesondert freigabepflichtig. Für 0.4.3 ausschließlich auf `develop/0.4.3` integrieren. Der Push auf `prod-pages` löst die Veröffentlichung aus. Dafür nur geprüfte Laufzeitdateien, Lizenz und leere `.nojekyll` mit neutraler Identität auf den bisherigen Pages-Commit aufsetzen. Keine Quellhistorie, internen Dokumente, Belege oder persönlichen Daten übernehmen. Vorab Inventar, Bytegleichheit und Datenschutz, danach Deployment, Build, Offline-Betrieb und unverändertes TEST prüfen. Origin, Pages-Quelle und `main` bleiben erhalten. PS-01 bis PS-15 und MK-01 bis MK-15 gelten weiter.
+
 ## Intelligente Modellauswahl und Nutzungskontingentoptimierung
 
 Diese Regelungen gelten dauerhaft für die ChatGPT-Projektleitung und Codex während sämtlicher Projektphasen und Arbeitsaufträge.

@@ -1,5 +1,11 @@
 # Änderungshistorie
 
+## 0.4.3-b011 – Gerichte bearbeiten und als Rezept speichern
+
+- B011-01 bis B011-06 lokal umgesetzt und [gezielt geprüft](TESTPLAN.md#b011). Keine öffentliche Bereitstellung. Datenbankversion 4 und Sicherungsformat 1 unverändert.
+- Teilsummen direkt am Nährwert. Gemeinsame Eingabe für Gerichte und Rezepte, leere Suche für neue Zutaten, bearbeitbare Buchungen mit Nachschlag und unabhängige Übernahme als Vorlage.
+- b010 wurde laut Auftraggeber im technischen und praktischen Prüfumfang abgenommen. Der abgeschlossene PROD-Wechsel auf den getrennten Anwendungsbaum und die neue risikoorientierte Freigaberegel sind im [Projektstatus](PROJEKTSTATUS.md) festgehalten.
+
 ## 0.4.3-b010 – Technisch abgenommene Bildkorrektur
 
 - Ältere Produkt-Tagebucheinträge ohne gespeichertes Bildfeld zeigen bei passender Lebensmittelzuordnung das aktuelle Produktbild als gekennzeichnete Vorschau. Aufruf der bestehenden Großansicht. Historische Bilder und ausdrücklich leere Bildzuordnungen behalten Vorrang.
@@ -419,8 +425,14 @@ Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funkt
 
 <!-- begin app-history -->
 
-### 0.4.3-b010 – Vorschau für ältere Tagebucheinträge
+### 0.4.3-b011 – Gerichte bearbeiten und als Rezept speichern
 Entwicklung
+- **Erweitert** Gebuchte Gerichte lassen sich mit Zutaten, Gefäß und Verzehr korrigieren oder als unabhängige Vorlage speichern.
+- **Verbessert** Gerichte und Rezepte verwenden gemeinsame Eingabefelder. Jede neue Zutat startet mit einer leeren Suche.
+- **Verbessert** Die Mahlzeitenübersicht zeigt Teilsummen gezielt beim betroffenen Nährwert an.
+
+### 0.4.3-b010 – Vorschau für ältere Tagebucheinträge
+PROD · 20.12.2026
 - **Korrigiert** Ältere Produkt-Tagebucheinträge ohne gespeichertes Bildfeld zeigen bei verfügbarer Zuordnung eine klar gekennzeichnete aktuelle Produktvorschau.
 
 ### 0.4.3-b009 – Schutz offener Entwürfe beim Versionswechsel

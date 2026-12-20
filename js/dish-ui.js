@@ -1,13 +1,12 @@
 import {add,action,field,protect,fmt,photoPicker,vesselOptions} from './kitchen-ui.js';
 import {thumbnail} from './thumb.js';
-import {favorites,byId,netWeight,requireThat} from './kitchen-data.js';
-import {draftKind,newDraft,saveDraft,vesselSnapshot,totals,share,book,corrected,recipeKind,fromRecipe} from './dish-data.js';
-import {readDiaryStore,createSnapshot,diaryUnits,standard,parseQuantity,changeDiary} from './diary-data.js';
+import {favorites,alphabetical,byId,netWeight,requireThat} from './kitchen-data.js';
+import {draftKind,newDraft,saveDraft,vesselSnapshot,totals,share,book,fromBooking,recipeNotes,updateBooking,recipeKind,fromRecipe} from './dish-data.js';
+import {readDiaryStore,createSnapshot,diaryUnits,standard,parseQuantity} from './diary-data.js';
 
 export function nutrition(host,label,calculated){
  const details=add(host,'details');
- add(details,'summary',label+' · '+fmt(calculated.values.energy_kcal)+' kcal'+
-  (calculated.partial.length?' · unvollständig':''));
+ add(details,'summary',label+' · '+(calculated.partial.includes('energy_kcal')?'mind. ':'')+fmt(calculated.values.energy_kcal)+' kcal');
  const list=add(details,'dl');list.className='diary-balance';
  const line=(key,name,value)=>{
   const div=add(list,'div');
@@ -15,16 +14,18 @@ export function nutrition(host,label,calculated){
  };
  for(const [key,value] of Object.entries(calculated.values))line(key,standard[key]??key,value);
  for(const a of calculated.additional)line(JSON.stringify([a.name.trim().toLowerCase(),a.unit.trim()]),a.name+' ('+a.unit+')',a.value);
- if(Object.values(calculated.values).includes(null))add(details,'p','Unbekannte Werte werden nicht als Null gezählt.');
 }
-export function ingredientEditor(host,db,nav,row,data,changed,canCreate){
+function ingredientEditor(host,db,nav,row,data,changed,route){
  add(host,'h3','Zutaten');
  const list=add(host,'div');
  const picker=add(host,'details');add(picker,'summary','Zutat hinzufügen');
  const query=field(picker,'Produkt suchen','','search');
  const filter=field(picker,'Produktauswahl','all',[['all','Alle'],['favorite','Favoriten'],['recent','Zuletzt verwendet']]);
  const matches=add(picker,'div');
- if(canCreate)action(picker,'Fehlendes Produkt anlegen',()=>nav.visit({page:'foods',view:'product'}));
+ if(route)action(picker,'Fehlendes Produkt anlegen',()=>{
+  route.search={query:query.value,filter:filter.value};
+  nav.visit({page:'foods',view:'product'});
+ });
  const recent=new Map();
  function seen(id,time){if((recent.get(id)??'')<time)recent.set(id,time);}
  for(const day of data.diary)if(day.kind==='diary-day-v1')for(const e of day.entries){
@@ -67,13 +68,116 @@ export function ingredientEditor(host,db,nav,row,data,changed,canCreate){
    try{
     const snapshot=base(food);
     row.ingredients.push({snapshot,amount:'',unitId:diaryUnits(snapshot)[0].id,archivedAccepted:false});
-    picker.open=false;draw();changed();list.querySelectorAll('input[inputmode=decimal]')[row.ingredients.length-1].focus();
+    picker.open=false;query.value='';filter.value='all';draw();changed();list.querySelectorAll('input[inputmode=decimal]')[row.ingredients.length-1].focus();
    }catch(e){alert(e.message);}
   });
  }
+ query.autocomplete='off';
+ // Returning from product creation resumes this search. Any new selection starts empty.
+ if(route?.search){
+  query.value=route.search.query;filter.value=route.search.filter;
+  delete route.search;picker.open=true;search();
+ }
+ picker.firstElementChild.addEventListener('click',()=>{
+  if(!picker.open){query.value='';filter.value='all';}
+ });
  picker.ontoggle=()=>{if(picker.open)search();};
  query.oninput=filter.oninput=search;draw();
 }
+export function compositionEditor(host,db,nav,data,row,changed,block,route){
+ const recipe=row.kind===recipeKind;
+ const meta=recipe?row:row.details;
+ const bind=(parent,target,key,label,type='text')=>field(parent,label,target[key],type,v=>{target[key]=v;changed();});
+ bind(host,row,'name',recipe?'Bezeichnung':'Gerichtsname');
+ if(recipe)bind(host,row,'favorite','Favorit','checkbox');
+ ingredientEditor(host,db,nav,row,data,changed,route);
+ const photo=photoPicker(host,db,row,'GER',changed,block);
+ const extra=add(host,'details');
+ add(extra,'summary','Kategorie, Anleitung und Notizen');
+ const groups=data.categories.filter(x=>x.kind==='recipe-category').sort(alphabetical);
+ const choices=[['','Ohne Kategorie'],...groups.map(g=>[g.id,g.name])];
+ if(meta.categoryId&&!byId(groups,meta.categoryId)){
+  choices.push([meta.categoryId,'Frühere Kategorie nicht verfügbar']);
+  extra.open=true;
+ }
+ field(extra,'Kategorie',meta.categoryId??'',choices,v=>{meta.categoryId=v||null;changed();});
+ bind(extra,meta,'instructions','Beschreibung oder Zubereitung','textarea');
+ bind(extra,meta,'notes','Notizen','textarea');
+ const options=vesselOptions(data.categories);
+ if(recipe){
+  if(row.vesselId&&!options.some(([id])=>id===row.vesselId)){
+   add(host,'p','Das frühere Gefäß ist nicht mehr verfügbar.');row.vesselId=null;
+  }
+  field(host,'Bevorzugtes Gefäß',row.vesselId??'',options,v=>{row.vesselId=v||null;changed();});
+  bind(host,row,'net','Fertiges Referenzgewicht (g)','decimal');
+  bind(host,row,'portions','Gesamtportionen','decimal');
+  return {photo};
+ }
+ const stored=row.vessel,legacyKey='snapshot:'+stored?.id;
+ if(stored){
+  const current=byId(data.categories,stored.id);
+  if(current?.kind!=='vessel'||current.tare!==stored.tare||current.name!==stored.name){
+   add(host,'p','Früheres Gefäß geändert oder gelöscht. Die gespeicherte Tara bleibt bis zur Neuauswahl erhalten.');
+   options.push([legacyKey,stored.name+' · '+fmt(stored.tare)+' g (gespeichert)']);
+  }
+ }
+ let confirmed;
+ field(host,'Berechnung',row.mode,[['weight','Gewicht'],['portions','Portionen']],v=>{
+  row.mode=v;row.consumed='';amount.value='';resetConfirmation();changed();
+ });
+ field(host,'Küchengefäß',options.some(([k])=>k===legacyKey)?legacyKey:stored?.id??'',options,id=>{
+  row.vessel=id===legacyKey?stored:vesselSnapshot(byId(data.categories,id));
+  if(tare){tare.value=row.vessel?.tare??'';tare.parentElement.hidden=!row.vessel;}
+  row.weight='';weight.value='';resetConfirmation();changed();
+ });
+ // A correction applies only to this booking, never to the saved vessel.
+ const tare=row.kind===draftKind?null:field(host,'Tara für diese Buchung (g)',row.vessel?.tare,'decimal',v=>{
+  let value=null;
+  try{value=parseQuantity(v);}catch{ /* Keep the invalid input visible and block saving. */ }
+  row.vessel={...row.vessel,tare:value};changed();
+ });
+ if(tare)tare.parentElement.hidden=!row.vessel;
+ const weight=field(host,'Gewicht (g)',row.weight,'decimal',v=>{
+  row.weight=v;resetConfirmation();changed();
+ });
+ const portions=bind(host,row,'portions','Gesamtportionen','decimal');
+ const amount=bind(host,row,'consumed','Mein Verzehr','decimal');
+ function resetConfirmation(){
+  if(confirmed){row.confirmed=false;confirmed.checked=false;}
+  layout();
+ }
+ function layout(){
+  const byWeight=row.mode==='weight';
+  if(confirmed){confirmed.parentElement.hidden=!byWeight;confirmed.checked=row.confirmed;}
+  weight.parentElement.firstChild.data=(row.vessel?'Bruttogewicht':'Nettogewicht')+' (g)'+(byWeight?'':' · optional')+' ';
+  portions.parentElement.firstChild.data='Gesamtportionen'+(byWeight?' · optional':'')+' ';
+  amount.parentElement.firstChild.data=byWeight?'Mein Verzehr (g) ':'Meine Portionen ';
+ }
+ if(row.recipeId){
+  const source=byId(data.recipeVersions,row.baseId);
+  if(source?.net)add(host,'p','Referenzgewicht: '+fmt(source.net)+' g netto. Tatsächliches Endgewicht prüfen.');
+  if(source?.vesselId&&!row.vessel)add(host,'p','Kein Gefäß übernommen. Bitte Gewicht und Gefäß prüfen.');
+  confirmed=bind(host,row,'confirmed','Endgewicht geprüft und bestätigt','checkbox');
+ }
+ layout();
+ add(host,'small','Der Anteil setzt eine gleichmäßige Verteilung voraus. Getrennte Speisen als eigene Gerichte buchen.');
+ return {photo,amount};
+}
+
+function servingPreview(preview,row){
+ preview.replaceChildren();
+ try{
+  nutrition(preview,'Gesamt',totals(row.ingredients));
+  if(row.mode==='weight'){
+   const net=netWeight(row.weight,row.vessel);
+   add(preview,'p','Fertig: '+fmt(net)+' g netto');
+   nutrition(preview,'Je 100 g',totals(row.ingredients,100/net));
+  }else nutrition(preview,'Je Portion',totals(row.ingredients,1/parseQuantity(row.portions)));
+  const result=share(row);
+  nutrition(preview,'Mein Anteil · '+fmt(result.ratio*100)+' %',result.calculated);
+ }catch(e){add(preview,'p',e.message);}
+}
+
 export async function kitchenData(db){
  const names=['preparations','foods','nutrients','categories','recipes','recipeVersions','diary'];
  return Object.fromEntries(await Promise.all(names.map(async n=>[n,await readDiaryStore(db,n)])));
@@ -115,67 +219,14 @@ export async function editDraft(host,db,nav,route,day,meal){
  function bind(key,title,type='text'){
   return field(host,title,row[key],type,v=>{row[key]=v;changed();});
  }
- bind('name','Gerichtsname');
- ingredientEditor(host,db,nav,row,data,changed,true);
- photo=photoPicker(host,db,row,'GER',changed,block);
- let confirmed;
- field(host,'Berechnung',row.mode,[['weight','Gewicht'],['portions','Portionen']],v=>{
-  row.mode=v;row.consumed='';amount.value='';row.confirmed=false;layout();changed();
- });
- const options=vesselOptions(data.categories);
- if(row.vessel){
-  const previous=row.vessel;
-  const pair=options.find(([id])=>id===row.vessel.id);
-  const caption=row.vessel.name+' · '+fmt(row.vessel.tare)+' g (gespeichert)';
-  if(!pair||byId(data.categories,previous.id).tare!==previous.tare){
-   add(host,'p','Früheres Gefäß geändert oder gelöscht. Die gespeicherte Tara bleibt bis zur Neuauswahl erhalten.');
-   options.push(['snapshot:'+previous.id,caption]);
-  }
- }
- const stored=row.vessel,legacyKey='snapshot:'+stored?.id;
- const vessel=field(host,'Küchengefäß',options.some(([k])=>k===legacyKey)?legacyKey:stored?.id??'',options,id=>{
-  row.vessel=id===legacyKey?stored:vesselSnapshot(byId(data.categories,id));
-  row.weight='';weight.value='';row.confirmed=false;layout();changed();
- });
- const weight=field(host,'Gewicht (g)',row.weight,'decimal',v=>{
-  row.weight=v;row.confirmed=false;
-  if(confirmed)confirmed.checked=false;
-  changed();
- });
- const portions=bind('portions','Gesamtportionen','decimal');
- const amount=bind('consumed','Mein Verzehr','decimal');
- function layout(){
-  const byWeight=row.mode==='weight';
-  vessel.parentElement.hidden=weight.parentElement.hidden=!byWeight;
-  portions.parentElement.hidden=byWeight;
-  if(confirmed){confirmed.parentElement.hidden=!byWeight;confirmed.checked=row.confirmed;}
-  weight.parentElement.firstChild.data=row.vessel?'Bruttogewicht (g) ':'Nettogewicht (g) ';
-  amount.parentElement.firstChild.data=byWeight?'Mein Verzehr (g) ':'Meine Portionen ';
- }
+ row.details??=recipeNotes(byId(data.recipeVersions,row.baseId));
+ photo=compositionEditor(host,db,nav,data,row,changed,block,route).photo;
  if(row.recipeId){
-  const source=byId(data.recipeVersions,row.baseId);
-  if(source?.net)add(host,'p','Referenzgewicht: '+fmt(source.net)+' g netto. Tatsächliches Endgewicht prüfen.');
-  if(source?.vesselId&&!row.vessel)add(host,'p','Kein Gefäß übernommen. Bitte Gewicht und Gefäß prüfen.');
-  confirmed=bind('confirmed','Endgewicht geprüft und bestätigt','checkbox');
   field(host,'Rezept speichern',row.save,[['once','Nur diese Zubereitung'],['update','Rezept aktualisieren'],['new','Als neue Variante']],v=>{row.save=v;changed();});
  }else field(host,'Als Rezept speichern',row.save==='new','checkbox',v=>{row.save=v?'new':'once';changed();});
- layout();
- add(host,'small','Der Anteil setzt eine gleichmäßige Verteilung voraus. Getrennte Speisen als eigene Gerichte buchen.');
  bind('time','Verzehrzeit','time');bind('note','Notiz','textarea');
  preview=add(host,'section');preview.setAttribute('aria-live','polite');
- function recalculate(){
-  preview.replaceChildren();
-  try{
-   nutrition(preview,'Gesamt',totals(row.ingredients));
-   if(row.mode==='weight'){
-    const net=netWeight(row.weight,row.vessel);
-    add(preview,'p','Fertig: '+fmt(net)+' g netto');
-    nutrition(preview,'Je 100 g',totals(row.ingredients,100/net));
-   }else nutrition(preview,'Je Portion',totals(row.ingredients,1/parseQuantity(row.portions)));
-   const result=share(row);
-   nutrition(preview,'Mein Anteil · '+fmt(result.ratio*100)+' %',result.calculated);
-  }catch(e){add(preview,'p',e.message);}
- }
+ function recalculate(){servingPreview(preview,row);}
  recalculate();
  const error=add(host,'p');error.setAttribute('role','alert');
  action(host,'Verzehr buchen',async()=>{
@@ -185,7 +236,7 @@ export async function editDraft(host,db,nav,route,day,meal){
    await pending;
    requireThat(!dirty,'Entwurf ist nicht gesichert. Änderungen prüfen.');
    if(row.save==='update'&&!confirm('Aktuelles Rezept als neue Version speichern?'))return;
-   await book(db,structuredClone(row),day);
+   await book(db,structuredClone(row),day,data);
    route.collapsed.set(day.date+':'+meal.id,false);
    clear();back();
   }catch(e){error.textContent=e.message;}finally{block(false);}
@@ -210,7 +261,7 @@ export function showIngredients(host,db,s){
 export async function chooseRecipe(host,db,nav,day,meal,collapsed){
  add(host,'h2','Gespeichertes Gericht/Rezept auswählen');
  const data=await kitchenData(db);
- const query=field(host,'Rezepte suchen','','search'),list=add(host,'div');
+ const query=field(host,'Gerichte & Rezepte suchen','','search'),list=add(host,'div');
  query.oninput=()=>{
   list.replaceChildren();
   for(const r of data.recipes.filter(r=>r.kind===recipeKind&&!r.archived&&r.name.toLowerCase().includes(query.value.toLowerCase())).sort(favorites)){
@@ -224,50 +275,49 @@ export async function chooseRecipe(host,db,nav,day,meal,collapsed){
     }catch(e){alert(e.message);}finally{host.inert=false;}
    });
   }
-  if(!list.children.length)add(list,'p','Keine passenden aktiven Rezepte.');
+  if(!list.children.length)add(list,'p','Keine passenden aktiven Gerichte oder Rezepte.');
  };
  query.oninput();
  action(host,'Zur Tagesübersicht',()=>nav.visit({page:'today',date:day.date,collapsed}));
 }
-export function editServing(host,db,nav,day,entry,back){
+export async function editServing(host,db,nav,day,entry,back){
+ const data=await kitchenData(db);
+ if(!host.isConnected)return;
  host.className='kitchen';
- const s=entry.snapshot;
- add(host,'h2',s.name);showIngredients(host,db,s);
- add(host,'p','Gesamt: '+fmt(s.total)+' '+entry.unitLabel+(s.vessel?' · '+s.vessel.name+' · Tara '+fmt(s.vessel.tare)+' g':''));
- const amount=field(host,'Verzehr ('+entry.unitLabel+')',entry.amount,'decimal');
- const extra=field(host,'Nachschlag','','decimal');
- const message=add(host,'p');message.setAttribute('role','alert');
- action(host,'Nachschlag addieren',()=>{
-  try{
-   const total=Number((parseQuantity(amount.value)+parseQuantity(extra.value)).toPrecision(15));
-   corrected(entry,total);amount.value=String(total);extra.value='';redraw();
-  }catch(e){message.textContent=e.message;}
- });
- const time=field(host,'Verzehrzeit',entry.time,'time'),note=field(host,'Notiz',entry.note,'textarea');
- const preview=add(host,'div');
+ const row=fromBooking(entry,data);
  let dirty=false,busy=false;
  const clear=protect(nav,host,()=>dirty,()=>busy);
- function redraw(){
-  dirty=true;preview.replaceChildren();message.textContent='';
-  try{
-   const next=corrected(entry,parseQuantity(amount.value));
-   nutrition(preview,'Mein Anteil · '+fmt(next.amount/s.total*100)+' %',next.calculated);
-  }catch(e){message.textContent=e.message;}
+ const block=value=>{host.inert=busy=value;};
+ add(host,'h2','Gericht bearbeiten');
+ add(host,'small','Nur diese Buchung wird geändert. Gespeicherte Rezepte bleiben unverändert.');
+ let mode=row.mode;
+ function changed(){
+  if(mode!==row.mode){extra.value='';mode=row.mode;}
+  dirty=true;message.textContent='';servingPreview(preview,row);
  }
- host.oninput=redraw;redraw();dirty=false;
+ const {photo,amount}=compositionEditor(host,db,nav,data,row,changed,block);
+ const extra=field(host,'Nachschlag','','decimal',changed);
+ action(host,'Nachschlag addieren',()=>{
+  try{
+   const total=Number((parseQuantity(row.consumed)+parseQuantity(extra.value)).toPrecision(15));
+   share(row,String(total));
+   amount.value=row.consumed=String(total);
+   extra.value='';changed();
+  }catch(e){message.textContent=e.message;}
+ });
+ field(host,'Verzehrzeit',row.time,'time',v=>{row.time=v;changed();});
+ field(host,'Notiz',row.note,'textarea',v=>{row.note=v;changed();});
+ const preview=add(host,'section');preview.setAttribute('aria-live','polite');
+ const message=add(host,'p');message.setAttribute('role','alert');
+ servingPreview(preview,row);
  action(host,'Änderungen speichern',async()=>{
   if(busy)return;
-  host.inert=busy=true;
+  block(true);
   try{
    requireThat(!extra.value,'Nachschlag zuerst addieren oder Feld leeren.');
-   requireThat(time.value,'Bitte Verzehrzeit eingeben.');
-   const next={...corrected(entry,parseQuantity(amount.value)),time:time.value,note:note.value};
-   await changeDiary(db,[day],days=>{
-    const row=days.get(day.date);
-    row.entries=row.entries.map(e=>e.id===entry.id?next:e);
-   });
+   await updateBooking(db,day,entry,row,photo.current(),data);
    clear();back();
-  }catch(e){message.textContent=e.message;}finally{host.inert=busy=false;}
+  }catch(e){message.textContent=e.message;}finally{block(false);}
  });
  action(host,'Abbrechen',back);
 }

@@ -1,5 +1,24 @@
 [
   {
+    "version": "0.4.3-b011",
+    "title": "Gerichte bearbeiten und als Rezept speichern",
+    "changes": [
+      {
+        "category": "Erweitert",
+        "text": "Gebuchte Gerichte lassen sich mit Zutaten, Gefäß und Verzehr korrigieren oder als unabhängige Vorlage speichern."
+      },
+      {
+        "category": "Verbessert",
+        "text": "Gerichte und Rezepte verwenden gemeinsame Eingabefelder. Jede neue Zutat startet mit einer leeren Suche."
+      },
+      {
+        "category": "Verbessert",
+        "text": "Die Mahlzeitenübersicht zeigt Teilsummen gezielt beim betroffenen Nährwert an."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
     "version": "0.4.3-b010",
     "title": "Vorschau für ältere Tagebucheinträge",
     "changes": [
@@ -8,7 +27,8 @@
         "text": "Ältere Produkt-Tagebucheinträge ohne gespeichertes Bildfeld zeigen bei verfügbarer Zuordnung eine klar gekennzeichnete aktuelle Produktvorschau."
       }
     ],
-    "stage": "Entwicklung"
+    "stage": "PROD",
+    "date": "20.12.2026"
   },
   {
     "version": "0.4.3-b009",

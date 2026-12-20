@@ -1,5 +1,20 @@
 # NutriTrack – Pflichtenheft 1.0
 
+## 0.4.3-b011 · Ergänzungen zum Tagebuch und zur Rezeptverwaltung
+
+Genehmigt im gebündelten Auftrag vom 20.12.2026. Die 208 Anforderungen, 19 Detailentscheidungen und G1 bis G3 bleiben erhalten. Es gelten weiterhin DB4 mit 13 Stores, Format 1 mit zwölf exportierten Stores, beide Grenzen von 512 MiB und die bestehenden Schutzregeln.
+
+| ID | Verbindliches Verhalten |
+| --- | --- |
+| B011-01 | Fehlende optionale Werte erzeugen keinen pauschalen Warntext. Unbekannt, echte Null und Teilsummen bleiben unterscheidbar. Aggregation und Zielauswertung bleiben erhalten. |
+| B011-02 | Den gewählten Eintrag aus seiner Momentaufnahme korrigieren. Zutaten, Einheiten, Name, Gefäß, Tara, Endgewicht, Portionen und Verzehr sind bearbeitbar. Nur die betroffene Buchung wird unter gleicher ID ersetzt. Nachschlag, Abbruch und Löschen bleiben möglich. |
+| B011-03 | Die optionale Checkbox ist anfangs aus. Eine nachträgliche Übernahme erzeugt auf ausdrücklichen Wunsch eine unabhängige versionierte Vorlage ohne erneute Buchung. Doppelübernahme verhindern und vorhandene Vorlagen schützen. |
+| B011-04 | Gemeinsame Eingabekomponenten für Zutaten, Einheiten, Fotos, optionale Kategorie, Beschreibung und Notizen sowie Referenzgrößen. Für den Verzehr ist die gewählte Grundlage verbindlich. Reine Vorlagen erfordern weder Verzehr noch Referenzgrößen. |
+| B011-05 | Eine Verwaltung „Gerichte & Rezepte“, kurze Navigation „Rezepte“. Keine zusätzliche Entitätsklasse. |
+| B011-06 | Jede neue Zutat startet mit leerer Suche und Menge sowie einer passenden Produkteinheit. Eingetragene Zeilen und die Rückkehr aus der Produktanlage bleiben geschützt. |
+
+Die Buchung enthält bereits eine eigene Zubereitung. Sie wird getrennt von Vorlagen und deren Versionen bearbeitet. Weitere Angaben stehen optional in `details` des Entwurfs oder der Momentaufnahme. Die jeweils zweite Basis ist optional. Eingetragene Werte müssen gültig sein. Die Referenz `sourceDishId` am nachträglich angelegten Rezept verhindert doppelte Übernahmen. Sie ist eine Herkunftskennung und setzt den dauerhaften Bestand des Tagebucheintrags nicht voraus. Die eigene Rezept-ID und die Versionskennungen bleiben unabhängig. Bewusst duplizierte Varianten übernehmen die Herkunftskennung nicht. Bestehende Datensätze werden beim Öffnen nicht umgeschrieben.
+
 <a id="g3"></a>
 ## 0.4.3-b009 · G3 · genehmigte Festlegungen
 

@@ -1,6 +1,36 @@
 # NutriTrack – Projektstatus
 
-## Maßgeblicher Stand · 0.4.3-b010 · technisch abgenommen
+## Maßgeblicher Stand · 0.4.3-b011 · lokal geprüft, Veröffentlichung offen
+
+20.12.2026 · Genehmigung des Auftraggebers zum gebündelten Entwicklungsauftrag
+
+> Ich genehmige die vollständige Umsetzung von B011-01 bis B011-06 gemäß beigefügtem Entwicklungsauftrag sowie die Anwendung des neuen risikoorientierten Freigabeverfahrens.
+>
+> Bearbeite alle sechs Punkte in einem Zug. Konzentriere die technischen Prüfungen auf die tatsächlich geänderten Funktionen und die Datenintegrität.
+>
+> Bereite bei erfolgreichen Prüfergebnissen die direkte PROD-Veröffentlichung über prod-pages vor, ohne erneute öffentliche TEST-Bereitstellung.
+>
+> Keine unnötigen Wiederholungsprüfungen, keine zusätzlichen Optimierungen und keine Umstrukturierungen. Informiere mich unmittelbar bei einem tatsächlichen sicherheitskritischen Hindernis.
+
+Alle sechs Punkte sind in der getrennten Arbeitskopie umgesetzt. Die [sieben gezielten Prüfgruppen](TESTPLAN.md#b011) bestanden in Chromium mit synthetischen Daten. Die historischen Anforderungen und Entscheidungen bleiben erhalten. Die bereits technisch geprüften Pfade für DB4, Sicherungsformat 1 und die beiden 512-MiB-Grenzen wurden nicht geändert. Neue optionale Angaben in den Datensätzen erfordern einen kompatiblen Leser. Eine b010-ZIP ließ sich in b011 wiederherstellen. Der b010-Prüfer lehnte die neue b011-Beispielsicherung ab. Rückfall durch einfaches Zurückschalten auf b010 nach neuen Schreibvorgängen vermeiden.
+
+| Bereich | Geprüfte Referenz |
+| --- | --- |
+| Quelle | `develop/0.4.3` auf `2a784e49d300f9d8bdbcaf19492ec2072e14e58e`, Tree `8ed543f5fa945ad56a77f493527b979a8e2cacf7` |
+| Aktuelles PROD | b010, `prod-pages` auf `647bacfb5f38178b901f2ed6ddff840fbaba9be0`, Workflow 50593105424, Deployment 8700430763 |
+| TEST | b010 auf `f2a469302a54562545bf12f4fc437a6e7e8abf4b`, unverändert |
+| main | `d18c23ba59e960c4d6af874d52814f29839891c5`, unverändert |
+| Lokaler PROD-Kandidat | 56 Dateien einschließlich Lizenz und leerer .nojekyll, 55 Quelldateien bytegleich zur Arbeitskopie, keine internen Projektdokumente. Nur lokal unter simulierter PROD-Origin geprüft. |
+
+**Nächste Entscheidung.** Nach der [risikoorientierten Regel](AGENTS.md#risikoorientierte-freigabe-ab-b011) wird die direkte Veröffentlichung ohne erneute öffentliche TEST-Stufe empfohlen. Zuvor sind die externe Ablage des neuen Komplettpakets samt SHA-256, eine aktuelle externe Vollsicherung der persönlichen b010-PROD-Daten sowie Abnahme, Git-Integration und direkte PROD-Freigabe zu bestätigen. Weder der b010-Sicherungsnachweis vor dessen Veröffentlichung noch frühere Freigaben decken diese Schritte ab. Keine b011-Git-Integration, Veröffentlichung oder praktische Abnahme. Native Wiederherstellung und F-008 bleiben offen.
+
+### Rückblick auf b010 · Freigabe und Umstellung
+
+> Ich bestätige die vollständige externe Sicherung meines aktuellen PROD-Datenbestands, nehme NutriTrack 0.4.3-b010 im nachgewiesenen technischen und praktischen Prüfumfang ab und genehmige die PROD-Veröffentlichung einschließlich Datenbankmigration und abschließender Datenschutzprüfung. Die verbleibenden Prüfeinschränkungen nehme ich zur Kenntnis. TEST bleibt unverändert.
+
+Der Auftraggeber meldete die gezielten b010-iPhone-Prüfungen als bestanden. Für den separat genehmigten reinen Anwendungsbaum wurde die Quelle auf `prod-pages` im Stammverzeichnis umgestellt. Die frühere Pages-Bestätigung für b010 belegt erfolgreichen Build 1484437522 und das oben genannte Deployment auf https://mabsam51.github.io/nutritrack/. Die damalige Proxy-Sperre verhinderte einen direkten öffentlichen HTTPS-Test aus Codex. Die lokale Simulation ist separat ausgewiesen.
+
+## Historischer Stand · 0.4.3-b010 · technisch abgenommen
 
 > Ich nehme NutriTrack 0.4.3-b010 im nachgewiesenen technischen Prüfumfang vollständig ab.
 >
