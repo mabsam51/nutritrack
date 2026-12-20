@@ -1,7 +1,7 @@
-import {add,action,field,protect,fmt,photoPicker,vesselOptions,categories} from './kitchen-ui.js';
+import {add,action,field,protect,fmt,categories} from './kitchen-ui.js';
 import {favorites,alphabetical,byId,requireThat} from './kitchen-data.js';
-import {blankRecipe,recipeKind,flagRecipe,saveRecipe,totals} from './dish-data.js';
-import {ingredientEditor,nutrition,showIngredients,kitchenData} from './dish-ui.js';
+import {blankRecipe,recipeKind,flagRecipe,saveRecipe,totals,recipeFromBooking} from './dish-data.js';
+import {compositionEditor,nutrition,showIngredients,kitchenData} from './dish-ui.js';
 import {parseQuantity} from './diary-data.js';
 import {thumbnail} from './thumb.js';
 
@@ -17,40 +17,26 @@ function quantities(host,row){
   }
  }catch(e){add(host,'p',e.message);}
 }
-function edit(host,db,nav,data,row,done){
+function edit(host,db,nav,data,row,done,origin){
  let busy=false,dirty=false;
  const clear=protect(nav,host,()=>dirty,()=>busy);
  const mark=()=>{dirty=true;};
  const block=v=>{busy=host.inert=v;};
- const bind=(key,label,type='text')=>field(host,label,row[key],type,v=>{row[key]=v;mark();});
- add(host,'h2',row.revision?'Rezept bearbeiten':'Neues Rezept');
- bind('name','Bezeichnung');
- bind('favorite','Favorit','checkbox');
+ add(host,'h2',origin?(origin.entry.snapshot.recipeId?'Als neue Variante speichern':'Als Rezept speichern'):row.revision?'Rezept bearbeiten':'Neues Gericht oder Rezept');
+ if(origin)add(host,'p','Die gesamte Zubereitung wird als eigene Vorlage gespeichert. Der Verzehr bleibt unverändert.');
  for(const i of row.ingredients)i.archivedAccepted=false;
- const groups=data.categories.filter(x=>x.kind==='recipe-category').sort(alphabetical);
- const vessels=vesselOptions(data.categories);
- if(row.vesselId&&!vessels.some(([id])=>id===row.vesselId)){
-  add(host,'p','Das frühere Gefäß ist nicht mehr verfügbar.');row.vesselId=null;
- }
- field(host,'Kategorie',row.categoryId,[['','Ohne Kategorie'],...groups.map(g=>[g.id,g.name])],v=>{row.categoryId=v||null;mark();});
- field(host,'Bevorzugtes Gefäß',row.vesselId,vessels,v=>{row.vesselId=v||null;mark();});
- const picker=photoPicker(host,db,row,'GER',mark,block);
- function changed(){mark();quantities(preview,row);}
- ingredientEditor(host,db,nav,row,data,changed,false);
- bind('net','Fertiges Referenzgewicht (g)','decimal').addEventListener('input',changed);
- bind('portions','Gesamtportionen','decimal').addEventListener('input',changed);
+ const {photo}=compositionEditor(host,db,nav,data,row,()=>{mark();quantities(preview,row);},block);
  const preview=add(host,'section');quantities(preview,row);
- bind('instructions','Zubereitung','textarea');bind('notes','Notizen','textarea');
  const error=add(host,'p');error.setAttribute('role','alert');
  action(host,'Rezept speichern',async()=>{
   if(busy)return;
   block(true);
   try{
-   const saved=await saveRecipe(db,{...row,net:optional(row.net),portions:optional(row.portions)},picker.current());
+   const saved=await saveRecipe(db,{...row,net:optional(row.net),portions:optional(row.portions)},photo.current(),data,origin);
    clear();done(saved);
   }catch(e){error.textContent=e.message;}finally{block(false);}
  });
- action(host,'Abbrechen',()=>nav.visit({page:'recipes'}));
+ action(host,'Abbrechen',()=>nav.visit(origin?{page:'today',date:origin.day.date,collapsed:origin.collapsed}:{page:'recipes'}));
 }
 
 export async function renderRecipes(panel,db,route,nav){
@@ -59,6 +45,26 @@ export async function renderRecipes(panel,db,route,nav){
  if(!panel.isConnected)return;
  const host=add(panel,'div');host.className='kitchen';
  const active=data.recipes.filter(r=>r.kind===recipeKind&&!r.archived);
+ if(route.view==='fromDish'){
+  const day=data.diary.find(d=>d.kind==='diary-day-v1'&&d.date===route.date);
+  const entry=day&&byId(day.entries,route.id);
+  if(!entry||entry.snapshot.kind!=='dish-v1'||day.revision!==route.revision){
+   add(host,'p','Die Buchung wurde geändert. Bitte im Tagebuch erneut auswählen.');
+   return;
+  }
+  const saved=data.recipes.find(r=>r.kind===recipeKind&&r.sourceDishId===entry.id);
+  if(saved){
+   if(saved.archived){
+    add(host,'p','Dieses Gericht ist bereits als Rezept archiviert.');
+    action(host,'Zum Archiv',()=>nav.visit({page:'menu',view:'archivedRecipes'}));
+    return;
+   }
+   return nav.fallback({page:'recipes',view:'detail',id:saved.id});
+  }
+  const form=recipeFromBooking(entry,data);
+  return edit(host,db,nav,data,form,r=>nav.fallback({page:'recipes',view:'detail',id:r.id}),
+   {day,entry,collapsed:route.collapsed});
+ }
  const row=byId(active,route.id);
  const list=()=>nav.visit({page:'recipes'});
  if(route.id&&!row)return nav.fallback({page:'recipes'});
@@ -66,6 +72,7 @@ export async function renderRecipes(panel,db,route,nav){
  if(['new','edit','duplicate'].includes(route.view)){
   let form=blankRecipe();
   if(row)form=route.view==='duplicate'?{...row,id:form.id,revision:null,name:row.name+' (Variante)',lastUsed:'',favorite:false}:row;
+  if(route.view==='duplicate')delete form.sourceDishId;
   return edit(host,db,nav,data,form,r=>nav.fallback({page:'recipes',view:'detail',id:r.id}));
  }
  async function flag(r,key){
@@ -76,7 +83,7 @@ export async function renderRecipes(panel,db,route,nav){
   catch(e){alert(e.message);}finally{host.inert=false;}
  }
  if(row){
-  action(host,'Zur Rezeptliste',list);
+  action(host,'Zurück zur Liste',list);
   add(host,'h2',row.name);thumbnail(host,db,row.photoId,row.name);
   const version=byId(data.recipeVersions,row.versionId);
   add(host,'p','Version '+version.number+' · '+(byId(data.categories,row.categoryId)?.name??'Ohne Kategorie'));
@@ -96,11 +103,11 @@ export async function renderRecipes(panel,db,route,nav){
   action(host,'Archivieren',()=>flag(row,'archived'));
   action(host,'Löschen',()=>nav.visit({page:'menu',view:'resetKitchen',id:row.id})).className='danger-action';
  }else{
-  action(host,'+ Rezept',()=>go('new'));
+  action(host,'+ Gericht oder Rezept',()=>go('new'));
   action(host,'Kategorien verwalten',()=>go('categories'));
   action(host,'Zum Archiv',()=>nav.visit({page:'menu',view:'archivedRecipes'}));
   add(host,'p','Zum Zubereiten im Tagebuch das Plus der gewünschten Mahlzeit wählen.').className='muted';
-  const query=field(host,'Rezepte suchen',route.query,'search');
+  const query=field(host,'Gerichte & Rezepte suchen',route.query,'search');
   const star=field(host,'Nur Favoriten',!!route.star,'checkbox');
   const group=field(host,'Kategorie',route.group,[['','Alle'],...data.categories.filter(r=>r.kind==='recipe-category').sort(alphabetical).map(r=>[r.id,r.name])]);
   const order=field(host,'Sortierung',route.order??'favorite',[['favorite','Favoriten zuerst'],['name','Alphabetisch'],['updatedAt','Zuletzt geändert'],['lastUsed','Zuletzt verwendet']]);
@@ -120,7 +127,7 @@ export async function renderRecipes(panel,db,route,nav){
     favorite.setAttribute('aria-label',r.name+' als Favorit');
     favorite.setAttribute('aria-pressed',String(r.favorite));
    }
-   if(!rows.length)add(results,'p','Keine passenden Rezepte.');
+   if(!rows.length)add(results,'p','Keine passenden Gerichte oder Rezepte.');
   }
   draw();query.oninput=group.oninput=order.oninput=star.oninput=draw;
  }

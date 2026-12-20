@@ -13,7 +13,7 @@ if(environment!=='PROD'){
  badge.textContent=environment;
  badge.hidden=false;
 }
-const main=document.querySelector('#main'),status=document.querySelector('#status');let db,storedTheme,theme='light';const labels={today:'Heute',foods:'Produkte',recipes:'Rezepte',stats:'Statistik',menu:'Menü'};const descriptions={foods:'Lebensmitteldatenbank, Bilder und KI-Erkennung.',stats:'Ernährungsberichte und Auswertungen folgen.'};
+const main=document.querySelector('#main'),status=document.querySelector('#status');let db,storedTheme,theme='light';const labels={today:'Heute',foods:'Produkte',recipes:'Gerichte & Rezepte',stats:'Statistik',menu:'Menü'};const descriptions={foods:'Lebensmitteldatenbank, Bilder und KI-Erkennung.',stats:'Ernährungsberichte und Auswertungen folgen.'};
 function themeLabel(){
  return theme==='dark'?'Helles Design aktivieren':'Dunkles Design aktivieren';
 }
