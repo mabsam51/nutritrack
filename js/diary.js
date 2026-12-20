@@ -8,6 +8,7 @@ import {calendarDate,localDate,getDiaryDay,readDiaryStore,changeDiary,createSnap
 
 const number=new Intl.NumberFormat('de-DE',{maximumFractionDigits:2});
 const heading=new Intl.DateTimeFormat('de-DE',{dateStyle:'full'});
+const weekday=new Intl.DateTimeFormat('de-DE',{weekday:'long'});
 const validTime=time=>/^([01]\d|2[0-3]):[0-5]\d$/.test(time);
 const focusKeys=['energy_kcal','protein_g','carbohydrates_g','fat_g','fiber_g','sugar_g','salt_g'];
 const add=(parent,tag,text)=>{
@@ -104,19 +105,26 @@ export async function renderDiary(panel,db,route,nav){
  }
  function renderDay(day,targets,drafts,recipes){
   content.replaceChildren();
-  const dates=add(content,'div');dates.className='diary-actions';
-  button(dates,'Vorheriger Tag',()=>showDay(localDate(calendarDate(day.date,-1))));
-  const picker=field(dates,'Datum','input','date');
+  const dates=add(content,'div');
+  dates.className='diary-date';
+  add(dates,'h1',weekday.format(calendarDate(day.date)));
+  const picker=add(dates,'input');
+  picker.type='date';
+  picker.setAttribute('aria-label','Datum');
   picker.value=day.date;
   picker.onchange=()=>{
    const next=picker.value;
    picker.value=day.date;
    if(calendarDate(next))showDay(next);
   };
-  button(dates,'Nächster Tag',()=>showDay(localDate(calendarDate(day.date,1))));
-  button(dates,'Heute',()=>showDay(localDate()));
-  add(content,'h2',heading.format(calendarDate(day.date)));
-  add(content,'h3','Tagesbilanz');
+  const dateActions=add(content,'div');
+  dateActions.className='diary-date-actions';
+  dateActions.setAttribute('role','group');
+  dateActions.setAttribute('aria-label','Datum wechseln');
+  button(dateActions,'Vorheriger Tag',()=>showDay(localDate(calendarDate(day.date,-1))));
+  button(dateActions,'Heute',()=>showDay(localDate()));
+  button(dateActions,'Nächster Tag',()=>showDay(localDate(calendarDate(day.date,1))));
+  add(content,'h2','Tagesbilanz');
   targetOverview(content,db,day,targets,()=>{if(dates.isConnected)showDay(day.date);},setEditorGuard);
   for(const detail of content.querySelectorAll('.nz-overview > details')){
    remember(detail,detail.querySelector('summary').textContent);

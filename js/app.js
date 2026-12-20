@@ -130,7 +130,7 @@ function render(route,controls){
  const title=document.createElement('h1'),panel=document.createElement('section');
  title.textContent=labels[page];
  panel.className='panel';
- main.replaceChildren(title,panel);
+ main.replaceChildren(...(page==='today'?[panel]:[title,panel]));
  const nav=controls(panel);
  if(!db){panel.textContent='Lokale Datenbank noch nicht bereit.';return;}
  if(page==='recipes')return renderRecipes(panel,db,route,nav);
