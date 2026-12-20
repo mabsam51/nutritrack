@@ -1,6 +1,6 @@
 # Roadmap
 
-0.4.4-b006 ergänzt die [KI-Mahlzeitenschätzung](PFLICHTENHEFT.md#nt044-b006) und G4. Der lokal geprüfte Arbeitsstand wartet auf die bestätigte externe Sicherung dieses Builds und der aktuellen TEST-Daten vor der einmaligen Veröffentlichung.
+0.4.4-b006 ergänzt die [KI-Mahlzeitenschätzung](PFLICHTENHEFT.md#nt044-b006) und G4. Der geprüfte Kandidat ist [in TEST veröffentlicht](TESTPLAN.md#nt044-b006-test). Die praktische Prüfung steht aus.
 
 Für 0.4.4-b005 sind B005-01 bis B005-05 umgesetzt, [gezielt geprüft](TESTPLAN.md#nt044-b005) und [in TEST veröffentlicht](TESTPLAN.md#nt044-b005-test). Die gesonderte PROD-Freigabe steht aus.
 

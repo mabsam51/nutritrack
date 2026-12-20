@@ -1,5 +1,21 @@
 # NutriTrack – Projektstatus
 
+## 0.4.4-b006 · TEST veröffentlicht
+
+Der Auftraggeber bestätigte vor der Integration die externe Sicherung der b006-Dateien und die Erstellung einer aktuellen TEST-Datensicherung.
+
+| Referenz | Geprüfter Stand |
+| --- | --- |
+| Freigegebenes Komplettpaket | SHA-256 `3534eb48556ee8ea2585c4cd24ff0bc08b06d31bfc4c27c0f63bf7cf077990bc` |
+| Implementierung | `a2432e2e73e3461f3ff7e316f3baf6498edd5d76` auf develop/0.4.4, Tree `ddeb3c09c18328690340a75758976eabbe33773c`, 107 Dateien |
+| TEST | `32e340694ecf2b81486279f559c042a296e3c506`, Tree `e777ad109150d6ce6fd8efd74be92b393dae8830`, 107 Dateien, einziger Elterncommit `bc44c6c842b5d767495e8294ff1427abc3aabc91` |
+| GitHub Pages | [Workflow 50669209622](https://github.com/nutritrack-testing/nutritrack/actions/runs/50669209622), Build 1486248690, Deployment 8710069645 erfolgreich |
+| PROD | 0.4.3-b012, prod-pages `dfd6f044784057fc8362065cb8a6305448344573` |
+
+TEST enthält die bisherige AP05-Anonymisierung. Die übrigen 106 Dateien stimmen bytegenau mit dem Implementierungscommit überein. Das Original bleibt in der Quelle erhalten. Der Abschlussvermerk liegt ausschließlich im Entwicklungsbranch.
+
+[Geprüfte Bereitstellung](TESTPLAN.md#nt044-b006-test). Die praktische iPhone-Prüfung, externe KI-Erprobung und separate PROD-Freigabe stehen aus. Nach erfolgreicher Migration auf DB5 ist b005 auf derselben Origin kein Rückfallweg.
+
 ## 0.4.4-b006 · Lokal geprüft
 
 Der Auftraggeber bestätigte die externe Ablage der drei Nachweisdateien zum DB4-Altclientbefund und genehmigte G4-01 bis G4-08, die kontrollierte Migration auf DB5 und die Umsetzung nach bestandenem isoliertem Nachweis. Die Bedingungen für Git-Integration und aktualisierte TEST-Bereitstellung sind die bestätigte externe Projektsicherung dieses Builds sowie eine aktuelle bestätigte externe Sicherung des persönlichen TEST-Datenbestands.

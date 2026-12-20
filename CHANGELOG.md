@@ -1,5 +1,9 @@
 # Änderungshistorie
 
+## 0.4.4-b006 · TEST-Veröffentlichung
+
+Die KI-Mahlzeitenschätzung und die geschützte DB5-Migration sind auf develop/0.4.4 integriert und in TEST veröffentlicht. Die praktische Nutzung auf dem iPhone steht aus. [Bereitstellungsprüfung](TESTPLAN.md#nt044-b006-test).
+
 ## 0.4.4-b005 · TEST-Veröffentlichung
 ## 0.4.4-b006 – KI-Mahlzeitenschätzung
 

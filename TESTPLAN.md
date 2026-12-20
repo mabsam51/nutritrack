@@ -1,5 +1,16 @@
 # Testplan
 
+<a id="nt044-b006-test"></a>
+## Bereitstellungsprüfung 0.4.4-b006
+
+| Gegenstand | Ergebnis |
+| --- | --- |
+| Git und Datenschutz | PASS. Freigegebenes Paket, 107 Dateien und Prüfsummen bestätigt. Ein TEST-Snapshot mit neutraler Identität und bisheriger AP05-Anonymisierung. Die übrigen 106 Dateien stimmen mit dem freigegebenen Stand überein. |
+| GitHub Pages | PASS. [Workflow 50669209622](https://github.com/nutritrack-testing/nutritrack/actions/runs/50669209622), Build 1486248690 und Deployment 8710069645 bestätigen den TEST-Commit. |
+| Öffentlicher HTTPS-Abruf | NOT RUN. Der Umgebungsproxy verweigerte den Verbindungsaufbau mit HTTP 403. Die Builddatei aus der GitHub-API stimmt bytegenau mit dem TEST-Commit überein. |
+| Nachgebildete TEST-Origin | PASS. Chromium 156 mit exaktem TEST-Commit. b006, TEST-Kennung, Manifest, DB5 mit 13 Stores, 61 Cache-Ressourcen mit SHA-256-Abgleich, Offline-Neustart, Schätzeditor, Referenzkarten-PDF, Statistik-PDF und Handbuch. |
+| Praktische Abnahme | NOT RUN. Native iPhone-Migration, Kamera, externe KI und tatsächlich maßhaltiger Druck stehen aus. |
+
 <a id="nt044-b006"></a>
 ## 0.4.4-b006 · Gezielte Prüfung
 
