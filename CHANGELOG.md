@@ -1,6 +1,10 @@
 # Änderungshistorie
 
 ## 0.4.4-b005 · TEST-Veröffentlichung
+## 0.4.4-b006 – KI-Mahlzeitenschätzung
+
+- B006-01 bis B006-09 und G4 lokal umgesetzt. Mehrfachbilder, unabhängige Verzehranteile, lokale Referenzkarten-PDF und kontrollierte DB5-Migration. [Gezielte Prüfungen](TESTPLAN.md#nt044-b006).
+
 
 Die genehmigte PDF-Korrektur ist auf develop/0.4.4 integriert und in TEST veröffentlicht. Die praktische PDF-Prüfung auf dem iPhone steht aus. [Bereitstellungsprüfung](TESTPLAN.md#nt044-b005-test).
 
@@ -448,6 +452,11 @@ Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/a
 Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funktionen beschreiben den damaligen Stand. „Entwicklung“ bezeichnet einen belegten Entwicklungsstand, „TEST“ eine Testbereitstellung und „PROD“ eine Produktivveröffentlichung. Fehlt ein verlässliches Datum für das jeweilige Ereignis, bleibt es offen. [Pflege und Prüfung](README.md#versionshistorie-pflegen)
 
 <!-- begin app-history -->
+### 0.4.4-b006 – KI-Mahlzeitenschätzung
+Entwicklung
+- **Neu** Geschätzte Mahlzeiten mit persönlichem Verzehranteil im Tagebuch.
+- **Kompatibilität** Geschützte lokale Migration auf Datenbankversion 5.
+
 ### 0.4.4-b005 – Kompakte PDF-Berichte
 Entwicklung
 - **Verbessert** Einheitliche Berichte mit sechs Nährwerten und optionalem Lebensmittelanhang.

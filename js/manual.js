@@ -10,6 +10,7 @@ const topics={
 };
 export function topic({page,view},panel){
  if(page==='today'){
+  if(view==='estimate'||panel.querySelector('.estimate-editor'))return 'estimate';
   if(view==='entry'&&panel.querySelector('[aria-label="Mein Verzehr"]'))return 'serving';
   return view==='recipe'?'recipes':view??'diary';
  }

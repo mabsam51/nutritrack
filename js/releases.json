@@ -1,5 +1,20 @@
 [
   {
+    "version": "0.4.4-b006",
+    "title": "KI-Mahlzeitenschätzung",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Geschätzte Mahlzeiten mit persönlichem Verzehranteil im Tagebuch."
+      },
+      {
+        "category": "Kompatibilität",
+        "text": "Geschützte lokale Migration auf Datenbankversion 5."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
     "version": "0.4.4-b005",
     "title": "Kompakte PDF-Berichte",
     "changes": [

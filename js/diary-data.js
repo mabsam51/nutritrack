@@ -1,3 +1,4 @@
+import {estimateKind,validEstimateEntry} from './estimated-meal-data.js';
 import {calendarDate,dayId,emptyDay,localDate,draftKind} from './meal-reference.js';
 export {calendarDate,emptyDay,localDate};
 import {guardedWrite} from './database.js';
@@ -33,6 +34,7 @@ function validEntry(entry){
   !(entry.time==null||text(entry.time))||
   !positive(entry.amount))return false;
  const s=entry.snapshot,c=entry.calculated;
+ if(s?.kind===estimateKind)return validEstimateEntry(entry);
  if(s?.kind==='dish-v1')return text(s.name)&&Array.isArray(s.ingredients)&&positive(s.total)&&
   record(c)&&validValues(c.values)&&validAdditional(c.additional)&&Array.isArray(c.partial);
  return record(s)&&['foodId','nutrientId','name','brand','variant'].every(key=>text(s[key]))&&
@@ -54,6 +56,7 @@ export function isIndependentDiaryDay(row){
   plainList(row.meals)&&plainList(row.entries)&&
   row.meals.every(m=>only(m,['id','name']))&&row.entries.every(e=>{
    const s=e.snapshot,c=e.calculated;
+   if(s.kind===estimateKind)return only(e,entryKeys);
    if(s.kind==='dish-v1')return only(e,entryKeys);
    return (s.productImageId==null||text(s.productImageId))&&text(e.time)&&only(e,entryKeys)&&only(s,snapshotKeys)&&only(s.basis,['type','grams'])&&
     (s.basis.grams==null||positive(s.basis.grams))&&(s.portionWeightG==null||positive(s.portionWeightG))&&only(c,['values','additional'])&&

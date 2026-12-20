@@ -97,6 +97,11 @@ export const chapters=[
  ['KI-Einzel- und Massenerfassung',[
   ['single','Nährwerte von einem Etikett',
    'Kopiere im Produkteditor den KI-Prompt und übergib ihn mit dem Bild selbst an einen geeigneten Dienst. Füge die JSON-Antwort ein und wähle KI-Ergebnis prüfen. Vergleiche Basis, Werte, Einheiten und Näherungen mit dem Produkt. Prüfe Konflikte einzeln, übernimm nur passende Angaben und speichere das Lebensmittel. Verwirf ungenutzte KI-Arbeitsdaten vor dem Verlassen.'],
+  ['estimate','KI-Mahlzeitenschätzung',
+   'Tippe im Tagebuch neben der gewünschten Mahlzeit auf + und wähle Mahlzeit durch KI schätzen. Füge mehrere Essensfotos und bei Bedarf getrennte Fotos der Speisekarte hinzu. Tippe auf ein Vorschaubild zum Vergrößern. Mehrere Ansichten desselben Gerichts zählen gemeinsam als ein Bestandteil.',
+   'Gib der KI den englischen Prompt und die ausgewählten Bilder selbst. Die App sendet nichts automatisch. Bilder sind nur vorübergehend im Editor verfügbar. Vermeide auf den Bildern Personen, Ausweise, Kreditkarten und persönliche Angaben. Ernährungswerte bleiben auch bei hoher Schätzsicherheit ungefähre Werte.',
+   'Füge die reine JSON-Antwort ein und prüfe sie. Korrigiere Namen, servierte Gewichte und Nährwerte oder ergänze und entferne Bestandteile. Leere Nährwerte bleiben unbekannt. Gib je Bestandteil deinen Anteil in Prozent oder bei bekanntem Gewicht in Gramm ein. Übernimm die Mahlzeit ausdrücklich. Du kannst dieselbe Buchung später bearbeiten.',
+   'Als optionale Größenreferenz eignen sich ein Lineal, ein gemessener Gegenstand oder die NutriTrack-Referenzkarte. Drucke sie bei tatsächlicher Größe und miss die 85,60 × 53,98 mm nach. Fotografiere von oben und zusätzlich schräg. Bestätige die Kartenmaße nur, wenn die nachgemessene Karte auf dem relevanten Foto sichtbar ist.'],
   ['batch','KI-Massenerfassung',
    'Wähle im Menü KI-Massenerfassung und Daten für KI exportieren. Die ZIP enthält den vollständigen persönlichen Bestand. Prüfe vor einer Weitergabe die Datenschutzbedingungen. Die App sendet nichts automatisch. Wähle KI-Prompt kopieren und übergib Prompt, ZIP und geeignete Bilder selbst an den Dienst.',
    'Über KI-Prompt bearbeiten kannst du persönliche Anweisungen speichern. Kopieren verwendet die gespeicherte Fassung. Das Zurücksetzen auf den Standard verwirft nach Bestätigung deine Anpassungen.',

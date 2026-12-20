@@ -1,3 +1,5 @@
+import {checkEstimateArchive,estimateKind} from './estimated-meal-data.js';
+import {isDiaryDay} from './diary-data.js';
 import {detectImageMime} from './image-optimization.js';
 import {checkDishes} from './dish-data.js';
 import {checkKitchen,photoTypes} from './kitchen-data.js';
@@ -12,8 +14,9 @@ const LIMIT=512*1024*1024;
 // releases without inferring a database version for an unknown producer.
 function compatibleVersions(m){
  if(!object(m)||m.format!=='NutriTrackBackup'||m.formatVersion!==1||
-    ![1,2,3,4].includes(m.databaseVersion))return false;
+    ![1,2,3,4,5].includes(m.databaseVersion))return false;
  const known=new Map([
+  ['0.4.4-b006',5], ...Array.from({length:5},(_,i)=>['0.4.4-b00'+(i+1),4]),
   ['0.3.4.20-b001',1],['0.4.1-b005',1],
   ['0.4.2-b001',1],['0.4.2-b002',1],['0.4.2-b003',1],['0.4.2-b004',1],
   ['0.4.3-b009',4],['0.4.2-b005',2],['0.4.2-b006',2],...Array.from({length:8},(_,i)=>['0.4.3-b00'+(i+1),3])
@@ -39,6 +42,9 @@ export async function inspectBackup(db,file,progress=()=>{}){
  const foods=maps.foods,ns=maps.nutrients,images=maps.images,codes=new Set();let maxCode=0;
  for(const f of foods.values()){assert(typeof f.name==='string'&&typeof f.code==='string'&&/^LM\d+$/.test(f.code)&&!codes.has(f.code)&&ns.get(f.nutrientId)?.foodId===f.id,'Ungültiges Lebensmittel oder Nährwertverweis');codes.add(f.code);maxCode=Math.max(maxCode,Number(f.code.slice(2)));for(const [k,t] of [['productImageId','PROD'],['nutritionImageId','NW']])if(f[k]!=null){const x=images.get(f[k]);assert(x&&x.foodId===f.id&&x.type===t,'Ungültige Bildzuordnung');}}
  for(const n of ns.values()){assert(foods.has(n.foodId)&&object(n.values)&&object(n.basis)&&['100g','100ml','portion'].includes(n.basis.type)&&Object.values(n.values).every(v=>v===null||(typeof v==='number'&&Number.isFinite(v)&&v>=0)),'Ungültige Nährwertversion');}
+ checkEstimateArchive(data.diary,m.databaseVersion);
+ for(const day of data.diary)if(day.entries?.some?.(entry=>entry?.snapshot?.kind===estimateKind))
+  assert(isDiaryDay(day),'Ungültiger Tagebuchtag mit Mahlzeitenschätzung.');
  checkKitchen(data);checkDishes(data);
  for(const image of images.values())if(photoTypes.includes(image.type)){
   assert(await detectImageMime(image.blob)===image.mime,'Bildformat eines Küchenfotos stimmt nicht.');

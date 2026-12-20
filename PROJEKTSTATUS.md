@@ -1,5 +1,11 @@
 # NutriTrack – Projektstatus
 
+## 0.4.4-b006 · Lokal geprüft
+
+Der Auftraggeber bestätigte die externe Ablage der drei Nachweisdateien zum DB4-Altclientbefund und genehmigte G4-01 bis G4-08, die kontrollierte Migration auf DB5 und die Umsetzung nach bestandenem isoliertem Nachweis. Die Bedingungen für Git-Integration und aktualisierte TEST-Bereitstellung sind die bestätigte externe Projektsicherung dieses Builds sowie eine aktuelle bestätigte externe Sicherung des persönlichen TEST-Datenbestands.
+
+[Verbindlicher Umfang](PFLICHTENHEFT.md#nt044-b006) und [technische Ergebnisse](TESTPLAN.md#nt044-b006). Letzter DEV-Ausgangspunkt war 309fdf15ff4483fa795f66dc6a4b5acffe7847d1. TEST ist 0.4.4-b005 mit bc44c6c842b5d767495e8294ff1427abc3aabc91. Für PROD gilt 0.4.3-b012 mit prod-pages dfd6f044784057fc8362065cb8a6305448344573.
+
 ## 0.4.4-b005 · TEST veröffentlicht
 
 Der Auftraggeber bestätigte vor der Integration die dauerhafte externe Ablage des b005-Komplettpakets einschließlich SHA-256-Datei und die vollständige aktuelle externe Sicherung seines persönlichen TEST-Datenbestands.

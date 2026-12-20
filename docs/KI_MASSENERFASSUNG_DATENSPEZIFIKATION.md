@@ -127,7 +127,7 @@ Die Optimierungseinstellung liegt als `{id:"imageOptimization",value:{enabled,PR
 
 | Feld | Typ und Prüfung |
 | --- | --- |
-| `format`, `formatVersion`, `databaseVersion` | Restore-Pflicht: exakt `"NutriTrackBackup"`, Formatversion 1 und unterstützte Quell-Datenbankversion 1, 2, 3 oder 4. Neue Exporte aus 0.4.3-b009 verwenden 4, aus 0.4.3-b001 bis b008 die Version 3. Die lokale Generation samt technischen Revisionsmarken bleibt ausgeschlossen. Bei KI-Verarbeitung bleibt die Quell-Datenbankversion aus dem Eingabemanifest erhalten. |
+| `format`, `formatVersion`, `databaseVersion` | Restore-Pflicht: exakt `"NutriTrackBackup"`, Formatversion 1 und unterstützte Quell-Datenbankversion 1, 2, 3, 4 oder 5. Exporte ab 0.4.4-b006 verwenden 5, aus 0.4.3-b009 verwenden 4, aus 0.4.3-b001 bis b008 die Version 3. Die lokale Generation samt technischen Revisionsmarken bleibt ausgeschlossen. Bei KI-Verarbeitung bleibt die Quell-Datenbankversion aus dem Eingabemanifest erhalten. |
 | `counts` | Restore-Pflicht. Objekt mit genau den zwölf exportierten Store-Namen und den tatsächlichen Arraylängen. |
 | `binary` | Restore-Pflicht. Array, bei fehlenden Binärdateien leer. Eintrag mit eindeutigem `path`, exportiertem `store`, nicht leerer `recordId`, `field` als Pfadarray aus Objektschlüsseln und ggf. Arrayindizes, `size` als nichtnegative sichere Ganzzahl und `mime` als String. |
 | `appVersion`, `buildId` | App-Exportwerte am Referenzstand `0.3.4.20` und `0.3.4.20-b001`. Beide Felder bleiben optional. Bei explizit bekannten Quellbuilds werden widersprüchliche Angaben zur App- oder Datenbankversion abgelehnt. Die tatsächliche Quellversion ist unabhängig von der Zielinstallation. Externe Erweiterung erhält die Angaben des Ausgangsbackups. |

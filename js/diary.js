@@ -1,3 +1,5 @@
+import {estimateKind,fraction} from './estimated-meal-data.js';
+import {editEstimate} from './estimated-meal-ui.js';
 import {helpButton} from './manual.js';
 import {createProduct} from './foods.js';
 import {draftKind} from './dish-data.js';
@@ -164,6 +166,7 @@ export async function renderDiary(panel,db,route,nav){
     dialog.onclose=()=>dialog.remove();
     button(dialog,'Einzelnes Produkt hinzufügen',()=>{dialog.close();visit('pick',meal,{anchor:mealAnchor(detail)});});
     button(dialog,'Gespeichertes Gericht/Rezept auswählen',()=>{dialog.close();visit('recipe',meal);});
+    button(dialog,'Mahlzeit durch KI schätzen',()=>{dialog.close();visit('estimate',meal,{anchor:mealAnchor(detail)});});
     button(dialog,'Neues Gericht anlegen',async()=>{
      dialog.inert=true;
      try{dialog.close();await openDraft(db,nav,day,meal,collapsed);}catch(e){showError(status,e);}
@@ -205,15 +208,27 @@ export async function renderDiary(panel,db,route,nav){
     const card=add(detail,'article');card.className='diary-entry';
     const dish=entry.snapshot.kind==='dish-v1';
     const snapshot=entry.snapshot;
+    const estimated=snapshot.kind===estimateKind;
     const currentFoodId=!dish&&!Object.hasOwn(snapshot,'productImageId')?snapshot.foodId:undefined;
-    thumbnail(card,db,dish?snapshot.photoId:snapshot.productImageId,snapshot.name,undefined,{currentFoodId});
-    add(card,'strong',(dish?'Gericht · ':'Produkt · ')+productName(entry.snapshot));
+    if(!estimated)thumbnail(card,db,dish?snapshot.photoId:snapshot.productImageId,snapshot.name,undefined,{currentFoodId});
+    add(card,'strong',(estimated?'KI-Schätzung · ':dish?'Gericht · ':'Produkt · ')+productName(entry.snapshot));
     if(dish)showIngredients(card,db,entry.snapshot);
+    if(estimated){
+     const parts=add(card,'details');
+     add(parts,'summary','Bestandteile und Verzehranteile');
+     const list=add(parts,'ul');
+     for(const item of snapshot.items){
+      const amount=item.share.unit==='g'?number.format(item.share.value)+' g':
+       number.format(fraction(item)*100)+' %';
+      add(list,'li',item.name+' · '+amount+(item.notes?' · '+item.notes:''));
+     }
+     if(snapshot.notes)add(parts,'p',snapshot.notes);
+    }
     add(card,'p',(validTime(entry.time)?entry.time:'Keine gültige Uhrzeit')+' · '+number.format(entry.amount)+' '+entry.unitLabel);
     macros(card,[entry]);
     if(entry.note)add(card,'p',entry.note);
     const controls=add(card,'div');controls.className='diary-actions';
-    button(controls,dish?'Gericht bearbeiten':'Eintrag bearbeiten',()=>visit('entry',meal,{id:entry.id,anchor:mealAnchor(detail)}));
+    button(controls,estimated?'Schätzung bearbeiten':dish?'Gericht bearbeiten':'Eintrag bearbeiten',()=>visit('entry',meal,{id:entry.id,anchor:mealAnchor(detail)}));
     if(dish){
      const saved=recipes.find(r=>r.kind==='recipe-v1'&&r.sourceDishId===entry.id);
      const linked=recipes.find(r=>r.kind==='recipe-v1'&&r.id===snapshot.recipeId);
@@ -265,6 +280,29 @@ export async function renderDiary(panel,db,route,nav){
    clean();onDiscard();
   });
   return clean;
+ }
+ function estimateEditor(day,meal,entry){
+  content.replaceChildren();
+  const id=entry?.id??crypto.randomUUID();
+  const close=()=>showDay(day.date,route.anchor);
+  editEstimate(content,db,entry,meal.name+' · '+heading.format(calendarDate(day.date)),(form,dirty,busy)=>guardForm(form,close,dirty,busy),
+   async(snapshot,calculated,time,clean)=>{
+    const stamp=new Date().toISOString();
+    await changeDiary(db,[day],days=>{
+     const row=days.get(day.date);
+     if(!row.meals.some(m=>m.id===meal.id))throw Error('Diese Mahlzeit ist nicht mehr verfügbar.');
+     const index=row.entries.findIndex(item=>item.id===id);
+     if(entry?index<0||row.entries[index].snapshot.kind!==estimateKind:index>=0)
+      throw Error('Dieser Eintrag wurde inzwischen geändert. Bitte erneut öffnen.');
+     const estimate={id,mealId:meal.id,time,note:'',
+      unitId:'meal',unitLabel:'Mahlzeit',amount:1,snapshot,calculated,
+      createdAt:entry?.createdAt??stamp,updatedAt:stamp};
+     if(entry)row.entries[index]=estimate;
+     else row.entries.push(estimate);
+    });
+    clean();
+    if(panel.isConnected)await close();
+   });
  }
  function editMeal(day,meal){
   content.replaceChildren();
@@ -451,12 +489,14 @@ export async function renderDiary(panel,db,route,nav){
  if(route.mealId&&!meal)return fallback();
  if(route.view==='recipe')await chooseRecipe(content,db,nav,day,meal,collapsed);
  else if(route.view==='draft')await editDraft(content,db,nav,route,day,meal);
+ else if(route.view==='estimate')estimateEditor(day,meal);
  else if(route.view==='meal')editMeal(day,meal);
  else if(route.view==='pick')await chooseFood(day,meal,route.anchor);
  else if(route.id){
   const entry=day.entries.find(item=>item.id===route.id&&item.mealId===meal.id);
   if(!entry)return fallback();
   if(entry.snapshot.kind==='dish-v1')await editServing(content,db,nav,day,entry,()=>showDay(day.date,route.anchor));
+  else if(entry.snapshot.kind===estimateKind)estimateEditor(day,meal,entry);
   else editEntry(day,meal,entry.snapshot,entry,null,route.anchor);
  }else{
   const [foods,nutrients]=await Promise.all(['foods','nutrients'].map(store=>readDiaryStore(db,store)));

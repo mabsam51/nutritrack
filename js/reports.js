@@ -1,3 +1,4 @@
+import {estimateKind} from './estimated-meal-data.js';
 import {calendarDate,localDate,isDiaryDay,standard,sumEntries} from './diary-data.js';
 import {format} from './target-data.js';
 import {validSnapshot,toleranceRange} from './tolerance.js';
@@ -85,7 +86,7 @@ function details(day){
    const s=entry.snapshot;
    const name=[s.name,s.brand,s.variant].filter(Boolean).join(' · ');
    const sums=sumEntries([entry]);
-   return [(s.kind==='dish-v1'?'Gericht · ':'')+name,format(entry.amount)+' '+entry.unitLabel,
+   return [(s.kind===estimateKind?'KI-Schätzung · ':s.kind==='dish-v1'?'Gericht · ':'')+name,format(entry.amount)+' '+entry.unitLabel,
     ...reportKeys.map(key=>display(sums.get(key)?.value,sums.get(key)?.partial))];
   });
   return [{caption:german(day.date)+' · '+meal.name,columns,rows}];

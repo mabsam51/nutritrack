@@ -1,5 +1,19 @@
 # Testplan
 
+<a id="nt044-b006"></a>
+## 0.4.4-b006 · Gezielte Prüfung
+
+| Gegenstand | Ergebnis |
+| --- | --- |
+| G4 Vorversuch und Integration | PASS. DB4 auf DB5 mit 13 Stores, Datensätzen und Binärdaten. Blockade, Abbruch, Wiederholung, alte Fenster, erneutes DB4-Öffnen und originaler b005-Wiederherstellungsworker. Unabhängige DB4 lehnt echte DB5-ZIP mit Schätzung ab. |
+| Erfassung | PASS. Kamera- und Dateifelder getrennt, zwei Bilder je Gruppe im Chromium-Dateitest, Vorschau und Entfernen, Prompt-Maße und Nutzerhinweise. Ein Gerichtsmodell sowie drei Bestandteile mit enthaltenem Reis, wiederholten Ansichten und geteilter Beilage. Die modellierte Antwort stammt aus dem Test. |
+| JSON und Verzehr | PASS. Version, ungültiges JSON, doppelte IDs und negative Werte abgelehnt. Vorschau und Abbruch ohne Datenänderung. Unterschiedliche Prozent- und Grammanteile, 470 kcal, Null, unbekannte und teilweise bekannte Werte, Korrektur einer Buchung bei gleicher ID, doppelter Klick ohne zweite Buchung. |
+| Datensicherung | PASS. Tatsächlicher DB5-ZIP-Rundlauf und gültige DB4-ZIP unter DB5. Manipulierte Berechnung abgewiesen, F-007-Sperre, veraltete Revision und Transaktionsrollback. |
+| Bericht und Handbuch | PASS. Kennzeichnung im PDF-Anhang, Offline-Export, aktualisiertes Handbuch-PDF und Kontextkapitel. |
+| Referenzkarte | PASS. Gemessen 85,6001 × 53,9799 mm. Kontrollstrecke 100,0002 mm und 101 gleichmäßig im Millimeterabstand angeordnete Teilstriche. |
+| Offline-Wechsel | PASS. Synthetischer b005→b006-Service-Worker-Wechsel, 61 Ressourcen abgeglichen, Offline-Neustart und migrierte Nutzdaten unverändert. |
+| Grenzen | NOT RUN. Externe KI-Analyse, native iPhone-Kamera und Druck bei tatsächlicher Größe, eigene Wiederholung der DB1–DB3-Historienmatrix, echter Speichergrenztest F-008. |
+
 <a id="nt044-b005-test"></a>
 ## Bereitstellungsprüfung 0.4.4-b005
 

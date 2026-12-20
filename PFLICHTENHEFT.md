@@ -1,5 +1,22 @@
 # NutriTrack – Pflichtenheft 1.0
 
+<a id="nt044-b006"></a>
+## 0.4.4-b006 · KI-Mahlzeitenschätzung und G4
+
+| ID | Verbindliches Verhalten |
+| --- | --- |
+| B006-01 | Aus dem Tagebuch eine Schätzung zur gewählten Mahlzeit erfassen. Ein gemeinsamer Eintrag ohne Anlage von Produkten oder Rezepten. |
+| B006-02 | Getrennte lokale Bildgruppen für Essen und Speisekarte. Kamera, Mehrfachauswahl, Optimierung, Vorschau, Entfernen und optionale Angaben. Fotos bleiben vorübergehend im Editor. Die Weitergabe erfolgt durch den Anwender. |
+| B006-03 | Separat kopierbarer englischer Prompt für die Vollportion. Wiederholte Ansichten zusammenführen und enthaltene Beilagen einmal berücksichtigen. Striktes JSON 1 mit sechs Nährwerten und deutschen Namen und Hinweisen. |
+| B006-04 | Typ, Schema, Kennungen, Zahlen, Nullwerte und erforderliche Felder prüfen. Vorschau, manuelle Korrektur, Hinzufügen, Entfernen und Abbruch. Buchung erst nach ausdrücklicher Übernahme. |
+| B006-05 | Je Bestandteil Prozent mit Standard 100 oder Gramm bei bekanntem serviertem Gewicht. Eine gemeinsame Buchung mit aufklappbaren Bestandteilen und revisionsgeschützter Korrektur. |
+| B006-06 | Kennzeichnung als KI-Schätzung im Tagebuch und optionalen PDF-Anhang. Sechs berechnete Nährwerte in der bestehenden Bilanz und den Berichten. Die gespeicherten Vollwerte, Anteile, Angaben zur Schätzsicherheit und Hinweise bilden die eigenständige Momentaufnahme. |
+| B006-07 | Gemeinsames integriertes Handbuch und PDF-Handbuch mit direkter Kontexthilfe. |
+| B006-08 | Optional bestätigte Referenzkarte, Lineal bzw. Maßstab oder individuell gemessener Gegenstand. Referenzdaten und Hinweise beim Kopieren ergänzen. |
+| B006-09 | Offline-A4-PDF mit 85,60 × 53,98 mm Kartenmaß, logoähnlicher Vektordarstellung des NutriTrack-Symbols, Skala, Schnittmarken und 100-mm-Kontrollstrecke. |
+
+G4 genehmigt die kontrollierte physische Version 5. NutriTrackDB, 13 Stores, Schlüsselpfade, lokale Generation, Format 1, zwölf exportierte Stores und beide 512-MiB-Grenzen werden erhalten. Der Browser schließt alte DB4-Schreibclients nach erfolgreicher Migration aus. Format-1-ZIPs melden ihre tatsächliche DB-Version. Altdaten der Versionen 1 bis 4 bleiben gemäß den bisherigen Kompatibilitätsregeln unterstützt. Schätzungen werden ausschließlich als DB5-Daten wiederhergestellt und rechnerisch geprüft. F-007, Revisionsschutz, G1 bis G3 und die unveränderten Bildreferenzen bleiben verbindlich. Der b006-Prompt verwendet gerade JSON-Anführungszeichen und ergänzt eine getrennte Sektion für Referenzdaten, Bildgruppen und Nutzereingaben. Der englische Inhalt bleibt ansonsten erhalten.
+
 ## 0.4.4-b005 · B005-01 bis B005-05
 
 Tages-, Wochen- und Monatsberichte zeigen ausschließlich Energie (kcal), Eiweiß, Fett, Kohlenhydrate, Ballaststoffe und Salz (jeweils g). Die A4-PDF nutzt einheitliche Tabellen. Historisch hinterlegte Ziele, Toleranzen und Verläufe bleiben erhalten. Diagramme und der nach Datum und Mahlzeiten gegliederte Anhang mit Verzehrmengen und den sechs Werten sind optional. Fehlende Werte erscheinen als Gedankenstrich, bekannte Mindestwerte mit ≥. Der Statistikabschnitt des integrierten und des PDF-Handbuchs verwendet dieselbe Quelle. Berichtsauswahl, Monatsvorauswahl, fachliche Berechnung, Datenbank und Backupformat bleiben unverändert.
