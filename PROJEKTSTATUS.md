@@ -1,6 +1,37 @@
 # NutriTrack – Projektstatus
 
-## Maßgeblicher Stand · 0.4.3-b011 · lokal geprüft, Veröffentlichung offen
+## Maßgeblicher Stand · 0.4.3-b011 · in PROD veröffentlicht
+
+> Die technische Abnahme, die externe Sicherungsbestätigung sowie die Git- und PROD-Freigabe liegen vor.
+>
+> Integriere den abgenommenen b011-Stand auf develop/0.4.3 und veröffentliche ihn unmittelbar über prod-pages.
+>
+> Verifiziere das erfolgreiche Deployment, die Buildkennung, die Integrität der Anwendungsressourcen und den unveränderten TEST-Stand.
+>
+> Dokumentiere die Freigabe und Veröffentlichung verbindlich gemäß PS-01 bis PS-15.
+>
+> Keine erneute TEST-Bereitstellung, keine Wiederholung bereits bestandener Prüfungen, keine weiteren Programmänderungen oder Umstrukturierungen.
+
+Die Freigabe bezieht sich auf den im vorherigen Bericht genannten Stand und die dort genannten externen Sicherungen. Die technische Abnahme stützt sich auf die sieben gezielten Prüfgruppen im [Testplan](TESTPLAN.md#b011). Archiv-SHA-256 des freigegebenen Komplettpakets `c8272a6950ce32f238c94e2e2af1d114071a11b0cd6cbce7d942cf3e9d3d4ad2`. Gesamtfingerabdruck der 98 abgenommenen Dateien `6cb8cc9cc37b3943a9759303e4083cbf96bb9b5529cbbba241d4df1f3317ced4`.
+
+| Referenz | Beleg |
+| --- | --- |
+| Abgenommener Entwicklungsstand | `0fd987c72d96c43e0eccb3c89dd33beb2a9ca06f`, Tree `3a5a645f11f0a2e0046b4a6846262378eb4231e3` |
+| Aktives PROD | `prod-pages` auf `579946df1a2c83cbbbed7dd9a88f6154bc0ebd81`, Tree `ba936f9864990695e0552ab72e19d4f1d8e05c7c`, 56 Dateien |
+| Vorheriger PROD-Stand | `647bacfb5f38178b901f2ed6ddff840fbaba9be0`, einziger Elterncommit des neuen Snapshots |
+| GitHub Pages | [Workflow 50603571237](https://github.com/mabsam51/nutritrack/actions/runs/50603571237) erfolgreich, Build 1484690649 und Deployment 8701752392 erfolgreich für denselben Commit |
+| Adresse | https://mabsam51.github.io/nutritrack/ |
+| TEST | `f2a469302a54562545bf12f4fc437a6e7e8abf4b`, Deployment 8699560632, unverändert |
+| main | `d18c23ba59e960c4d6af874d52814f29839891c5`, unverändert |
+
+Der veröffentlichte Baum enthält 55 bytegleiche Quellen aus dem abgenommenen Stand und die leere `.nojekyll`. Alle 56 Modi und Blob-IDs stimmen mit der GitHub-Tree-API überein. Die über die API abgerufene Builddatei stimmt byteweise überein und weist `0.4.3-b011` aus. Gesamtfingerabdruck des Pages-Baums `220024cb3ede7a580d676967c1582985a1a30c5ebbbc9713751931a10e47eebf`. Die Datenschutzprüfung des öffentlichen Baums blieb ohne Befund. Veröffentlichung mit neutraler Identität und unveränderter Pages-Quelle.
+
+GitHub bestätigt das erfolgreiche Deployment. Der direkte HTTPS-Abruf und der Artefakt-Download waren aus Codex gesperrt. Die bereits geprüfte simulierte PROD-Origin bleibt ein eigener Nachweis. Native iPhone- und Safari-Prüfungen, native Wiederherstellung und F-008 unter Speicherlast bleiben offen.
+
+Die verbindliche Freigabe- und Bereitstellungsdokumentation wird separat auf `develop/0.4.3` geführt. Die Bestätigung der dauerhaften externen Ablage des ergänzenden Abschlussarchivs steht aus. Die bereits bestätigte Sicherung des abgenommenen Pakets bleibt erhalten.
+
+
+## Historischer Prüfstand · 0.4.3-b011 vor PROD
 
 20.12.2026 · Genehmigung des Auftraggebers zum gebündelten Entwicklungsauftrag
 
