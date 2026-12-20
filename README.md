@@ -1,5 +1,9 @@
 # nutritrack
 
+## Lokaler Stand 0.4.3-b012
+
+Im Tagebuch steht das Datumsfeld neben dem Wochentag. Die drei Schaltflächen darunter wechseln zum Vortag, zu heute oder zum nächsten Tag. Unter Menü → Einstellungen → Erscheinungsbild bleibt „Kompakt“ eine freiwillige Auswahl neben „Standard“. [Projektstatus](PROJEKTSTATUS.md)
+
 ## Lokaler Stand 0.4.3-b011 · Gerichte & Rezepte
 
 Im Tagebuch bei der Mahlzeit das Plus wählen. Bei einem neuen Gericht legt das anfangs leere Kästchen „Als Rezept speichern“ auf Wunsch beim Buchen eine Vorlage an. Ein Entwurf zählt erst mit „Verzehr buchen“. Bei Rezepten das tatsächliche Gewicht prüfen. Als Standard gilt „Nur diese Zubereitung“. Zum Aktualisieren einer Vorlage die ausdrückliche Auswahl und Bestätigung verwenden.

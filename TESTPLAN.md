@@ -1,5 +1,17 @@
 # Testplan
 
+<a id="b012"></a>
+## 0.4.3-b012 · Gezielte Prüfung B012-01 und B012-02
+
+| Bereich | Ergebnis in isoliertem Chromium 156.0.8078.79 mit synthetischen Daten |
+| --- | --- |
+| Datum und Verlauf | PASS. Datumsfeld, Reihenfolge Vortag/Heute/Folgetag, Monats- und Jahreswechsel, 29. Februar, schneller Wechsel, Verlauf und Scrollwiederherstellung geprüft. Lokales Datum um 00:15 in Europe/Berlin weicht erwartungsgemäß vom UTC-Tag ab. Tageswerte und Zielanzeige blieben erhalten. |
+| Layout | PASS. Screenshots von b011 und b012 bei 320, 375 und 390 CSS-Pixeln, Standard/Kompakt, hell/dunkel, zusätzlich bei 320 Pixeln mit 180 Prozent Schrift. Eine Zeile für Datumsaktionen bei 375 und 390 Pixeln. Umbruch bei großer Schrift. Kein horizontaler Seitenüberlauf in den Stichproben. Mahlzeit, Produktliste und -editor, Gefäßeditor, Rezeptmanager und -editor, Gerichtseditor, Mahlzeitendialog und Großvorschau geprüft. |
+| Daten und Schutz | PASS. Inhaltsvergleich aller 13 Stores vor und nach Update und Datumsauswahl. Entwurf blieb verfügbar. Navigationsschutz sperrte den Wechsel bei abgelehntem Verwerfen. Datenbankdefinition, Sicherungslogik, Datenformat und Grenzen sind bytegleich zum Ausgangsstand. |
+| Aktualisierung und Offline | PASS. Regulärer Wechsel auf derselben isolierten Origin auf b012, 54 Cache-Ressourcen, Offline-Neustart und Datumswechsel. Separater lokaler Pages-Kandidat unter simulierter PROD-Origin mit b012, PROD-Kennung, Manifest und Offline-Neustart. |
+
+Native iPhone-Prüfung einschließlich System-Datumsauswahl und Eingabezoom sowie öffentliche Bereitstellungsprüfung wurden nicht durchgeführt. Der 16-px-Mindestwert und die Skalierung wurden im Stylesheet geprüft. Die b011-Nachweise zu Wiederherstellung und F-007 werden für die unveränderten Speicherpfade weiterverwendet.
+
 <a id="b011"></a>
 ## 0.4.3-b011 · Gezielte Abschlussprüfung vom 20.12.2026
 

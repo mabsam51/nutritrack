@@ -1,6 +1,22 @@
 # NutriTrack – Projektstatus
 
-## Maßgeblicher Stand · 0.4.3-b011 · in PROD veröffentlicht
+## Maßgeblicher Stand · 0.4.3-b012 lokal geprüft
+
+Der Auftraggeber genehmigte die vollständige Umsetzung von B012-01 und B012-02 gemäß Entwicklungsauftrag und die Vorbereitung einer direkten PROD-Veröffentlichung nach erfolgreicher technischer Prüfung. Der PDF-Auftrag liegt im Prüfarchiv. [Anforderungen](PFLICHTENHEFT.md#b012) · [Prüfbilanz](TESTPLAN.md#b012).
+
+| Umgebung | Stand |
+| --- | --- |
+| Lokaler Kandidat | 0.4.3-b012 in einer getrennten Arbeitskopie |
+| develop/0.4.3 | `fe6f08ed264fd44c55f46f89ae592de0112e0315` |
+| PROD auf prod-pages | 0.4.3-b011, `579946df1a2c83cbbbed7dd9a88f6154bc0ebd81`, Deployment 8701752392 |
+| TEST | 0.4.3-b010, `f2a469302a54562545bf12f4fc437a6e7e8abf4b`, Deployment 8699560632 |
+| main | `d18c23ba59e960c4d6af874d52814f29839891c5` |
+
+Der vorbereitete Pages-Baum umfasst dieselben 56 Pfade wie b011. 55 Dateien sind bytegleich mit den b012-Laufzeitquellen, dazu kommt die leere `.nojekyll`. Gesamtfingerabdruck `c462dca93ea4c20663d6a3ee6b5711b422ead2df73722dd8bc58aca7e5d618cd`. Die Datenschutzprüfung blieb ohne Befund. Native iPhone-Prüfung und öffentliche Bereitstellung von b012 stehen aus.
+
+Nach der risikoorientierten Freigaberegel wird die direkte PROD-Veröffentlichung empfohlen. Vor dem Push sind die externe Ablage des b012-Archivs, eine aktuelle externe Vollsicherung der persönlichen b011-PROD-Daten und die konkrete Git- und PROD-Freigabe zu bestätigen.
+
+## Aktuelle PROD-Referenz · 0.4.3-b011
 
 > Die technische Abnahme, die externe Sicherungsbestätigung sowie die Git- und PROD-Freigabe liegen vor.
 >

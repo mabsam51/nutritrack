@@ -1,5 +1,13 @@
 # NutriTrack – Pflichtenheft 1.0
 
+<a id="b012"></a>
+## 0.4.3-b012 · Kompakte Darstellung
+
+- **B012-01** Das Tagebuch zeigt Wochentag und direkt änderbares Datum am Anfang der Ansicht. Darunter folgen „Vorheriger Tag“, „Heute“, „Nächster Tag“ und anschließend die Tagesbilanz. Die Schaltflächen dürfen bei Platzmangel umbrechen. Der aktuelle Tag wird weiterhin lokal ermittelt.
+- **B012-02** Kompakt verwendet zentral kleinere Schrift, Innenabstände und Zeilenabstände. Die Standarddichte ist weiter verfügbar. Eingabefelder skalieren mit der Schrift und haben mindestens 16 px Schriftgröße. Die 44 px Mindesthöhe regulärer Schaltflächen, sichtbarer Fokus und die Bildvorschau bleiben erhalten.
+
+Datenbankstruktur, Format 1 und fachliche Berechnungen bleiben unverändert.
+
 ## 0.4.3-b011 · Ergänzungen zum Tagebuch und zur Rezeptverwaltung
 
 Genehmigt im gebündelten Auftrag vom 20.12.2026. Die 208 Anforderungen, 19 Detailentscheidungen und G1 bis G3 bleiben erhalten. Es gelten weiterhin DB4 mit 13 Stores, Format 1 mit zwölf exportierten Stores, beide Grenzen von 512 MiB und die bestehenden Schutzregeln.

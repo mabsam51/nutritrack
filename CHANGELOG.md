@@ -1,5 +1,10 @@
 # Änderungshistorie
 
+## 0.4.3-b012 – Datum und kompakte Darstellung
+
+- B012-01 und B012-02 lokal umgesetzt. Datum und Wochentag über drei Tagesaktionen zusammengefasst. Kompakt verwendet zentral kleinere Textgrößen und Abstände bei unveränderten Mindestgrößen der regulären Schaltflächen.
+- [Gezielte Prüfung](TESTPLAN.md#b012) einschließlich b011-Update, Datenvergleich und Offline-Start. Direkte PROD-Veröffentlichung vorbereitet.
+
 ## 0.4.3-b011 – Gerichte bearbeiten und als Rezept speichern
 
 - B011-01 bis B011-06 lokal umgesetzt und [gezielt geprüft](TESTPLAN.md#b011). Keine öffentliche Bereitstellung. Datenbankversion 4 und Sicherungsformat 1 unverändert.
@@ -425,8 +430,13 @@ Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funkt
 
 <!-- begin app-history -->
 
-### 0.4.3-b011 – Gerichte bearbeiten und als Rezept speichern
+### 0.4.3-b012 – Datum und kompakte Darstellung
 Entwicklung
+- **Verbessert** Das Tagebuch zeigt Wochentag und Datumsfeld gemeinsam über den drei Schaltflächen für den Tageswechsel.
+- **Verbessert** Kompakt verwendet kleinere Schrift und Abstände bei weiterhin großen Bedienflächen.
+
+### 0.4.3-b011 – Gerichte bearbeiten und als Rezept speichern
+PROD · 20.12.2026
 - **Erweitert** Gebuchte Gerichte lassen sich mit Zutaten, Gefäß und Verzehr korrigieren oder als unabhängige Vorlage speichern.
 - **Verbessert** Gerichte und Rezepte verwenden gemeinsame Eingabefelder. Jede neue Zutat startet mit einer leeren Suche.
 - **Verbessert** Die Mahlzeitenübersicht zeigt Teilsummen gezielt beim betroffenen Nährwert an.
