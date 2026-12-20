@@ -1,0 +1,165 @@
+// Local A4 writer for the fixed document blocks used by statistics and help.
+// Use PDF standard fonts, draw non-WinAnsi runs via the device's font fallback.
+const width=507, bottom=780, green='0.07 0.39 0.31', ink='0.09 0.19 0.18';
+const extra='€\u0000‚ƒ„…†‡ˆ‰Š‹Œ\u0000Ž\u0000\u0000‘’“”•–—˜™š›œ\u0000žŸ';
+const byte=c=>c.charCodeAt(0)<128||c.charCodeAt(0)>=160&&c.charCodeAt(0)<=255
+ ?c.charCodeAt(0):extra.includes(c)?128+extra.indexOf(c):-1;
+const decimal=n=>Number(n.toFixed(3));
+const binary=s=>Uint8Array.from(s,c=>c.charCodeAt(0));
+const stream=(data,meta='')=>'<<'+meta+' /Length '+data.length+' >>\nstream\n'+data+'\nendstream';
+const font=face=>'<< /Type /Font /Subtype /Type1 /BaseFont /'+face+' /Encoding /WinAnsiEncoding >>';
+function assemble(objects){
+ const parts=[binary('%PDF-1.4\n%âãÏÓ\n')];
+ let pos=parts[0].length;
+ const offsets=['0000000000 65535 f '];
+ objects.forEach((value,i)=>{
+  const data=binary((i+1)+' 0 obj\n'+value+'\nendobj\n');
+  offsets.push(String(pos).padStart(10,'0')+' 00000 n ');
+  parts.push(data);pos+=data.length;
+ });
+ parts.push('xref\n0 '+offsets.length+'\n'+offsets.join('\n')+'\ntrailer\n<< /Size '+offsets.length+
+  ' /Root 1 0 R >>\nstartxref\n'+pos+'\n%%EOF\n');
+ return new Blob(parts,{type:'application/pdf'});
+}
+
+export async function makePdf(title,sections){
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','',font('Helvetica'),font('Helvetica-Bold')];
+ const pages=[];
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ const fontStyle=(size,bold)=>(bold?'bold ':'')+size+'px Arial, sans-serif';
+ let page,y;
+ function text(value,x,top,size=11,bold=false,color=ink){
+  const codes=Array.from(value,byte);
+  if(codes.includes(-1)){
+   // Render a whole line to preserve shaping and avoid missing characters.
+   ctx.font=fontStyle(size*3,bold);
+   canvas.width=Math.ceil(ctx.measureText(value).width)+6;
+   canvas.height=size*5;
+   ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);
+   ctx.font=fontStyle(size*3,bold);ctx.fillStyle='#17322c';ctx.fillText(value,2,size*3);
+   const id=objects.push(stream(atob(canvas.toDataURL('image/jpeg',.95).split(',')[1]),
+    ' /Type /XObject /Subtype /Image /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Width '+canvas.width+' /Height '+canvas.height));
+   page.images.push('/I'+id+' '+id+' 0 R');
+   page.ops.push('q '+decimal(canvas.width/3)+' 0 0 '+decimal(canvas.height/3)+' '+x+' '+decimal(842-top-size*2/3)+' cm /I'+id+' Do Q');
+   return;
+  }
+  const hex=codes.map(c=>c.toString(16).padStart(2,'0')).join('');
+  page.ops.push(color+' rg BT /F'+(bold?2:1)+' '+size+' Tf '+x+' '+(842-top)+' Td <'+hex+'> Tj ET');
+ }
+ function rect(x,top,w,h,color){
+  page.ops.push(color+' rg '+[x,842-top-h,w,h].map(decimal).join(' ')+' re f');
+ }
+ function start(){
+  if(pages.length>=500)throw Error('Zu viele Seiten. Bitte weniger Zeiträume wählen.');
+  page={ops:[],images:[]};pages.push(page);
+  text('NutriTrack',44,42,15,true,green);
+  text(title,149,42,11);
+  rect(44,55,width,1,green);
+  y=78;
+ }
+ function room(height){if(y+height>bottom)start();}
+ function paragraph(value,kind){
+  const heading=kind==='title'||kind==='heading';
+  const size=kind==='title'?20:heading?14:11;
+  const bold=heading||kind==='strong';
+  const leading=Math.ceil(size*1.52);
+  const lines=[];
+  let line='';
+  ctx.font=fontStyle(size,bold);
+  const fits=s=>s.length<200&&ctx.measureText(s).width<width-12;
+  for(const word of value.trim().split(/\s+/)){
+   const next=line?line+' '+word:word;
+   if(fits(next)){line=next;continue;}
+   if(line)lines.push(line);
+   line='';
+   for(const c of word){
+    if(!fits(line+c)){lines.push(line);line='';}
+    line+=c;
+   }
+  }
+  if(line)lines.push(line);
+  if(heading)y+=7;
+  room(Math.min(lines.length,4)*leading+(bold?35:0));
+  for(const ln of lines){
+   room(leading);text(ln,44,y+size,size,bold,heading?green:ink);y+=leading;
+  }
+  y+=5;
+ }
+ function chart({values,label,scale,labels}){
+  room(111);
+  text(label+'   ·   Maximum '+scale,44,y+11,10,true,green);
+  const step=width/values.length,peak=Math.max(...values);
+  rect(44,y+78,width,1,'0.73 0.8 0.78');
+  values.forEach((v,i)=>{
+   const x=44+i*step;
+   if(v!=null){
+    const h=peak?v/peak*55:0;
+    rect(x+step*.16,y+78-Math.max(1,h),step*.68,Math.max(1,h),green);
+   }
+   text(labels[i],Math.round(x+step/2-5),y+92,8);
+  });
+  y+=108;
+ }
+ let count=0;
+ for(const section of sections){
+  start();
+  for(const block of section){
+   if(block.values)chart(block);
+   else paragraph(block.text,block.kind);
+   if(++count%150===0)await new Promise(r=>setTimeout(r,0));
+  }
+ }
+ const ids=[];
+ pages.forEach((p,i)=>{
+  page=p;
+  rect(44,795,width,1,'0.73 0.8 0.78');
+  text(NutriTrackBuild.build,44,815,10);
+  text('Seite '+(i+1)+' von '+pages.length,448,815,10);
+  const content=objects.push(stream(page.ops.join('\n')));
+  ids.push(objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << '+
+   p.images.join(' ')+' >> >> /Contents '+content+' 0 R >>')+' 0 R');
+ });
+ objects[1]='<< /Type /Pages /Count '+ids.length+' /Kids ['+ids.join(' ')+'] >>';
+ return assemble(objects);
+}
+
+// A second explicit tap supplies the user activation required by iOS file sharing.
+export function pdfActions(host,label,source){
+ const box=document.createElement('section');box.className='pdf-actions';host.append(box);
+ const create=document.createElement('button');create.type='button';create.textContent=label;
+ const status=document.createElement('p');status.setAttribute('role','status');
+ const links=document.createElement('div');box.append(create,status,links);
+ let url,revision=0;
+ function clear(){
+  revision++;
+  if(url)URL.revokeObjectURL(url);
+  url=null;links.replaceChildren();status.textContent='';create.disabled=false;
+ }
+ const observer=new MutationObserver(()=>{if(!box.isConnected){clear();observer.disconnect();}});
+ observer.observe(document.querySelector('main'),{childList:true});
+ create.onclick=async()=>{
+  clear();const id=revision;
+  create.disabled=true;status.textContent='PDF wird auf diesem Gerät erstellt …';
+  try{
+   const {sections,title,name}=await source();
+   const blob=await makePdf(title,sections);
+   if(id!==revision||!box.isConnected)return;
+   url=URL.createObjectURL(blob);
+   const link=document.createElement('a');link.href=url;link.download=name;link.textContent='PDF sichern';
+   const open=document.createElement('a');open.href=url;open.target='_blank';open.rel='noopener';open.textContent='PDF öffnen und drucken';
+   links.append(link,open);
+   status.textContent='PDF bereit. Zum Drucken in der Vorschau „Teilen“ und „Drucken“ wählen.';
+   const file=new File([blob],name,{type:'application/pdf'});
+   if(navigator.share&&navigator.canShare?.({files:[file]})){
+    const share=document.createElement('button');share.textContent='PDF teilen';share.type='button';
+    share.onclick=async()=>{
+     try{await navigator.share({files:[file]});}
+     catch(e){if(e.name!=='AbortError')status.textContent='Teilen nicht möglich. Bitte die PDF sichern.';}
+    };
+    links.append(share);
+   }
+  }catch(e){if(id===revision)status.textContent='PDF konnte nicht erstellt werden. '+e.message;}
+  finally{if(id===revision)create.disabled=false;}
+ };
+ return clear;
+}

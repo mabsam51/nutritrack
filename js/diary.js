@@ -1,3 +1,5 @@
+import {helpButton} from './manual.js';
+import {createProduct} from './foods.js';
 import {draftKind} from './dish-data.js';
 import {chooseRecipe,editServing,showIngredients,draftsList,openDraft,editDraft} from './dish-ui.js';
 import {thumbnail} from './thumb.js';
@@ -157,6 +159,7 @@ export async function renderDiary(panel,db,route,nav){
    const plus=button(summary,'+',event=>{
     event.preventDefault();
     const dialog=add(content,'dialog');
+    helpButton(dialog,'diary');
     add(dialog,'h3',meal.name);
     dialog.onclose=()=>dialog.remove();
     button(dialog,'Einzelnes Produkt hinzufügen',()=>{dialog.close();visit('pick',meal,{anchor:mealAnchor(detail)});});
@@ -298,6 +301,10 @@ export async function renderDiary(panel,db,route,nav){
   add(content,'p',heading.format(calendarDate(day.date)));
   const search=field(content,'Lebensmittel suchen','input','search');
   const favorites=field(content,'Nur Favoriten','input','checkbox');
+  button(content,'+ Neues Produkt erfassen',()=>createProduct(db,food=>{
+   search.value='';favorites.checked=false;
+   visit('entry',meal,{foodId:food.id,anchor});
+  }));
   const list=add(content,'div');
   add(list,'p','Lebensmittel werden geladen …');
   try{

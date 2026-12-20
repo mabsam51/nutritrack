@@ -1,5 +1,10 @@
 # NutriTrack – Pflichtenheft 1.0
 
+## 0.4.4 · Verbindliche Ergänzung
+
+Für AP-06 bis AP-09 gelten der [genehmigte Gesamtauftrag](docs/0.4.4/Gesamtauftrag.md) mit allen Einzelanforderungen, die [Fachkonzeption und Nachweismatrix](docs/0.4.4/Fachkonzeption.md) und die Handbuchpflicht in AGENTS.md. Direkterfassung im bestehenden Editor, getrennte Sicherungs- und KI-Abläufe, Statistik mit lokaler PDF und integriertes Handbuch bilden den aktuellen Umfang. Die ursprünglichen 208 Anforderungen, 19 Detailentscheidungen und G1 bis G3 bleiben erhalten. Keine Änderung an DB 4, 13 Stores, Format 1, zwölf exportierten Stores oder den beiden 512-MiB-Grenzen.
+
+
 <a id="b012"></a>
 ## 0.4.3-b012 · Kompakte Darstellung
 

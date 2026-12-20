@@ -1,6 +1,17 @@
 # NutriTrack – Projektstatus
 
-## Maßgeblicher Stand · 0.4.3-b012 · in PROD veröffentlicht
+## Maßgeblicher Stand · 0.4.4-b004 · lokal technisch geprüft
+
+Der [verbindliche Gesamtauftrag](docs/0.4.4/Gesamtauftrag.md) genehmigt AP-06 bis AP-09, die Git-Integration auf `develop/0.4.4` und die einmalige bedingte Veröffentlichung in TEST. Der Auftraggeber bestätigte die erfolgreiche praktische Abnahme des produktiven b012. Der folgende frühere Bericht beschreibt den Stand zum damaligen Veröffentlichungszeitpunkt.
+
+- Basis `develop/0.4.3` auf `59136e8944f417a6d89ea8e62b866aceba9fa87b`, Tree `7c73c730120d49fa608d45c471c54b2cd7c53331`. Arbeitskopie auf neuem lokalem `develop/0.4.4`. Bisherige Freigaben, Archivstände und Originalkonzeptionen erhalten.
+- [Nachweismatrix](docs/0.4.4/Fachkonzeption.md) und [Prüfbericht](TESTPLAN.md#nt044). b001, b002 und b003 intern gesichert. b004 integriert und technisch gezielt geprüft. Kein Versionswechsel der Datenbank oder der Sicherung.
+- Vor Git und TEST externe Ablage des vollständigen Projektpakets und aktuelle externe TEST-Datensicherung bestätigen. Noch kein öffentlicher b004-Nachweis. Erst danach Git, einmaliger TEST-Snapshot mit bekannter AP05-Anonymisierung und Bereitstellungsprüfung.
+- TEST bisher 0.4.3-b010 auf `f2a469302a54562545bf12f4fc437a6e7e8abf4b`. PROD bleibt 0.4.3-b012 auf `prod-pages` bei `dfd6f044784057fc8362065cb8a6305448344573`. Keine Änderung an main.
+- Die praktische TEST-Abnahme steht aus. Native Wiederherstellung und F-008 bleiben offen. Eine PROD-Veröffentlichung braucht einen eigenen Auftrag. Für jede weitere Funktionsänderung gelten die Handbuch- und Prüfpflichten aus AGENTS.md.
+
+
+## Historischer Stand · 0.4.3-b012 · in PROD veröffentlicht
 
 > Ich bestätige die dauerhafte externe Sicherung des b012-Komplettpakets einschließlich SHA-256-Datei sowie die vollständige externe Sicherung meines aktuellen b011-PROD-Datenbestands.
 >

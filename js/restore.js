@@ -98,14 +98,17 @@ export function replaceBackupData(db,data,safety){
  return workerRequest({operation:'restore',generation,revision,before,after:data});
 }
 
-export function renderRestore(panel,db,{beforeRestore,beforeReload,onRestoreError}={}){
+export function renderRestore(panel,db,{ai=false,beforeRestore,beforeReload,onRestoreError}={}){
  const root=document.createElement('section');panel.append(root);
  const make=(parent,tag,t)=>{const e=document.createElement(tag);if(t)e.textContent=t;parent.append(e);return e};
- make(root,'h2','Backup wiederherstellen');
- make(root,'p','Stellt einen früheren Datenbestand wieder her. Bitte vorher andere NutriTrack-Fenster schließen.');
+ const title=ai?'KI-Ergebnis importieren':'Daten wiederherstellen';
+ const fileLabel=ai?'KI-Ergebnis':'Datensicherung';
+ const done=ai?'KI-Import abgeschlossen.':'Wiederherstellung abgeschlossen.';
+ make(root,'h2',title);
+ make(root,'p',ai?'Wähle die von der KI erstellte vollständige ZIP. Schließe vorher andere NutriTrack-Fenster.':'Stellt einen früheren Datenbestand wieder her. Bitte vorher andere NutriTrack-Fenster schließen.');
  const step=(title,desc)=>{const s=make(root,'section');s.style.marginTop='1rem';s.style.paddingTop='0.75rem';s.style.borderTop='1px solid currentColor';const h=make(s,'h3',title);make(s,'p',desc);return [s,h]};
- const [one,h1]=step('1. Backup auswählen','Wähle die ZIP-Datei aus, deren Daten du wiederherstellen möchtest.');
- const input=make(one,'input');input.type='file';input.accept='.zip,application/zip';input.setAttribute('aria-label','Backup-Datei auswählen');
+ const [one,h1]=step('1. '+fileLabel+' auswählen',ai?'Wähle das geprüfte KI-Ergebnis im ZIP-Format.':'Wähle die ZIP-Datei aus, deren Daten du wiederherstellen möchtest.');
+ const input=make(one,'input');input.type='file';input.accept='.zip,application/zip';input.setAttribute('aria-label',fileLabel+' auswählen');
  const summary=make(one,'pre');summary.style.whiteSpace='pre-wrap';summary.style.overflowWrap='anywhere';
  const [two,h2]=step('2. Aktuelle Daten vorsorglich sichern','Deine jetzigen Daten werden später ersetzt. Sichere sie deshalb zuerst außerhalb von NutriTrack.');
  const safety=make(two,'button','Aktuelle Daten sichern');
@@ -115,25 +118,25 @@ export function renderRestore(panel,db,{beforeRestore,beforeReload,onRestoreErro
  const share=make(options,'button','In Dateien sichern / Teilen');
  const label=make(options,'label');label.style.display='flex';label.style.alignItems='flex-start';label.style.gap='0.5rem';
  const check=document.createElement('input');check.type='checkbox';check.style.width='auto';check.style.flexShrink='0';label.append(check,document.createTextNode('Ich habe das Sicherheitsbackup außerhalb von NutriTrack gespeichert und geprüft. Seitdem habe ich keine Daten verändert.'));
- const [three,h3]=step('3. Backup wiederherstellen','Achtung: Deine aktuellen Daten werden durch das in Schritt 1 ausgewählte Backup ersetzt. Es findet keine Zusammenführung statt.');
- const apply=make(three,'button','Backup jetzt wiederherstellen');
+ const [three,h3]=step('3. '+title,'Achtung: Deine aktuellen Daten werden durch die in Schritt 1 ausgewählte ZIP-Datei ersetzt. Es findet keine Zusammenführung statt.');
+ const apply=make(three,'button',ai?'KI-Ergebnis jetzt importieren':'Daten jetzt wiederherstellen');
  const status=make(root,'p');status.setAttribute('role','status');
  for(const b of [safety,download,share,apply])b.type='button';
  let candidate=null,backup=null,canShare=false,working=false;
- function draw(){check.disabled=working||!backup;input.disabled=working||!db;two.hidden=!candidate;three.hidden=!candidate||!backup||!check.checked;options.hidden=!backup;share.hidden=!canShare;summary.hidden=!candidate;safety.disabled=working||!candidate;download.disabled=share.disabled=working;apply.disabled=working||!candidate||!backup||!check.checked;h1.textContent=(candidate?'✓ ':'')+'1. Backup auswählen';h2.textContent=(backup&&check.checked?'✓ ':'')+'2. Aktuelle Daten vorsorglich sichern';}
+ function draw(){check.disabled=working||!backup;input.disabled=working||!db;two.hidden=!candidate;three.hidden=!candidate||!backup||!check.checked;options.hidden=!backup;share.hidden=!canShare;summary.hidden=!candidate;safety.disabled=working||!candidate;download.disabled=share.disabled=working;apply.disabled=working||!candidate||!backup||!check.checked;h1.textContent=(candidate?'✓ ':'')+'1. '+fileLabel+' auswählen';h2.textContent=(backup&&check.checked?'✓ ':'')+'2. Aktuelle Daten vorsorglich sichern';}
  function reset(){candidate=backup=null;canShare=false;check.checked=false;summary.textContent=filename.textContent='';draw();}
- reset();status.textContent='Schritt 1: Bitte ein Backup auswählen.';
- input.onchange=async()=>{reset();const f=input.files?.[0];if(!f){status.textContent='Schritt 1: Bitte ein Backup auswählen.';return;}working=true;draw();status.textContent='Backup wird geprüft …';try{candidate=await inspectBackup(db,f,n=>status.textContent='Prüfe '+n+' …');const m=candidate.manifest;candidate.origin=describeOrigin(m,f.name);summary.textContent='Datei: '+f.name+'\nSicherung: '+new Date(m.createdAt).toLocaleString('de-DE')+'\n'+candidate.origin+'\nApp-Version: '+m.appVersion+'\n'+Object.entries(m.counts).map(([k,v])=>({foods:'Lebensmittel',nutrients:'Nährwertversionen',images:'Bilder',settings:'Einstellungen',recipes:'Rezepte',recipeVersions:'Rezeptversionen',preparations:'Zubereitungen',mealTemplates:'Mahlzeitenvorlagen',diary:'Tagebucheinträge',targets:'Ziele',categories:'Kategorien',importQueue:'Importwarteschlange'}[k]||k)+': '+v).join('\n');status.textContent='Backup erfolgreich geprüft. Weiter mit Schritt 2: aktuelle Daten sichern.';}catch(e){status.textContent='Backup abgelehnt: '+e.message;}finally{working=false;draw();}};
+ reset();status.textContent='Schritt 1: Bitte '+fileLabel+' auswählen.';
+ input.onchange=async()=>{reset();const f=input.files?.[0];if(!f){status.textContent='Schritt 1: Bitte '+fileLabel+' auswählen.';return;}working=true;draw();status.textContent=fileLabel+' wird geprüft …';try{candidate=await inspectBackup(db,f,n=>status.textContent='Prüfe '+n+' …');const m=candidate.manifest;candidate.origin=describeOrigin(m,f.name);summary.textContent='Datei: '+f.name+'\nSicherung: '+new Date(m.createdAt).toLocaleString('de-DE')+'\n'+candidate.origin+'\nApp-Version: '+m.appVersion+'\n'+Object.entries(m.counts).map(([k,v])=>({foods:'Lebensmittel',nutrients:'Nährwertversionen',images:'Bilder',settings:'Einstellungen',recipes:'Rezepte',recipeVersions:'Rezeptversionen',preparations:'Zubereitungen',mealTemplates:'Mahlzeitenvorlagen',diary:'Tagebucheinträge',targets:'Ziele',categories:'Kategorien',importQueue:'Importwarteschlange'}[k]||k)+': '+v).join('\n');status.textContent=fileLabel+' erfolgreich geprüft. Weiter mit Schritt 2: aktuelle Daten sichern.';}catch(e){status.textContent=fileLabel+' abgelehnt: '+e.message;}finally{working=false;draw();}};
  safety.onclick=async()=>{backup=null;canShare=false;check.checked=false;working=true;draw();try{backup=await createSafetyBackup(db,p=>status.textContent='Sicherheitsbackup wird erstellt: '+Math.round(p)+' %');filename.textContent=backup.name;try{canShare=Boolean(navigator.share&&navigator.canShare?.({files:[new File([backup.blob],backup.name,{type:'application/zip'})]}));}catch{canShare=false;}status.textContent='Sicherheitsbackup bereit. Bitte herunterladen oder in Dateien sichern und anschließend das Kästchen bestätigen.';}catch(e){backup=null;status.textContent='Sicherheitsbackup fehlgeschlagen: '+e.message;}finally{working=false;draw();}};
  download.onclick=()=>{if(!backup)return;const u=URL.createObjectURL(backup.blob),a=document.createElement('a');a.href=u;a.download=backup.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);status.textContent='Download angefordert. Bitte gespeicherte Datei prüfen und das Kästchen bestätigen.';};
  share.onclick=async()=>{if(!backup)return;working=true;draw();try{await navigator.share({files:[new File([backup.blob],backup.name,{type:'application/zip'})]});status.textContent='Bitte Ablage prüfen und das Kästchen bestätigen.';}catch(e){status.textContent=e.name==='AbortError'?'Teilen abgebrochen. Sicherheitsbackup bleibt bereit.':'Teilen fehlgeschlagen: '+e.message;}finally{working=false;draw();}};
- check.onchange=()=>{draw();status.textContent=check.checked?'Schritt 3: Du kannst jetzt das ausgewählte Backup wiederherstellen.':'Schritt 2: Bitte externe Ablage bestätigen.';};
+ check.onchange=()=>{draw();status.textContent=check.checked?'Schritt 3: '+title+'.':'Schritt 2: Bitte externe Ablage bestätigen.';};
  apply.onclick=async()=>{
   if(working||!candidate||!backup||!check.checked)return;
-  if(!confirm('ACHTUNG: Alle aktuellen Datenbanktabellen außer internen Backups werden durch die ausgewählte Sicherung ersetzt.\n'+candidate.origin+'\nFortfahren?')||beforeRestore?.()===false)return;
+  if(!confirm(title+' – ACHTUNG: Alle aktuellen Datenbanktabellen außer internen Backups werden durch die ausgewählte ZIP-Datei ersetzt.\n'+candidate.origin+'\nFortfahren?')||beforeRestore?.()===false)return;
   working=true;
   draw();
-  status.textContent='Sicherungsstand wird verglichen und Wiederherstellung geprüft …';
+  status.textContent='Sicherungsstand wird verglichen. '+title+' …';
   try{
    await replaceBackupData(db,candidate.data,backup);
   }catch(error){
@@ -141,13 +144,13 @@ export function renderRestore(panel,db,{beforeRestore,beforeReload,onRestoreErro
    backup=null;
    check.checked=false;
    draw();
-   status.textContent='Wiederherstellung abgebrochen. '+error.message+' Bitte aktuelle Daten erneut sichern.';
+   status.textContent=title+' abgebrochen. '+error.message+' Bitte aktuelle Daten erneut sichern.';
    onRestoreError?.();
    return;
   }
-  h3.textContent='✓ 3. Backup wiederherstellen';
-  status.textContent='Wiederherstellung abgeschlossen. App wird neu geladen.';
-  alert('Wiederherstellung abgeschlossen. Bitte Lebensmittel und Bilder kontrollieren.');
+  h3.textContent='✓ 3. '+title;
+  status.textContent=done+' App wird neu geladen.';
+  alert(done+' Bitte Lebensmittel und Bilder kontrollieren.');
   beforeReload?.();
   location.reload();
  };

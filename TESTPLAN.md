@@ -1,5 +1,25 @@
 # Testplan
 
+<a id="nt044"></a>
+## 0.4.4-b004 · Integrierte technische Prüfung
+
+Nachtrag zur Vorgängerversion. Der Auftraggeber bestätigt im Gesamtauftrag die erfolgreiche praktische Abnahme der produktiven 0.4.3-b012. Die nachfolgenden automatisierten Ergebnisse betreffen ausschließlich die neue Version.
+
+Isoliertes Chromium 156.0.8078.79 mit synthetischen Datensätzen. Die zugehörigen Skripte und Protokolle liegen im privaten Prüfpaket unter evidence/b004. Vorhandene Nachweise der unveränderten Datenbank, Löschlogik und Worker sind weiter anwendbar. Keine vollständige Wiederholung der früheren Fachtests.
+
+| Bereich | Erwartung, Methode und Beobachtung | Status |
+| --- | --- | --- |
+| AP-06 | paths.py und edges.py. Bei null Treffern im Tagebuch sowie bei neuen und bestehenden Gerichten und Rezepten genau ein neues Produkt trotz Doppelklick. Menge, Auswahl, Bilder, Entwurf, Gefäß und Verzehr geprüft. Abbruch erhält Eingaben und das zuvor bewusst gespeicherte Produkt. Injizierter Fehler beim letzten Produkt-Schreibaufruf ließ alle Stores unverändert. Versionskonflikt erkannt. Synthetisches Einzel-JSON mit Wechsel auf 100 ml und bewusster Übernahme. Zwischenzeitliche Archivierung sperrt Buchung. | PASS |
+| AP-07 | zipcheck.py. Zwei Menüwege, Vollsicherung, Wiederherstellung und synthetisch ergänzte KI-ZIP über die Oberfläche. Vergleich der zwölf exportierten Stores mit ZIP einschließlich Bildbytes. Interne Sicherung und eigener Prompt erhalten. Abgeschnittene ZIP abgelehnt. Sicherheitskopie, Abbruch, F-007-Konflikt, erneute Sicherung und erfolgreicher Import geprüft. | PASS |
+| AP-08 | stats.py. Laufender Monat als Standard, Zukunft ausgeschlossen. Leerer Monat, 29.02.2024, 2020-W53 und 2025-W01. Zwei erfasste Tage von sieben mit 200 und 100 kcal ergeben 300 und 150 kcal im Mittel. Bekannte Null für Fett, Eiweißmittel aus einem Tag, 4,5 mg Eisen, frühere Produktangaben, Tagesziel 200 kcal mit Optimalbereich 190–210 und Toleranz 180–220. Diagramme mit Lücken und abwählbare Details. Drei Zeiträume auf sechs Seiten offline. Vergleich aller 13 Stores unverändert. | PASS |
+| AP-09 | manual.py und edges.py. 50 Routenzuordnungen ohne fehlende Ziele, Dialoge und vier Editorhilfen, 16 Kapitelsprünge, Suche, Scrollposition, Auswahl und offene Formulare. Offline-Export bei aktiver Suche enthält alle 16 Kapitel. Alle Überschriften und Absätze per Textextraktion gegen die Inhaltsquelle abgeglichen. | PASS |
+| PDF | layout.py. Berichts-PDF mit sechs Seiten, Handbuch mit 17 und Langprobe mit 95 Seiten unabhängig geöffnet und gerendert. A4, Seitenzahlen und Inhaltsgrenzen überprüft. Bei mehr als 500 Seiten sicherer Abbruch ohne Datenänderung. | PASS |
+| Integration | integration.py. Regulärer Wechsel vom lokalen b012 und vom b010 auf lokal simulierter TEST-Origin mit je einem frischen Profil. 58 von 58 Cache-Antworten nach URL und SHA-256 abgeglichen. Offline-Neustart, Navigation, geschützter Entwurf mit Bild, Historie, Löschblockade und Datenvergleich aller 13 Stores. Je 320 und 390 Pixel, beide Dichten und Farbschemata. DB 4 und Format 1 mit zwölf Stores, Grenzwerte im unveränderten Validator gegengeprüft. | PASS |
+| Grenzen | iPhone und Safari, Teilen und Drucken am Gerät, native Wiederherstellung, externer KI-Dienst sowie F-008 bei echter Speicherlast nahe 512 MiB. | NOT RUN |
+
+Keine offene Fehlprüfung im geprüften Umfang. Die technischen Prüfungen ersetzen weder den öffentlichen Deploymentnachweis noch die praktische Abnahme.
+
+
 <a id="b012"></a>
 ## 0.4.3-b012 · Gezielte Prüfung B012-01 und B012-02
 

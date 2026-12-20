@@ -1,5 +1,11 @@
 # Änderungshistorie
 
+## 0.4.4-b004 – Integrierter TEST-Kandidat
+
+- b001 ergänzt den gemeinsamen Produkteditor in fünf Auswahlwegen und trennt Datensicherung und KI-Massenerfassung. b002 ergänzt historische Berichte samt lokalem PDF. b003 integriert das Benutzerhandbuch und Kontexthilfen. b004 führt alle vier Pakete mit [gezielten Nachweisen](TESTPLAN.md#nt044) zusammen.
+- Nachtrag zu 0.4.3-b012. Nach der PROD-Veröffentlichung bestätigte der Auftraggeber die erfolgreiche praktische Abnahme. Keine zusätzlichen Einzelmessungen gemeldet.
+
+
 ## 0.4.3-b012 – Datum und kompakte Darstellung
 
 - B012-01 und B012-02 lokal umgesetzt. Datum und Wochentag über drei Tagesaktionen zusammengefasst. Kompakt verwendet zentral kleinere Textgrößen und Abstände bei unveränderten Mindestgrößen der regulären Schaltflächen.
@@ -429,6 +435,22 @@ Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/a
 Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funktionen beschreiben den damaligen Stand. „Entwicklung“ bezeichnet einen belegten Entwicklungsstand, „TEST“ eine Testbereitstellung und „PROD“ eine Produktivveröffentlichung. Fehlt ein verlässliches Datum für das jeweilige Ereignis, bleibt es offen. [Pflege und Prüfung](README.md#versionshistorie-pflegen)
 
 <!-- begin app-history -->
+### 0.4.4-b004 – Berichte, Handbuch und direkte Produkterfassung
+Entwicklung
+- **Neu** Alle Funktionen zusammen verfügbar. Die Hilfe öffnet sich über das i in der aktuellen Ansicht.
+
+### 0.4.4-b003 – Benutzerhandbuch
+Entwicklung
+- **Neu** Kontexthilfe, Suche und vollständiges Handbuch als PDF sind offline verfügbar.
+
+### 0.4.4-b002 – Statistik und Berichte
+Entwicklung
+- **Neu** Tage, Kalenderwochen und Monate aus dem Tagebuch auswerten und als PDF speichern.
+
+### 0.4.4-b001 – Produkte direkt erfassen
+Entwicklung
+- **Neu** Bei der Auswahl ein neues Produkt anlegen. Datensicherung und KI-Massenerfassung sind im Menü getrennt.
+
 
 ### 0.4.3-b012 – Datum und kompakte Darstellung
 Entwicklung

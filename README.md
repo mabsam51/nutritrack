@@ -1,5 +1,12 @@
 # nutritrack
 
+## 0.4.4-b004 · Kandidat für TEST
+
+Im Tagebuch oder in der Zutatenliste „+ Neues Produkt erfassen“ wählen. Speichern kehrt zur Auswahl zurück. Den Verbrauch anschließend bewusst buchen. Menü → Datensicherung schützt den vollständigen Bestand. Menü → KI-Massenerfassung enthält den getrennten Ablauf für die externe Bearbeitung der Produktdaten. Auch der KI-Import ersetzt den vollständigen exportierten Bestand.
+
+Statistik öffnet den laufenden Monat. Berichtsart und Datum wählen, für mehrere Abschnitte den jeweiligen Zeitraum vormerken. PDF lokal erstellen, dann sichern, öffnen oder bei Geräteunterstützung teilen. Das i öffnet Hilfe zur Ansicht. Menü → Benutzerhandbuch enthält die Suche und die komplette PDF. [Gesamtauftrag](docs/0.4.4/Gesamtauftrag.md) · [Prüfstand](TESTPLAN.md#nt044) · [Projektstatus](PROJEKTSTATUS.md)
+
+
 ## Lokaler Stand 0.4.3-b012
 
 Im Tagebuch steht das Datumsfeld neben dem Wochentag. Die drei Schaltflächen darunter wechseln zum Vortag, zu heute oder zum nächsten Tag. Unter Menü → Einstellungen → Erscheinungsbild bleibt „Kompakt“ eine freiwillige Auswahl neben „Standard“. [Projektstatus](PROJEKTSTATUS.md)

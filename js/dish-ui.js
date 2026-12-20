@@ -1,3 +1,4 @@
+import {createProduct} from './foods.js';
 import {add,action,field,protect,fmt,photoPicker,vesselOptions} from './kitchen-ui.js';
 import {thumbnail} from './thumb.js';
 import {favorites,alphabetical,byId,netWeight,requireThat} from './kitchen-data.js';
@@ -15,17 +16,18 @@ export function nutrition(host,label,calculated){
  for(const [key,value] of Object.entries(calculated.values))line(key,standard[key]??key,value);
  for(const a of calculated.additional)line(JSON.stringify([a.name.trim().toLowerCase(),a.unit.trim()]),a.name+' ('+a.unit+')',a.value);
 }
-function ingredientEditor(host,db,nav,row,data,changed,route){
+function ingredientEditor(host,db,row,data,changed){
  add(host,'h3','Zutaten');
  const list=add(host,'div');
  const picker=add(host,'details');add(picker,'summary','Zutat hinzufügen');
  const query=field(picker,'Produkt suchen','','search');
  const filter=field(picker,'Produktauswahl','all',[['all','Alle'],['favorite','Favoriten'],['recent','Zuletzt verwendet']]);
  const matches=add(picker,'div');
- if(route)action(picker,'Fehlendes Produkt anlegen',()=>{
-  route.search={query:query.value,filter:filter.value};
-  nav.visit({page:'foods',view:'product'});
- });
+ action(picker,'+ Neues Produkt erfassen',()=>createProduct(db,(food,nutrient)=>{
+  data.foods.push(food);
+  data.nutrients.push(nutrient);
+  select(food);
+ }));
  const recent=new Map();
  function seen(id,time){if((recent.get(id)??'')<time)recent.set(id,time);}
  for(const day of data.diary)if(day.kind==='diary-day-v1')for(const e of day.entries){
@@ -64,33 +66,31 @@ function ingredientEditor(host,db,nav,row,data,changed,route){
    (filter.value==='all'||(filter.value==='favorite'?f.favorite:recent.has(f.id))));
   items.sort(filter.value==='recent'?(a,b)=>recent.get(b.id).localeCompare(recent.get(a.id)):favorites);
   if(!items.length)add(matches,'p','Keine passenden Produkte.');
-  for(const food of items)action(matches,(food.favorite?'★ ':'')+name(food),()=>{
-   try{
-    const snapshot=base(food);
-    row.ingredients.push({snapshot,amount:'',unitId:diaryUnits(snapshot)[0].id,archivedAccepted:false});
-    picker.open=false;query.value='';filter.value='all';draw();changed();list.querySelectorAll('input[inputmode=decimal]')[row.ingredients.length-1].focus();
-   }catch(e){alert(e.message);}
-  });
+  for(const food of items)action(matches,(food.favorite?'★ ':'')+name(food),()=>select(food));
+ }
+ function select(food){
+  try{
+   const snapshot=base(food);
+   const unitId=diaryUnits(snapshot)[0].id;
+   row.ingredients.push({snapshot,amount:'',unitId,archivedAccepted:false});
+   picker.open=false;query.value='';filter.value='all';draw();changed();
+   list.lastElementChild.querySelector('[aria-label="Zutatenmenge"]').focus();
+  }catch(e){alert(e.message);}
  }
  query.autocomplete='off';
- // Returning from product creation resumes this search. Any new selection starts empty.
- if(route?.search){
-  query.value=route.search.query;filter.value=route.search.filter;
-  delete route.search;picker.open=true;search();
- }
  picker.firstElementChild.addEventListener('click',()=>{
   if(!picker.open){query.value='';filter.value='all';}
  });
  picker.ontoggle=()=>{if(picker.open)search();};
  query.oninput=filter.oninput=search;draw();
 }
-export function compositionEditor(host,db,nav,data,row,changed,block,route){
+export function compositionEditor(host,db,nav,data,row,changed,block){
  const recipe=row.kind===recipeKind;
  const meta=recipe?row:row.details;
  const bind=(parent,target,key,label,type='text')=>field(parent,label,target[key],type,v=>{target[key]=v;changed();});
  bind(host,row,'name',recipe?'Bezeichnung':'Gerichtsname');
  if(recipe)bind(host,row,'favorite','Favorit','checkbox');
- ingredientEditor(host,db,nav,row,data,changed,route);
+ ingredientEditor(host,db,row,data,changed);
  const photo=photoPicker(host,db,row,'GER',changed,block);
  const extra=add(host,'details');
  add(extra,'summary','Kategorie, Anleitung und Notizen');
@@ -220,7 +220,7 @@ export async function editDraft(host,db,nav,route,day,meal){
   return field(host,title,row[key],type,v=>{row[key]=v;changed();});
  }
  row.details??=recipeNotes(byId(data.recipeVersions,row.baseId));
- photo=compositionEditor(host,db,nav,data,row,changed,block,route).photo;
+ photo=compositionEditor(host,db,nav,data,row,changed,block).photo;
  if(row.recipeId){
   field(host,'Rezept speichern',row.save,[['once','Nur diese Zubereitung'],['update','Rezept aktualisieren'],['new','Als neue Variante']],v=>{row.save=v;changed();});
  }else field(host,'Als Rezept speichern',row.save==='new','checkbox',v=>{row.save=v?'new':'once';changed();});

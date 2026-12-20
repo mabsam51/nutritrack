@@ -1,7 +1,7 @@
 import {defaults, readOptimization, preparePicture, formatBytes, detectImageMime, imageSkipReasons, isHeifMime} from './image-optimization.js';
 import {renderAI} from './ai-label.js';
 export function showImagePreview(blob, label, trigger) {
- if (!(blob instanceof Blob) || document.querySelector('dialog[open]')) return;
+ if (!(blob instanceof Blob) || document.querySelector('dialog[open]:not(.product-dialog)')) return;
 
  const dialog = document.createElement('dialog');
  dialog.className = 'image-lightbox';

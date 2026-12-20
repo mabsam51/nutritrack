@@ -1,5 +1,49 @@
 [
   {
+    "version": "0.4.4-b004",
+    "title": "Berichte, Handbuch und direkte Produkterfassung",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Alle Funktionen zusammen verfügbar. Die Hilfe öffnet sich über das i in der aktuellen Ansicht."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
+    "version": "0.4.4-b003",
+    "title": "Benutzerhandbuch",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Kontexthilfe, Suche und vollständiges Handbuch als PDF sind offline verfügbar."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
+    "version": "0.4.4-b002",
+    "title": "Statistik und Berichte",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Tage, Kalenderwochen und Monate aus dem Tagebuch auswerten und als PDF speichern."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
+    "version": "0.4.4-b001",
+    "title": "Produkte direkt erfassen",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Bei der Auswahl ein neues Produkt anlegen. Datensicherung und KI-Massenerfassung sind im Menü getrennt."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
     "version": "0.4.3-b012",
     "title": "Datum und kompakte Darstellung",
     "changes": [

@@ -1,5 +1,10 @@
 # Arbeitsanweisungen für NutriTrack
 
+## Verbindliche Handbuchpflege ab 0.4.4
+
+Jede künftige Funktionsänderung umfasst die Aktualisierung der betroffenen Inhalte in `js/manual-content.js`, die Prüfung der zugehörigen Kontexthilfen einschließlich Unterseiten und die Kontrolle der Übereinstimmung von App-Handbuch und vollständiger PDF. Alle drei Ausgaben müssen offline verfügbar bleiben. Keine personenbezogenen Daten oder internen Vermerke ins öffentliche Handbuch aufnehmen.
+
+
 ## Zuständigkeiten und Freigaben
 
 - Der Nutzer ist Auftraggeber und besitzt die endgültige Entscheidungs-, Freigabe- und Abnahmebefugnis.

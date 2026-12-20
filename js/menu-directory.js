@@ -5,9 +5,10 @@ const entries = [
  ['goals', 'Nährwertziele', null, 'Makros Kalorien Ziele'],
  ['profiles', 'Zielprofile verwalten', 'goals', 'Ziele Profile'],
  ['profile', 'Neues Zielprofil', 'goals', 'Ziele anlegen'],
+ ['batch','KI-Massenerfassung',null,'Produkte importieren KI-Prompt Export'],
  ['backup', 'Datensicherung', null, 'Backup ZIP Sicherung'],
  ['export', 'Datensicherung erstellen', 'backup', 'Backup Vollsicherung ZIP'],
- ['restore', 'Datensicherung wiederherstellen', 'backup', 'Restore Import Backup'],
+ ['restore', 'Daten wiederherstellen', 'backup', 'Restore Import Backup'],
  ['imageExport', 'Bilder exportieren', 'backup', 'Bilder Fotos Bildersicherung Bildexport Bildhistorie'],
  ['status', 'Sicherungsstatus', 'backup', 'Backup Status Kapazität'],
  ['storage', 'Speicherverwaltung', null, 'Speicher Datenplatz'],
@@ -27,6 +28,7 @@ const entries = [
  ['settings', 'Einstellungen', null, 'Optionen'],
  ['nutrition', 'Ernährungs- und Trainingsziel', 'settings', 'Makros Kalorien Toleranzen'],
  ['theme', 'Erscheinungsbild', 'settings', 'Dark Mode Light Hell Dunkel Design'],
+ ['manual','Benutzerhandbuch',null,'Hilfe Anleitung FAQ PDF'],
  ['about', 'App-Informationen', 'settings', 'Version Build Umgebung'],
  ['versions', 'Versionshistorie', 'settings', 'Änderungen Changelog Version']
 ];
