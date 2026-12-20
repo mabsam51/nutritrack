@@ -1,5 +1,9 @@
 # NutriTrack – Projektstatus
 
+## 0.4.4-b005 · PDF-Berichte
+
+Der Auftraggeber meldete eine grundsätzlich erfolgreiche praktische b004-Prüfung und genehmigte B005-01 bis B005-05 für kompaktere PDF-Berichte. [Verbindlicher Umfang](PFLICHTENHEFT.md) und [gezielte Prüfung](TESTPLAN.md#nt044-b005). Git und TEST folgen nach bestätigter externer Projektsicherung und bestätigtem aktuellem externem TEST-Datenbackup. PROD bleibt auf 0.4.3-b012.
+
 ## Maßgeblicher Stand · 0.4.4-b004 · TEST veröffentlicht am 20.12.2026
 
 Der Auftraggeber bestätigte vor der Git-Integration und TEST-Veröffentlichung die dauerhafte externe Ablage des vollständigen b004-Komplettpakets einschließlich SHA-256-Datei sowie die vollständige aktuelle externe Sicherung seiner persönlichen TEST-Daten. Die Genehmigung aus dem [Gesamtauftrag](docs/0.4.4/Gesamtauftrag.md) umfasst den integrierten Kandidaten. Keine Zwischenbuilds veröffentlicht.

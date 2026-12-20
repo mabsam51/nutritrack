@@ -346,3 +346,9 @@ html:has(.manual-help[open]) {overflow:hidden}
 .manual-chapter p {margin:.4rem 0 .85rem}
 .manual-chapter[hidden],.manual-index [hidden] {display:none}
 :is(h2,h3) > button.manual-info {margin-inline-start:.5rem;vertical-align:middle}
+
+.report-table {overflow-x:auto;margin:.9rem 0}
+.report-table table {border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.report-table caption {text-align:left;font-weight:bold;padding:.3rem 0}
+.report-table th,.report-table td {padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:left}
+.report-table td {white-space:nowrap}

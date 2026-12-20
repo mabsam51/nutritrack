@@ -1,5 +1,16 @@
 # Testplan
 
+<a id="nt044-b005"></a>
+## 0.4.4-b005 · Gezielte Prüfung der PDF-Berichte
+
+| Bereich | Ergebnis |
+| --- | --- |
+| B005-01 und B005-05 | PASS. Nur sechs Nährwerte in PDF-Tabellen, Diagrammen, Zielen und Anhang. Historische Aufnahme statt aktueller Produktwerte. Unabhängig erwartete Summen und Mittel bestätigt, darunter 300 und 150 kcal im Wochenfall. Fehlender Wert als Gedankenstrich, echte Null als 0 und bekannte Mindestwerte mit ≥. |
+| B005-02 und B005-03 | PASS. Sechs A4-PDFs für Tag, Woche und Monat mit und ohne Optionen sowie leerer Zeitraum und Kombibericht. Diagramme separat abschaltbar. Mehrseitiger Tagesanhang mit 28 Einträgen, wiederholten Tabellenköpfen, Mahlzeit, Datum und Verzehrmengen. Alle Seiten unabhängig gelesen und gerendert. Sichtprüfung repräsentativer Seiten und Kontrolle der Textgrenzen. Historische Zielwerte und Toleranzspannen erhalten. |
+| B005-04 | PASS. Geänderter Statistikabschnitt in der gemeinsamen Handbuchquelle und im vollständigen 17-seitigen PDF-Handbuch geprüft. |
+| Integration | PASS. Chromium 156 mit frischer isolierter Origin, synthetischen Daten und mobiler Breite. Aktueller Monat ist Standard. Regulärer Wechsel von b004 auf b005, neuer Cache mit 58 bytegleichen Ressourcen, Neustart und Export offline. Dateninhalt aller 13 Stores unverändert. |
+| Grenzen | NOT RUN. Native iPhone-PDF-Anzeige, Teilen und Drucken. Die bekannten Grenzen zur nativen Wiederherstellung und F-008 unter echter Speicherlast bleiben offen. Frühere Prüfungen zu den unveränderten Arbeitspaketen wurden nicht wiederholt. |
+
 <a id="nt044-test"></a>
 ## Bereitstellungsprüfung 0.4.4-b004 · 20.12.2026
 

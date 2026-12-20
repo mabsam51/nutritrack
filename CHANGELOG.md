@@ -1,5 +1,9 @@
 # Änderungshistorie
 
+## 0.4.4-b005 – Kompakte PDF-Berichte
+
+- B005-01 bis B005-05 vereinheitlichen Vorschau und PDF. Sechs Nährwerte, kompakte Tabellen, optionale Diagramme und Lebensmittelanhänge sowie historische Zielvergleiche. Der betroffene Handbuchabschnitt beschreibt die neue Darstellung.
+
 ## 0.4.4-b004 · TEST-Veröffentlichung am 20.12.2026
 
 Der integrierte Kandidat wurde nach bestätigten Sicherungen auf develop/0.4.4 übernommen und einmalig in TEST veröffentlicht. [Bereitstellungsprüfung](TESTPLAN.md#nt044-test) und [Referenzen](PROJEKTSTATUS.md). Die praktische Gesamtabnahme steht aus. PROD bleibt auf 0.4.3-b012.
@@ -440,6 +444,10 @@ Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/a
 Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funktionen beschreiben den damaligen Stand. „Entwicklung“ bezeichnet einen belegten Entwicklungsstand, „TEST“ eine Testbereitstellung und „PROD“ eine Produktivveröffentlichung. Fehlt ein verlässliches Datum für das jeweilige Ereignis, bleibt es offen. [Pflege und Prüfung](README.md#versionshistorie-pflegen)
 
 <!-- begin app-history -->
+### 0.4.4-b005 – Kompakte PDF-Berichte
+Entwicklung
+- **Verbessert** Einheitliche Berichte mit sechs Nährwerten und optionalem Lebensmittelanhang.
+
 ### 0.4.4-b004 – Berichte, Handbuch und direkte Produkterfassung
 Entwicklung
 - **Neu** Alle Funktionen zusammen verfügbar. Die Hilfe öffnet sich über das i in der aktuellen Ansicht.

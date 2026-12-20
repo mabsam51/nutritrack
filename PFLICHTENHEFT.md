@@ -1,5 +1,9 @@
 # NutriTrack – Pflichtenheft 1.0
 
+## 0.4.4-b005 · B005-01 bis B005-05
+
+Tages-, Wochen- und Monatsberichte zeigen ausschließlich Energie (kcal), Eiweiß, Fett, Kohlenhydrate, Ballaststoffe und Salz (jeweils g). Die A4-PDF nutzt einheitliche Tabellen. Historisch hinterlegte Ziele, Toleranzen und Verläufe bleiben erhalten. Diagramme und der nach Datum und Mahlzeiten gegliederte Anhang mit Verzehrmengen und den sechs Werten sind optional. Fehlende Werte erscheinen als Gedankenstrich, bekannte Mindestwerte mit ≥. Der Statistikabschnitt des integrierten und des PDF-Handbuchs verwendet dieselbe Quelle. Berichtsauswahl, Monatsvorauswahl, fachliche Berechnung, Datenbank und Backupformat bleiben unverändert.
+
 ## 0.4.4 · Verbindliche Ergänzung
 
 Für AP-06 bis AP-09 gelten der [genehmigte Gesamtauftrag](docs/0.4.4/Gesamtauftrag.md) mit allen Einzelanforderungen, die [Fachkonzeption und Nachweismatrix](docs/0.4.4/Fachkonzeption.md) und die Handbuchpflicht in AGENTS.md. Direkterfassung im bestehenden Editor, getrennte Sicherungs- und KI-Abläufe, Statistik mit lokaler PDF und integriertes Handbuch bilden den aktuellen Umfang. Die ursprünglichen 208 Anforderungen, 19 Detailentscheidungen und G1 bis G3 bleiben erhalten. Keine Änderung an DB 4, 13 Stores, Format 1, zwölf exportierten Stores oder den beiden 512-MiB-Grenzen.

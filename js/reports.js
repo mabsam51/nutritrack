@@ -1,6 +1,6 @@
 import {calendarDate,localDate,isDiaryDay,standard,sumEntries} from './diary-data.js';
-import {evaluateGoal,format} from './target-data.js';
-import {modes,nutrients,validSnapshot,toleranceRange,assessTolerance} from './tolerance.js';
+import {format} from './target-data.js';
+import {validSnapshot,toleranceRange} from './tolerance.js';
 import {add,action,field} from './kitchen-ui.js';
 import {pdfActions} from './pdf.js';
 
@@ -8,8 +8,17 @@ const types={day:'Tagesbericht',week:'Wochenbericht',month:'Monatsbericht'};
 const german=date=>date.split('-').reverse().join('.');
 const shift=(date,n)=>localDate(calendarDate(date,n));
 const dayIndex=date=>(calendarDate(date).getDay()+6)%7;
-const amount=v=>v==null?'unbekannt':format(v);
-const display=s=>amount(s?.value)+(s?.partial?' (Teilsumme)':'');
+const reportKeys=['energy_kcal','protein_g','fat_g','carbohydrates_g','fiber_g','salt_g'];
+const amount=v=>v==null?'–':format(v);
+// A displayed lower bound must never round upwards.
+function display(value,partial){
+ if(value==null)return '–';
+ if(!partial)return format(value);
+ const cents=value<1e13?Math.floor(value*100):null;
+ const lower=cents===null?value:cents/100>value?(cents-1)/100:cents/100;
+ return '≥ '+format(lower);
+}
+const column=(label,width=1)=>({label,width});
 export function period(kind,date,today=localDate()){
  if(!calendarDate(date)||date>today)throw Error('Bitte ein gültiges Datum bis heute wählen.');
  let start=date,end=date,name=german(date),id=date;
@@ -45,44 +54,44 @@ export function readReports(db,periods,today){
  });
 }
 
-function targetLines(day,goal,rule,today,line){
- if(!goal?.goals?.length){line('Kein gespeichertes Tagesziel.');return;}
+function targetTable(day,goal,rule){
+ const entries=goal?.goals?.filter(g=>reportKeys.includes(g.key))??[];
+ if(!entries.length)return null;
  const tolerance=validSnapshot(rule,day.date)?rule:null;
- line([goal.name,tolerance?modes[tolerance.mode]:'Keine gespeicherte Toleranz'].filter(Boolean).join(' · '),'strong');
- for(const g of goal.goals){
-  const sum=day.sums.get(g.key);
-  const actual=sum?.value??null;
-  const {message,percent}=evaluateGoal(g,actual,sum?.partial);
-  const type={min:'Mindestens',max:'Höchstens',target:'Ziel'}[g.type];
-  const info=[g.name+' · '+type+' '+format(g.value)+' '+g.unit,'Ist '+display(sum)];
-  if(Number.isFinite(percent))info.push((sum?.partial?'mind. ':'')+format(percent)+' %');
-  info.push(message.replace('⚠ ',''));
-  const r=nutrients.includes(g.key)&&tolerance?.matrix?.[g.key];
-  const limits=r&&toleranceRange(g,r);
-  if(limits){
-   const bounds=(lo,hi)=>g.type==='min'?'ab '+format(lo):g.type==='max'?'bis '+format(hi):format(lo)+'–'+format(hi);
-   info.push('Optimal '+bounds(limits.low,limits.high)+', Toleranz '+bounds(limits.outerLow,limits.outerHigh)+' '+g.unit,
-    assessTolerance(g.type,limits,actual,sum?.partial,day.date===today?'today':'past').label);
-  }
-  line(info.join(' · '));
+ const rows=entries.map(g=>{
+  const actual=day.sums.get(g.key);
+  const type={min:'ab ',max:'bis ',target:''}[g.type]??'';
+  const bounds=(lo,hi)=>g.type==='min'?'ab '+format(lo):g.type==='max'?'bis '+format(hi):format(lo)+'–'+format(hi);
+  const matrix=tolerance?.matrix?.[g.key];
+  const limits=matrix&&toleranceRange(g,matrix);
+  return [standard[g.key],type+format(g.value),display(actual?.value,actual?.partial),
+   limits?bounds(limits.low,limits.high):'–',limits?bounds(limits.outerLow,limits.outerHigh):'–'];
+ });
+ const columns=[column('Nährwert',1.45),column('Ziel'),column('Aufnahme'),column('Optimal'),column('Toleranz')];
+ if(rows.every(row=>row[3]==='–')){
+  columns.splice(3);
+  rows.forEach(row=>row.splice(3));
  }
+ return {caption:'Zielvergleich · '+german(day.date),columns,rows};
 }
-function summary(sums){
- return nutrients.map(k=>(sums.get(k)?.label??standard[k])+' '+display(sums.get(k))).join(' · ');
-}
-function details(day,line){
- for(const meal of day.meals){
+
+function details(day){
+ return day.meals.flatMap(meal=>{
   const entries=day.entries.filter(e=>e.mealId===meal.id);
-  if(!entries.length)continue;
-  line(meal.name+' · '+summary(sumEntries(entries)),'strong');
-  for(const entry of entries){
+  if(!entries.length)return [];
+  const columns=[column('Lebensmittel / Gericht',2.35),column('Verzehr',1.05),
+   ...reportKeys.map(key=>column(standard[key],['carbohydrates_g','fiber_g'].includes(key)?1.65:key==='energy_kcal'?1.05:.82))];
+  const rows=entries.map(entry=>{
    const s=entry.snapshot;
    const name=[s.name,s.brand,s.variant].filter(Boolean).join(' · ');
-   line([entry.time,(s.kind==='dish-v1'?'Gericht · ':'')+name,format(entry.amount)+' '+entry.unitLabel,
-    summary(sumEntries([entry]))].filter(Boolean).join(' · '));
-  }
- }
+   const sums=sumEntries([entry]);
+   return [(s.kind==='dish-v1'?'Gericht · ':'')+name,format(entry.amount)+' '+entry.unitLabel,
+    ...reportKeys.map(key=>display(sums.get(key)?.value,sums.get(key)?.partial))];
+  });
+  return [{caption:german(day.date)+' · '+meal.name,columns,rows}];
+ });
 }
+
 export function report({range,cutoff,days,goals,rules},today,options){
  const blocks=[];
  const line=(text,kind='text')=>blocks.push({text,kind});
@@ -94,57 +103,77 @@ export function report({range,cutoff,days,goals,rules},today,options){
   if(!isDiaryDay(day))throw Error('Tagebuchformat nicht lesbar. Keine Auswertung erstellt.');
   if(day.entries.length)recorded.set(day.date,{...day,sums:sumEntries(day.entries)});
  }
- line(german(range.start)+' – '+german(range.end)+(range.end>=today?' · laufend, Stand '+german(cutoff):''));
- line(recorded.size+' von '+dates.length+' Tagen bis '+german(cutoff)+' mit Einträgen','strong');
+ if(range.kind!=='day')line(german(range.start)+' – '+german(range.end)+(range.end>=today?' · laufend, Stand '+german(cutoff):''));
  if(!recorded.size){line('Keine Verzehre im ausgewählten Zeitraum erfasst.');return blocks;}
  const daily=range.kind==='day';
- line(daily?'Aufnahme':'Aufnahme und Tagesmittel','heading');
- const keys=new Map(nutrients.map(k=>[k,standard[k]]));
- for(const day of recorded.values())for(const [k,s] of day.sums)if(s.value!==null)keys.set(k,s.label);
- if(!daily)line('Mittel je Nährstoff aus vollständig bekannten Tagen. Teilsummen zählen nur zum bekannten Gesamtwert.');
- for(const [key,label] of keys){
+ if(!daily)line(recorded.size+' von '+dates.length+' Tagen bis zum Berichtsstand mit Einträgen');
+ const columns=[column('Nährwert',1.6),column(daily?'Aufnahme':'Gesamt')];
+ if(!daily)columns.push(column('Tagesmittel'),column('Tage im Mittel'));
+ const rows=reportKeys.map(key=>{
   const series=dates.map(d=>recorded.get(d)?.sums.get(key));
   const known=series.filter(s=>s?.value!=null),full=known.filter(s=>!s.partial);
   const total=list=>list.reduce((v,s)=>v+s.value,0);
   const value=total(known);
   if(!Number.isFinite(value))throw Error('Werte außerhalb des Rechenbereichs.');
-  const result=known.length?format(value)+(full.length<recorded.size?' (Teilsumme)':''):'unbekannt';
-  const mean=full.length?format(total(full)/full.length)+' aus '+full.length+(full.length===1?' Tag':' Tagen'):'unbekannt';
-  line(label+' · '+(daily?result:'Gesamt '+result+' · Mittel '+mean));
- }
+  const row=[standard[key],display(known.length?value:null,full.length<recorded.size)];
+  if(!daily)row.push(amount(full.length?total(full)/full.length:null),full.length?String(full.length):'–');
+  return row;
+ });
+ blocks.push({caption:daily?'Tagesbilanz':'Aufnahme im Zeitraum',columns,rows});
  if(options.charts){
-  line('Energie und Makronährstoffe','heading');
-  line('Kalendertage · Lücke bei fehlenden oder unvollständigen Werten. Eine kurze Grundmarke steht für null.');
-  for(const key of nutrients){
+  const charts=reportKeys.flatMap(key=>{
    const values=dates.map(d=>{
     const s=recorded.get(d)?.sums.get(key);
     return s?.partial?null:s?.value??null;
    });
-   if(values.some(v=>v!==null))blocks.push({label:standard[key],values,labels:dates.map(d=>d.slice(-2)),scale:format(Math.max(...values))});
-  }
+   return values.some(v=>v!==null)?[{label:standard[key],values,labels:dates.map(d=>d.slice(-2)),scale:format(Math.max(...values))}]:[];
+  });
+  if(charts.length)blocks.push({charts});
  }
  for(const day of recorded.values()){
-  line(german(day.date),'heading');
-  if(!daily)line(summary(day.sums));
-  targetLines(day,goals.find(g=>g.id==='nz-day:'+day.date),rules.find(r=>r.id==='nz-nutrition:'+day.date),today,line);
-  if(daily||options.details)details(day,line);
+  const target=targetTable(day,goals.find(g=>g.id==='nz-day:'+day.date),rules.find(r=>r.id==='nz-nutrition:'+day.date));
+  if(target)blocks.push(target);
  }
+ if(options.details){
+  for(const day of recorded.values())blocks.push(...details(day));
+ }
+ if(blocks.some(b=>b.rows?.some(row=>row.some(cell=>cell.startsWith('≥ ')))))
+  blocks.splice(blocks.indexOf(blocks.find(b=>b.rows))+1,0,{text:'≥ Bekannter Mindestwert'});
  return blocks;
 }
 
 function renderBlock(host,block){
- if(!block.values)return add(host,({title:'h2',heading:'h3',strong:'strong'})[block.kind]??'p',block.text);
- const figure=add(host,'figure');
- add(figure,'figcaption',block.label+' · Maximum '+block.scale);
- const bars=add(figure,'div');bars.className='report-bars';
- const max=Math.max(...block.values);
- block.values.forEach((v,i)=>{
-  const slot=add(bars,'div');
-  slot.title=block.labels[i]+'. · '+amount(v);
-  slot.setAttribute('aria-label',slot.title);
-  if(v!=null)add(slot,'span').style.height=(max?100*v/max:0)+'%';
-  if(i%Math.ceil(block.values.length/8)===0)add(slot,'small',block.labels[i]);
- });
+ if(block.columns){
+  const wrapper=add(host,'div');
+  wrapper.className='report-table';
+  const table=add(wrapper,'table');
+  add(table,'caption',block.caption);
+  const row=add(add(table,'thead'),'tr');
+  for(const {label} of block.columns)add(row,'th',label).scope='col';
+  const body=add(table,'tbody');
+  for(const cells of block.rows){
+   const tr=add(body,'tr');
+   cells.forEach((value,i)=>{
+    const cell=add(tr,i?'td':'th',value);
+    if(!i)cell.scope='row';
+   });
+  }
+  return;
+ }
+ if(!block.charts)return add(host,({title:'h2',heading:'h3',strong:'strong'})[block.kind]??'p',block.text);
+ for(const chart of block.charts){
+  const figure=add(host,'figure');
+  add(figure,'figcaption',chart.label+' · Maximum '+chart.scale);
+  const bars=add(figure,'div');bars.className='report-bars';
+  const max=Math.max(...chart.values);
+  chart.values.forEach((v,i)=>{
+   const slot=add(bars,'div');
+   slot.title=chart.labels[i]+'. · '+amount(v);
+   slot.setAttribute('aria-label',slot.title);
+   if(v!=null)add(slot,'span').style.height=(max?100*v/max:0)+'%';
+   if(i%Math.ceil(chart.values.length/8)===0)add(slot,'small',chart.labels[i]);
+  });
+ }
 }
 export function renderReports(panel,db,route){
  const selection=route.reports??={items:[],kind:'month',date:localDate(),details:false,charts:true};
@@ -161,7 +190,7 @@ export function renderReports(panel,db,route){
   }catch(e){status.textContent=e.message;}
  });
  const charts=field(form,'Diagramme',selection.charts,'checkbox');
- const detail=field(form,'Mahlzeiten und Einträge auch im Wochen- und Monatsbericht',selection.details,'checkbox');
+ const detail=field(form,'Lebensmittel und Gerichte im Detail',selection.details,'checkbox');
  const status=add(panel,'p');status.setAttribute('role','status');
  const output=add(panel,'div');
  let revision=0;

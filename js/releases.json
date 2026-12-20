@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.4.4-b005",
+    "title": "Kompakte PDF-Berichte",
+    "changes": [
+      {
+        "category": "Verbessert",
+        "text": "Einheitliche Berichte mit sechs Nährwerten und optionalem Lebensmittelanhang."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
     "version": "0.4.4-b004",
     "title": "Berichte, Handbuch und direkte Produkterfassung",
     "changes": [
