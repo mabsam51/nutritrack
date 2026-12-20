@@ -1,6 +1,18 @@
 # NutriTrack – Projektstatus
 
-## Maßgeblicher Stand · 0.4.3-b010 lokal · technische Bewertung offen
+## Maßgeblicher Stand · 0.4.3-b010 · technisch abgenommen
+
+> Ich nehme NutriTrack 0.4.3-b010 im nachgewiesenen technischen Prüfumfang vollständig ab.
+>
+> Ich bestätige die dauerhafte externe Sicherung des b010-Komplettpakets einschließlich der SHA-256-Prüfsummendatei sowie meines aktuellen TEST-Datenbestands.
+>
+> Ich genehmige die Abschlussdokumentation, Commit und Push ausschließlich auf develop/0.4.3 sowie nach erfolgreicher Integrationsprüfung die anschließende TEST-Bereitstellung mit erneuter Datenschutzprüfung und bisheriger AP05-Anonymisierung.
+>
+> PROD bleibt unverändert.
+
+Der abgenommene Implementierungsstand liegt in Commit `3040b5c48c5dc461a658a9c6bfbc4d398ef352f2` mit Git-Tree `10852dfb25243b661f55a7e0d4f05e3951165380` vor. Die 98 Dateien stimmen bytegleich mit dem extern gesicherten Stand überein. Das b010-Komplettpaket hat SHA-256 `50e19f0b3b196bca16583c6924bc19c48907cf33088f6b2c69bfd290b954c921`. Dieser Dokumentationscommit enthält die Freigabe. Die tatsächliche TEST-Veröffentlichung wird separat protokolliert. Die native iPhone-Prüfung von b010, die native Wiederherstellung und F-008 bleiben offen.
+
+## Historischer Stand · lokale Korrektur b010
 
 Der Auftraggeber genehmigte am 20.12.2026 mit „Dann weiter…“ die lokale Korrektur und Prüfung der nachfolgenden Bildanzeige. Die Freigabe erfasst den lokalen Arbeitsstand. Git, TEST und PROD bleiben auf den unten belegten Referenzen.
 

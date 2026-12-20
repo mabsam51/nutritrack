@@ -3,7 +3,7 @@
 <a id="bildvorschau-b010"></a>
 ## b010 · Aktuelle Produktvorschau im Tagebuch
 
-Gezielte Prüfung für AP01-13, AP01-15, AP01-16 und G1-E10. Chromium 156.0.8078.79 und Playwright, isolierter Browserkontext und lokaler HTTP-Server, ausschließlich synthetische Daten.
+Der Auftraggeber nahm den nachgewiesenen technischen Prüfumfang vollständig ab. Gezielte Prüfung für AP01-13, AP01-15, AP01-16 und G1-E10. Chromium 156.0.8078.79 und Playwright, isolierter Browserkontext und lokaler HTTP-Server, ausschließlich synthetische Daten.
 
 | Prüfung | Beobachtung |
 | --- | --- |

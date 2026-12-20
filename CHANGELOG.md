@@ -1,6 +1,6 @@
 # Änderungshistorie
 
-## 0.4.3-b010 – Lokale Bildkorrektur
+## 0.4.3-b010 – Technisch abgenommene Bildkorrektur
 
 - Ältere Produkt-Tagebucheinträge ohne gespeichertes Bildfeld zeigen bei passender Lebensmittelzuordnung das aktuelle Produktbild als gekennzeichnete Vorschau. Aufruf der bestehenden Großansicht. Historische Bilder und ausdrücklich leere Bildzuordnungen behalten Vorrang.
 - Der gemeldete Cloud-Zugriffsfehler beim iPhone-TEST b009 beruhte laut Auftraggeber auf der fehlenden Verbindung. [Nachtrag und Prüfgrenzen](PROJEKTSTATUS.md).
