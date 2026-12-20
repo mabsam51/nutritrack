@@ -1,5 +1,10 @@
 # Änderungshistorie
 
+## 0.4.3-b010 – Lokale Bildkorrektur
+
+- Ältere Produkt-Tagebucheinträge ohne gespeichertes Bildfeld zeigen bei passender Lebensmittelzuordnung das aktuelle Produktbild als gekennzeichnete Vorschau. Aufruf der bestehenden Großansicht. Historische Bilder und ausdrücklich leere Bildzuordnungen behalten Vorrang.
+- Der gemeldete Cloud-Zugriffsfehler beim iPhone-TEST b009 beruhte laut Auftraggeber auf der fehlenden Verbindung. [Nachtrag und Prüfgrenzen](PROJEKTSTATUS.md).
+
 ## 0.4.3-b009 – Technisch abgenommener Entwicklungsstand
 
 - Der Auftraggeber bestätigte externe Sicherung, technische Abnahme im dokumentierten Umfang und G1 bis G3. [Abnahme und Git-Freigabe](PROJEKTSTATUS.md).
@@ -413,6 +418,10 @@ Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/a
 Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funktionen beschreiben den damaligen Stand. „Entwicklung“ bezeichnet einen belegten Entwicklungsstand, „TEST“ eine Testbereitstellung und „PROD“ eine Produktivveröffentlichung. Fehlt ein verlässliches Datum für das jeweilige Ereignis, bleibt es offen. [Pflege und Prüfung](README.md#versionshistorie-pflegen)
 
 <!-- begin app-history -->
+
+### 0.4.3-b010 – Vorschau für ältere Tagebucheinträge
+Entwicklung
+- **Korrigiert** Ältere Produkt-Tagebucheinträge ohne gespeichertes Bildfeld zeigen bei verfügbarer Zuordnung eine klar gekennzeichnete aktuelle Produktvorschau.
 
 ### 0.4.3-b009 – Schutz offener Entwürfe beim Versionswechsel
 Entwicklung

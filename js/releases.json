@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.4.3-b010",
+    "title": "Vorschau für ältere Tagebucheinträge",
+    "changes": [
+      {
+        "category": "Korrigiert",
+        "text": "Ältere Produkt-Tagebucheinträge ohne gespeichertes Bildfeld zeigen bei verfügbarer Zuordnung eine klar gekennzeichnete aktuelle Produktvorschau."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
     "version": "0.4.3-b009",
     "title": "Schutz offener Entwürfe beim Versionswechsel",
     "changes": [

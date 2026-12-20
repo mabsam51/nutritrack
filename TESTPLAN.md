@@ -1,5 +1,21 @@
 # Testplan
 
+<a id="bildvorschau-b010"></a>
+## b010 · Aktuelle Produktvorschau im Tagebuch
+
+Gezielte Prüfung für AP01-13, AP01-15, AP01-16 und G1-E10. Chromium 156.0.8078.79 und Playwright, isolierter Browserkontext und lokaler HTTP-Server, ausschließlich synthetische Daten.
+
+| Prüfung | Beobachtung |
+| --- | --- |
+| Altbestand ohne Bildfeld | b009 zeigte den Platzhalter. b010 zeigte das gültige aktuelle Produktbild mit sichtbarer Kennzeichnung und beschrifteter Großvorschau. |
+| Historischer Bezug, fehlendes historisches Bild, explizites null | Historisches Bild mit abweichenden Pixelwerten hatte Vorrang. Fehlende historische Datei und explizites null ergaben je einen Platzhalter. |
+| Fehler und Gerichtsfoto | Fehlendes Produkt, fehlende Bilddatei, fehlende aktuelle Bildkennung, fremdes Eigentum, falscher Bildtyp und unlesbare Bildbytes ergaben je einen neutralen Platzhalter. Das gespeicherte Gerichtsfoto blieb sichtbar. |
+| Änderung am Lebensmittel | Ein gezielt geänderter aktueller Bildbezug wurde nach erneutem Öffnen angezeigt. Die Anzeige selbst schrieb keine Daten. |
+| Aktualisierung und Offline-Neustart | b009 erkannte den installierten, wartenden Worker. Nach dem Schließen aktivierte sich der neue Worker. 54 Ressourcen im einzigen App-Cache für b010. Dieselben Anzeigefälle und die Großvorschau offline bestanden. |
+| Datenintegrität | Gleichheit aller 13 Stores inklusive Blob-Hashes und Tagesbilanz (1133 kcal, 220 g Kohlenhydrate, 22 g Fett) vor Wechsel, nach Anzeige und nach Offline-Neustart. |
+
+Beim ersten Prüfansatz verhinderten der Testselektor und anschließend die lokale Bereitstellung im Testserver eine belastbare Aussage zur Aktivierung. Der endgültige Aufbau mit expliziter No-Store-Auslieferung bestätigte den Wechsel mit unverändertem Service-Worker-Code. Die reguläre Migrations- und Backupmatrix aus b009 wurde wiederverwendet. Praktische native Wiederherstellung und F-008 bleiben offen. Die Cloud-Klarstellung zu b009 steht im [Projektstatus](PROJEKTSTATUS.md).
+
 <a id="g3"></a>
 ## G3 · V4-01 bis V4-08 · isolierter Nachweis und lokale Abschlussprüfung b009
 

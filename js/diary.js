@@ -191,7 +191,9 @@ export async function renderDiary(panel,db,route,nav){
    for(const entry of entries){
     const card=add(detail,'article');card.className='diary-entry';
     const dish=entry.snapshot.kind==='dish-v1';
-    thumbnail(card,db,dish?entry.snapshot.photoId:entry.snapshot.productImageId,entry.snapshot.name);
+    const snapshot=entry.snapshot;
+    const currentFoodId=!dish&&!Object.hasOwn(snapshot,'productImageId')?snapshot.foodId:undefined;
+    thumbnail(card,db,dish?snapshot.photoId:snapshot.productImageId,snapshot.name,undefined,{currentFoodId});
     add(card,'strong',(dish?'Gericht · ':'Produkt · ')+productName(entry.snapshot));
     if(dish)showIngredients(card,db,entry.snapshot);
     add(card,'p',(validTime(entry.time)?entry.time:'Keine gültige Uhrzeit')+' · '+number.format(entry.amount)+' '+entry.unitLabel);

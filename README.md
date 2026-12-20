@@ -3,7 +3,11 @@ Local-first nutrition tracker and nutritional label scanner PWA
 
 NutriTrack ist eine deutschsprachige, lokal arbeitende PWA zur Erfassung und Verwaltung von Lebensmitteln und Nährwerten. Produktdaten und Bilder werden im Browser in IndexedDB gespeichert. Die Produkterfassung unterstützt manuelle Eingabe und den kontrollierten Import von JSON-Antworten einer externen KI.
 
-## Entwicklung · 0.4.3-b009
+## Lokale Bildkorrektur · 0.4.3-b010
+
+Bei alten Produkt-Tagebucheinträgen ohne historisches Bildfeld kann das aktuell hinterlegte Produktbild als „Aktuelle Produktvorschau“ angezeigt werden. Die Vorschau lässt sich vergrößern. Historische Bildbezüge und bewusst ohne Bild gespeicherte Einträge behalten Vorrang. [Projektstatus](PROJEKTSTATUS.md)
+
+## Historischer Entwicklungsstand · 0.4.3-b009
 
 **Technisch abgenommen im nachgewiesenen Prüfumfang.** Vor einem später freigegebenen Wechsel den Bestand vollständig extern sichern. Ältere ZIP-Dateien mit Gerichten und Entwürfen nur mit einem kompatiblen neuen Build öffnen. b001 kann deren Zuordnung beschädigen. Die neue Sperre schützt bereits erzeugte DB3-ZIPs nicht rückwirkend. [Nachweise](TESTPLAN.md#g3).
 

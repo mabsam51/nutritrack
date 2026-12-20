@@ -1,5 +1,7 @@
 # 0.4.3-b009 · Zuordnung der Anforderungen und Nachweise
 
+**Ergänzung b010.** AP01-13, AP01-15, AP01-16 und G1-E10 werden durch den [gezielten Nachweis für die aktuelle Vorschau](../../TESTPLAN.md#bildvorschau-b010) ergänzt. Die Vorschau bleibt eine reine Leseoperation. Die genehmigten Originale und die übrigen Zuordnungen bleiben erhalten.
+
 ## G3 · Ergänzende Zuordnung und Grenzen
 
 Die G3-Freigabe präzisiert E01 und G2-01, -03, -04, -06, -07, -12. Der b008-Hinweis darunter ist der historische Anlass. Für PL-B007-01 gilt der Nachweis im isolierten Chromium-Aufbau. Die früheren Nachweise zu E05, I03, AP05-24/25/32–34 und AP05-41–45 bleiben gültig. Bereits erzeugte DB3-ZIPs sind nicht rückwirkend geschützt.
