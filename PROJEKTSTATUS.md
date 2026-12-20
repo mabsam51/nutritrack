@@ -1,6 +1,31 @@
 # NutriTrack – Projektstatus
 
-## Maßgeblicher Stand · 0.4.3-b012 lokal geprüft
+## Maßgeblicher Stand · 0.4.3-b012 · in PROD veröffentlicht
+
+> Ich bestätige die dauerhafte externe Sicherung des b012-Komplettpakets einschließlich SHA-256-Datei sowie die vollständige externe Sicherung meines aktuellen b011-PROD-Datenbestands.
+>
+> Ich nehme NutriTrack 0.4.3-b012 im nachgewiesenen technischen Prüfumfang ab und genehmige die Git-Integration auf develop/0.4.3 sowie die unmittelbare PROD-Veröffentlichung über prod-pages einschließlich abschließender Bereitstellungsprüfung und Dokumentation.
+>
+> TEST bleibt unverändert. Keine zusätzlichen Programmänderungen oder Wiederholungsprüfungen.
+
+Die Abnahme gilt für die [gezielten Nachweise](TESTPLAN.md#b012) aus dem Entwicklungsauftrag B012-01 und B012-02. Archiv-SHA-256 des extern gesicherten b012-Komplettpakets `9e2b4373499b5a5392f4e9373072b3f8285c99fbf1d3ecb3de878b42668d685f`. Gesamtfingerabdruck der 98 abgenommenen Dateien `e5abc2d4909cb941d6f87a1f3eac51f326948abbdd5a40defa83431aafd9eefd`.
+
+| Referenz | Ergebnis |
+| --- | --- |
+| Abgenommener Entwicklungsstand | `41a5fba766aedc770c603d23cf5df3153f5fa034`, Tree `7963ea0595dd078b6ae58871b4c42457235335ad` |
+| Aktives PROD | `prod-pages` auf `dfd6f044784057fc8362065cb8a6305448344573`, Tree `286cb60d9cf22f759614794a30e67079b11a1ff7` |
+| Vorheriger PROD-Stand und Elterncommit | `579946df1a2c83cbbbed7dd9a88f6154bc0ebd81` |
+| GitHub Pages | [Workflow 50622514233](https://github.com/mabsam51/nutritrack/actions/runs/50622514233), Build 1485142807 und Deployment 8704116844 erfolgreich |
+| Adresse | https://mabsam51.github.io/nutritrack/ |
+| TEST | b010, `f2a469302a54562545bf12f4fc437a6e7e8abf4b`, Deployment 8699560632, unverändert |
+| main | `d18c23ba59e960c4d6af874d52814f29839891c5`, unverändert |
+
+Alle 56 Dateien des veröffentlichten Git-Trees stimmen nach Pfad, Modus und Blob-ID mit dem geprüften Kandidaten überein. 55 Dateien sind bytegleich mit den b012-Laufzeitquellen, dazu kommt die leere `.nojekyll`. Gesamtfingerabdruck `c462dca93ea4c20663d6a3ee6b5711b422ead2df73722dd8bc58aca7e5d618cd`. Die per GitHub-API gelesene Builddatei weist b012 aus und stimmt byteweise überein. Datenschutzprüfung ohne Befund. Veröffentlichung mit neutraler Identität und der bestehenden Pages-Quelle.
+
+GitHub bestätigt das erfolgreiche Deployment. Der öffentliche HTTPS-Abruf und der Artefakt-Download waren in Codex mit HTTP 403 gesperrt. Für Offline-Start und Cache gilt der bereits bestandene Nachweis unter simulierter PROD-Origin mit 54 von 54 Ressourcen. Native iPhone-Prüfungen bleiben offen. Die externe Ablage des ergänzenden Abschlussarchivs steht noch zur Bestätigung aus. Die bestätigte externe Sicherung des abgenommenen b012-Pakets bleibt bestehen.
+
+
+## Historischer Prüfstand · 0.4.3-b012 vor PROD
 
 Der Auftraggeber genehmigte die vollständige Umsetzung von B012-01 und B012-02 gemäß Entwicklungsauftrag und die Vorbereitung einer direkten PROD-Veröffentlichung nach erfolgreicher technischer Prüfung. Der PDF-Auftrag liegt im Prüfarchiv. [Anforderungen](PFLICHTENHEFT.md#b012) · [Prüfbilanz](TESTPLAN.md#b012).
 
@@ -16,7 +41,7 @@ Der vorbereitete Pages-Baum umfasst dieselben 56 Pfade wie b011. 55 Dateien sind
 
 Nach der risikoorientierten Freigaberegel wird die direkte PROD-Veröffentlichung empfohlen. Vor dem Push sind die externe Ablage des b012-Archivs, eine aktuelle externe Vollsicherung der persönlichen b011-PROD-Daten und die konkrete Git- und PROD-Freigabe zu bestätigen.
 
-## Aktuelle PROD-Referenz · 0.4.3-b011
+## Historische PROD-Referenz · 0.4.3-b011
 
 > Die technische Abnahme, die externe Sicherungsbestätigung sowie die Git- und PROD-Freigabe liegen vor.
 >
