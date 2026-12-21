@@ -136,7 +136,6 @@ header { flex-wrap: wrap; }
 .travel button { flex:1; max-width:9rem; color:var(--accent); font-weight:600; }
 .travel button:disabled { color:var(--muted); opacity:.52; cursor:default; }
 #back::before { content:'‹ '; }
-#forward::after { content:' ›'; }
 nav { z-index:5; bottom:var(--keyboard,0px); padding-inline:max(4px,env(safe-area-inset-left)) max(4px,env(safe-area-inset-right)); }
 main { padding-bottom:calc(var(--nav-height,70px) + var(--keyboard,0px) + 32px); }
 html { scroll-padding-top:calc(var(--travel-height) + env(safe-area-inset-top) + 8px); scroll-padding-bottom:calc(var(--nav-height) + var(--keyboard) + 12px); }

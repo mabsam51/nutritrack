@@ -1,5 +1,13 @@
 # Testplan
 
+<a id="nt044-b010"></a>
+## 0.4.4-b010 · Korrektur der Vor-Schaltfläche
+
+- PASS · Chromium 156.0.8078.79, 320, 375, 390 und 430 CSS-Pixel, hell und dunkel, Standard und Kompakt. „Vor ›“ mit messbarem Abstand. Rahmen getrennt vom Pfeil, mindestens 44 CSS-Pixel Bedienhöhe und zugänglicher Name „Vor“. Tastaturfokus, Aktivierung und deaktivierte Zustände geprüft.
+- PASS · Regulärer Wechsel vom exakten PROD-b006-Baum zum b010-Publikationskandidaten auf geteilter isolierter Origin. Neuer Cache, 64 bytegenau geprüfte Ressourcen und Offline-Neustart. DB5 und alle 13 Stores im Datenvergleich identisch. Backupformat 1 und Schutzmechanismen im Quellvergleich unverändert.
+- PASS · Laufzeitvergleich mit dem geprüften b009. Nur HTML, CSS, Buildkennung und generierte Versionshistorie geändert. Vollständiger PROD-Baum mit 66 Dateien, einschließlich Lizenz und leerer .nojekyll.
+- NOT RUN · Native iPhone-Darstellung von b010. Die technische b009-Evidenz wurde im übrigen Umfang übernommen.
+
 <a id="nt044-b009-test"></a>
 ## 0.4.4-b009 · TEST-Bereitstellung am 21.12.2026
 

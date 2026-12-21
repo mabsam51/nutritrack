@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.4.4-b010",
+    "title": "Lesbare Vor-Schaltfläche",
+    "changes": [
+      {
+        "category": "Korrigiert",
+        "text": "Die Vor-Schaltfläche zeigt den Pfeil mit Abstand rechts neben dem Text."
+      }
+    ],
+    "stage": "PROD"
+  },
+  {
     "version": "0.4.4-b009",
     "title": "Gemeinsamer Testkandidat",
     "changes": [

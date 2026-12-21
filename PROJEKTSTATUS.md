@@ -1,5 +1,13 @@
 # NutriTrack – Projektstatus
 
+## 0.4.4-b010 · PROD-Kandidat
+
+Der Auftraggeber nahm b009 in TEST vorbehaltlich der visuellen Korrektur ab. Auf dem iPhone erschien „Vor“ wie „Vòr“. Einzelne praktische Prüfergebnisse wurden nicht gemeldet. Die externe Sicherung der aktuellen PROD-Daten ist bestätigt.
+
+DEV-Kandidat b010 basiert auf `6b58ed60e30dd3c66695fcdb90257b955793cb72`. TEST bleibt b009 auf `0ee56565abc3dd7ca343042b43caed716aa644c5`. Der geprüfte PROD-Ausgangsstand ist b006 auf `8e41106d7a1454581793877b6d97fa7a36fcc835`. Quelle bleibt prod-pages im Stammverzeichnis. Die laufende Freigabe umfasst die Git-Integration auf develop/0.4.4 und die direkte Veröffentlichung nach bestätigter externer Projektsicherung.
+
+Die [gezielte Prüfung](TESTPLAN.md#nt044-b010) ist abgeschlossen. Die Darstellung unter nativem iPhone-Safari bleibt nach der Korrektur offen. Der b009-Prüfnachweis und die Prüfgrenzen zu nativer Wiederherstellung und F-008 gelten weiter.
+
 ## 0.4.4-b009 · In TEST veröffentlicht am 21.12.2026
 
 Der Auftraggeber bestätigte vor der Git-Integration und der einmaligen TEST-Veröffentlichung die beiden erforderlichen Sicherungen.

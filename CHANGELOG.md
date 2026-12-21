@@ -1,5 +1,9 @@
 # Änderungshistorie
 
+## 0.4.4-b010 · Vor-Schaltfläche
+
+Der Pfeil steht als eigenständiges, für assistive Technik ausgeblendetes Zeichen hinter „Vor“. Das CSS-Pseudoelement zeichnet den kompakten Rahmen. [Gezielte Prüfung](TESTPLAN.md#nt044-b010).
+
 ## 0.4.4-b009 · TEST am 21.12.2026
 
 - Nach beiden Sicherungsbestätigungen auf develop/0.4.4 integriert und einmal [in TEST veröffentlicht](TESTPLAN.md#nt044-b009-test). Die praktische Abnahme steht aus. PROD bleibt auf 0.4.4-b006.
@@ -476,6 +480,10 @@ Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/a
 Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funktionen beschreiben den damaligen Stand. „Entwicklung“ bezeichnet einen belegten Entwicklungsstand, „TEST“ eine Testbereitstellung und „PROD“ eine Produktivveröffentlichung. Fehlt ein verlässliches Datum für das jeweilige Ereignis, bleibt es offen. [Pflege und Prüfung](README.md#versionshistorie-pflegen)
 
 <!-- begin app-history -->
+### 0.4.4-b010 – Lesbare Vor-Schaltfläche
+PROD
+- **Korrigiert** Die Vor-Schaltfläche zeigt den Pfeil mit Abstand rechts neben dem Text.
+
 ### 0.4.4-b009 – Gemeinsamer Testkandidat
 Entwicklung
 - **Erweitert** KI-Funktionen und Produktaustausch mit Offline-Hilfe und PDF-Handbuch integriert.
