@@ -1,4 +1,5 @@
 import {validRecipe,validVersion,validDraft,checkDishes} from './dish-data.js';
+import {checkEstimatePhotos,estimateKind,mealPhotoType} from './estimated-meal-data.js';
 import {checkKitchen,photoTypes,validCategory} from './kitchen-data.js';
 import {stores} from './database.js';
 import {calendarDate,isIndependentDiaryDay} from './diary-data.js';
@@ -95,7 +96,7 @@ const classifiedStores={
 };
 
 export function assertDeletionDependencies(data){
- checkKitchen(data);checkDishes(data);
+ checkKitchen(data);checkDishes(data);checkEstimatePhotos(data);
  const blocked=[];
  for(const [name,label] of Object.entries(uncheckedStores)){
   if(!Array.isArray(data[name])||data[name].length)blocked.push(label+' ('+name+')');
@@ -335,7 +336,13 @@ export function planReset(before,selection){
   if(after.images.length!==before.images.length)level=Math.max(3,level);
  }
  if(!reset&&selection.area!=='settings'){
-  checkDishes(after);checkKitchen(after);
+  if(selection.area==='diary'){
+   const kept=new Set(after.diary.flatMap(day=>day.entries.filter(entry=>entry.snapshot?.kind===estimateKind)
+    .map(entry=>entry.snapshot.photoId)));
+   after.images=after.images.filter(image=>image.type!==mealPhotoType||kept.has(image.id));
+   if(after.images.length!==before.images.length)level=Math.max(3,level);
+  }
+  checkDishes(after);checkKitchen(after);checkEstimatePhotos(after);
  }
  const changes=stores.map(name=>{
   const previous=new Map(before[name].map(row=>[row.id,row]));

@@ -1,8 +1,10 @@
 import {guardedWrite} from './database.js';
 import {parseQuantity} from './diary-data.js';
 
+import {mealPhotoType} from './estimated-meal-data.js';
+
 export const vesselTypes=['','Topf','Pfanne','Schüssel','Auflaufform','Sonstiges'];
-export const photoTypes=['GEF','GER'];
+export const photoTypes=['GEF','GER',mealPhotoType];
 export const alphabetical=(a,b)=>a.name.localeCompare(b.name,'de',{numeric:true});
 export const favorites=(a,b)=>Number(b.favorite)-Number(a.favorite)||alphabetical(a,b);
 export const byId=(rows,id)=>rows.find(row=>row.id===id);

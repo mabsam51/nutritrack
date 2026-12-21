@@ -210,7 +210,7 @@ export async function renderDiary(panel,db,route,nav){
     const snapshot=entry.snapshot;
     const estimated=snapshot.kind===estimateKind;
     const currentFoodId=!dish&&!Object.hasOwn(snapshot,'productImageId')?snapshot.foodId:undefined;
-    if(!estimated)thumbnail(card,db,dish?snapshot.photoId:snapshot.productImageId,snapshot.name,undefined,{currentFoodId});
+    if(!estimated||snapshot.photoId)thumbnail(card,db,dish||estimated?snapshot.photoId:snapshot.productImageId,snapshot.name,undefined,{currentFoodId});
     add(card,'strong',(estimated?'KI-Schätzung · ':dish?'Gericht · ':'Produkt · ')+productName(entry.snapshot));
     if(dish)showIngredients(card,db,entry.snapshot);
     if(estimated){
@@ -243,7 +243,7 @@ export async function renderDiary(panel,db,route,nav){
     button(controls,'Eintrag löschen',()=>{
      if(confirm('Diesen Tagebucheintrag löschen?'))changeDay(status,day,row=>{
       row.entries=row.entries.filter(item=>item.id!==entry.id);
-     },mealAnchor(detail));
+     },mealAnchor(detail),estimated&&snapshot.photoId?{mealPhoto:{previous:snapshot.photoId}}:undefined);
     });
    }
    if(entries.length){
@@ -253,11 +253,11 @@ export async function renderDiary(panel,db,route,nav){
   }
   button(content,'Weitere Mahlzeit hinzufügen',()=>visit('meal'));
  }
- async function changeDay(status,day,mutate,anchor){
+ async function changeDay(status,day,mutate,anchor,options){
   if(content.inert)return;
   content.inert=true;
   try{
-   await changeDiary(db,[day],days=>mutate(days.get(day.date)));
+   await changeDiary(db,[day],days=>mutate(days.get(day.date)),options);
    if(panel.isConnected)await showDay(day.date,anchor);
   }catch(e){showError(status,e);}
   finally{content.inert=false;}
@@ -285,8 +285,8 @@ export async function renderDiary(panel,db,route,nav){
   content.replaceChildren();
   const id=entry?.id??crypto.randomUUID();
   const close=()=>showDay(day.date,route.anchor);
-  editEstimate(content,db,entry,meal.name+' · '+heading.format(calendarDate(day.date)),(form,dirty,busy)=>guardForm(form,close,dirty,busy),
-   async(snapshot,calculated,time,clean)=>{
+  editEstimate(content,db,entry,id,meal.name+' · '+heading.format(calendarDate(day.date)),(form,dirty,busy)=>guardForm(form,close,dirty,busy),
+   async(snapshot,calculated,time,photo,clean)=>{
     const stamp=new Date().toISOString();
     await changeDiary(db,[day],days=>{
      const row=days.get(day.date);
@@ -299,7 +299,8 @@ export async function renderDiary(panel,db,route,nav){
       createdAt:entry?.createdAt??stamp,updatedAt:stamp};
      if(entry)row.entries[index]=estimate;
      else row.entries.push(estimate);
-    });
+    },entry?.snapshot.photoId!==snapshot.photoId||photo?{
+     mealPhoto:{previous:entry?.snapshot.photoId,replacement:photo}}:undefined);
     clean();
     if(panel.isConnected)await close();
    });

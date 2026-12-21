@@ -398,3 +398,6 @@ button.manual-info::after {inset:50% auto auto 50%;transform:translate(-50%,-50%
 .exchange-row p {margin:.3rem 0}
 .exchange-row select {max-width:100%;width:100%}
 .management a[download] {display:block;padding:.75rem 0;color:var(--accent)}
+
+.estimate-json-actions { display:flex; flex-wrap:wrap; gap:.4rem; margin:.35rem 0; }
+.estimate-json-actions button { padding:0 .55rem; }

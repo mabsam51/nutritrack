@@ -1,3 +1,4 @@
+import {mealPhotoType} from './estimated-meal-data.js';
 import {thumbnail} from './thumb.js';
 import {imageFilename} from './images.js';
 import {preparePicture,readOptimization,detectImageMime} from './image-optimization.js';
@@ -48,7 +49,8 @@ export function protect(nav,host,dirty,busy){
 }
 export function photoPicker(host,db,row,type,changed,busy){
  const box=add(host,'section');box.className='image-slot';
- const label=type==='GEF'?'Gefäßfoto':'Gerichtsfoto';
+ const single=type===mealPhotoType;
+ const label=single?'Mahlzeitenfoto':type==='GEF'?'Gefäßfoto':'Gerichtsfoto';
  add(box,'h3',label);
  const preview=add(box,'div'),info=add(box,'p');
  let pending=null;
@@ -73,7 +75,7 @@ export function photoPicker(host,db,row,type,changed,busy){
      result=await preparePicture(source,probe,await readOptimization(db),'PROD',new AbortController().signal);
     }finally{URL.revokeObjectURL(url);}
     const blob=result.blob??source;
-    const history=(await readDiaryStore(db,'images')).filter(i=>i.type===type&&i.ownerId===row.id).sort((a,b)=>b.version-a.version);
+    const history=single?[]:(await readDiaryStore(db,'images')).filter(i=>i.type===type&&i.ownerId===row.id).sort((a,b)=>b.version-a.version);
     const version=(history[0]?.version??0)+1;
     const ownerName=row.name.trim()||'Entwurf';
     const photo={...result,blob,id:uuid(),ownerId:row.id,ownerName,type,version,createdAt:new Date().toISOString(),
@@ -88,7 +90,8 @@ export function photoPicker(host,db,row,type,changed,busy){
    finally{busy(false);}
   };
  }
- action(box,'Bildzuordnung entfernen',()=>choose(null));
+ action(box,single?'Mahlzeitenfoto entfernen':'Bildzuordnung entfernen',()=>choose(null));
+ if(single)return {current:()=>pending};
  const history=add(box,'details');add(history,'summary','Bildhistorie');
  history.ontoggle=()=>{
   if(!history.open)return;

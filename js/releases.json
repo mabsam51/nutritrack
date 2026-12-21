@@ -1,5 +1,28 @@
 [
   {
+    "version": "0.4.4-b011",
+    "title": "JSON-Übernahme und Mahlzeitenfotos",
+    "changes": [
+      {
+        "category": "Verbessert",
+        "text": "Eine einzelne JSON-Antwort kann mit oder ohne Codeblock übernommen werden. Der Editor bietet Einfügen und Leeren an."
+      },
+      {
+        "category": "Verbessert",
+        "text": "Analysefotos werden direkt beim ausgewählten KI-Dienst angefügt."
+      },
+      {
+        "category": "Neu",
+        "text": "Ein optionales Foto kann mit einer KI-Schätzung im Tagebuch gespeichert und in Sicherungen und Bildexporten mitgenommen werden."
+      },
+      {
+        "category": "Kompatibilität",
+        "text": "Die Datenbank wird kontrolliert auf Version 6 aktualisiert. Sicherungsformat und Ablauf bleiben erhalten."
+      }
+    ],
+    "stage": "PROD"
+  },
+  {
     "version": "0.4.4-b010",
     "title": "Lesbare Vor-Schaltfläche",
     "changes": [

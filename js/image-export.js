@@ -1,3 +1,4 @@
+import {estimateKind,mealPhotoType} from './estimated-meal-data.js';
 import {foodPropertyFilters,matchesFoodQuery} from './foods.js';
 import {zipEngine} from './backup.js';
 import {detectImageMime,formatBytes} from './image-optimization.js';
@@ -7,7 +8,7 @@ const formats = {
  'image/bmp':'bmp', 'image/tiff':'tif', 'image/vnd.microsoft.icon':'ico',
  'image/avif':'avif', 'image/heic':'heic', 'image/heif':'heif', 'image/svg+xml':'svg'
 };
-const typeNames={GEF:'Kuechengefaesse',GER:'Gerichte',PROD:'Produktbilder',NW:'Naehrwertbilder',UNBEKANNT:'Unbekannter_Bildtyp'};
+const typeNames={GEF:'Kuechengefaesse',GER:'Gerichte',MAHL:'Mahlzeiten',PROD:'Produktbilder',NW:'Naehrwertbilder',UNBEKANNT:'Unbekannter_Bildtyp'};
 const references={PROD:'productImageId',NW:'nutritionImageId'};
 
 function readImages(db) {
@@ -17,7 +18,7 @@ function readImages(db) {
   const images=tx.objectStore('images').getAll();
   const extra=['categories','recipes','preparations','diary'].map(n=>tx.objectStore(n).getAll());
   tx.oncomplete=()=>resolve({foods:foods.result,images:images.result,owners:extra.flatMap(q=>q.result).flatMap(r=>
-   r.kind==='diary-day-v1'?r.entries.map(e=>e.snapshot):[r])});
+   r.kind==='diary-day-v1'?r.entries.map(e=>e.snapshot?.kind===estimateKind?{...e.snapshot,entryId:e.id}:e.snapshot):[r])});
   tx.onabort=()=>reject(tx.error||Error('Bildbestand konnte nicht gelesen werden.'));
  });
 }
@@ -40,8 +41,14 @@ export function selectImages(snapshot,scope) {
   }
  }
  for(const image of snapshot.images){
-  if(['GEF','GER'].includes(image.type)){
-   const active=(snapshot.owners||[]).filter(r=>r?.photoId===image.id);
+  if(['GEF','GER',mealPhotoType].includes(image.type)){
+   const active=(snapshot.owners||[]).filter(r=>r?.photoId===image.id&&
+    (image.type!==mealPhotoType||r.kind===estimateKind&&r.entryId===image.ownerId));
+   if(image.type===mealPhotoType&&active.length!==1){
+    if(!scope.ids&&scope.types.includes(image.type))rows.push({
+     image,type:image.type,current:false,issue:'Mahlzeitenfoto ohne eindeutigen Tagebuchverweis'});
+    continue;
+   }
    const current=active.length>0;
    if(!scope.ids&&scope.types.includes(image.type)&&(current||scope.history)&&(scope.archived||!active.length||active.some(r=>!r.archived))){
     rows.push({image,type:image.type,current,food:{id:image.ownerId,name:image.ownerName,code:image.ownerId,archived:!!active[0]?.archived}});
@@ -317,7 +324,7 @@ export async function renderImageExport(panel,db,nav) {
  }
  const product=checkbox(choice,'Produktbilder',true);
  const nutrition=checkbox(choice,'Nährwertbilder',true);
- const kitchen=checkbox(choice,'Gefäß- und Gerichtsfotos (Gesamtauswahl)',true);
+ const kitchen=checkbox(choice,'Gefäß-, Gerichts- und Mahlzeitenfotos (Gesamtauswahl)',true);
  const history=checkbox(choice,'Frühere Bildversionen einschließen',true);
  const archived=checkbox(choice,'Archivierte Lebensmittel einschließen',true);
  const individual=checkbox(choice,'Einzelne Lebensmittel auswählen',false);
@@ -351,7 +358,7 @@ export async function renderImageExport(panel,db,nav) {
  let active;
  const create=button(panel,'Bilddateien prüfen',()=>start('inspect'));
  function scope(){
-  return {types:[product.checked&&'PROD',nutrition.checked&&'NW',...kitchen.checked&&!individual.checked?['GEF','GER']:[]].filter(Boolean),history:history.checked,
+  return {types:[product.checked&&'PROD',nutrition.checked&&'NW',...kitchen.checked&&!individual.checked?['GEF','GER',mealPhotoType]:[]].filter(Boolean),history:history.checked,
    archived:archived.checked,ids:individual.checked?[...selected].sort():null};
  }
  function showList(){

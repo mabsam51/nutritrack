@@ -1,3 +1,4 @@
+import {mealPhotoType} from './estimated-meal-data.js';
 import {backupLimit, estimateBackup} from './backup.js';
 import {getSetting,setSetting} from './database.js';
 import {defaults, edges, qualities, normalizeOptimization, optimizationKey, formatBytes} from './image-optimization.js';
@@ -10,7 +11,7 @@ function append(parent,tag,text){
 }
 
 export function summarizeImages(foods,images){
- const groups=Object.fromEntries(['PROD','NW','GEF','GER','history','anomalies'].map(key=>[key,{count:0,bytes:0}]));
+ const groups=Object.fromEntries(['PROD','NW','GEF','GER',mealPhotoType,'history','anomalies'].map(key=>[key,{count:0,bytes:0}]));
  const owners=new Set(foods.map(food=>food.id));
  const references=new Map();
  const byId=new Map(images.map(image=>[image.id,image]));
@@ -32,7 +33,7 @@ export function summarizeImages(foods,images){
   }
   const refs=references.get(image.id);
   references.delete(image.id);
-  if(['GEF','GER'].includes(image.type)&&image.ownerId&&image.blob instanceof Blob&&!refs){
+  if(['GEF','GER',mealPhotoType].includes(image.type)&&image.ownerId&&image.blob instanceof Blob&&!refs){
    const group=groups[image.type];group.count++;group.bytes+=image.blob.size;
    continue;
   }
@@ -85,7 +86,7 @@ export async function renderStorage(panel,db){
    const row=(label,value)=>{append(report,'dt',label);append(report,'dd',String(value));};
    row('Lebensmittel',foods.length);
    for(const [key,label] of [['PROD','Aktuelle Produktbilder'],['NW','Aktuelle Nährwertbilder'],
-    ['GEF','Gefäßbilder inkl. Historie'],['GER','Gerichtsfotos inkl. Historie'],['history','Historische Produkt- und Nährwertbilder'],['anomalies','Verwaiste oder widersprüchliche Bilddatensätze']]){
+    ['GEF','Gefäßbilder inkl. Historie'],['GER','Gerichtsfotos inkl. Historie'],[mealPhotoType,'Mahlzeitenfotos'],['history','Historische Produkt- und Nährwertbilder'],['anomalies','Verwaiste oder widersprüchliche Bilddatensätze']]){
     const group=groups[key];
     if(key!=='anomalies'||group.count)row(label,group.count+' · '+formatBytes(group.bytes));
    }
