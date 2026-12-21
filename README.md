@@ -1,6 +1,6 @@
 # nutritrack
 
-## 0.4.4-b009 · Lokaler TEST-Kandidat
+## 0.4.4-b009 · In TEST veröffentlicht
 
 Menü → KI-Funktionen bündelt Produkterfassung, Massenerfassung einschließlich Prompt-Einstellungen, Mahlzeitenschätzung, Referenzkarte und Hilfe. Die bisherigen Direkteinstiege bleiben erhalten. Am Kopf zeigt der kreisförmige Pfeil die Aktualisierungsfunktion. Die längliche Marke steht für die Aufnahme, der Strich für das Ziel.
 

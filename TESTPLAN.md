@@ -1,5 +1,16 @@
 # Testplan
 
+<a id="nt044-b009-test"></a>
+## 0.4.4-b009 · TEST-Bereitstellung am 21.12.2026
+
+| Prüfung | Nachweis |
+| --- | --- |
+| Git und Datenschutz | PASS · GitHub bestätigte je 111 Pfade, Dateimodi und Blob-IDs gegen den jeweiligen lokalen Stand. 110 Dateien zwischen Integration und TEST bytegleich. Nur AP05 Zeile 4 ist in TEST anonymisiert. Alle sechs Originale im Quellbestand unverändert. Neutrale Snapshot-Identität für Autor und Committer, alleiniger Vorgänger der frühere TEST-Stand. Keine Übernahme der Quellhistorie, privaten Sicherungen, Prüfarchive oder Zugangsdaten. |
+| GitHub Pages | PASS · [Lauf 50750688830](https://github.com/nutritrack-testing/nutritrack/actions/runs/50750688830), Build 1487878072 und Deployment 8720135955 für `0ee56565abc3dd7ca343042b43caed716aa644c5` erfolgreich um 07:23:49 UTC. Quelle ist main im Stammverzeichnis des TEST-Repositorys. |
+| Öffentliche Adresse | NOT RUN · Der Proxy verweigerte den HTTPS-Tunnel mit HTTP 403. Keine direkte Bestätigung der ausgelieferten Bytes über Pages. Die Builddatei aus dem GitHub-Repository entsprach dem geprüften Snapshot. |
+| Nachgebildete TEST-Adresse | PASS · Exakter TEST-Git-Stand unter lokaler HTTPS-Origin, frischer Chromium-Kontext 156.0.8078.79. b009, TEST-Kennung und Manifest, aktiver Service Worker, SHA-256 aller 64 Cache-Dateien, DB5 mit 13 Stores, Offline-Neustart, Datenaustausch, Karten-PDF und Handbuch geprüft. |
+| Gerät | NOT RUN · Auf dem iPhone TEST-Kennung, Bedienung und Offline-Karte prüfen. Kleine Produktauswahl mit Bildern und Einheiten teilen, beim zweiten TEST-Bestand nach Sicherheitskopie ergänzen und bei Wiederholung die Dublettenerkennung prüfen. |
+
 <a id="nt044-b009"></a>
 ## 0.4.4-b009 · Lokale technische Prüfung vom 21.12.2026
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-0.4.4-b007 und b008 sind interne, separat gesicherte Entwicklungsschritte. [b009](docs/0.4.4/B007-B009.md) integriert die kompakte Bedienung, KI-Funktionen und AP-11. [Lokale Prüfung](TESTPLAN.md#nt044-b009) abgeschlossen. Nächster Schritt ist der gemeinsame Sicherungsnachweis vor Git und einmaligem TEST. PROD bleibt b006.
+0.4.4-b007 und b008 sind interne, separat gesicherte Entwicklungsschritte. [b009](docs/0.4.4/B007-B009.md) integriert die kompakte Bedienung, KI-Funktionen und AP-11. [Lokale Prüfung](TESTPLAN.md#nt044-b009) abgeschlossen. Nach bestätigter Sicherung auf develop/0.4.4 integriert und [einmal in TEST veröffentlicht](TESTPLAN.md#nt044-b009-test). Nächster Schritt ist die praktische Abnahme des TEST-Kandidaten. PROD bleibt b006.
 
 ### Historische Meilensteine
 

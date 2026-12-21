@@ -1,6 +1,19 @@
 # NutriTrack – Projektstatus
 
-## 0.4.4-b009 · Lokal geprüft am 21.12.2026
+## 0.4.4-b009 · In TEST veröffentlicht am 21.12.2026
+
+Der Auftraggeber bestätigte vor der Git-Integration und der einmaligen TEST-Veröffentlichung die beiden erforderlichen Sicherungen.
+
+> Ich bestätige die dauerhafte externe Sicherung des vollständigen NutriTrack-0.4.4-b009-Komplettpakets einschließlich SHA-256-Datei sowie die vollständige aktuelle externe Sicherung meines persönlichen TEST-Datenbestands.
+
+- Komplettpaket mit b006 bis b009 und Prüfbelegen, SHA-256 `84d490ef4a22f618fda6915eb63b487c6100580d7169808708ba683e2228fddc`.
+- Integration auf `develop/0.4.4` mit `65f729583b7400202785ffe82be8d00b78c107e1`, Tree `30004c8055f14a21ae6fc51efd10649c0e4d401f`. Alle 111 Dateien entsprechen dem gesicherten Kandidaten. Der nachfolgende Abschlussvermerk ändert nur die Entwicklungsdokumentation.
+- [TEST](https://nutritrack-testing.github.io/nutritrack/) auf `0ee56565abc3dd7ca343042b43caed716aa644c5`, Tree `695076d168a5da6f3e15dff66ee2ec7cb7165d61`. Einziger Vorgänger ist der unten aufgeführte b006-Snapshot. [Deployment und Prüfung](TESTPLAN.md#nt044-b009-test) abgeschlossen, öffentlicher Direktabruf aus der Prüfumgebung gesperrt.
+- PROD und main bleiben auf den unten dokumentierten Referenzen. Keine Änderungen persönlicher Daten durch die Bereitstellungsprüfung.
+
+Als Nächstes steht die praktische TEST-Abnahme aus. Vor PROD sind ein gesonderter Auftrag mit ausdrücklicher Freigabe und eine bestätigte aktuelle externe PROD-Sicherung erforderlich. Native Wiederherstellung und F-008 unter tatsächlicher Speicherlast bleiben offen.
+
+### Stand vor der Integration am 21.12.2026
 
 [Genehmigter Gesamtauftrag](docs/0.4.4/B007-B009.md) mit internen Ständen b007 und b008. Der integrierte Kandidat ist [technisch geprüft](TESTPLAN.md#nt044-b009). Keine fachliche Anwenderabnahme. Die vier lokalen Abschlussvermerke zu b006 aus Projektstatus, Roadmap, Changelog und Testplan sind übernommen.
 
@@ -11,7 +24,7 @@
 | PROD über prod-pages | b006, `8e41106d7a1454581793877b6d97fa7a36fcc835` |
 | main | `d18c23ba59e960c4d6af874d52814f29839891c5` |
 
-Git-Integration auf develop/0.4.4 und einmalige TEST-Veröffentlichung des b009-Kandidaten nach bestätigter externer Projektsicherung und aktueller externer TEST-Datensicherung genehmigt. Beide Bestätigungen für diesen Auftrag stehen vor der Integration aus. Die bisherige AP05-Anonymisierung gilt ausschließlich im separaten TEST-Snapshot. PROD bleibt bei b006. Für eine spätere PROD-Veröffentlichung sind die praktische TEST-Abnahme, eine gesonderte Freigabe und eine aktuelle externe PROD-Sicherung erforderlich.
+Git-Integration auf develop/0.4.4 und einmalige TEST-Veröffentlichung des b009-Kandidaten nach bestätigter externer Projektsicherung und aktueller externer TEST-Datensicherung genehmigt. Die Bestätigungen folgten nach der lokalen Prüfung und vor der Integration. Die bisherige AP05-Anonymisierung gilt ausschließlich im separaten TEST-Snapshot. PROD bleibt bei b006. Für eine spätere PROD-Veröffentlichung sind die praktische TEST-Abnahme, eine gesonderte Freigabe und eine aktuelle externe PROD-Sicherung erforderlich.
 
 Die nachfolgenden Abschnitte dokumentieren jeweils den damaligen Stand einschließlich der zu diesem Zeitpunkt offenen Punkte.
 
