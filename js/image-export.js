@@ -1,3 +1,4 @@
+import {historyOwners} from './product-history.js';
 import {estimateKind,mealPhotoType} from './estimated-meal-data.js';
 import {foodPropertyFilters,matchesFoodQuery} from './foods.js';
 import {zipEngine} from './backup.js';
@@ -13,11 +14,12 @@ const references={PROD:'productImageId',NW:'nutritionImageId'};
 
 function readImages(db) {
  return new Promise((resolve,reject)=>{
-  const tx=db.transaction(['foods','images','categories','recipes','preparations','diary'],'readonly');
+  const tx=db.transaction(['foods','images','settings','categories','recipes','preparations','diary'],'readonly');
+  const settings=tx.objectStore('settings').getAll();
   const foods=tx.objectStore('foods').getAll();
   const images=tx.objectStore('images').getAll();
   const extra=['categories','recipes','preparations','diary'].map(n=>tx.objectStore(n).getAll());
-  tx.oncomplete=()=>resolve({foods:foods.result,images:images.result,owners:extra.flatMap(q=>q.result).flatMap(r=>
+  tx.oncomplete=()=>resolve({settings:settings.result,foods:foods.result,images:images.result,owners:extra.flatMap(q=>q.result).flatMap(r=>
    r.kind==='diary-day-v1'?r.entries.map(e=>e.snapshot?.kind===estimateKind?{...e.snapshot,entryId:e.id}:e.snapshot):[r])});
   tx.onabort=()=>reject(tx.error||Error('Bildbestand konnte nicht gelesen werden.'));
  });
@@ -25,7 +27,7 @@ function readImages(db) {
 
 export function selectImages(snapshot,scope) {
  const images=new Map(snapshot.images.map(image=>[image.id,image]));
- const foods=new Map(snapshot.foods.map(food=>[food.id,food]));
+ const foods=new Map([...historyOwners(snapshot.settings??[]),...snapshot.foods].map(food=>[food.id,food]));
  const owners=new Map();
  const rows=[];
  const included=food=> (!food?.archived||scope.archived) && (!scope.ids||scope.ids.includes(food?.id));

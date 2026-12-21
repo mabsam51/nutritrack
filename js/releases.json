@@ -1,5 +1,32 @@
 [
   {
+    "version": "0.4.4-b012",
+    "title": "Produkte verwalten und Berichte auswerten",
+    "changes": [
+      {
+        "category": "Korrigiert",
+        "text": "Die sechs Diagramme und Tagesmittel berücksichtigen auch bekannte Mengen bei fehlenden Einzelangaben."
+      },
+      {
+        "category": "Verbessert",
+        "text": "Neue Ansichten starten oben. Im Tagebuch kannst du direkt bei der Notiz speichern."
+      },
+      {
+        "category": "Neu",
+        "text": "Produkte gruppiert vergleichen, gemeinsam löschen oder einer eigenen Kategorie zuweisen."
+      },
+      {
+        "category": "Erweitert",
+        "text": "Lebensmittel lassen sich bei gesicherter Grundlage unabhängig von gespeicherten Zutaten und Buchungen entfernen. Historische Bilder bleiben geschützt."
+      },
+      {
+        "category": "Kompatibilität",
+        "text": "Die Datenbank wechselt auf Version 7. Ältere App-Versionen können diese Datenbank und neue Sicherungen nicht öffnen."
+      }
+    ],
+    "stage": "PROD"
+  },
+  {
     "version": "0.4.4-b011",
     "title": "JSON-Übernahme und Mahlzeitenfotos",
     "changes": [

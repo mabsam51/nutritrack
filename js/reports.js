@@ -117,7 +117,7 @@ export function report({range,cutoff,days,goals,rules},today,options){
   const value=total(known);
   if(!Number.isFinite(value))throw Error('Werte außerhalb des Rechenbereichs.');
   const row=[standard[key],display(known.length?value:null,full.length<recorded.size)];
-  if(!daily)row.push(amount(full.length?total(full)/full.length:null),full.length?String(full.length):'–');
+  if(!daily)row.push(amount(known.length?value/known.length:null),String(known.length));
   return row;
  });
  blocks.push({caption:daily?'Tagesbilanz':'Aufnahme im Zeitraum',columns,rows});
@@ -125,9 +125,10 @@ export function report({range,cutoff,days,goals,rules},today,options){
   const charts=reportKeys.flatMap(key=>{
    const values=dates.map(d=>{
     const s=recorded.get(d)?.sums.get(key);
-    return s?.partial?null:s?.value??null;
+    return s?.value??null;
    });
-   return values.some(v=>v!==null)?[{label:standard[key],values,labels:dates.map(d=>d.slice(-2)),scale:format(Math.max(...values))}]:[];
+   const scale=values.some(v=>v!==null)?format(Math.max(...values)):'–';
+   return [{label:standard[key],values,labels:dates.map(d=>d.slice(-2)),scale}];
   });
   if(charts.length)blocks.push({charts});
  }
@@ -139,7 +140,7 @@ export function report({range,cutoff,days,goals,rules},today,options){
   for(const day of recorded.values())blocks.push(...details(day));
  }
  if(blocks.some(b=>b.rows?.some(row=>row.some(cell=>cell.startsWith('≥ ')))))
-  blocks.splice(blocks.indexOf(blocks.find(b=>b.rows))+1,0,{text:'≥ Bekannter Mindestwert'});
+  blocks.splice(blocks.indexOf(blocks.find(b=>b.rows))+1,0,{text:'≥ Bekannter Mindestwert. Diagramme und Mittel berücksichtigen bekannte Mengen. Pro Nährwert zählen nur Tage mit mindestens einer Angabe.'});
  return blocks;
 }
 
@@ -228,5 +229,5 @@ export function renderReports(panel,db,route){
   }catch(e){if(id===revision)status.textContent=e.message;}
  }
  form.onchange=draw;
- drawList();draw();
+ drawList();return draw();
 }

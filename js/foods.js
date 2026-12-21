@@ -1,3 +1,4 @@
+import {management,duplicateGroups} from './product-management.js';
 import {helpButton} from './manual.js';
 import {equal} from './snapshot-equality.js';
 import {guardedWrite} from './database.js';
@@ -192,16 +193,87 @@ export async function renderFoods(panel,db,route,nav){
  }
 if(!db){panel.textContent='Lokale Datenbank noch nicht bereit.';return}try{const foods=await read(db,'foods'),nutrients=await read(db,'nutrients');if(!panel.isConnected)return;const byId=new Map(nutrients.map(n=>[n.id,n]));let query=listState.query||'',filter=listState.filter||'all',sort=listState.sort||'name';panel.replaceChildren();const toolbar=el('div',undefined,panel);toolbar.className='food-toolbar';function open(view,id){
  observer?.disconnect();
- nav.visit({page:'foods',view,id,list:{query,filter,sort,scroll:window.scrollY}});
+ nav.visit({page:'foods',view,id,list:{...listState,query,filter,sort,scroll:window.scrollY}});
 }
 button(toolbar,'+ Lebensmittel',()=>open('product'));
 button(toolbar,'KI-Massenerfassung',()=>open('batch'));
 const search=el('input',undefined,toolbar);search.placeholder='Name, Marke / Hersteller, Kategorie, ID';search.type='search';search.setAttribute('aria-label','Lebensmittel suchen');const select=el('select',undefined,toolbar);select.setAttribute('aria-label','Filter');for(const [v,t] of Object.entries({all:'Alle aktiven Produkte',favorite:'Favoriten',brand:'Marke / Hersteller fehlt',category:'Kategorie fehlt',incomplete:'Grundnährwerte fehlen',productImage:'Produktbild fehlt',nutritionImage:'Nährwertbild fehlt',duplicates:'Mögliche Duplikate',archived:'Archiviert'})){const o=el('option',t,select);o.value=v}const order=el('select',undefined,toolbar);order.setAttribute('aria-label','Sortierung');for(const [v,t] of [['name','A–Z'],['recent','Zuletzt geändert']])el('option',t,order).value=v;const list=el('div',undefined,panel);const similar=(f,n)=>foods.filter(x=>x.id!==f?.id&&!x.archived&&((norm(x.name)===norm(f?.name)&&norm(x.brand)===norm(f?.brand))||(()=>{const a=byId.get(x.nutrientId);const keys=['energy_kcal','protein_g','fat_g','carbohydrates_g'];return a&&n&&same(a.basis,n.basis)&&keys.every(k=>a.values[k]!=null&&n.values[k]!=null&&Math.abs(a.values[k]-n.values[k])<= (k==='energy_kcal'?5:0.5))})()));function readImage(id){return new Promise((resolve,reject)=>{const req=db.transaction('images').objectStore('images').get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});}
-async function loadThumb(host){try{if(!host.isConnected)return;const record=await readImage(host.dataset.imageId);if(!host.isConnected||record?.type!=='PROD'||!(record.blob instanceof Blob))return;const url=URL.createObjectURL(record.blob);try{const img=new Image();img.src=url;await img.decode();if(!host.isConnected)return;const canvas=document.createElement('canvas');canvas.width=canvas.height=144;const scale=Math.min(144/img.naturalWidth,144/img.naturalHeight);const w=img.naturalWidth*scale,h=img.naturalHeight*scale;canvas.getContext('2d').drawImage(img,(144-w)/2,(144-h)/2,w,h);const preview=el('img');preview.alt='Produktbild';preview.src=canvas.toDataURL('image/png');host.replaceChildren(preview);}finally{URL.revokeObjectURL(url)}}catch{/* Unlesbare Bilder behalten den Platzhalter. */}}
-let observer;function draw(){observer?.disconnect();list.replaceChildren();observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);loadThumb(entry.target);}}, {rootMargin:'160px'}):null;const matches=foods.filter(f=>{const n=byId.get(f.nutrientId);if(Boolean(f.archived)!==(filter==='archived'))return false;if(!matchesFoodQuery(f,query))return false;if(foodPropertyFilters[filter])return foodPropertyFilters[filter](f);return ({incomplete:()=>['energy_kcal','protein_g','fat_g','carbohydrates_g'].some(k=>n?.values[k]==null),duplicates:()=>similar(f,n).length>0}[filter]||(()=>true))()}).sort((a,b)=>sort==='recent'?b.updatedAt.localeCompare(a.updatedAt):a.name.localeCompare(b.name,'de'));el('p',matches.length+' Lebensmittel',list).className='muted';for(const f of matches){const n=byId.get(f.nutrientId),card=el('article',undefined,list);card.className='food-card';const head=el('div',undefined,card);head.className='food-card-head';const thumb=el(f.productImageId?'button':'div','▧',head);thumb.className='food-thumb';thumb.setAttribute('aria-label','Kein Produktbild');if(f.productImageId){thumb.type='button';thumb.setAttribute('aria-label','Produktbild vergrößern');thumb.dataset.imageId=f.productImageId;
- thumb.onclick=async()=>{try{const image=await readImage(f.productImageId);if(thumb.isConnected&&image)showImagePreview(image.blob,'Produktbild',thumb);}catch(e){if(thumb.isConnected)alert(e.message);}};if(observer)observer.observe(thumb);else loadThumb(thumb);}const details=el('div',undefined,head);details.className='food-card-details';el('strong',(f.favorite?'★ ':'')+f.name,details);el('p',[f.code,f.brand?'Marke / Hersteller: '+f.brand:'',f.category].filter(Boolean).join(' · '),details).className='muted';el('p',n?(decimalDisplay(n.values.energy_kcal??'–')+' kcal · '+decimalDisplay(n.values.protein_g??'–')+' g Eiweiß / '+basisLabel(n.basis)):'Keine Nährwerte',details);el('p',(f.productImageId?'Produktbild ✓':'Kein Produktbild')+' · '+(f.nutritionImageId?'Nährwertbild ✓':'Kein Nährwertbild'),card).className='muted';button(card,'Bearbeiten',()=>open('product',f.id));button(card,f.archived?'Wiederherstellen':'Archivieren',async()=>{if(!confirm(f.archived?'Produkt wiederherstellen?':'Produkt archivieren? Historische Daten bleiben erhalten.'))return;try{await archive(db,f,!f.archived);nav.refresh()}catch(e){alert(e.message)}});
- button(card,'Löschen',()=>nav.visit({page:'menu',view:'resetFoods',id:f.id})).className='danger-action';
-}}
+async function loadThumb(host){try{if(!host.isConnected)return;const record=await readImage(host.dataset.imageId);if(!host.isConnected||record?.type!==host.dataset.type||!(record.blob instanceof Blob))return;const url=URL.createObjectURL(record.blob);try{const img=new Image();img.src=url;await img.decode();if(!host.isConnected)return;const canvas=document.createElement('canvas');canvas.width=canvas.height=144;const scale=Math.min(144/img.naturalWidth,144/img.naturalHeight);const w=img.naturalWidth*scale,h=img.naturalHeight*scale;canvas.getContext('2d').drawImage(img,(144-w)/2,(144-h)/2,w,h);const preview=el('img');preview.alt=record.type==='NW'?'Nährwertbild':'Produktbild';preview.src=canvas.toDataURL('image/png');host.replaceChildren(preview);}finally{URL.revokeObjectURL(url)}}catch{/* Unlesbare Bilder behalten den Platzhalter. */}}
+let observer,duplicates;
+const groups=()=>duplicates??=duplicateGroups(foods,f=>similar(f,byId.get(f.nutrientId)));
+const manage=route.view?null:management(panel,toolbar,foods,listState,db,nav,draw,groups);
+if(manage)panel.append(list);
+function draw(){
+ observer?.disconnect();list.replaceChildren();
+ observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);loadThumb(entry.target);}
+ },{rootMargin:'160px'}):null;
+ const grouped=filter==='duplicates';
+ const candidates=grouped?new Set(groups().flat()):null;
+ const matches=foods.filter(f=>{
+  const n=byId.get(f.nutrientId);
+  if(Boolean(f.archived)!==(filter==='archived')||listState.category&&f.category!==listState.category)return false;
+  if(!matchesFoodQuery(f,query))return false;
+  if(foodPropertyFilters[filter])return foodPropertyFilters[filter](f);
+  if(grouped)return candidates.has(f);
+  return filter!=='incomplete'||['energy_kcal','protein_g','fat_g','carbohydrates_g'].some(k=>n?.values[k]==null);
+ }).sort((a,b)=>sort==='recent'?(b.updatedAt??'').localeCompare(a.updatedAt??''):a.name.localeCompare(b.name,'de'));
+ manage.update(matches);
+ el('p',matches.length+' Lebensmittel',list).className='muted';
+ if(!grouped){for(const f of matches)renderCard(f,list);return;}
+ el('p','Ähnlichkeit ist kein Nachweis für Gleichheit. Prüfe jede Auswahl einzeln.',list);
+ const groupOf=new Map();
+ for(const group of groups())for(const food of group)groupOf.set(food,group);
+ const sections=new Map();
+ for(const f of matches){
+  const group=groupOf.get(f);
+  if(!sections.has(group)){
+   const section=el('section',undefined,list);section.className='duplicate-group';
+   el('h3','Gruppe '+(sections.size+1)+' · '+group.length+' Kandidaten',section);
+   sections.set(group,section);
+  }
+  renderCard(f,sections.get(group));
+ }
+}
+function picture(host,id,label,type){
+ const thumb=el(id?'button':'div','▧',host);
+ thumb.className='food-thumb';
+ thumb.setAttribute('aria-label','Kein '+label);
+ if(!id)return;
+ thumb.type='button';thumb.setAttribute('aria-label',label+' vergrößern');
+ thumb.dataset.imageId=id;thumb.dataset.type=type;
+ thumb.onclick=async()=>{
+  try{
+   const image=await readImage(id);
+   if(thumb.isConnected&&image?.type===type)showImagePreview(image.blob,label,thumb);
+  }catch(e){if(thumb.isConnected)alert(e.message);}
+ };
+ if(observer)observer.observe(thumb);else loadThumb(thumb);
+}
+function renderCard(f,parent){
+ const n=byId.get(f.nutrientId),card=el('article',undefined,parent);card.className='food-card';
+ const head=el('div',undefined,card);head.className='food-card-head';
+ picture(head,f.productImageId,'Produktbild','PROD');
+ const details=el('div',undefined,head);details.className='food-card-details';
+ el('strong',(f.favorite?'★ ':'')+f.name,details);
+ el('p',[f.code,f.brand,f.variant,f.category].filter(Boolean).join(' · '),details).className='muted';
+ el('p',n?(decimalDisplay(n.values.energy_kcal??'–')+' kcal · '+decimalDisplay(n.values.protein_g??'–')+' g Eiweiß / '+basisLabel(n.basis)):'Keine Nährwerte',details);
+ if(filter==='duplicates'){
+  el('p','Packung: '+(f.pack||'–')+' · Portion: '+((f.portionWeightG??n?.basis.grams)?decimalDisplay(f.portionWeightG??n.basis.grams)+' g':'–'),card);
+  const values=Object.entries(n?.values??{}).filter(([,v])=>v!=null).map(([k,v])=>(fields[k]??k)+' '+decimalDisplay(v));
+  for(const r of n?.additional??[])values.push(r.name+' '+decimalDisplay(r.value)+' '+r.unit);
+  el('p',values.join(' · ')||'Keine Angaben',card);
+  el('p','Einheiten: '+((f.units??[]).map(u=>[u.name,u.grams&&decimalDisplay(u.grams)+' g',u.ml&&decimalDisplay(u.ml)+' ml'].filter(Boolean).join(' ')).join(' · ')||'–'),card);
+  if(f.nutritionImageId)picture(card,f.nutritionImageId,'Nährwertbild','NW');
+ }
+ el('p',(f.productImageId?'Produktbild ✓':'Kein Produktbild')+' · '+(f.nutritionImageId?'Nährwertbild ✓':'Kein Nährwertbild'),card).className='muted';
+ button(card,'Bearbeiten',()=>open('product',f.id));
+ if(!listState.manage)button(card,f.archived?'Wiederherstellen':'Archivieren',async()=>{
+  if(!confirm(f.archived?'Produkt wiederherstellen?':'Produkt archivieren? Historische Daten bleiben erhalten.'))return;
+  try{await archive(db,f,!f.archived);nav.refresh();}catch(e){alert(e.message);}
+ });
+ manage.decorate(card,head,f);
+}
 search.oninput=()=>{listState.query=query=search.value;draw()};
 select.onchange=()=>{listState.filter=filter=select.value;draw()};
 order.onchange=()=>{listState.sort=sort=order.value;draw()};
@@ -400,7 +472,7 @@ function leave(destination=back){
  dialog.showModal();
 }
 setEditorGuard(leave);
-if(!nav.finish)window.scrollTo(0,0);
+if(!nav.finish)nav.restore();
 form.onsubmit=e=>{e.preventDefault();saveForm(back);};
 async function saveForm(destination){
  if(!form.isConnected||saving||leaveDialog)return;

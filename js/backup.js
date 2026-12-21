@@ -81,7 +81,7 @@ export async function estimateBackup(db){
  encodeBackup(data,db.version,new Date(),detectEnvironment(location.href),(_name,value)=>{
   bytes+=value instanceof Blob?value.size:encoder.encode(value).byteLength;
  });
- return {foods:data.foods,images:data.images,bytes,...backupCapacity(bytes)};
+ return {foods:data.foods,images:data.images,settings:data.settings,bytes,...backupCapacity(bytes)};
 }
 
 export async function buildBackup(db,progress=()=>{}){

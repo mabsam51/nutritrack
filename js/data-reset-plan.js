@@ -1,3 +1,4 @@
+import {isHistory,validHistory,checkHistory,detachProducts,usages} from './product-history.js';
 import {validRecipe,validVersion,validDraft,checkDishes} from './dish-data.js';
 import {checkEstimatePhotos,estimateKind,mealPhotoType} from './estimated-meal-data.js';
 import {checkKitchen,photoTypes,validCategory} from './kitchen-data.js';
@@ -79,6 +80,7 @@ function knownTarget(row){
 function knownSetting(row){
  if(!shape({id:text,value:()=>true})(row)||!Object.hasOwn(row,'value'))return false;
  const {id,value}=row;
+ if(isHistory(row))return validHistory(row);
  if(id==='density')return ['compact','standard'].includes(value);
  if(id==='theme'||id==='lastBackupExport'||id==='aiBatchPrompt')return token(value);
  if(id===optimizationKey)return optimization(value);
@@ -96,7 +98,7 @@ const classifiedStores={
 };
 
 export function assertDeletionDependencies(data){
- checkKitchen(data);checkDishes(data);checkEstimatePhotos(data);
+ checkHistory(data);checkKitchen(data);checkDishes(data);checkEstimatePhotos(data);
  const blocked=[];
  for(const [name,label] of Object.entries(uncheckedStores)){
   if(!Array.isArray(data[name])||data[name].length)blocked.push(label+' ('+name+')');
@@ -147,12 +149,12 @@ function foodChanges(before,after,selection){
  const images=before.images.filter(row=>ids.has(row.foodId));
  const nutrients=before.nutrients.filter(row=>ids.has(row.foodId));
  const imageIds=new Set(images.map(row=>row.id));
- protectPhotos(before,imageIds);
+ const historical=checkHistory(before);
  if(foods.some(food=>[[food.productImageId,images,'PROD'],[food.nutritionImageId,images,'NW'],[food.nutrientId,nutrients]].some(([id,rows,type])=>
   id!=null&&!rows.some(row=>row.id===id&&row.foodId===food.id&&(!type||row.type===type))))||
   images.some(row=>activeImages.has(row.id))||nutrients.some(row=>activeNutrients.has(row.id))||
   before.images.some(row=>!imageIds.has(row.id)&&imageIds.has(row.previousImageId))||
-  selection.all&&(images.length!==before.images.filter(i=>!photoTypes.includes(i.type)).length||nutrients.length!==before.nutrients.length))
+  selection.all&&(images.length!==before.images.filter(i=>!photoTypes.includes(i.type)&&!historical.has(i.id)).length||nutrients.length!==before.nutrients.length))
   throw Error('Gemeinsam genutzte, verwaiste oder widersprüchliche Zuordnungen sperren den Vorgang.');
  for(const food of foods){
   for(const type of ['PROD','NW'])preserveCounter(after,'imageVersion:'+food.id+':'+type,
@@ -160,7 +162,7 @@ function foodChanges(before,after,selection){
   preserveCounter(after,'nutrientVersion:'+food.id,nutrients.filter(row=>row.foodId===food.id).map(row=>row.version));
  }
  after.foods=rest;
- after.images=remove(before.images,images);
+ detachProducts(before,after,foods);
  after.nutrients=remove(before.nutrients,nutrients);
  return selection.all||foods.length>1&&foods.length===before.foods.length?4:foods.length>1?3:2;
 }
@@ -168,7 +170,8 @@ function foodChanges(before,after,selection){
 export function eligibleHistory(before,type){
  const name=type==='nutrients'?'nutrients':'images';
  const current=name==='images'?currentImages(before.foods):new Set(before.foods.map(row=>row.nutrientId));
- return before[name].filter(row=>(name==='nutrients'||row.type===type)&&!current.has(row.id));
+ const historical=name==='images'?checkHistory(before):new Set();
+ return before[name].filter(row=>(name==='nutrients'||row.type===type)&&!current.has(row.id)&&!historical.has(row.id));
 }
 
 function historicalChanges(before,after,selection){
@@ -177,7 +180,18 @@ function historicalChanges(before,after,selection){
  const eligible=eligibleHistory(before,type);
  const rows=selected(eligible,selection.ids,selection.all);
  const ids=new Set(rows.map(row=>row.id));
- if(name==='images')protectPhotos(before,ids);
+ if(name==='images'){
+  protectPhotos(before,ids);
+  const pictures=new Map(before.images.map(i=>[i.id,i]));
+  for(const {item} of usages(before)){
+   const seen=new Set();
+   let id=item.snapshot.productImageId;
+   while(id!=null&&!seen.has(id)){
+    if(ids.has(id))throw Error('Das Bild gehört zur benötigten Bildhistorie von '+item.snapshot.name+'.');
+    seen.add(id);id=pictures.get(id)?.previousImageId;
+   }
+  }
+ }
  const owners=new Set(rows.map(row=>row.foodId));
  if([...owners].some(id=>!before.foods.some(row=>row.id===id)))throw Error('Eine historische Version hat keine eindeutig zugeordnete Produktidentität.');
  const other=before[name].filter(row=>!ids.has(row.id));

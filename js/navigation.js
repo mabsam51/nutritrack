@@ -2,12 +2,19 @@
 export function createNavigation(render,setGuard,currentGuard){
  const back=document.querySelector('#back'),forward=document.querySelector('#forward');
  const stack=[];
- let cursor=-1;
+ let cursor=-1,renderId=0,interaction=0;
+ for(const name of ['pointerdown','wheel','touchstart','keydown'])window.addEventListener(name,()=>interaction++,{passive:true,capture:true});
  const key=({page,view,date,id,mealId,foodId,copy})=>JSON.stringify([page,view,date,id,mealId,foodId,copy]);
  function draw(){
   back.disabled=cursor<=0;
   forward.disabled=cursor>=stack.length-1;
-  const route=stack[cursor];
+  const route=stack[cursor],id=++renderId,atStart=interaction;
+  const targeted=route.scroll==null&&(route.focusAI||route.page==='today'&&!route.view&&route.anchor);
+  const positionView=()=>{
+   if(id!==renderId||interaction!==atStart||targeted||document.querySelector('dialog[open]')||
+     document.activeElement?.matches('main input, main select, main textarea'))return;
+   window.scrollTo({top:route.scroll??0,left:0,behavior:'instant'});
+  };
   const controls=panel=>{
    // A delayed callback from an old screen must never remove the new guard.
    const live=fn=>(...args)=>{if(panel.isConnected)return fn(...args);};
@@ -19,17 +26,22 @@ export function createNavigation(render,setGuard,currentGuard){
      stack[cursor]=next;
      // Collapse a missing detail into its list without duplicating that list.
      if(cursor>0&&key(stack[cursor-1])===key(next)){
+      next.scroll??=stack[cursor-1].scroll;
       stack.splice(cursor-1,1);
       cursor--;
      }
      if(stack[cursor+1]&&key(stack[cursor+1])===key(next))stack.splice(cursor+1,1);
      draw();
     }),
-    restore:live(()=>window.scrollTo(0,route.scroll??0))
+    restore:live(positionView)
    };
   };
   window.scrollTo(0,0);
-  Promise.resolve(render(route,controls)).catch(error=>{
+  Promise.resolve(render(route,controls)).then(()=>{
+   // Wait for async forms and dialog focus restoration, never override user input.
+   positionView();
+   requestAnimationFrame(()=>requestAnimationFrame(positionView));
+  }).catch(error=>{
    if(route===stack[cursor])document.querySelector('#main .panel').textContent=error.message;
   });
  }
@@ -50,13 +62,20 @@ export function createNavigation(render,setGuard,currentGuard){
   const current=stack[cursor];
   if(current&&key(current)===key(next))return;
   change(()=>{
+   if(current?.view&&next.scroll==null&&!next.anchor&&(current.page!=='menu'||current.id||current.view==='profile')){
+    const previous=stack[cursor-1];
+    if(previous&&key(previous)===key(next)){
+     next.scroll=previous.scroll;
+     for(const field of ['query','group','star','order','expanded'])if(field in previous&&!(field in next))next[field]=previous[field];
+    }
+   }
    // The main Products button must return to the same list as the editor's list button.
    if(next.page==='foods'&&!next.view&&!next.list){
     for(let i=cursor;i>=0;i--){
      const previous=stack[i];
      if(previous.page!=='foods'||previous.view)continue;
      next.list={...previous.list};
-     next.scroll=previous.scroll;
+     if(current?.page==='foods'&&current.view)next.scroll=previous.scroll;
      break;
     }
    }
