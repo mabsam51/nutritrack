@@ -2,7 +2,7 @@
 
 ## 0.4.4-b011
 
-Der geprüfte Kandidat enthält die JSON- und Editoränderungen sowie B011-09 mit genehmigter DB6-Sperre gegen Altclients. [Altclient-Befund und technische Entscheidung](docs/0.4.4/B011.md#altclient-befund-b011-09). PROD führt b010, TEST b009.
+Der in PROD veröffentlichte Build enthält die JSON- und Editoränderungen sowie B011-09 mit genehmigter DB6-Sperre gegen Altclients. [Altclient-Befund und technische Entscheidung](docs/0.4.4/B011.md#altclient-befund-b011-09). PROD führt b011, TEST b009. Die native Prüfung von Migration und Mahlzeitenfoto steht aus.
 
 Der Auftraggeber hat b009 in TEST vorbehaltlich der Korrektur der Vor-Schaltfläche abgenommen. [b010 ist gezielt geprüft und in PROD veröffentlicht](TESTPLAN.md#nt044-b010-prod). Die native iPhone-Prüfung der korrigierten Schaltfläche steht aus.
 

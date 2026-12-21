@@ -1,5 +1,14 @@
 # Testplan
 
+<a id="nt044-b011-prod"></a>
+## 0.4.4-b011 · PROD-Bereitstellungsprüfung
+
+- PASS · GitHub bestätigte alle 66 Pfade, Modi und Blob-IDs des PROD-Commits `04dd40c425eb087c697c860f279da73ce2b2bf24`. Neutrale Veröffentlichungsidentität und alter PROD-Commit als einziger Elterncommit.
+- PASS · GitHub Pages meldete [Lauf 50842683573](https://github.com/mabsam51/nutritrack/actions/runs/50842683573), Build 1489273492 und Deployment 8732057480 um 16:11:08 UTC als erfolgreich.
+- PASS · Exakter veröffentlichter Git-Baum in isoliertem Chromium unter nachgebildeter PROD-HTTPS-Origin. Build b011, PROD-Manifest, 64 bytegenau geprüfte Cache-Ressourcen, Offline-Neustart und IndexedDB 6 mit 13 Stores.
+- NOT RUN · Direkter HTTPS-Abruf aus der Prüfumgebung durch HTTP 403 gesperrt.
+- NOT RUN · Native iPhone-Prüfung. Die konkreten Prüfgrenzen stehen im technischen Nachweis.
+
 <a id="nt044-b011"></a>
 ## 0.4.4-b011 · Abschlussprüfung
 

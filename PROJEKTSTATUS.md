@@ -1,12 +1,27 @@
 # NutriTrack – Projektstatus
 
-## 0.4.4-b011 · Geprüfter PROD-Kandidat
+## 0.4.4-b011 · In PROD veröffentlicht am 21.12.2026
+
+Vor der Veröffentlichung bestätigte der Auftraggeber die dauerhafte externe Ablage des vollständigen b011-Kandidatenarchivs einschließlich SHA-256-Datei und die vollständige aktuelle externe Sicherung der persönlichen PROD-Daten aus b010. Kandidatenarchiv-SHA-256 `e8ad5ce67329e6b2fa0005dd8182a68deba63aa2ce63d65fada05d86922accff`.
+
+| Bezug | Verifizierter Stand |
+| --- | --- |
+| Implementierung auf develop/0.4.4 | `084201bf5369381bbb806e8cadfebf264a07c144`, Tree `2ac28650e623ddaafabe4ecde427d2d6ada1001f`, 112 Dateien |
+| Aktives PROD | `04dd40c425eb087c697c860f279da73ce2b2bf24`, Tree `eb6007b1da68487fd70e1c580610b774f1a6a502`, 66 Dateien |
+| Vorheriges PROD | 0.4.4-b010, `b31f372759a88e83b3f32b7b0d09eea6a0c6c0a7`, alleiniger Elterncommit |
+| GitHub Pages | Lauf 50842683573, Build 1489273492, Deployment 8732057480 erfolgreich |
+| TEST | 0.4.4-b009, `0ee56565abc3dd7ca343042b43caed716aa644c5` |
+| main | `d18c23ba59e960c4d6af874d52814f29839891c5` |
+
+PROD publiziert 65 geprüfte Laufzeit- und Lizenzdateien plus leere .nojekyll mit neutraler Identität. Quelle und Adresse blieben unverändert. [Bereitstellungsprüfung](TESTPLAN.md#nt044-b011-prod). Native iPhone-Prüfung von DB6, Kamera und Zwischenablage steht aus. Die Prüfgrenzen zu nativer Wiederherstellung und F-008 gelten weiter.
+
+### Historischer Stand vor Veröffentlichung
 
 [B011-01 bis B011-09](docs/0.4.4/B011.md) sind genehmigt. Die praktische Grundfunktion der KI-Mahlzeitenschätzung, der Druck der Referenzkarte und die Datensicherung wurden als erfolgreich gemeldet. Die korrigierte Vor-Schaltfläche ist im Screenshot des Auftraggebers sichtbar. ChatGPT lieferte ungültiges JSON. Gemini und Claude funktionierten laut Rückmeldung. Die Rohantworten liegen für diese Prüfung nicht vor. Praktischer Produktexport, Import und Dublettenerkennung stehen aus.
 
 Verifizierte Ausgangsreferenzen. DEV b010 auf `085106a2790e926a6b81d89e48460ebe3c909faa`, PROD b010 auf `b31f372759a88e83b3f32b7b0d09eea6a0c6c0a7`, TEST b009 auf `0ee56565abc3dd7ca343042b43caed716aa644c5`.
 
-B011-01 bis B011-09 sind im lokalen Kandidaten umgesetzt. Der Auftraggeber bestätigte die externe Ablage des DB6-Nachweises einschließlich SHA-256-Datei und genehmigte die kontrollierte Migration sowie B011-09. IndexedDB 6 behält NutriTrackDB, 13 Stores, Format 1, zwölf exportierte Stores und beide 512-MiB-Grenzen bei. Die [gezielten Prüfungen](TESTPLAN.md#nt044-b011) sind dokumentiert. Vor Integration und PROD-Veröffentlichung fehlen die Bestätigungen für dieses vollständige b011-Kandidatenarchiv und den aktuellen externen PROD-Datenbestand.
+B011-01 bis B011-09 sind im lokalen Kandidaten umgesetzt. Der Auftraggeber bestätigte die externe Ablage des DB6-Nachweises einschließlich SHA-256-Datei und genehmigte die kontrollierte Migration sowie B011-09. IndexedDB 6 behält NutriTrackDB, 13 Stores, Format 1, zwölf exportierte Stores und beide 512-MiB-Grenzen bei. Die [gezielten Prüfungen](TESTPLAN.md#nt044-b011) sind dokumentiert. Die dafür erforderlichen Sicherungsbestätigungen wurden anschließend erteilt.
 
 ## 0.4.4-b010 · In PROD veröffentlicht am 21.12.2026
 

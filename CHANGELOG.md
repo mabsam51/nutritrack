@@ -1,5 +1,9 @@
 # Änderungshistorie
 
+## 0.4.4-b011 · PROD am 21.12.2026
+
+B011-01 bis B011-09 einschließlich der kontrollierten Migration auf IndexedDB 6 nach bestätigter externer Projekt- und PROD-Datensicherung veröffentlicht. [Bereitstellungsprüfung](TESTPLAN.md#nt044-b011-prod). TEST führt weiterhin b009.
+
 ## 0.4.4-b011 · PROD-Kandidat
 
 Prompt, Import und Editor für KI-Mahlzeitenschätzungen überarbeitet. Optionales Mahlzeitenfoto mit Vorschau, Vollsicherung, Wiederherstellung und Bildexport. Die kontrollierte Migration auf IndexedDB 6 sperrt inkompatible Altclients.
