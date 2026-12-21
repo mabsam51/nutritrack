@@ -1,5 +1,9 @@
 # Änderungshistorie
 
+## 0.4.4-b011 · PROD-Kandidat
+
+Prompt, Import und Editor für KI-Mahlzeitenschätzungen überarbeitet. Optionales Mahlzeitenfoto mit Vorschau, Vollsicherung, Wiederherstellung und Bildexport. Die kontrollierte Migration auf IndexedDB 6 sperrt inkompatible Altclients.
+
 ## 0.4.4-b010 · PROD am 21.12.2026
 
 Vor-Korrektur nach bestätigter externer Projekt- und PROD-Datensicherung über prod-pages veröffentlicht. [Bereitstellungsprüfung](TESTPLAN.md#nt044-b010-prod). TEST führt weiterhin b009.
@@ -484,6 +488,13 @@ Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/a
 Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funktionen beschreiben den damaligen Stand. „Entwicklung“ bezeichnet einen belegten Entwicklungsstand, „TEST“ eine Testbereitstellung und „PROD“ eine Produktivveröffentlichung. Fehlt ein verlässliches Datum für das jeweilige Ereignis, bleibt es offen. [Pflege und Prüfung](README.md#versionshistorie-pflegen)
 
 <!-- begin app-history -->
+### 0.4.4-b011 – JSON-Übernahme und Mahlzeitenfotos
+PROD
+- **Verbessert** Eine einzelne JSON-Antwort kann mit oder ohne Codeblock übernommen werden. Der Editor bietet Einfügen und Leeren an.
+- **Verbessert** Analysefotos werden direkt beim ausgewählten KI-Dienst angefügt.
+- **Neu** Ein optionales Foto kann mit einer KI-Schätzung im Tagebuch gespeichert und in Sicherungen und Bildexporten mitgenommen werden.
+- **Kompatibilität** Die Datenbank wird kontrolliert auf Version 6 aktualisiert. Sicherungsformat und Ablauf bleiben erhalten.
+
 ### 0.4.4-b010 – Lesbare Vor-Schaltfläche
 PROD
 - **Korrigiert** Die Vor-Schaltfläche zeigt den Pfeil mit Abstand rechts neben dem Text.

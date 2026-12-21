@@ -63,7 +63,9 @@ Do not reduce the nutritional estimates to the personally consumed share.
 
 Output format
 
-Return exactly one valid JSON object, without Markdown, code fences or additional text.
+Return exactly one valid JSON object. Prefer raw JSON, or wrap the object in a single json code block. Do not include headings, commentary, or additional objects.
+
+Use ordinary double quotes and standard JSON escaping only inside string values. Do not put backslashes before underscores, property quotes, braces, brackets, commas, or colons. Verify that the result can be parsed as JSON before returning it.
 
 Use German for meal names, component names and explanatory notes.
 

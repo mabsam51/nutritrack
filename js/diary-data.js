@@ -1,4 +1,4 @@
-import {estimateKind,validEstimateEntry} from './estimated-meal-data.js';
+import {estimateKind,validEstimateEntry,checkEstimatePhotos} from './estimated-meal-data.js';
 import {calendarDate,dayId,emptyDay,localDate,draftKind} from './meal-reference.js';
 export {calendarDate,emptyDay,localDate};
 import {guardedWrite} from './database.js';
@@ -166,14 +166,15 @@ export function readDiaryStore(db,store){
  });
 }
 
-export function changeDiary(db,expected,mutate,{food,snapshot}={}){
+export function changeDiary(db,expected,mutate,{food,snapshot,mealPhoto}={}){
  return new Promise((resolve,reject)=>{
   const stores=food?['diary','foods','nutrients']:['diary'];
   stores.push('targets','settings','preparations');
+  if(mealPhoto)stores.push('images');
   guardedWrite(db,stores,tx=>{
   const store=tx.objectStore('diary');
   const days=new Map();
-  let pending=expected.length+(food?2:0)+1,drafts,error,currentFood,nutrient;
+  let pending=expected.length+(food?2:0)+(mealPhoto?2:0)+1,drafts,error,currentFood,nutrient,allDays,images;
   tx.oncomplete=resolve;
   tx.onabort=()=>reject(error||tx.error||Error('Die Änderung konnte nicht gespeichert werden.'));
   const ready=()=>{
@@ -183,9 +184,20 @@ export function changeDiary(db,expected,mutate,{food,snapshot}={}){
      JSON.stringify(createSnapshot(currentFood,nutrient))!==JSON.stringify(snapshot))){
      throw Error('Das Lebensmittel wurde geändert. Bitte erneut auswählen.');
     }
+    if(mealPhoto)checkEstimatePhotos({diary:allDays,images});
     const empty=[...days.values()].filter(day=>!day.entries.length);
     const prior=[...days.values()].flatMap(d=>d.meals.map(m=>[d.date,m.id]));
     mutate(days);
+    if(mealPhoto){
+     const {previous,replacement}=mealPhoto;
+     const imageStore=tx.objectStore('images');
+     const nextImages=images.filter(image=>image.id!==previous);
+     const nextDays=[...allDays.filter(day=>![...days.values()].some(newDay=>newDay.id===day.id)),...days.values()];
+     if(replacement)nextImages.push(replacement);
+     checkEstimatePhotos({diary:nextDays,images:nextImages});
+     if(previous)imageStore.delete(previous);
+     if(replacement)imageStore.add(replacement);
+    }
     if(prior.some(([date,id])=>!days.get(date).meals.some(m=>m.id===id)&&
      drafts.some(d=>d.kind!==draftKind||d.date===date&&d.mealId===id))){
      throw Error('Mahlzeit durch Entwurf geschützt. Bitte zuerst buchen oder ausdrücklich verwerfen.');
@@ -196,6 +208,11 @@ export function changeDiary(db,expected,mutate,{food,snapshot}={}){
     for(const day of days.values())store.put({...day,revision:crypto.randomUUID()});
    }catch(e){error=e;tx.abort();}
   };
+  if(mealPhoto){
+   const diaryRequest=store.getAll(),imageRequest=tx.objectStore('images').getAll();
+   diaryRequest.onsuccess=()=>{allDays=diaryRequest.result;ready();};
+   imageRequest.onsuccess=()=>{images=imageRequest.result;ready();};
+  }
   const prep=tx.objectStore('preparations').getAll();
   prep.onsuccess=()=>{drafts=prep.result;ready();};
   if(food){

@@ -1,5 +1,9 @@
 # Roadmap
 
+## 0.4.4-b011
+
+Der geprüfte Kandidat enthält die JSON- und Editoränderungen sowie B011-09 mit genehmigter DB6-Sperre gegen Altclients. [Altclient-Befund und technische Entscheidung](docs/0.4.4/B011.md#altclient-befund-b011-09). PROD führt b010, TEST b009.
+
 Der Auftraggeber hat b009 in TEST vorbehaltlich der Korrektur der Vor-Schaltfläche abgenommen. [b010 ist gezielt geprüft und in PROD veröffentlicht](TESTPLAN.md#nt044-b010-prod). Die native iPhone-Prüfung der korrigierten Schaltfläche steht aus.
 
 0.4.4-b007 und b008 sind interne, separat gesicherte Entwicklungsschritte. [b009](docs/0.4.4/B007-B009.md) integriert die kompakte Bedienung, KI-Funktionen und AP-11. [Lokale Prüfung](TESTPLAN.md#nt044-b009) abgeschlossen. Nach bestätigter Sicherung auf develop/0.4.4 integriert und [einmal in TEST veröffentlicht](TESTPLAN.md#nt044-b009-test). Nächster Schritt ist die praktische Abnahme des TEST-Kandidaten. PROD bleibt b006.

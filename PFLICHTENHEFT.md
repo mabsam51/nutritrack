@@ -1,5 +1,9 @@
 # NutriTrack – Pflichtenheft 1.0
 
+## 0.4.4-b011 · KI-Mahlzeitenschätzung
+
+[B011-01 bis B011-09](docs/0.4.4/B011.md) sind verbindlich. Die Nährwertberechnung und das JSON-Schema bleiben erhalten. Die genehmigte physische IndexedDB-Version 6 schützt die dauerhafte Fotoablage gegen ältere DB5-Clients. Foto und Tagebuchverweis werden atomar gespeichert oder gelöscht.
+
 <a id="nt044-b009"></a>
 ## 0.4.4-b007 bis b009 · Navigation, KI-Funktionen und Produktaustausch
 

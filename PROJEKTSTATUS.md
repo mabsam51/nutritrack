@@ -1,5 +1,13 @@
 # NutriTrack – Projektstatus
 
+## 0.4.4-b011 · Geprüfter PROD-Kandidat
+
+[B011-01 bis B011-09](docs/0.4.4/B011.md) sind genehmigt. Die praktische Grundfunktion der KI-Mahlzeitenschätzung, der Druck der Referenzkarte und die Datensicherung wurden als erfolgreich gemeldet. Die korrigierte Vor-Schaltfläche ist im Screenshot des Auftraggebers sichtbar. ChatGPT lieferte ungültiges JSON. Gemini und Claude funktionierten laut Rückmeldung. Die Rohantworten liegen für diese Prüfung nicht vor. Praktischer Produktexport, Import und Dublettenerkennung stehen aus.
+
+Verifizierte Ausgangsreferenzen. DEV b010 auf `085106a2790e926a6b81d89e48460ebe3c909faa`, PROD b010 auf `b31f372759a88e83b3f32b7b0d09eea6a0c6c0a7`, TEST b009 auf `0ee56565abc3dd7ca343042b43caed716aa644c5`.
+
+B011-01 bis B011-09 sind im lokalen Kandidaten umgesetzt. Der Auftraggeber bestätigte die externe Ablage des DB6-Nachweises einschließlich SHA-256-Datei und genehmigte die kontrollierte Migration sowie B011-09. IndexedDB 6 behält NutriTrackDB, 13 Stores, Format 1, zwölf exportierte Stores und beide 512-MiB-Grenzen bei. Die [gezielten Prüfungen](TESTPLAN.md#nt044-b011) sind dokumentiert. Vor Integration und PROD-Veröffentlichung fehlen die Bestätigungen für dieses vollständige b011-Kandidatenarchiv und den aktuellen externen PROD-Datenbestand.
+
 ## 0.4.4-b010 · In PROD veröffentlicht am 21.12.2026
 
 Der Auftraggeber bestätigte vor der Veröffentlichung die externe Sicherung der aktuellen PROD-Daten und die dauerhafte externe Ablage des b010-Kandidatenarchivs mit SHA-256-Datei. Archiv-SHA-256 `b56bbda2d5e30ccf537bf2209640a7d11e42595eecdf90139405a6c49473a8c0`. Die TEST-Abnahme von b009 galt vorbehaltlich der Korrektur der Vor-Schaltfläche. Einzelne manuelle Prüfergebnisse wurden nicht gemeldet.

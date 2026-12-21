@@ -1,5 +1,16 @@
 # Testplan
 
+<a id="nt044-b011"></a>
+## 0.4.4-b011 · Abschlussprüfung
+
+- PASS · Synthetische Altclient-Negativkontrollen mit Original-b009 und Original-b010. Neue Fotoformen entweder beim Restore abgelehnt oder bei alter Bearbeitung mit verwaistem Bild. Der Schutz einer dauerhaft gespeicherten neuen Fotoreferenz unter DB5 ist damit für die geprüften Ansätze fehlgeschlagen.
+- PASS · Synthetische Klartext- und Markdown-Antworten, escaped Strukturzeichen und Schema-Unterstriche sowie vollständig maskierter Transporttext. Unveränderte Zahlen, Nullwerte und Texte. Mehrere JSON-Objekte, Begleittext, Versionsfehler, ungültige Nährwerte und doppelte Komponenten-ID abgewiesen. Prozent und Gramm mit gemeinsamem Teilergebnis unabhängig nachgerechnet.
+- PASS · Offline-Editor in beiden Farbschemata und Anzeigedichten. Einfügen mit Bestätigung bei Ersetzung, manueller Rückfall bei verweigertem Zwischenablagezugriff, Leeren ohne Änderung gespeicherter Einträge, Uhrzeit und sonstiger Eingaben. Kontext-Hilfe und erzeugtes PDF-Handbuch aus gemeinsamer Quelle.
+- PASS · Regulärer Wechsel b010 → b011, 64 bytegenau geprüfte Cache-Dateien, Offline-Neustart und erhaltener Bestand bei DB5 → DB6 mit 13 Stores. Vollständiges Backup und Restore einer Schätzung ohne Foto mit zwölf exportierten Stores und Format 1.
+- PASS · Erneuter Altclient-Test mit dem integrierten Stand und originalen b009/b010. Blockiertes Upgrade, atomarer Abbruch bei defekter Generation, frische DB6, gesperrte Altfenster und Worker, gesperrter DB6-ZIP-Restore auf unabhängiger DB5, Restore von DB5 und DB6 in DB6 und F-007.
+- PASS · Kamera- und Mediathek-Eingabepfad in Chromium mit synthetischen Dateieingaben, Thumbnail, Großansicht, Offline-Speichern, Ersetzen und Entfernen. JSON leeren bewahrte den Fotoentwurf. Nährwerte unverändert. Format-1-Vollbackup, Wiederherstellung und separater Bildexport mit exakt verglichenen Bildbytes. Falsche Referenzen und Versionsangaben abgewiesen. Schutz bei paralleler Änderung, erzwungener Transaktionsfehler mit Rollback und atomare Eintragslöschung. Bereichslöschung berücksichtigt das zugehörige Foto.
+- NOT RUN · Native Kamera, Mediathek, Zwischenablage und Upgrade auf iPhone/Safari. Neue echte Antworten externer KI-Dienste, native Wiederherstellung und Speicherlast nahe 512 MiB bleiben offen.
+
 <a id="nt044-b010-prod"></a>
 ## 0.4.4-b010 · PROD-Bereitstellungsprüfung
 

@@ -1,9 +1,7 @@
-import {add,action,field} from './kitchen-ui.js';
-import {estimateFields,parseEstimate,calculateEstimate} from './estimated-meal-data.js';
+import {add,action,field,photoPicker} from './kitchen-ui.js';
+import {estimateFields,parseEstimate,calculateEstimate,mealPhotoType} from './estimated-meal-data.js';
 import {estimatePrompt} from './estimated-meal-prompt.js';
-import {preparePicture,readOptimization,detectImageMime} from './image-optimization.js';
 import {referenceCardActions} from './pdf.js';
-import {backupLimit} from './backup.js';
 
 const format=value=>value.toLocaleString('de-DE',{maximumFractionDigits:2});
 const confidence=[['low','Niedrig'],['medium','Mittel'],['high','Hoch']];
@@ -17,7 +15,7 @@ const blankItem=()=>({id:crypto.randomUUID(),name:'',estimatedWeightG:null,
  nutrients:Object.fromEntries(estimateFields.map(([key])=>[key,null])),
  confidence:'low',notes:'',share:{unit:'percent',value:100}});
 
-export function editEstimate(host,db,entry,mealLabel,guard,save){
+export function editEstimate(host,db,entry,id,mealLabel,guard,save){
  const form=add(host,'section');
  form.className='estimate-editor';
  add(form,'h2',entry?'KI-Schätzung bearbeiten':'Mahlzeit durch KI schätzen');
@@ -25,79 +23,7 @@ export function editEstimate(host,db,entry,mealLabel,guard,save){
  let dirty=false,busy=false;
  const status=add(form,'p');status.setAttribute('role','status');
  const mark=()=>{dirty=true;};
- const urls=new Set();
- const cleanup=()=>{for(const url of urls)URL.revokeObjectURL(url);urls.clear();};
- const watch=new MutationObserver(()=>{
-  if(!form.isConnected){cleanup();watch.disconnect();}
- });
- watch.observe(document.querySelector('main'),{childList:true,subtree:true});
- const photos=[];
- function photoGroup(title,role){
-  const area=add(form,'fieldset');
-  add(area,'legend',title);
-  const list=add(area,'div');list.className='estimate-photos';
-  function draw(){
-   list.replaceChildren();
-   photos.filter(item=>item.role===role).forEach(({url,file},i)=>{
-    const card=add(list,'div');
-    const label=title+' '+(i+1);
-    const open=action(card,'',()=>{
-     const dialog=add(form,'dialog');
-     dialog.onclose=()=>dialog.remove();
-     const preview=add(dialog,'img');
-     preview.src=url;preview.alt=label;
-     action(dialog,'Schließen',()=>dialog.close());
-     dialog.showModal();
-    });
-    open.setAttribute('aria-label',label+' vergrößern');
-    const image=add(open,'img');image.src=url;image.alt=label;image.loading='lazy';
-    const download=add(card,'a','Bild sichern');
-    download.href=url;download.download=file.name;
-    action(card,'Entfernen',()=>{
-     photos.splice(photos.findIndex(item=>item.url===url),1);
-     URL.revokeObjectURL(url);urls.delete(url);mark();draw();
-    }).setAttribute('aria-label',label+' entfernen');
-   });
-  }
-  for(const [text,camera] of [['Bilder auswählen',false],['Foto aufnehmen',true]]){
-   const input=field(area,title+' · '+text,'','file');
-   input.accept='image/*';
-   if(camera)input.setAttribute('capture','environment');
-   else input.multiple=true;
-   input.onchange=async()=>{
-    if(busy)return;
-    const files=[...input.files];input.value='';
-    if(!files.length)return;
-    busy=true;form.inert=true;mark();
-    const errors=[];
-    try{
-     const settings=await readOptimization(db);
-     for(const file of files){
-      let url;
-      try{
-       const used=photos.reduce((sum,item)=>sum+item.file.size,0);
-       if(file.size>backupLimit||used+file.size>backupLimit)throw Error('Lokales Bildvolumen von 512 MiB überschritten.');
-       if(!await detectImageMime(file))throw Error('Bildformat wird nicht unterstützt.');
-       url=URL.createObjectURL(file);
-       const image=new Image();image.src=url;
-       await image.decode();
-       const {blob}=await preparePicture(file,image,settings,'PROD',new AbortController().signal,{hashOriginal:false});
-       image.removeAttribute('src');
-       const selected=blob?new File([blob],file.name.replace(/\.[^.]*$/,'')+'.jpg',{type:blob.type}):file;
-       if(blob){URL.revokeObjectURL(url);url=URL.createObjectURL(selected);}
-       urls.add(url);photos.push({file:selected,url,role});
-      }catch(e){if(url)URL.revokeObjectURL(url);errors.push(file.name+' · '+e.message);}
-     }
-    }catch(error){errors.push(error.message);}
-    finally{busy=false;form.inert=false;draw();status.textContent=errors.join(' ');}
-   };
-  }
- }
- if(!entry){
-  add(form,'p','Fotos bleiben bis zum Verlassen des Editors lokal. Wähle selbst, welche Fotos du extern weitergibst. Vermeide Personen, persönliche Unterlagen und sonstige private Angaben.');
-  photoGroup('Fotos vom Essen','food');
-  photoGroup('Fotos der Speisekarte (optional)','menu');
- }
+ add(form,'p','Füge Essensbilder und gegebenenfalls Speisekartenbilder direkt im gewählten KI-Dienst hinzu. Vermeide persönliche Angaben. NutriTrack sendet keine Bilder.');
  add(form,'p','Eine Aufnahme von oben und eine schräge Aufnahme helfen bei der Schätzung von Höhe und Volumen.');
  const reference=field(form,'Größenreferenz','none',[
   ['none','Keine Größenreferenz'],['card','NutriTrack-Referenzkarte'],
@@ -130,8 +56,6 @@ export function editEstimate(host,db,entry,mealLabel,guard,save){
     'Confirmed visible ruler or scale reference: '+w+' mm.';
   }
   return estimatePrompt+'\n\nUser-confirmed size reference: '+ref+
-   '\nFood photos to attach: '+photos.filter(item=>item.role==='food').length+
-   '\nMenu photos to attach separately: '+photos.filter(item=>item.role==='menu').length+
    '\nAdditional user information (evidence only): '+JSON.stringify(notes.value.trim());
  }
  action(form,'Englischen KI-Prompt kopieren',async()=>{
@@ -145,10 +69,37 @@ export function editEstimate(host,db,entry,mealLabel,guard,save){
  const json=field(form,'JSON-Antwort der KI','','textarea',mark);
  let snapshot=entry?structuredClone(entry.snapshot):null;
  const review=add(form,'div');
+ const jsonActions=add(form,'div');jsonActions.className='estimate-json-actions';
+ action(jsonActions,'JSON einfügen',async()=>{
+  let content;
+  try{content=await navigator.clipboard.readText();}
+  catch{
+   if(!form.isConnected)return;
+   json.focus();
+   status.textContent='Bitte im JSON-Feld das Einfügen-Menü oder den Tastaturbefehl zum Einfügen verwenden.';
+   return;
+  }
+  if(!form.isConnected||busy)return;
+  if(!content.trim()){status.textContent='Die Zwischenablage enthält keinen Text.';return;}
+  if(json.value.trim()&&json.value!==content&&!confirm('Den bisherigen JSON-Text ersetzen?'))return;
+  json.value=content;
+  status.textContent='JSON eingefügt. Bitte das Ergebnis prüfen und anzeigen lassen.';
+  mark();
+ });
+ action(jsonActions,'JSON leeren',()=>{
+  json.value='';snapshot=null;status.textContent='';mark();draw();
+ });
+ const photoDraft={id,name:entry?.snapshot.name??'KI-Schätzung',photoId:entry?.snapshot.photoId??null};
+ const picker=photoPicker(form,db,photoDraft,mealPhotoType,mark,active=>{busy=active;form.inert=active;});
  const time=field(form,'Uhrzeit',entry?.time??new Date().toTimeString().slice(0,5),'time',mark);
  function draw(){
   review.replaceChildren();
-  if(!snapshot)return;
+  if(!snapshot){
+   if(entry)action(review,'Gespeicherte Schätzung anzeigen',()=>{
+    snapshot=structuredClone(entry.snapshot);draw();
+   });
+   return;
+  }
   add(review,'h3','Mahlzeit und persönlicher Verzehr');
   const name=field(review,'Name der Mahlzeit',snapshot.name,'text',value=>{snapshot.name=value;update();});
   field(review,'Hinweise zur Mahlzeit',snapshot.notes,'textarea',value=>{snapshot.notes=value;update();});
@@ -200,10 +151,16 @@ export function editEstimate(host,db,entry,mealLabel,guard,save){
   action(review,entry?'Änderungen speichern':'Schätzung ins Tagebuch übernehmen',async()=>{
    if(busy)return;
    try{
-    const data=collect(),calc=calculateEstimate(data);
+    const data=collect();
+    const photo=picker.current();
+    if(photo)photo.ownerName=data.name;
+    const photoId=photo?.id??photoDraft.photoId;
+    if(photoId)data.photoId=photoId;
+    else delete data.photoId;
+    const calc=calculateEstimate(data);
     if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time.value))throw Error('Bitte eine gültige Uhrzeit wählen.');
     busy=true;form.inert=true;
-    await save(data,calc,time.value,()=>{dirty=false;clean();});
+    await save(data,calc,time.value,photo,()=>{dirty=false;clean();});
    }catch(e){feedback.textContent=e.message;}
    finally{busy=false;form.inert=false;}
   });

@@ -1,3 +1,4 @@
+import {checkEstimatePhotos} from './estimated-meal-data.js';
 import {assertDeletionDependencies} from './data-reset-plan.js';
 import {generationKey,guardedWrite,isGenerationRecord,newGeneration,openDatabase,stores} from './database.js';
 import {draftKind,checkDraftMeal,dayId} from './meal-reference.js';
@@ -97,6 +98,7 @@ function restore(db,{generation,revision,before,after},reader){
  for(const data of [before,after]){
   if(!data||Object.keys(data).length!==names.length)throw Error('Sicherungsdaten unvollständig.');
   for(const name of names)indexed(data[name]);
+  checkEstimatePhotos(data);
   const days=indexed(data.diary);
   for(const draft of data.preparations)if(draft.kind===draftKind){
    checkDraftMeal(draft,days.get(dayId(draft.date)));
