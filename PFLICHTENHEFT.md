@@ -1,5 +1,10 @@
 # NutriTrack – Pflichtenheft 1.0
 
+<a id="nt044-b009"></a>
+## 0.4.4-b007 bis b009 · Navigation, KI-Funktionen und Produktaustausch
+
+Der [genehmigte Gesamtauftrag mit Formatbeschreibung](docs/0.4.4/B007-B009.md) ist verbindlicher Bestandteil dieses Pflichtenhefts. B007-01 bis B007-08 und AP11-01 bis AP11-12 gelten einschließlich aller Schutz- und Prüfanforderungen. Künftige KI-Funktionen sind im zentralen Menü, in der Suche und in der passenden gemeinsamen Handbuchquelle zu berücksichtigen. Keine Migration und keine Erweiterung der Vollsicherung um ein Austauschprofil.
+
 <a id="nt044-b006"></a>
 ## 0.4.4-b006 · KI-Mahlzeitenschätzung und G4
 

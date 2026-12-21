@@ -1,4 +1,8 @@
-import {renderManual} from './manual.js';
+import {renderProductImport,renderProductExport} from './product-exchange.js';
+import {field,action} from './kitchen-ui.js';
+import {calendarDate,localDate,getDiaryDay,readDiaryStore} from './diary-data.js';
+import {previewReference,referenceCardActions} from './pdf.js';
+import {helpButton,renderManual} from './manual.js';
 import {renderBatchImport} from './ai-batch.js';
 import {categories} from './kitchen-ui.js';
 import {renderDataReset,resetViews} from './data-reset.js';
@@ -75,6 +79,44 @@ export async function renderMenu(panel,db,route,nav,app){
   };
   input.oninput=draw;
   draw();
+ }else if(view==='productExport'){
+  await renderProductExport(panel,db);
+ }else if(view==='productImport'){
+  renderProductImport(panel,db,nav);
+ }else if(view==='aiProduct'){
+  const products=(await readDiaryStore(db,'foods')).filter(f=>!f.archived);
+  const choice=field(panel,'Lebensmittel','',[
+   ['','Neues Produkt'],...products.map(f=>[f.id,[f.name,f.brand,f.variant,f.code].filter(Boolean).join(' · ')])
+  ]);
+  add(panel,'p','Im Produkteditor die KI-gestützte Nährwerterkennung nutzen. Angaben vor dem Speichern am Etikett prüfen.');
+  action(panel,'Produkteditor öffnen',()=>nav.visit({page:'foods',view:'product',id:choice.value||undefined,focusAI:true}));
+ }else if(view==='aiMeal'){
+  const date=field(panel,'Datum',route.date||localDate(),'date');
+  const list=add(panel,'div','');
+  async function meals(){
+   const selected=date.value;
+   list.replaceChildren();
+   if(!calendarDate(selected))return;
+   try{
+    const day=getDiaryDay(await readDiaryStore(db,'diary'),selected);
+    if(date.value!==selected)return;
+    const meal=field(list,'Mahlzeit',day.meals[0]?.id,day.meals.map(m=>[m.id,m.name]));
+    action(list,'Mahlzeit durch KI schätzen',()=>{
+     if(date.value===selected&&meal.value)nav.visit({page:'today',date:selected,view:'estimate',mealId:meal.value});
+    });
+   }catch{add(list,'p','Mahlzeiten konnten nicht geladen werden.');}
+  }
+  date.onchange=()=>{route.date=date.value;meals();};
+  await meals();
+ }else if(view==='referenceCard'){
+  add(panel,'h2','Referenzkarte');
+  previewReference(panel);
+  add(panel,'p','Vorschau verkleinert oder vergrößert. Die PDF bei 100 % ohne Seitenanpassung drucken. Kontrollstrecke (100 mm) und Karte nachmessen, dann ausschneiden. Neben das Essen legen und von oben und schräg fotografieren.');
+  referenceCardActions(panel);
+ }else if(view==='aiHelp'){
+  for(const [key,title] of [['single','Produkterfassung'],['batch','Massenerfassung und Prompt'],['estimate','Mahlzeitenschätzung'],['referenceCard','Referenzkarte']]){
+   helpButton(add(panel,'h3',title),key);
+  }
  }else if(view==='manual'){
   renderManual(panel,route);
  }else if(view==='batch'){
@@ -85,6 +127,7 @@ export async function renderMenu(panel,db,route,nav,app){
   await renderArchive(panel,db,route,nav);
  }else if(menuChildren(view).length){
   add(panel,'h2',menuPath(view).at(-1).label);
+  if(view==='exchange')add(panel,'p','Produkte unabhängig weitergeben und ergänzen. Keine Synchronisierung, keine Tagebucheinträge, keine vollständige Wiederherstellung. Für deine persönliche Sicherung wähle Datensicherung.');
   if(view==='backup')add(panel,'p','Schütze deine persönlichen Daten vor Verlust. Sichere den vollständigen Bestand extern oder stelle ihn aus einer ZIP-Datei wieder her.');
   for(const entry of menuChildren(view))link(entry);
  }else if(view==='profiles'||view==='profile'){

@@ -9,7 +9,7 @@ export const chapters=[
  ['Navigation und Darstellung',[
   ['navigation','Ansichten und Verlauf',
    'Heute öffnet das Tagebuch, Produkte die Lebensmittelliste und Rezepte die Vorlagen. Statistik wertet Buchungen aus. Unter Menü erreichst du die weiteren Funktionen. Tippe auf Zurück oder Vor, um zwischen bereits besuchten Ansichten zu wechseln.',
-   'Das i öffnet Hilfe zur aktuellen Aufgabe. Schließen führt zur unveränderten Ansicht zurück. Bestätige das Verwerfen nur, wenn du deine Eingaben tatsächlich aufgeben willst. Bei laufenden Speichervorgängen warte auf die Rückmeldung.'],
+   'Zurück und Vor wechseln die Ansicht. Im Tagebuch stehen die abgerundete Marke für die Aufnahme und der schmale Strich für das Ziel. Das i öffnet Hilfe zur aktuellen Aufgabe. Schließen führt zur unveränderten Ansicht zurück. Bestätige das Verwerfen nur, wenn du deine Eingaben tatsächlich aufgeben willst. Bei laufenden Speichervorgängen warte auf die Rückmeldung.'],
   ['menu','Menü und Suche',
    'Suche zum Beispiel nach „Bilder“ oder „ZIP“. Die Treffer zeigen den Weg zur Funktion. Über die Einträge im Menüpfad kommst du zurück. Unter Einstellungen findest du Erscheinungsbild und App-Informationen.'],
   ['manual','Benutzerhandbuch verwenden',
@@ -94,7 +94,11 @@ export const chapters=[
    'Erstelle die PDF und tippe auf PDF sichern. Mit PDF öffnen und drucken öffnest du die Vorschau. Auf dem iPhone wähle über Teilen die Aktion In Dateien sichern oder Drucken. PDF teilen erscheint direkt, wenn dein Gerät die Dateifreigabe unterstützt.',
    'Die App erzeugt die Datei lokal. Speichere sie vor dem Verlassen der Ansicht. Sie gehört nicht zur Datensicherung. Prüfe vor der Weitergabe, ob der Empfänger deine persönlichen Angaben sehen darf. Bei Platzproblemen wähle weniger Zeiträume oder weniger Details.']
  ]],
- ['KI-Einzel- und Massenerfassung',[
+ ['KI-Funktionen',[
+  ['ai','KI-Funktionen im Menü',
+   'Wähle ein neues oder vorhandenes Produkt oder für eine Schätzung Datum und Mahlzeit. Für die Massenerfassung findest du unter KI-Massenerfassung auch den persönlichen Prompt. Direkte Zugänge im Tagebuch und unter Produkte bleiben erhalten. Die reguläre Datensicherung hat einen eigenen Menüpunkt.'],
+  ['referenceCard','Referenzkarte ohne Tagebucheintrag',
+   'Menü → KI-Funktionen → Referenzkarte zeigt eine Vorschau. PDF erstellen, sichern, auf unterstützten Geräten teilen oder zum Drucken öffnen. Bei tatsächlicher Größe drucken, Kontrollstrecke (100 mm) und Karte (85,60 × 53,98 mm) nachmessen. Karte neben das Gericht legen und sichtbar mitfotografieren.'],
   ['single','Nährwerte von einem Etikett',
    'Kopiere im Produkteditor den KI-Prompt und übergib ihn mit dem Bild selbst an einen geeigneten Dienst. Füge die JSON-Antwort ein und wähle KI-Ergebnis prüfen. Vergleiche Basis, Werte, Einheiten und Näherungen mit dem Produkt. Prüfe Konflikte einzeln, übernimm nur passende Angaben und speichere das Lebensmittel. Verwirf ungenutzte KI-Arbeitsdaten vor dem Verlassen.'],
   ['estimate','KI-Mahlzeitenschätzung',
@@ -103,9 +107,19 @@ export const chapters=[
    'Füge die reine JSON-Antwort ein und prüfe sie. Korrigiere Namen, servierte Gewichte und Nährwerte oder ergänze und entferne Bestandteile. Leere Nährwerte bleiben unbekannt. Gib je Bestandteil deinen Anteil in Prozent oder bei bekanntem Gewicht in Gramm ein. Übernimm die Mahlzeit ausdrücklich. Du kannst dieselbe Buchung später bearbeiten.',
    'Als optionale Größenreferenz eignen sich ein Lineal, ein gemessener Gegenstand oder die NutriTrack-Referenzkarte. Drucke sie bei tatsächlicher Größe und miss die 85,60 × 53,98 mm nach. Fotografiere von oben und zusätzlich schräg. Bestätige die Kartenmaße nur, wenn die nachgemessene Karte auf dem relevanten Foto sichtbar ist.'],
   ['batch','KI-Massenerfassung',
-   'Wähle im Menü KI-Massenerfassung und Daten für KI exportieren. Die ZIP enthält den vollständigen persönlichen Bestand. Prüfe vor einer Weitergabe die Datenschutzbedingungen. Die App sendet nichts automatisch. Wähle KI-Prompt kopieren und übergib Prompt, ZIP und geeignete Bilder selbst an den Dienst.',
+   'Wähle im Menü KI-Funktionen → KI-Massenerfassung und Daten für KI exportieren. Die ZIP enthält den vollständigen persönlichen Bestand. Prüfe vor einer Weitergabe die Datenschutzbedingungen. Die App sendet nichts automatisch. Wähle KI-Prompt kopieren und übergib Prompt, ZIP und geeignete Bilder selbst an den Dienst.',
    'Über KI-Prompt bearbeiten kannst du persönliche Anweisungen speichern. Kopieren verwendet die gespeicherte Fassung. Das Zurücksetzen auf den Standard verwirft nach Bestätigung deine Anpassungen.',
    'Kontrolliere die vorgeschlagenen Produkte und Bilder vor der Freigabe. Verwende bei zwischenzeitlichen Änderungen einen neuen Export. Wähle KI-Ergebnis importieren und prüfe Herkunft sowie Bestandszahlen. Die ZIP ersetzt alle exportierten Daten einschließlich Tagebuch, Einstellungen und Fotos. Sie ergänzt nicht nur die Produktliste. Erstelle und prüfe die verlangte externe Sicherheitskopie, bevor du die Ersetzung bestätigst.']
+ ]],
+ ['Datenaustausch',[
+  ['exchange','Produkte mit der Familie teilen',
+   'Unter Menü → Datenaustausch gibst du Lebensmittel ohne Tagebuch, KI-Mahlzeiten, Rezepte, Ziele, Einstellungen oder Prompts weiter. Jede Person pflegt ihre Kopie selbst. Es gibt keine automatische Synchronisierung. Verwende für einen Gerätewechsel stattdessen die vollständige Datensicherung.'],
+  ['productExport','Produktdatenbank exportieren',
+   'Wähle alle Produkte, Kategorien oder einzelne Lebensmittel. Prüfe die Anzahl, die Notizen und die Fotos. Archivierte Produkte, Bild- und Nährwerthistorien sowie Maßeinheiten werden mitgegeben. Fotos bleiben unverändert und können Ortsdaten enthalten.',
+   'Erstelle die Produkt-ZIP und speichere oder teile sie mit der Familie. Die Datei ist unverschlüsselt. Bei zu großen Paketen kleinere Gruppen auswählen.'],
+  ['productImport','Produktdatenbank importieren',
+   'Wähle eine geprüfte Produkt-ZIP aus vertrauenswürdiger Quelle. Identische Produkte werden übersprungen. Vergleiche bei Treffern Marke, Packung und Nährwerte. Du kannst einen eigenen Datensatz mit Bildern hinzufügen oder eine eindeutig fortgesetzte Historie nach Prüfung ergänzen. Frühere Buchungen bleiben unverändert.',
+   'Sichere die vollständige persönliche Sicherheitskopie separat und bestätige erst dann die Auswahl. Abbrechen verwirft die Auswahl. Bei zwischenzeitlichen Änderungen das Paket erneut prüfen. Eine vollständige Sicherung oder ein KI-Ergebnis gehört nicht in diesen Import.']
  ]],
  ['Datensicherung und Wiederherstellung',[
   ['backup','Datensicherung erstellen',
@@ -132,7 +146,7 @@ export const chapters=[
    'Die Speicherübersicht hilft, den Platzbedarf und die Sicherungsgröße abzuschätzen. Der Browser und der freie Gerätespeicher können engere Grenzen setzen. Prüfe vor der Bildoptimierung die externe Sicherung.'],
   ['about','Version und Aktualisierung',
    'Prüfe die Kennung unter NutriTrack oder unter App-Informationen. Die Versionshistorie lässt sich durchsuchen. Eine TEST-Kennzeichnung weist auf einen getrennten Datenbestand hin.',
-   'Speichere offene Eingaben. Wähle online Auf Aktualisierung prüfen. Bei einer bereitstehenden Version folge der Meldung und schließe alle Fenster der App vor dem erneuten Öffnen. Bei einer blockierten Datenbank schließe auch ältere Instanzen. Lösche keine lokalen Daten.']
+   'Speichere offene Eingaben. Tippe online neben dem Datenbankstatus auf das Pfeilsymbol zum Aktualisieren. Bei einer bereitstehenden Version folge der Meldung und schließe alle Fenster der App vor dem erneuten Öffnen. Bei einer blockierten Datenbank schließe auch ältere Instanzen. Lösche keine lokalen Daten.']
  ]],
  ['Häufig gestellte Fragen',[
   ['faq','Was tun, wenn etwas fehlt?',

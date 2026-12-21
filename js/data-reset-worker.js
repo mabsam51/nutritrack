@@ -128,6 +128,39 @@ function restore(db,{generation,revision,before,after},reader){
  });
 }
 
+// Product exchange is additive. Never clear a store or run the restore/reset path.
+function exchange(db,{generation,revision,before,after},reader){
+ const names=stores.filter(name=>name!=='backups');
+ return new Promise((resolve,reject)=>{
+  guardedWrite(db,names,(tx,previous)=>{
+   if((previous.writeId??null)!==revision)throw Error('Daten seit der Produktprüfung geändert. ZIP erneut auswählen.');
+   let reason;
+   const fail=error=>{reason=error;tx.abort();};
+   tx.onabort=()=>reject(reason||tx.error||Error('Produktimport zurückgerollt.'));
+   tx.oncomplete=resolve;
+   // Compare all decision inputs, including the bytes used for image matching,
+   // under the lock. Any changed conflict, counter or reference invalidates review.
+   verifyTransaction(tx,before,reader,names,()=>{
+    for(const name of ['foods','nutrients','images','settings']){
+     const old=indexed(before[name]),rows=indexed(after[name]),store=tx.objectStore(name);
+     for(const id of old.keys())if(!rows.has(id))throw Error('Löschen beim Import gesperrt.');
+     for(const [id,row] of rows){
+      const prior=old.get(id);
+      if(prior&&equal(row,prior,reader))continue;
+      if(name==='settings'){
+       if(!/^(foodCounter|nutrientVersion:.+|imageVersion:.+:(PROD|NW))$/.test(id)||
+         !Number.isSafeInteger(row.value)||row.value<=(prior?.value??0))throw Error('Zählerkonflikt.');
+      }else if(prior&&(name!=='foods'||prior.code!==row.code))throw Error('Historienkonflikt.');
+      if(prior)store.put(row);
+      else store.add(row);
+     }
+    }
+    verifyTransaction(tx,after,reader,names,()=>{},fail);
+   },fail);
+  },reject,generation);
+ });
+}
+
 self.onmessage=async({data:request})=>{
  let db;
  try{
@@ -141,10 +174,11 @@ self.onmessage=async({data:request})=>{
    }
   }else if(request.operation==='compareInternal'){
    check(request.before,request.backup,reader,'backups');
-  }else if(request.operation==='apply'||request.operation==='restore'){
+  }else if(request.operation==='exchange'||request.operation==='apply'||request.operation==='restore'){
    if(!request.generation)throw Error('Schreibkontext fehlt.');
    db=await openDatabase({allowUpgrade:false});
    if(request.operation==='restore')await restore(db,request,reader);
+   else if(request.operation==='exchange')await exchange(db,request,reader);
    else await apply(db,request.generation,request.before,request.after,request.reset,reader);
   }else throw Error('Unbekannter Vorgang.');
   self.postMessage({ok:true});

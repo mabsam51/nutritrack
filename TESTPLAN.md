@@ -1,5 +1,37 @@
 # Testplan
 
+<a id="nt044-b009"></a>
+## 0.4.4-b009 · Lokale technische Prüfung vom 21.12.2026
+
+Isolierte Chromium-Kontexte 156.0.8078.79, ausschließlich synthetische Daten. [Soll und Austauschformat](docs/0.4.4/B007-B009.md). Die Skripte und Bestandsaufnahmen liegen nur im externen Nachweispaket. Bereits belegte, nicht betroffene G1–G4-Funktionen werden übernommen.
+
+| Zuordnung | Ergebnis und Nachweis |
+| --- | --- |
+| B007-01 bis 05, 07 | PASS · visual.py. 375, 390 und 430 CSS-Pixel, hell und dunkel, Standard und Kompakt. Kopfzeile und Tageswechsel einzeilig, 44 px Bedienhöhe. 75 von 100 auf der 150-%-Skala ergeben radial 150° gegenüber 200° und horizontal 50 % gegenüber 66,67 %. Rechen- und Toleranzfunktionen unverändert. |
+| B007-06, 08 | PASS · visual.py und integration.py. KI-Menü, Produkt- und Mahlzeitenauswahl, Massenprompt, Hilfe, Karte und Direkteinstiege. Offline erzeugte Karten-PDF unabhängig geprüft, 85,60 × 53,98 mm und 100 mm mit weniger als 0,01 mm Abweichung. |
+| AP11-01 bis 04 | PASS · exchange.py. Getrennte Menüs und Ausgaben für alle Produkte, Kategorie und Einzelauswahl. Unabhängige ZIP-Auswertung mit CRC und SHA-256. Zwei Produkte einschließlich Archiv, drei Nährwertversionen, drei Bilddateien mit Historie. Kein Gefäßfoto, privater Prompt, Favoritenmerkmal, Originaldateiname oder fremder Store. |
+| AP11-05 | PASS · Manipulationen an Pfad, Typ, Version, Referenz, ID, Wert, Fremdfeld, Größe, Bildkette, Bildinhalt, Bildtyp, fehlendem Bild und CRC abgewiesen. Austausch und Vollsicherung gegenseitig abgewiesen. Dateigrenze simuliert. |
+| AP11-06 bis 08 | PASS · Leerer und befüllter Empfänger, Wiederholung, Namensgleichheit, andere Marke, ID-Kollision, abweichende Versionsfolge, zusätzliche Bilder, Entscheidung und Abbruch, Doppeltipp. Lokaler Bildzähler 88 führte zu Version 89 mit erhaltenem Vorgänger. |
+| AP11-09 bis 11 | PASS · Erneuter Inhaltsvergleich unter Schreibsperre, Paralleländerung mit und ohne Revisionswechsel sowie geänderte Bildbytes gleicher Größe erkannt. Injizierte doppelte Bildkennung nach Schreibanforderungen für Produkte und Nährwerte führte zum vollständigen Rollback. Offline-Import mit unveränderten Fremddaten, Vollbackup und Wiederherstellung. |
+| AP11-10 | PASS · protection.py. Rezept, Rezeptversion, offener Entwurf mit Bildreferenz und Zielprofil vor und nach Ergänzung identisch. Löschschutz aktiv. Bildpflege erkannte drei Bilder. Suche, Archivierung und Löschplanung gesondert geprüft. |
+| AP11-12 und b009 | PASS · integration.py. Acht Such- und Kontextziele, gemeinsames Handbuch mit 19 PDF-Seiten und Stichproben der neuen Inhalte. b006 konnte das Format-1-Vollbackup nach b009-Import prüfen und wiederherstellen. b009 validierte die b006-Sicherung. F-007 sperrte eine konkurrierende Änderung. Offline-Schätzung mit halbem Anteil ergab 100 kcal aus 200 kcal. |
+| Update | PASS · Regulärer Wechsel b006 → b009 auf derselben lokalen Origin, 64 von 64 Cache-Ressourcen bytegleich, Offline-Neustart und gleiche Daten aller 13 Stores unter DB5. |
+| Vorversuch | FAIL im Testaufbau · Eine vorbereitete HTTP-Verbindung lieferte noch den alten Worker zusammen mit der neuen Builddatei. Dadurch fehlten drei Ressourcen. Protokoll im Nachweis. Nach Auswahl des Verzeichnisses je Anfrage war der Test mit einheitlichem Kandidaten erfolgreich. Keine Änderung der Aktivierungslogik. |
+| Offene Prüfgrenzen | NOT RUN · Natives iPhone und Safari, tatsächliches Teilen und Drucken, physische Kontrollmessung, externe KI, native Wiederherstellung, realer Speichermangel und F-008 unter Last nahe 512 MiB. Kein Nachweis einer praktischen Abnahme oder Bereitstellung durch diese lokale Prüfung. |
+
+<a id="nt044-b006-prod"></a>
+## PROD-Bereitstellungsprüfung 0.4.4-b006
+
+| Bereich | Ergebnis |
+| --- | --- |
+| G4 und B006-01 bis B006-09 | PASS im bereits belegten Umfang. Prüfpaket und Notizen zum Altclient-Nachweis, zum DB5-Rundlauf, F-007, Revisionsschutz, Rollback, Schätzung und den PDF-Maßen wurden anhand der gesicherten Dateien geprüft. |
+| Direkter Wechsel b012 → b006 | PASS. Isolierter Chromium-Browser, regulärer Service-Worker-Wechsel auf derselben lokalen Origin, DB4 → DB5, alle 13 Stores im Datenvergleich identisch. 61 von 61 Cache-Ressourcen bytegleich. Die Schlusszeile des ursprünglichen Testskripts nennt irrtümlich b005. Die tatsächlich geladenen Buildkennungen im Protokoll und der Quellpfad belegen b012 und b006. |
+| PROD-Umgebung | PASS unter nachgebildeter HTTPS-Origin. Build b006, richtiges PROD-Manifest, keine TEST-Kennzeichnung, DB5, Offline-Neustart, Schätzeditor, PDF und Hilfe. |
+| Git und Datenschutz | PASS. Alle 63 Pfade, Modi und Blob-IDs gegen GitHub abgeglichen. Der Veröffentlichungsbaum enthält Laufzeitdateien, Bibliothekslizenz und .nojekyll. |
+| GitHub Pages | PASS. [Workflow 50675256025](https://github.com/mabsam51/nutritrack/actions/runs/50675256025), Build 1486383986, Deployment 8710829728 für den PROD-Commit erfolgreich. |
+| Direkter öffentlicher HTTPS-Abruf | NOT RUN. Proxy blockiert den Verbindungsaufbau mit HTTP 403. Builddatei aus dem GitHub-API-Dateibaum bytegleich. |
+| Praktische Prüfungen | NOT RUN. Native iPhone-Migration, Kamera, externe KI und tatsächlich maßhaltiger Druck gemäß Freigabe im Produktivbetrieb prüfen. |
+
 <a id="nt044-b006-test"></a>
 ## Bereitstellungsprüfung 0.4.4-b006
 

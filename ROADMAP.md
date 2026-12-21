@@ -1,6 +1,10 @@
 # Roadmap
 
-0.4.4-b006 ergänzt die [KI-Mahlzeitenschätzung](PFLICHTENHEFT.md#nt044-b006) und G4. Der geprüfte Kandidat ist [in TEST veröffentlicht](TESTPLAN.md#nt044-b006-test). Die praktische Prüfung steht aus.
+0.4.4-b007 und b008 sind interne, separat gesicherte Entwicklungsschritte. [b009](docs/0.4.4/B007-B009.md) integriert die kompakte Bedienung, KI-Funktionen und AP-11. [Lokale Prüfung](TESTPLAN.md#nt044-b009) abgeschlossen. Nächster Schritt ist der gemeinsame Sicherungsnachweis vor Git und einmaligem TEST. PROD bleibt b006.
+
+### Historische Meilensteine
+
+0.4.4-b006 ergänzt die [KI-Mahlzeitenschätzung](PFLICHTENHEFT.md#nt044-b006) und G4. Der geprüfte Stand ist [in PROD veröffentlicht](TESTPLAN.md#nt044-b006-prod) und weiter in TEST verfügbar. Die praktische Prüfung erfolgt in PROD.
 
 Für 0.4.4-b005 sind B005-01 bis B005-05 umgesetzt, [gezielt geprüft](TESTPLAN.md#nt044-b005) und [in TEST veröffentlicht](TESTPLAN.md#nt044-b005-test). Die gesonderte PROD-Freigabe steht aus.
 

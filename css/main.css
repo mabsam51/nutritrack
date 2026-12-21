@@ -361,3 +361,41 @@ html:has(.manual-help[open]) {overflow:hidden}
 .estimate-photos div {display:grid;gap:.3rem}
 .estimate-photos img {display:block;width:76px;height:76px;object-fit:contain}
 .estimate-editor dialog img {display:block;max-width:100%;max-height:70vh;object-fit:contain}
+
+/* Die Rahmen bleiben innerhalb der mindestens 44 px großen Bedienflächen. */
+header,[data-density=compact] header {
+ padding:calc(3px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 3px max(12px,env(safe-area-inset-left));
+ gap:0 6px; justify-content:flex-start;
+}
+header strong {font-size:1rem}
+header .app-brand {display:flex;align-items:baseline;gap:.32rem;flex-wrap:wrap}
+header #status {flex:0 1 auto;order:0;margin-left:auto;text-align:end;overflow-wrap:anywhere}
+header #update-status {flex-basis:100%;margin:0}
+#check-update {display:grid;place-items:center;min-width:44px;padding:0;border:none;color:var(--accent)}
+#check-update:disabled {opacity:.55}
+.travel {padding-block:0;gap:4px}
+.travel button,.diary-date-actions button,[data-density=compact] .diary-date-actions button,
+button.manual-info,.travel button.manual-info,dialog:not(.image-lightbox)>button.manual-info {
+ position:relative;flex:none;min-height:44px;min-width:44px;width:auto;max-width:100%;
+ padding:0 .4rem;border:0;background:transparent;
+}
+.travel button::after,.diary-date-actions button::after,button.manual-info::after {
+ content:"";position:absolute;inset:calc(50% - .95em) 1px;border:1px solid var(--line);border-radius:.48em;
+}
+button.manual-info::after {inset:50% auto auto 50%;transform:translate(-50%,-50%);width:1.28em;height:1.28em;border-radius:50%;border-color:currentColor}
+.diary-date-actions {justify-content:space-between;gap:0}
+.diary-date-actions button {font-size:.8125rem}
+.tol-target::after {width:2px;height:26px;border:0;border-radius:0;box-shadow:0 0 0 1px var(--panel)}
+.tol-intake::after {width:7px;height:20px;border-width:1px;border-radius:5px}
+.tol-key,.tol-key span {display:flex;align-items:center;gap:1rem;min-height:30px}
+.tol-key i {position:relative;margin-left:6px}
+.reference-preview {display:block;background:white;width:min(100%,26rem);height:auto;margin:auto;border-radius:.5rem}
+.nz-ring,.nz-bar {position:relative}
+.nz-ring {flex-shrink:0;margin:10px}
+.nz-bar {margin-block:10px}
+.nz-ring i,.nz-bar i {position:absolute;display:block;top:50%;left:var(--position)}
+.nz-ring i {left:50%;transform:rotate(var(--position)) translateY(-36.5px)}
+.exchange-row {padding:1rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.exchange-row p {margin:.3rem 0}
+.exchange-row select {max-width:100%;width:100%}
+.management a[download] {display:block;padding:.75rem 0;color:var(--accent)}

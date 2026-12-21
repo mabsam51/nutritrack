@@ -1,5 +1,37 @@
 # NutriTrack – Projektstatus
 
+## 0.4.4-b009 · Lokal geprüft am 21.12.2026
+
+[Genehmigter Gesamtauftrag](docs/0.4.4/B007-B009.md) mit internen Ständen b007 und b008. Der integrierte Kandidat ist [technisch geprüft](TESTPLAN.md#nt044-b009). Keine fachliche Anwenderabnahme. Die vier lokalen Abschlussvermerke zu b006 aus Projektstatus, Roadmap, Changelog und Testplan sind übernommen.
+
+| Bezug vor Integration | Verifizierter Stand |
+| --- | --- |
+| develop/0.4.4 | b006, `c3f6b40f1116a6e1d7cafdf26b61764944e5008e` |
+| TEST | b006, `32e340694ecf2b81486279f559c042a296e3c506` |
+| PROD über prod-pages | b006, `8e41106d7a1454581793877b6d97fa7a36fcc835` |
+| main | `d18c23ba59e960c4d6af874d52814f29839891c5` |
+
+Git-Integration auf develop/0.4.4 und einmalige TEST-Veröffentlichung des b009-Kandidaten nach bestätigter externer Projektsicherung und aktueller externer TEST-Datensicherung genehmigt. Beide Bestätigungen für diesen Auftrag stehen vor der Integration aus. Die bisherige AP05-Anonymisierung gilt ausschließlich im separaten TEST-Snapshot. PROD bleibt bei b006. Für eine spätere PROD-Veröffentlichung sind die praktische TEST-Abnahme, eine gesonderte Freigabe und eine aktuelle externe PROD-Sicherung erforderlich.
+
+Die nachfolgenden Abschnitte dokumentieren jeweils den damaligen Stand einschließlich der zu diesem Zeitpunkt offenen Punkte.
+
+## 0.4.4-b006 · PROD veröffentlicht
+
+Der Auftraggeber genehmigte die Produktivveröffentlichung über prod-pages einschließlich der kontrollierten Migration auf IndexedDB 5, bestätigte aktuelle externe PROD- und TEST-Datensicherungen und verlagerte die offenen praktischen Prüfungen der KI-Mahlzeitenschätzung und der Referenzkarte in den Produktivbetrieb. Die externe Sicherung des b006-Komplettpakets war zuvor bestätigt.
+
+| Referenz | Geprüfter Stand |
+| --- | --- |
+| Freigegebene Implementierung | `a2432e2e73e3461f3ff7e316f3baf6498edd5d76` |
+| Aktives PROD | `8e41106d7a1454581793877b6d97fa7a36fcc835`, Tree `81ba59ee98671929b3e70c0914f968a35b92471f`, 63 Dateien |
+| Vorheriges PROD | 0.4.3-b012, `dfd6f044784057fc8362065cb8a6305448344573` |
+| GitHub Pages | [Workflow 50675256025](https://github.com/mabsam51/nutritrack/actions/runs/50675256025), Build 1486383986, Deployment 8710829728 erfolgreich |
+| TEST | 0.4.4-b006, `32e340694ecf2b81486279f559c042a296e3c506`, Deployment 8710069645 |
+| DEV | `c3f6b40f1116a6e1d7cafdf26b61764944e5008e`. PROD-Abschlussvermerk lokal gesichert. |
+
+Die 62 Laufzeit- und Lizenzdateien stimmen bytegenau mit dem geprüften Arbeitsstand und TEST überein. Hinzu kommt die leere .nojekyll. Anwendungsressourcen und Datenschutz geprüft. Der Publikationscommit hat ausschließlich den vorigen prod-pages-Stand als Elterncommit. Die [Bereitstellungsprüfung](TESTPLAN.md#nt044-b006-prod) hält den Proxy-Fehler sowie den erfolgreichen Offline- und DB5-Nachweis unter nachgebildeter PROD-Origin fest.
+
+Die praktische native Prüfung steht gemäß Freigabe aus. Nach erfolgreicher Migration kann b012 dieselbe Datenbank nicht öffnen. Den bisherigen externen DB4-Sicherungsstand erhalten und keine Websitedaten löschen.
+
 ## 0.4.4-b006 · TEST veröffentlicht
 
 Der Auftraggeber bestätigte vor der Integration die externe Sicherung der b006-Dateien und die Erstellung einer aktuellen TEST-Datensicherung.
@@ -42,7 +74,7 @@ TEST enthält die bisherige AP05-Anonymisierung. Die übrigen 103 Dateien stimme
 
 Der Auftraggeber meldete eine grundsätzlich erfolgreiche praktische b004-Prüfung und genehmigte B005-01 bis B005-05 für kompaktere PDF-Berichte. [Verbindlicher Umfang](PFLICHTENHEFT.md) und [gezielte Prüfung](TESTPLAN.md#nt044-b005). Git und TEST folgen nach bestätigter externer Projektsicherung und bestätigtem aktuellem externem TEST-Datenbackup. PROD bleibt auf 0.4.3-b012.
 
-## Maßgeblicher Stand · 0.4.4-b004 · TEST veröffentlicht am 20.12.2026
+## Historischer Stand · 0.4.4-b004 · TEST veröffentlicht am 20.12.2026
 
 Der Auftraggeber bestätigte vor der Git-Integration und TEST-Veröffentlichung die dauerhafte externe Ablage des vollständigen b004-Komplettpakets einschließlich SHA-256-Datei sowie die vollständige aktuelle externe Sicherung seiner persönlichen TEST-Daten. Die Genehmigung aus dem [Gesamtauftrag](docs/0.4.4/Gesamtauftrag.md) umfasst den integrierten Kandidaten. Keine Zwischenbuilds veröffentlicht.
 

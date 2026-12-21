@@ -1,5 +1,38 @@
 [
   {
+    "version": "0.4.4-b009",
+    "title": "Gemeinsamer Testkandidat",
+    "changes": [
+      {
+        "category": "Erweitert",
+        "text": "KI-Funktionen und Produktaustausch mit Offline-Hilfe und PDF-Handbuch integriert."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
+    "version": "0.4.4-b008",
+    "title": "Produktdatenbank austauschen",
+    "changes": [
+      {
+        "category": "Erweitert",
+        "text": "Produkte, Nährwertversionen und zugehörige Bilder gezielt als ZIP weitergeben und nach Prüfung lokal übernehmen."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
+    "version": "0.4.4-b007",
+    "title": "Navigation und KI-Funktionen",
+    "changes": [
+      {
+        "category": "Erweitert",
+        "text": "Kompakte Navigation, klarere Bilanzmarken und ein gemeinsamer Zugang zu KI-Werkzeugen und Referenzkarte."
+      }
+    ],
+    "stage": "Entwicklung"
+  },
+  {
     "version": "0.4.4-b006",
     "title": "KI-Mahlzeitenschätzung",
     "changes": [
@@ -12,7 +45,7 @@
         "text": "Geschützte lokale Migration auf Datenbankversion 5."
       }
     ],
-    "stage": "Entwicklung"
+    "stage": "PROD"
   },
   {
     "version": "0.4.4-b005",

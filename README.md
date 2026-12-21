@@ -1,6 +1,14 @@
 # nutritrack
 
-## 0.4.4-b004 · Kandidat für TEST
+## 0.4.4-b009 · Lokaler TEST-Kandidat
+
+Menü → KI-Funktionen bündelt Produkterfassung, Massenerfassung einschließlich Prompt-Einstellungen, Mahlzeitenschätzung, Referenzkarte und Hilfe. Die bisherigen Direkteinstiege bleiben erhalten. Am Kopf zeigt der kreisförmige Pfeil die Aktualisierungsfunktion. Die längliche Marke steht für die Aufnahme, der Strich für das Ziel.
+
+Menü → Datenaustausch → Produktdatenbank exportieren. Alle Produkte, Kategorien oder einzelne Lebensmittel wählen. Vor Weitergabe Fotos und Notizen kontrollieren. Die Produkt-ZIP enthält keine privaten Tagebücher und ersetzt keine Datensicherung. Beim Empfänger Produktdatenbank importieren wählen, Treffer prüfen und die vollständige persönliche Sicherheitskopie extern ablegen. Nach der Übernahme bleiben beide Bestände unabhängig. [Format und Grenzen](docs/0.4.4/B007-B009.md) · [Prüfungen](TESTPLAN.md#nt044-b009) · [Aktueller Stand](PROJEKTSTATUS.md)
+
+### Frühere Entwicklungsstände
+
+## 0.4.4-b004 · Früherer Kandidat für TEST
 
 Im Tagebuch oder in der Zutatenliste „+ Neues Produkt erfassen“ wählen. Speichern kehrt zur Auswahl zurück. Den Verbrauch anschließend bewusst buchen. Menü → Datensicherung schützt den vollständigen Bestand. Menü → KI-Massenerfassung enthält den getrennten Ablauf für die externe Bearbeitung der Produktdaten. Auch der KI-Import ersetzt den vollständigen exportierten Bestand.
 

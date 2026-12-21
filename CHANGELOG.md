@@ -1,5 +1,21 @@
 # Änderungshistorie
 
+## 0.4.4-b009 · Lokale Integration
+
+- Die Offline-Ressourcen, Menüsuche und gemeinsamen Hilfetexte sind integriert. Der [technische Nachweis](TESTPLAN.md#nt044-b009) ist vom späteren TEST-Deployment und der praktischen Abnahme getrennt.
+
+## 0.4.4-b008 · Interner Schritt
+
+- AP-11 ergänzt den gesonderten, vorab validierten Produktdatenaustausch mit Dublettenprüfung, bestätigter Sicherheitskopie, historisch geschützter Ergänzung und transaktionalem Vergleich.
+
+## 0.4.4-b007 · Interner Schritt
+
+- B007-01 bis B007-08 mit kompakten Schaltflächen, neuen Skalenmarken, KI-Menü und direktem Kartenzugang.
+
+## 0.4.4-b006 · PROD-Veröffentlichung
+
+Die genehmigte KI-Mahlzeitenschätzung und die geschützte DB5-Migration sind über prod-pages veröffentlicht. Die praktische iPhone-Prüfung wurde auf Wunsch des Auftraggebers in PROD verlagert. [Bereitstellungsprüfung](TESTPLAN.md#nt044-b006-prod).
+
 ## 0.4.4-b006 · TEST-Veröffentlichung
 
 Die KI-Mahlzeitenschätzung und die geschützte DB5-Migration sind auf develop/0.4.4 integriert und in TEST veröffentlicht. Die praktische Nutzung auf dem iPhone steht aus. [Bereitstellungsprüfung](TESTPLAN.md#nt044-b006-test).
@@ -456,8 +472,20 @@ Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/a
 Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funktionen beschreiben den damaligen Stand. „Entwicklung“ bezeichnet einen belegten Entwicklungsstand, „TEST“ eine Testbereitstellung und „PROD“ eine Produktivveröffentlichung. Fehlt ein verlässliches Datum für das jeweilige Ereignis, bleibt es offen. [Pflege und Prüfung](README.md#versionshistorie-pflegen)
 
 <!-- begin app-history -->
-### 0.4.4-b006 – KI-Mahlzeitenschätzung
+### 0.4.4-b009 – Gemeinsamer Testkandidat
 Entwicklung
+- **Erweitert** KI-Funktionen und Produktaustausch mit Offline-Hilfe und PDF-Handbuch integriert.
+
+### 0.4.4-b008 – Produktdatenbank austauschen
+Entwicklung
+- **Erweitert** Produkte, Nährwertversionen und zugehörige Bilder gezielt als ZIP weitergeben und nach Prüfung lokal übernehmen.
+
+### 0.4.4-b007 – Navigation und KI-Funktionen
+Entwicklung
+- **Erweitert** Kompakte Navigation, klarere Bilanzmarken und ein gemeinsamer Zugang zu KI-Werkzeugen und Referenzkarte.
+
+### 0.4.4-b006 – KI-Mahlzeitenschätzung
+PROD
 - **Neu** Geschätzte Mahlzeiten mit persönlichem Verzehranteil im Tagebuch.
 - **Kompatibilität** Geschützte lokale Migration auf Datenbankversion 5.
 

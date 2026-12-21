@@ -2,7 +2,7 @@ import {add,action,field} from './kitchen-ui.js';
 import {estimateFields,parseEstimate,calculateEstimate} from './estimated-meal-data.js';
 import {estimatePrompt} from './estimated-meal-prompt.js';
 import {preparePicture,readOptimization,detectImageMime} from './image-optimization.js';
-import {pdfActions} from './pdf.js';
+import {referenceCardActions} from './pdf.js';
 import {backupLimit} from './backup.js';
 
 const format=value=>value.toLocaleString('de-DE',{maximumFractionDigits:2});
@@ -141,9 +141,7 @@ export function editEstimate(host,db,entry,mealLabel,guard,save){
    catch{prompt.focus();prompt.select();status.textContent='Bitte den markierten Prompt manuell kopieren.';}
   }catch(e){status.textContent=e.message;}
  });
- pdfActions(form,'Referenzkarte ausdrucken',()=>({
-  title:'Referenzkarte',name:'NutriTrack-Referenzkarte.pdf',sections:[[{referenceCard:true}]]
- }));
+ referenceCardActions(form);
  const json=field(form,'JSON-Antwort der KI','','textarea',mark);
  let snapshot=entry?structuredClone(entry.snapshot):null;
  const review=add(form,'div');
