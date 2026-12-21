@@ -166,39 +166,9 @@ export async function makePdf(title,sections){
   }
  }
  function referenceCard(){
-  const mm=value=>value*72/25.4;
-  const x=75,t=125,w=mm(85.60),h=mm(53.98);
-  const black='0 0 0';
-  // This stroked path is the nominal cut line. Measurements use the path centre.
-  page.ops.push('0 0 0 RG 0.4 w '+[x,842-t-h,w,h].map(decimal).join(' ')+' re S');
-  for(const [left,top] of [[x,t],[x+w,t],[x,t+h],[x+w,t+h]]){
-   const dx=left===x?1:-1,dy=top===t?1:-1;
-   rect(left+(dx<0?-13:0),top+(dy<0?-2:0),13,2,black);
-   rect(left+(dx<0?-2:0),top+(dy<0?-13:0),2,13,black);
-   rect(left+(dx<0?4:-15),top-.2,11,.4,black);
-   rect(left-.2,top+(dy<0?4:-15),.4,11,black);
-  }
-  // Existing clipboard logo drawn as vectors for sharp edges at actual size.
-  const logoX=x+15,logoY=t+20;
-  rect(logoX,logoY,32,32,green);
-  rect(logoX+8,logoY+6,16,20,'1 1 1');
-  for(const dy of [11,14,17])rect(logoX+11,logoY+dy,10,1,green);
-  page.ops.push(green+' RG 1.2 w '+(logoX+12)+' '+(842-logoY-21)+' m '+(logoX+15)+' '+(842-logoY-24)+' l '+(logoX+21)+' '+(842-logoY-18)+' l S');
-  text('NutriTrack',x+55,t+33,17,true,green);
-  text('85,60 × 53,98 mm',x+55,t+50,11);
-  const ticks=(left,top,length)=>{
-   rect(left,top,mm(length),.45,black);
-   for(let i=0;i<=length;i++){
-    rect(left+mm(i)-.20,top,.4,i%10===0?10:i%5===0?7:4,black);
-    if(i%10===0)text(String(i/10),left+mm(i)-2.5,top+22,9);
-   }
-  };
-  ticks(x+mm(7.5),t+h-34,70);
-  text('cm',x+w-20,t+h-12,9);
-  text('Kontrollstrecke · 100 mm',x,t+h+47,12,true);
-  ticks(x,t+h+60,100);
-  text('cm',x+mm(100)+12,t+h+82,9);
-  y=t+h+112;
+  y=drawReference(rect,text,green,
+   (x,t,w,h)=>page.ops.push('0 0 0 RG 0.4 w '+[x,842-t-h,w,h].map(decimal).join(' ')+' re S'),
+   (logoX,logoY)=>page.ops.push(green+' RG 1.2 w '+(logoX+12)+' '+(842-logoY-21)+' m '+(logoX+15)+' '+(842-logoY-24)+' l '+(logoX+21)+' '+(842-logoY-18)+' l S'));
   paragraph('Bei 100 % beziehungsweise tatsächlicher Größe drucken. Keine automatische Seitenanpassung. Ausdruck vor der Verwendung nachmessen, ausschneiden und gegebenenfalls laminieren.','text');
  }
  let count=0;
@@ -265,4 +235,70 @@ export function pdfActions(host,label,source){
   finally{if(id===revision)create.disabled=false;}
  };
  return clear;
+}
+
+export function referenceCardActions(host){
+ return pdfActions(host,'Referenzkarte ausdrucken',()=>({
+  title:'Referenzkarte',name:'NutriTrack-Referenzkarte.pdf',sections:[[{referenceCard:true}]]
+ }));
+}
+
+function drawReference(rect,text,green,border,check){
+  const mm=value=>value*72/25.4;
+  const x=75,t=125,w=mm(85.60),h=mm(53.98);
+  const black='0 0 0';
+  // This stroked path is the nominal cut line. Measurements use the path centre.
+  border(x,t,w,h);
+  for(const [left,top] of [[x,t],[x+w,t],[x,t+h],[x+w,t+h]]){
+   const dx=left===x?1:-1,dy=top===t?1:-1;
+   rect(left+(dx<0?-13:0),top+(dy<0?-2:0),13,2,black);
+   rect(left+(dx<0?-2:0),top+(dy<0?-13:0),2,13,black);
+   rect(left+(dx<0?4:-15),top-.2,11,.4,black);
+   rect(left-.2,top+(dy<0?4:-15),.4,11,black);
+  }
+  // Existing clipboard logo drawn as vectors for sharp edges at actual size.
+  const logoX=x+15,logoY=t+20;
+  rect(logoX,logoY,32,32,green);
+  rect(logoX+8,logoY+6,16,20,'1 1 1');
+  for(const dy of [11,14,17])rect(logoX+11,logoY+dy,10,1,green);
+  check(logoX,logoY);
+  text('NutriTrack',x+55,t+33,17,true,green);
+  text('85,60 × 53,98 mm',x+55,t+50,11);
+  const ticks=(left,top,length)=>{
+   rect(left,top,mm(length),.45,black);
+   for(let i=0;i<=length;i++){
+    rect(left+mm(i)-.20,top,.4,i%10===0?10:i%5===0?7:4,black);
+    if(i%10===0)text(String(i/10),left+mm(i)-2.5,top+22,9);
+   }
+  };
+  ticks(x+mm(7.5),t+h-34,70);
+  text('cm',x+w-20,t+h-12,9);
+  text('Kontrollstrecke · 100 mm',x,t+h+47,12,true);
+  ticks(x,t+h+60,100);
+  text('cm',x+mm(100)+12,t+h+82,9);
+  return t+h+112;
+}
+
+export function previewReference(host){
+ const canvas=document.createElement('canvas');
+ canvas.className='reference-preview';
+ canvas.width=1005;canvas.height=792;
+ canvas.setAttribute('role','img');
+ canvas.setAttribute('aria-label','Referenzkarte 85,60 × 53,98 mm mit 100 mm Kontrollstrecke');
+ const ctx=canvas.getContext('2d');
+ ctx.scale(3,3);ctx.translate(-55,-105);
+ const green='#12634f';
+ drawReference((x,y,w,h,color)=>{
+  ctx.fillStyle=color===green?green:color==='1 1 1'?'white':'black';
+  ctx.fillRect(x,y,w,h);
+ },(label,x,y,size,bold,color)=>{
+  ctx.font=(bold?'bold ':'')+size+'px Arial';
+  ctx.fillStyle=color||'#17322c';ctx.fillText(label,x,y);
+ },green,(x,y,w,h)=>{
+  ctx.lineWidth=.4;ctx.strokeRect(x,y,w,h);
+ },(x,y)=>{
+  ctx.beginPath();ctx.strokeStyle=green;ctx.lineWidth=1.2;
+  ctx.moveTo(x+12,y+21);ctx.lineTo(x+15,y+24);ctx.lineTo(x+21,y+18);ctx.stroke();
+ });
+ host.append(canvas);
 }

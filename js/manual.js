@@ -3,6 +3,7 @@ import {pdfActions} from './pdf.js';
 import {add,action,field} from './kitchen-ui.js';
 
 const topics={
+ aiProduct:'single',aiMeal:'estimate',aiHelp:'ai',
  manage:'vessels',profile:'goals',profiles:'goals',export:'backup',status:'backup',
  archivedFoods:'archive',archivedRecipes:'archive',archivedProfiles:'archive',
  settings:'theme',usage:'storage',versions:'about',resetFactory:'factory',

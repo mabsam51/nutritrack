@@ -305,6 +305,9 @@ export function targetOverview(parent,db,day,{state,nutrition},reload,guard){
     const ring=key==='energy_kcal';
     const meter=add(ring?row:text,'div',null,ring?'nz-ring':'nz-bar');
     meter.style.setProperty('--progress',Math.min(100,percent)+'%');
+    for(const [kind,value] of [['target',100],['intake',Math.min(100,percent)]]){
+     add(meter,'i',null,'tol-'+kind).style.setProperty('--position',ring?value*3.6+'deg':value+'%');
+    }
     const label=(sum?.partial?'≥ ':'')+format(percent)+' %';
     add(ring?meter:text,ring?'span':'small',label);
    }
@@ -312,14 +315,20 @@ export function targetOverview(parent,db,day,{state,nutrition},reload,guard){
   }
  }
  for(const key of main)display(root,key);
- if(root.querySelector('.tol-ring,.tol-bar')){
-  const legend=add(root,'small','● Aufnahme · │ Ziel','tol-key');
-  details.after(legend);
- }
  const rest=[...new Set([...goals.keys(),...sums.keys()])].filter(key=>!main.includes(key));
  if(rest.length){
   const more=add(root,'details');
   add(more,'summary','Weitere Nährwerte');
   for(const key of rest)display(more,key);
  }
+ if(root.querySelector('.tol-intake,.tol-target')){
+  const legend=add(root,'small','','tol-key');
+  for(const [kind,label] of [['intake','Aufnahme'],['target','Ziel']]){
+   const item=add(legend,'span');
+   add(item,'i',null,'tol-'+kind).setAttribute('aria-hidden','true');
+   item.append(label);
+  }
+  details.after(legend);
+ }
+
 }

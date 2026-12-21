@@ -16,7 +16,7 @@ function compatibleVersions(m){
  if(!object(m)||m.format!=='NutriTrackBackup'||m.formatVersion!==1||
     ![1,2,3,4,5].includes(m.databaseVersion))return false;
  const known=new Map([
-  ['0.4.4-b006',5], ...Array.from({length:5},(_,i)=>['0.4.4-b00'+(i+1),4]),
+  ...Array.from({length:4},(_,i)=>['0.4.4-b00'+(i+6),5]), ...Array.from({length:5},(_,i)=>['0.4.4-b00'+(i+1),4]),
   ['0.3.4.20-b001',1],['0.4.1-b005',1],
   ['0.4.2-b001',1],['0.4.2-b002',1],['0.4.2-b003',1],['0.4.2-b004',1],
   ['0.4.3-b009',4],['0.4.2-b005',2],['0.4.2-b006',2],...Array.from({length:8},(_,i)=>['0.4.3-b00'+(i+1),3])

@@ -347,3 +347,6 @@ export function planReset(before,selection){
  if(!changes.length)throw Error('Im gewählten Umfang gibt es nichts zu ändern.');
  return {level,word:word??(level===4?'LÖSCHEN':null),reset,after,changes};
 }
+
+// Exchange uses the same closed field sets as the dependency checks.
+export {knownFood,knownNutrient,knownImage};
