@@ -1,5 +1,9 @@
 # Änderungshistorie
 
+## 0.4.4-b010 · PROD am 21.12.2026
+
+Vor-Korrektur nach bestätigter externer Projekt- und PROD-Datensicherung über prod-pages veröffentlicht. [Bereitstellungsprüfung](TESTPLAN.md#nt044-b010-prod). TEST führt weiterhin b009.
+
 ## 0.4.4-b010 · Vor-Schaltfläche
 
 Der Pfeil steht als eigenständiges, für assistive Technik ausgeblendetes Zeichen hinter „Vor“. Das CSS-Pseudoelement zeichnet den kompakten Rahmen. [Gezielte Prüfung](TESTPLAN.md#nt044-b010).

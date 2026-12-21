@@ -1,6 +1,21 @@
 # NutriTrack – Projektstatus
 
-## 0.4.4-b010 · PROD-Kandidat
+## 0.4.4-b010 · In PROD veröffentlicht am 21.12.2026
+
+Der Auftraggeber bestätigte vor der Veröffentlichung die externe Sicherung der aktuellen PROD-Daten und die dauerhafte externe Ablage des b010-Kandidatenarchivs mit SHA-256-Datei. Archiv-SHA-256 `b56bbda2d5e30ccf537bf2209640a7d11e42595eecdf90139405a6c49473a8c0`. Die TEST-Abnahme von b009 galt vorbehaltlich der Korrektur der Vor-Schaltfläche. Einzelne manuelle Prüfergebnisse wurden nicht gemeldet.
+
+| Bezug | Verifizierter Stand |
+| --- | --- |
+| Implementierung auf develop/0.4.4 | `b19cf90e9b509cd16d296e814bf1099846cd45f7`, Tree `df1225e8058a67ca89c758f8eed4b75dd6555118` |
+| Aktives PROD | `b31f372759a88e83b3f32b7b0d09eea6a0c6c0a7`, Tree `cb000851342d80d41467246b4dfeb52064bfd6a5`, 66 Dateien |
+| Vorheriges PROD | 0.4.4-b006, `8e41106d7a1454581793877b6d97fa7a36fcc835`, alleiniger Elterncommit |
+| GitHub Pages | Lauf 50754782842, Build 1487946966, Deployment 8720620586 erfolgreich |
+| TEST | 0.4.4-b009, `0ee56565abc3dd7ca343042b43caed716aa644c5` |
+| main | `d18c23ba59e960c4d6af874d52814f29839891c5` |
+
+Neutrale Veröffentlichungsidentität, 65 genehmigte Laufzeit- und Lizenzdateien plus leere .nojekyll. Die PROD-Adresse und Pages-Quelle sind bestätigt. [Bereitstellungsprüfung](TESTPLAN.md#nt044-b010-prod). Die native Darstellung von b010 auf dem iPhone steht aus. Die Prüfgrenzen zu nativer Wiederherstellung und F-008 gelten weiter.
+
+### Historischer Stand vor Veröffentlichung
 
 Der Auftraggeber nahm b009 in TEST vorbehaltlich der visuellen Korrektur ab. Auf dem iPhone erschien „Vor“ wie „Vòr“. Einzelne praktische Prüfergebnisse wurden nicht gemeldet. Die externe Sicherung der aktuellen PROD-Daten ist bestätigt.
 

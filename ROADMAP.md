@@ -1,6 +1,6 @@
 # Roadmap
 
-Der Auftraggeber hat b009 in TEST vorbehaltlich der Korrektur der Vor-Schaltfläche abgenommen. [b010 ist gezielt geprüft](TESTPLAN.md#nt044-b010) und für die direkte PROD-Bereitstellung nach bestätigter Projektsicherung vorgesehen.
+Der Auftraggeber hat b009 in TEST vorbehaltlich der Korrektur der Vor-Schaltfläche abgenommen. [b010 ist gezielt geprüft und in PROD veröffentlicht](TESTPLAN.md#nt044-b010-prod). Die native iPhone-Prüfung der korrigierten Schaltfläche steht aus.
 
 0.4.4-b007 und b008 sind interne, separat gesicherte Entwicklungsschritte. [b009](docs/0.4.4/B007-B009.md) integriert die kompakte Bedienung, KI-Funktionen und AP-11. [Lokale Prüfung](TESTPLAN.md#nt044-b009) abgeschlossen. Nach bestätigter Sicherung auf develop/0.4.4 integriert und [einmal in TEST veröffentlicht](TESTPLAN.md#nt044-b009-test). Nächster Schritt ist die praktische Abnahme des TEST-Kandidaten. PROD bleibt b006.
 

@@ -1,5 +1,13 @@
 # Testplan
 
+<a id="nt044-b010-prod"></a>
+## 0.4.4-b010 · PROD-Bereitstellungsprüfung
+
+- PASS · GitHub bestätigte alle 66 Pfade, Modi und Blob-IDs des PROD-Commits `b31f372759a88e83b3f32b7b0d09eea6a0c6c0a7`. Neutraler Autor und Committer. Alle 65 Laufzeit- und Lizenzdateien stimmen mit dem freigegebenen DEV-Kandidaten überein. Hinzu kommt die leere .nojekyll.
+- PASS · GitHub Pages meldete [Lauf 50754782842](https://github.com/mabsam51/nutritrack/actions/runs/50754782842), Build 1487946966 und Deployment 8720620586 um 07:51:56 UTC als erfolgreich. Quelle ist prod-pages im Stammverzeichnis.
+- PASS · Exakter veröffentlichter Git-Baum unter nachgebildeter PROD-HTTPS-Origin in isoliertem Chromium. Build b010, PROD-Manifest, 64 bytegenau geprüfte Cache-Ressourcen, Offline-Neustart, Vor-Schaltfläche und DB5 mit 13 Stores.
+- NOT RUN · Direkter öffentlicher HTTPS-Abruf wegen HTTP 403 am Proxy. Native iPhone-Prüfung von b010 steht aus.
+
 <a id="nt044-b010"></a>
 ## 0.4.4-b010 · Korrektur der Vor-Schaltfläche
 
