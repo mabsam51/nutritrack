@@ -103,11 +103,13 @@ export async function renderDiary(panel,db,route,nav){
    const day=getDiaryDay(targets.diary?[targets.diary]:[],date);
    const recipes=day.entries.some(e=>e.snapshot.kind==='dish-v1')?await readDiaryStore(db,'recipes'):[];
    if(current!==view||!panel.isConnected)return;
-   renderDay(day,targets,drafts,recipes);
+   const foods=day.entries.some(e=>!e.snapshot.kind||e.snapshot.kind==='dish-v1')?await readDiaryStore(db,'foods'):[];
+   if(current!==view||!panel.isConnected)return;
+   renderDay(day,targets,drafts,recipes,foods);
    restorePosition(anchor);
   }catch(e){if(current===view&&panel.isConnected)showError(content,e);}
  }
- function renderDay(day,targets,drafts,recipes){
+ function renderDay(day,targets,drafts,recipes,foods){
   content.replaceChildren();
   const dates=add(content,'div');
   dates.className='diary-date';
@@ -212,7 +214,8 @@ export async function renderDiary(panel,db,route,nav){
     const currentFoodId=!dish&&!Object.hasOwn(snapshot,'productImageId')?snapshot.foodId:undefined;
     if(!estimated||snapshot.photoId)thumbnail(card,db,dish||estimated?snapshot.photoId:snapshot.productImageId,snapshot.name,undefined,{currentFoodId});
     add(card,'strong',(estimated?'KI-Schätzung · ':dish?'Gericht · ':'Produkt · ')+productName(entry.snapshot));
-    if(dish)showIngredients(card,db,entry.snapshot);
+    if(dish)showIngredients(card,db,entry.snapshot,foods);
+    if(!dish&&!estimated&&!foods.some(f=>f.id===snapshot.foodId))add(card,'small','Produkt nicht mehr in der Datenbank').className='muted';
     if(estimated){
      const parts=add(card,'details');
      add(parts,'summary','Bestandteile und Verzehranteile');
@@ -406,7 +409,9 @@ export async function renderDiary(panel,db,route,nav){
   const now=new Date();
   clock.value=entry?(validTime(entry.time)?entry.time:''):[now.getHours(),now.getMinutes()].map(x=>String(x).padStart(2,'0')).join(':');
   clock.required=true;
-  const note=field(form,'Notiz','textarea');note.value=entry?.note??'';
+  const noteRow=add(form,'div');noteRow.className='diary-save';
+  const note=field(noteRow,'Notiz','textarea');note.value=entry?.note??'';
+  const quick=add(noteRow,'button','Speichern');quick.type='submit';
   const date=entry&&field(form,'Verzehrdatum','input','date');
   const targetMeal=entry&&field(form,'Mahlzeit','select');
   let destination=day,loading=false,busy=false,dateGeneration=0;
@@ -435,19 +440,19 @@ export async function renderDiary(panel,db,route,nav){
   }
   if(entry)date.onchange=async()=>{
    const generation=++dateGeneration;
-   loading=true;save.disabled=true;targetMeal.disabled=true;
+   loading=true;quick.disabled=save.disabled=true;targetMeal.disabled=true;
    try{
     const rows=await readDiaryStore(db,'diary');
     if(!form.isConnected||generation!==dateGeneration)return;
     destination=date.value===day.date?day:getDiaryDay(rows,date.value);
     choices(meal.id);message.textContent='';
    }catch(e){if(generation===dateGeneration)showError(message,e);}
-   finally{if(generation===dateGeneration){loading=false;save.disabled=false;targetMeal.disabled=false;}}
+   finally{if(generation===dateGeneration){loading=false;quick.disabled=save.disabled=false;targetMeal.disabled=false;}}
   };
   amount.oninput=unit.onchange=redraw;redraw();
   form.onsubmit=async event=>{
    event.preventDefault();
-   if(busy||loading)return;
+   if(busy||loading||!form.isConnected)return;
    busy=true;form.inert=true;
    try{
     const quantity=parseQuantity(amount.value);

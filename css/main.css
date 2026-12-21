@@ -401,3 +401,23 @@ button.manual-info::after {inset:50% auto auto 50%;transform:translate(-50%,-50%
 
 .estimate-json-actions { display:flex; flex-wrap:wrap; gap:.4rem; margin:.35rem 0; }
 .estimate-json-actions button { padding:0 .55rem; }
+
+.diary-save {display:flex;align-items:end;gap:.6rem;flex-wrap:wrap}
+.diary-save label {flex:1 1 11rem;min-width:0;margin:0}
+.diary-save textarea {width:100%;display:block;font:inherit}
+.diary-save button {width:auto;min-height:44px;margin:0;padding:.4rem .7rem}
+.product-tools {display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;position:sticky;top:calc(var(--travel-top) + var(--travel-height));z-index:3;background:var(--panel);padding:.5rem 0;border-bottom:1px solid var(--line)}
+.product-tools span {font-weight:600;flex:1 1 7rem;font-size:.88rem}
+.product-tools button,.product-choices button {font-size:.92rem;padding:.45rem .65rem;min-height:44px;width:auto}
+.product-choices {margin:.5rem 0}
+.product-choices button {margin-right:.4rem;margin-bottom:.3rem}
+.food-card {overflow-wrap:anywhere}
+.food-card.chosen {background:var(--bg);box-shadow:inset 3px 0 var(--accent)}
+.food-card-head input[type=checkbox] {flex:none;margin:0 0 0 .45rem;accent-color:var(--accent)}
+.duplicate-group {margin-block:1rem;border:1px solid var(--line);border-radius:.7rem;padding:.6rem}
+.duplicate-group h3 {margin:.2rem 0 .6rem;color:var(--accent)}
+.category-review {border:1px solid var(--line);border-radius:1rem;background:var(--panel);color:var(--ink);width:min(94vw,36rem);max-height:88dvh;overflow-wrap:anywhere}
+.category-review label {display:block;margin:.7rem 0}
+.category-review button {margin:.3rem}
+.category-review::backdrop {background:#0007}
+.category-review [hidden],.product-tools [hidden],.product-choices[hidden] {display:none!important}

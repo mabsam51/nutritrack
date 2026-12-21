@@ -1,7 +1,7 @@
 import {equal} from './snapshot-equality.js';
 import {checkDraftMeal,dayId,draftKind} from './meal-reference.js';
 export const databaseName='NutriTrackDB';
-export const databaseVersion=6;
+export const databaseVersion=7;
 export const stores=Object.freeze(['foods','nutrients','images','recipes','recipeVersions','preparations','mealTemplates','diary','targets','categories','settings','importQueue','backups']);
 // This out-of-band key cannot collide with the string IDs in format 1.
 export const generationKey=Object.freeze(['nutritrack','local-write-generation']);
@@ -62,7 +62,7 @@ export function openDatabase({allowUpgrade=true}={}){
   };
   request.onupgradeneeded=event=>{
    const tx=request.transaction;
-   if(interrupted||!allowUpgrade||![0,1,2,3,4,5].includes(event.oldVersion)){
+   if(interrupted||!allowUpgrade||![0,1,2,3,4,5,6].includes(event.oldVersion)){
     tx.abort();
     return;
    }

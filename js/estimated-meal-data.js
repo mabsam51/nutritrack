@@ -112,11 +112,11 @@ export function checkEstimateArchive(days,version){
  for(const day of days){
   if(!Array.isArray(day.entries))continue;
   for(const entry of day.entries)if(entry?.snapshot?.kind===estimateKind)
-   check((version===6||version===5&&!Object.hasOwn(entry.snapshot,'photoId'))&&validEstimateEntry(entry),'Ungültige oder inkompatible Mahlzeitenschätzung in der Datensicherung.');
+   check(([6,7].includes(version)||version===5&&!Object.hasOwn(entry.snapshot,'photoId'))&&validEstimateEntry(entry),'Ungültige oder inkompatible Mahlzeitenschätzung in der Datensicherung.');
  }
 }
 
-export function checkEstimatePhotos(data,version=6){
+export function checkEstimatePhotos(data,version=7){
  const images=new Map(data.images.filter(image=>image.type===mealPhotoType).map(image=>[image.id,image]));
  const used=new Set(),owners=new Set();
  for(const day of data.diary){
@@ -125,7 +125,7 @@ export function checkEstimatePhotos(data,version=6){
    const snapshot=entry?.snapshot;
    if(snapshot?.kind!==estimateKind||!Object.hasOwn(snapshot,'photoId'))continue;
    const photo=images.get(snapshot.photoId);
-   check(version===6&&named(entry.id)&&!used.has(snapshot.photoId)&&!owners.has(entry.id)&&photo&&
+   check([6,7].includes(version)&&named(entry.id)&&!used.has(snapshot.photoId)&&!owners.has(entry.id)&&photo&&
     photo.ownerId===entry.id&&photo.foodId==null&&photo.previousImageId==null&&photo.version===1&&
     named(photo.ownerName)&&named(photo.filename)&&photo.blob instanceof Blob&&photo.blob.size>0&&
     photo.size===photo.blob.size&&photo.mime===photo.blob.type&&photo.mime.startsWith('image/'),

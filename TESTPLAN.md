@@ -1,5 +1,21 @@
 # Testplan
 
+<a id="nt044-b012"></a>
+## 0.4.4-b012 · Gezielte Abnahme
+
+[Nachweismatrix mit Methoden, Ergebnissen und Prüfgrenzen](docs/0.4.4/B012.md#nachweismatrix). Der isolierte Nachweis vor Implementierung sowie die Gruppen A bis F sind im technischen Prüfumfang bestanden. Getrennt erfasst sind die b011-Negativkontrolle und der korrigierte Testvergleich zur Bildoptimierung. Veröffentlichung und native Abnahme sind offen.
+
+Praktisch nach erfolgreichem Update prüfen
+
+1. Statistik und Monats-PDF mit lückenhaften Angaben auf Balken und Anzahl der Tage prüfen.
+2. Direkt neben der Notiz speichern und unten bearbeiten. Nur eine Buchung erwarten.
+3. KI-Eingabe am Seitenanfang, Rückkehr sowie Hilfe mit Bildschirmtastatur kontrollieren.
+4. Nur mit dafür angelegtem Probeprodukt nach Vollsicherung ein Rezept erhalten, optional bewusst neu zuordnen und die ältere Fassung vergleichen.
+5. Auswahl über Gruppen und Filter einschließlich Warnung prüfen. Bei echten Produkten vor dem Löschen abbrechen.
+6. Eigenen Kategorienamen für Probeprodukte zuweisen und Zuordnung entfernen.
+
+Frühere offene Prüfungen separat führen. Keine Wiederherstellungsprobe über dem echten PROD-Bestand.
+
 <a id="nt044-b011-prod"></a>
 ## 0.4.4-b011 · PROD-Bereitstellungsprüfung
 

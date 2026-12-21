@@ -1,5 +1,5 @@
 import {checkEstimatePhotos} from './estimated-meal-data.js';
-import {assertDeletionDependencies} from './data-reset-plan.js';
+import {assertDeletionDependencies,planReset} from './data-reset-plan.js';
 import {generationKey,guardedWrite,isGenerationRecord,newGeneration,openDatabase,stores} from './database.js';
 import {draftKind,checkDraftMeal,dayId} from './meal-reference.js';
 import {equal} from './snapshot-equality.js';
@@ -67,7 +67,16 @@ function apply(db,generation,before,after,reset,reader){
    });
    const live=removesDomainRows?{}:null;
    verifyTransaction(tx,before,reader,names,()=>{
-    if(live){assertDeletionDependencies(live);assertDeletionDependencies(after);}
+    if(live){
+     assertDeletionDependencies(live);assertDeletionDependencies(after);
+     const kept=indexed(after.foods);
+     const ids=live.foods.filter(f=>!kept.has(f.id)).map(f=>f.id);
+     if(ids.length){
+      // Reconstruct from the exact baseline just compared under this lock.
+      const expected=planReset(before,{area:'foods',ids,all:ids.length===live.foods.length}).after;
+      for(const name of names)check(expected[name],after[name],reader,name);
+     }
+    }
     for(const name of names){
      const store=tx.objectStore(name);
      if(reset){

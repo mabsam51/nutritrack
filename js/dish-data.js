@@ -1,3 +1,4 @@
+import {historyKey,provenIngredient} from './product-history.js';
 import {calculate,calendarDate,createSnapshot,diaryUnits,getDiaryDay,parseQuantity,sumEntries,validIngredientBase,localDate,isDiaryDay} from './diary-data.js';
 import {byId,fields,kitchenWrite,expectRevision,writeRow,writePhoto,checkKitchen,netWeight,named,positive,requireThat,text,uuid,validPhotos} from './kitchen-data.js';
 import {captureDefault} from './target-data.js';
@@ -8,7 +9,7 @@ export {draftKind};
 export const dishKind='dish-v1';
 export const recipeKind='recipe-v1';
 export const versionKind='recipe-version-v1';
-const names=['preparations','diary','foods','nutrients','images','categories','recipes','recipeVersions'];
+const names=['settings','preparations','diary','foods','nutrients','images','categories','recipes','recipeVersions'];
 const now=()=>new Date().toISOString();
 const validVessel=v=>v===null||fields(v,['id','name','tare'])&&named(v.id)&&named(v.name)&&positive(v.tare);
 export const vesselSnapshot=v=>v?{id:v.id,name:v.name,tare:v.tare}:null;
@@ -62,6 +63,11 @@ export function validDraft(r){
 function checkIngredients(data,row,final=false){
  for(const i of row.ingredients){
   const s=i.snapshot,food=byId(data.foods,s.foodId);
+  if(!food&&provenIngredient(data,s)){
+   calculate(s,parseQuantity(i.amount),i.unitId);
+   checkProductPhoto(data,s);
+   continue;
+  }
   requireThat(food&&byId(data.nutrients,s.nutrientId)?.foodId===food.id,
    'Das Produkt oder die Nährwertversion wird benötigt: '+s.name+' ('+(row.name||'Entwurf')+').');
   const source=createSnapshot(food,byId(data.nutrients,s.nutrientId));
@@ -100,15 +106,16 @@ function checkDraft(data,r){
   requireThat(r.recipeId?source?.kind===recipeKind&&!source.archived&&byId(data.recipeVersions,r.baseId)?.recipeId===r.recipeId:!r.baseId&&r.save!=='update','Rezept wird für einen offenen Entwurf benötigt.');
   checkPhotos(data,r);
 }
-export function saveDraft(db,draft,photo){
+export function saveDraft(db,draft,photo,seen){
  // Autosave scopes reads to this draft and its references. The lock still
  // covers every referenced store until the draft and any photo commit.
  const bases=draft.ingredients.map(i=>i.snapshot);
- const keys={preparations:[draft.id],diary:['diary-day:'+draft.date],foods:bases.map(s=>s.foodId),
+ const keys={settings:bases.map(s=>historyKey(s.foodId)),preparations:[draft.id],diary:['diary-day:'+draft.date],foods:bases.map(s=>s.foodId),
   nutrients:bases.map(s=>s.nutrientId),images:[...draft.photos,...bases.map(s=>s.productImageId)],
   recipes:[draft.recipeId],recipeVersions:[draft.baseId]};
  if(photo){delete keys.images;}
  return kitchenWrite(db,photo?names:Object.keys(keys),(data,tx)=>{
+  if(seen)checkProducts(data,seen,draft);
   const prior=expectRevision(data.preparations,draft);
   requireThat(draft.kind===draftKind,'Unbekannter Entwurf.');
   requireThat(!prior||validDraft(prior)&&prior.date===draft.date&&prior.mealId===draft.mealId,'Ungültiger Entwurf.');
@@ -244,8 +251,15 @@ export function recipeFromBooking(entry,data){
  return {...blankRecipe(),...keys(row,common),...reference(row),sourceDishId:entry.id};
 }
 
+function checkProducts(data,seen,row){
+ for(const {snapshot:s} of row.ingredients){
+  if(seen.foods?.some(f=>f.id===s.foodId)&&!byId(data.foods,s.foodId))
+   throw Error('Produkt inzwischen gelöscht: '+s.name+'. Bitte erneut öffnen.');
+ }
+}
 function checkSelection(data,seen,row,recipeId){
  requireThat(seen,'Ausgangsdaten fehlen. Bitte erneut öffnen.');
+ checkProducts(data,seen,row);
  for(const id of [row.vessel?.id??row.vesselId,row.details?.categoryId??row.categoryId]){
   if(id)requireThat(equal(byId(data.categories,id),byId(seen.categories,id)),
    'Gefäß oder Kategorie wurde inzwischen geändert. Bitte erneut öffnen.');

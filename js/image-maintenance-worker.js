@@ -48,7 +48,17 @@ self.onmessage=async({data:{baseline,replacements,generation}})=>{
      }
      if(--pending===0){
       const images=tx.objectStore('images');
-      for(const row of replacements)images.put(row);
+      const active=new Set(baseline.foods.map(f=>f.id));
+      const originals=new Map(baseline.images.map(i=>[i.id,i]));
+      for(const row of replacements){
+       const original=originals.get(row.id);
+       if(!original||original.type!==row.type||original.foodId!==row.foodId||
+          (row.type==='PROD'&&!active.has(original.foodId))){
+        abort('Bildzuordnung oder geschützte Historie. Keine Änderungen übernommen.');
+        return;
+       }
+       images.put(row);
+      }
      }
     }catch{
      abort('Der sichere Vergleich oder die Übernahme ist fehlgeschlagen.');

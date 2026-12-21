@@ -1,5 +1,9 @@
 # Änderungshistorie
 
+## 0.4.4-b012 · Lokal geprüfter Kandidat
+
+[Nachtrag K01 bis K06](docs/0.4.4/B012.md). Bekannte Mengen in Diagrammen und Tagesmitteln, zusätzlicher Speicherknopf, zentrale Scrollsteuerung, unabhängige Produktlöschung, gruppierte Mehrfachauswahl und gemeinsame Kategorienpflege. Die kontrollierte Migration auf DB7 schützt die neuen historischen Zuordnungen. Direkte PROD-Veröffentlichung nach bestätigten Sicherungen vorgesehen.
+
 ## 0.4.4-b011 · PROD am 21.12.2026
 
 B011-01 bis B011-09 einschließlich der kontrollierten Migration auf IndexedDB 6 nach bestätigter externer Projekt- und PROD-Datensicherung veröffentlicht. [Bereitstellungsprüfung](TESTPLAN.md#nt044-b011-prod). TEST führt weiterhin b009.
@@ -492,6 +496,14 @@ Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/a
 Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funktionen beschreiben den damaligen Stand. „Entwicklung“ bezeichnet einen belegten Entwicklungsstand, „TEST“ eine Testbereitstellung und „PROD“ eine Produktivveröffentlichung. Fehlt ein verlässliches Datum für das jeweilige Ereignis, bleibt es offen. [Pflege und Prüfung](README.md#versionshistorie-pflegen)
 
 <!-- begin app-history -->
+### 0.4.4-b012 – Produkte verwalten und Berichte auswerten
+PROD
+- **Korrigiert** Die sechs Diagramme und Tagesmittel berücksichtigen auch bekannte Mengen bei fehlenden Einzelangaben.
+- **Verbessert** Neue Ansichten starten oben. Im Tagebuch kannst du direkt bei der Notiz speichern.
+- **Neu** Produkte gruppiert vergleichen, gemeinsam löschen oder einer eigenen Kategorie zuweisen.
+- **Erweitert** Lebensmittel lassen sich bei gesicherter Grundlage unabhängig von gespeicherten Zutaten und Buchungen entfernen. Historische Bilder bleiben geschützt.
+- **Kompatibilität** Die Datenbank wechselt auf Version 7. Ältere App-Versionen können diese Datenbank und neue Sicherungen nicht öffnen.
+
 ### 0.4.4-b011 – JSON-Übernahme und Mahlzeitenfotos
 PROD
 - **Verbessert** Eine einzelne JSON-Antwort kann mit oder ohne Codeblock übernommen werden. Der Editor bietet Einfügen und Leeren an.

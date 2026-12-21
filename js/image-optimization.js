@@ -9,6 +9,7 @@ export const imageSkipReasons=Object.freeze({
  encode:'Es konnte kein gültiges JPEG erzeugt und geprüft werden.',
  smaller:'Keine kleinere geeignete Fassung gefunden.',
  alreadyOptimized:'Bereits optimierte Bilder werden nicht erneut verlustbehaftet kodiert.',
+ historical:'Geschütztes Bild eines gelöschten Produkts.',
  history:'Bildhistorie oder Bildzuordnung ist nicht eindeutig.',
  invalid:'Bilddaten oder Dateiname sind ungültig.',
  withinProfile:'JPEG liegt bereits innerhalb der eingestellten Kantenlänge.'

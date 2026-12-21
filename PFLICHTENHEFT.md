@@ -1,5 +1,9 @@
 # NutriTrack – Pflichtenheft 1.0
 
+## 0.4.4-b012 · Genehmigte Änderung der Löschregel
+
+[Der Nachtrag K01 bis K06](docs/0.4.4/B012.md) ist verbindlich. K04 ersetzt die bisherige pauschale Sperre bei Rezeptabhängigkeiten einschließlich G1-E06 ausschließlich für nachweislich eigenständige Grundlagen. Das historische Ergebnis sowie benötigte Bildketten bleiben erhalten. Unklare Zustände sperren die gesamte Löschung. Die nach erfolgreichem isoliertem Nachweis genehmigte DB7 behält alle 13 Stores und Backupformat 1 bei.
+
 ## 0.4.4-b011 · KI-Mahlzeitenschätzung
 
 [B011-01 bis B011-09](docs/0.4.4/B011.md) sind verbindlich. Die Nährwertberechnung und das JSON-Schema bleiben erhalten. Die genehmigte physische IndexedDB-Version 6 schützt die dauerhafte Fotoablage gegen ältere DB5-Clients. Foto und Tagebuchverweis werden atomar gespeichert oder gelöscht.

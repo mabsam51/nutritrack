@@ -3,7 +3,9 @@ NutriTrack – Universal AI Food Batch Import
 Prompt version: 1.3
 Reference application: NutriTrack 0.4.1-b003
 Backup format: NutriTrackBackup, formatVersion 1
-Database: NutriTrackDB, source databaseVersion 1, 2, 3, 4, 5 or 6. Preserve the supported input databaseVersion in the output manifest.
+Database: NutriTrackDB, source databaseVersion 1, 2, 3, 4, 5, 6 or 7. Preserve the supported input databaseVersion in the output manifest.
+
+For DB7 preserve deletedFood: history records in settings, retained product image chains and independent ingredient snapshots exactly. Do not treat them as current products or recreate deleted products.
 
 Compatibility note for 0.4.3: Preserve all typed kitchen records in categories, recipes, recipeVersions and preparations, every diary snapshot, and display density unchanged. GEF (vessel) and GER (dish) are existing non-food photos in images/other/ with ownerId and shared historical references. Preserve their bytes, identifiers, chains, metadata and manifest entries exactly. Never interpret them as food images or require foodId for them. For DB6, preserve MAHL meal photos in images/other/ and the corresponding estimated-meal snapshot photoId unchanged. The ownerId is the diary entry ID. Do not assign such photos to products. The food image rules below apply only to PROD and NW.
 
@@ -872,7 +874,7 @@ The actual NutriTrack restore validator requires:
 * Safe archive paths.
 * Exact format name NutriTrackBackup.
 * formatVersion 1.
-* databaseVersion matches the input manifest and is the integer 1, 2, 3, 4, 5 or 6. The historical example uses 1. Reject contradictory source versions. Never insert a local database generation into the archive.
+* databaseVersion matches the input manifest and is the integer 1, 2, 3, 4, 5, 6 or 7. The historical example uses 1. Reject contradictory source versions. Never insert a local database generation into the archive.
 * Exactly twelve exported store arrays.
 * Matching manifest counts.
 * Nonempty unique string IDs within each store.

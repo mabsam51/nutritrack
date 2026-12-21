@@ -1,3 +1,4 @@
+import {equal} from './snapshot-equality.js';
 import {workerRequest} from './safety-worker-client.js';
 import {createInternalBackup,inspectInternalBackup} from './internal-backup.js';
 import {buildBackupFromSnapshot,readBackupSnapshot} from './backup.js';
@@ -110,10 +111,16 @@ function selectionUI(host,before,route){
   return ()=>({area:'profiles',all:all.checked,ids:picker.ids(),replacement:replacement.value});
  }
  if(view==='resetFoods'){
-  const picker=listPicker(host,()=>before.foods.map(row=>({id:row.id,food:row,label:[row.code,row.name,row.brand].filter(Boolean).join(' · ')})),id?[id]:[]);
-  picker.update();
-  const all=input(host,'Alle Lebensmittel auswählen','checkbox');
-  return ()=>({area:'foods',all:all.checked,ids:picker.ids()});
+  const selection=route.selection??before.foods.filter(f=>f.id===id);
+  for(const f of selection)node(host,'p',[f.code,f.name,f.brand,f.variant,f.pack].filter(Boolean).join(' · '));
+  for(const group of route.warnings??[])node(host,'strong','Achtung: Ganze Duplikatgruppe ausgewählt – '+group);
+  node(host,'p','Gespeicherte Zutaten, Buchungen und benötigte Bilder bleiben erhalten.');
+  return ()=>{
+   if(selection.some(f=>!equal(f,before.foods.find(x=>x.id===f.id))))throw Error('Produkte inzwischen geändert. Bitte Auswahl erneut prüfen.');
+   const ids=new Set(selection.map(f=>f.id));
+   if(!ids.size||ids.size!==selection.length)throw Error('Keine eindeutige Produktauswahl.');
+   return {area:'foods',all:ids.size===before.foods.length,ids:[...ids]};
+  };
  }
  const type=choices(host,'Historie',[['PROD','Produktbilder'],['NW','Nährwertbilder'],['nutrients','Nährwertversionen']]);
  if(route.historyType)type.value=route.historyType;
@@ -141,6 +148,12 @@ function selectionUI(host,before,route){
 
 export async function renderDataReset(panel,db,route,nav){
  const {view}=route;
+ if(view==='resetFoods'&&!route.id&&!route.selection)return nav.fallback({page:'foods',list:{manage:true}});
+ const backToProducts=success=>{
+  const list={...route.list};
+  if(success)list.selected=[];
+  nav.fallback({page:'foods',list,scroll:list.scroll,message:success?'Auswahl gelöscht. Historische Daten bleiben erhalten.':''});
+ };
  const generation=writeContext(db);
  const before=await readBackupSnapshot(db,{includeInternal:true});
  if(!panel.isConnected)return;
@@ -148,6 +161,7 @@ export async function renderDataReset(panel,db,route,nav){
  const environment=NutriTrackBuild.detectEnvironment(location.href);
  node(panel,'h2',resetViews[view]);
  node(panel,'p','Umgebung: '+environment.name+'. Änderungen werden erst nach Prüfung und ausdrücklicher Bestätigung ausgeführt.');
+ const cancelList=route.list&&button(panel,'Zurück zur Produktauswahl',()=>backToProducts(false));
  const controls=node(panel,'fieldset');
  node(controls,'legend','Umfang auswählen');
  const selection=selectionUI(controls,before,route);
@@ -166,7 +180,17 @@ export async function renderDataReset(panel,db,route,nav){
     if(!response.ok||!(standardPrompt=await response.text()).trim())throw Error('Standardprompt konnte nicht geprüft werden.');
     if(!panel.isConnected)return;
    }
-   renderReview(planReset(before,chosen),standardPrompt);
+   const plan=planReset(before,chosen);
+   if(chosen.area==='foods'&&plan.after.settings.some(row=>typeof row.id==='string'&&row.id.startsWith('deletedFood:')&&!before.settings.includes(row))){
+    // Verify that the new evidence (including retained photos) can still
+    // be backed up and restored within both limits. No ZIP is persisted.
+    status.textContent='Sicherbarkeit der historischen Grundlagen wird geprüft …';
+    const {backups,...data}=plan.after;
+    const candidate=await buildBackupFromSnapshot(data,db.version);
+    await inspectBackup(db,candidate.blob);
+    if(!panel.isConnected)return;
+   }
+   renderReview(plan,standardPrompt);
    controls.disabled=true;
    check.disabled=true;
    status.textContent='';
@@ -292,15 +316,18 @@ export async function renderDataReset(panel,db,route,nav){
    if(apply.disabled||pending)return;
    pending=true;
    sync();
+   if(cancelList)cancelList.disabled=true;
    nav.guard(()=>{});
    try{
     await workerRequest({operation:'apply',generation,before,after:plan.after,reset:plan.reset});
+    if(route.list){nav.guard(null);backToProducts(true);return;}
     const bytes=plan.changes.flatMap(item=>item.removed).reduce((sum,row)=>sum+(row.blob instanceof Blob?row.blob.size:0),0);
     review.replaceChildren();
     node(review,'p','Vorgang atomar abgeschlossen und geprüft. Entfernte unmittelbar messbare Binärdaten: '+formatBytes(bytes)+'.');
     button(review,plan.reset?'App neu starten':'Ansicht neu laden',()=>location.reload());
     status.textContent='Bitte App neu laden, um die Änderungen zu übernehmen.';
    }catch(error){
+    if(cancelList)cancelList.disabled=false;
     review.replaceChildren();
     status.textContent='Vorgang gesperrt oder abgebrochen: '+error.message+' Ansicht neu laden und erneut prüfen.';
     button(review,'Ansicht neu laden',()=>location.reload());
@@ -309,6 +336,7 @@ export async function renderDataReset(panel,db,route,nav){
   });
   const abort=button(review,'Auswahl ändern / abbrechen',()=>{
    if(pending)return;
+   if(route.list)return backToProducts(false);
    review.replaceChildren();
    check.disabled=controls.disabled=false;
    status.textContent='';

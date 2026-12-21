@@ -1,5 +1,9 @@
 # Roadmap
 
+## 0.4.4-b012 · Direkte Veröffentlichung vorgesehen
+
+K01 bis K06 einschließlich der genehmigten DB7-Migration sind lokal umgesetzt und gezielt geprüft. [Nachweismatrix](docs/0.4.4/B012.md). Vor Git und PROD stehen die beiden Sicherungsbestätigungen aus. TEST bleibt auf b009. Gerätekontrolle folgt nach erfolgreicher Veröffentlichung.
+
 ## 0.4.4-b011
 
 Der in PROD veröffentlichte Build enthält die JSON- und Editoränderungen sowie B011-09 mit genehmigter DB6-Sperre gegen Altclients. [Altclient-Befund und technische Entscheidung](docs/0.4.4/B011.md#altclient-befund-b011-09). PROD führt b011, TEST b009. Die native Prüfung von Migration und Mahlzeitenfoto steht aus.

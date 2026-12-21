@@ -1,3 +1,4 @@
+import {historyOwners} from './product-history.js';
 import {mealPhotoType} from './estimated-meal-data.js';
 import {backupLimit, estimateBackup} from './backup.js';
 import {getSetting,setSetting} from './database.js';
@@ -10,9 +11,9 @@ function append(parent,tag,text){
  return element;
 }
 
-export function summarizeImages(foods,images){
+export function summarizeImages(foods,images,settings=[]){
  const groups=Object.fromEntries(['PROD','NW','GEF','GER',mealPhotoType,'history','anomalies'].map(key=>[key,{count:0,bytes:0}]));
- const owners=new Set(foods.map(food=>food.id));
+ const owners=new Set([...foods,...historyOwners(settings)].map(food=>food.id));
  const references=new Map();
  const byId=new Map(images.map(image=>[image.id,image]));
  const predecessors=new Map();
@@ -82,7 +83,7 @@ export async function renderStorage(panel,db){
    const estimate=await estimateBackup(db);
    if(!section.isConnected)return;
    const {foods,images,bytes,ratio,message}=estimate;
-   const {groups,dangling,brokenHistory,cyclicHistory,total}=summarizeImages(foods,images);
+   const {groups,dangling,brokenHistory,cyclicHistory,total}=summarizeImages(foods,images,estimate.settings);
    const row=(label,value)=>{append(report,'dt',label);append(report,'dd',String(value));};
    row('Lebensmittel',foods.length);
    for(const [key,label] of [['PROD','Aktuelle Produktbilder'],['NW','Aktuelle Nährwertbilder'],

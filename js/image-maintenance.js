@@ -54,7 +54,10 @@ function candidates(foods,images){
   else countSkip(skips,'invalid');
  }
  const unassigned=images.length-eligible.length-[...skips.values()].reduce((sum,count)=>sum+count,0);
- if(unassigned>0)countSkip(skips,'history',unassigned);
+ const owners=new Set(foods.map(f=>f.id));
+ const historical=images.filter(i=>i.type==='PROD'&&!owners.has(i.foodId)).length;
+ if(historical)countSkip(skips,'historical',historical);
+ if(unassigned>historical)countSkip(skips,'history',unassigned-historical);
  return {eligible,skips};
 }
 

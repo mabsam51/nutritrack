@@ -1,3 +1,4 @@
+import {checkHistory} from './product-history.js';
 import {checkEstimateArchive,checkEstimatePhotos,estimateKind} from './estimated-meal-data.js';
 import {isDiaryDay} from './diary-data.js';
 import {detectImageMime} from './image-optimization.js';
@@ -14,10 +15,10 @@ const LIMIT=512*1024*1024;
 // releases without inferring a database version for an unknown producer.
 function compatibleVersions(m){
  if(!object(m)||m.format!=='NutriTrackBackup'||m.formatVersion!==1||
-    ![1,2,3,4,5,6].includes(m.databaseVersion))return false;
+    ![1,2,3,4,5,6,7].includes(m.databaseVersion))return false;
  const known=new Map([
   ...Array.from({length:4},(_,i)=>['0.4.4-b00'+(i+6),5]), ...Array.from({length:5},(_,i)=>['0.4.4-b00'+(i+1),4]),
-  ['0.4.4-b010',5],['0.4.4-b011',6],['0.3.4.20-b001',1],['0.4.1-b005',1],
+  ['0.4.4-b010',5],['0.4.4-b011',6],['0.4.4-b012',7],['0.3.4.20-b001',1],['0.4.1-b005',1],
   ['0.4.2-b001',1],['0.4.2-b002',1],['0.4.2-b003',1],['0.4.2-b004',1],
   ['0.4.3-b009',4],['0.4.2-b005',2],['0.4.2-b006',2],...Array.from({length:8},(_,i)=>['0.4.3-b00'+(i+1),3])
  ]);
@@ -45,11 +46,12 @@ export async function inspectBackup(db,file,progress=()=>{}){
  checkEstimateArchive(data.diary,m.databaseVersion);
  for(const day of data.diary)if(day.entries?.some?.(entry=>entry?.snapshot?.kind===estimateKind))
   assert(isDiaryDay(day),'Ungültiger Tagebuchtag mit Mahlzeitenschätzung.');
+ const retained=checkHistory(data,m.databaseVersion);
  checkKitchen(data);checkDishes(data);checkEstimatePhotos(data,m.databaseVersion);
  for(const image of images.values())if(photoTypes.includes(image.type)){
   assert(await detectImageMime(image.blob)===image.mime,'Bildformat eines Küchenfotos stimmt nicht.');
  }
- for(const x of images.values()){if(photoTypes.includes(x.type))continue;assert(foods.has(x.foodId)&&['PROD','NW'].includes(x.type)&&x.blob instanceof Blob&&x.blob.size>0,'Ungültiger Bilddatensatz');if(x.previousImageId!=null){const prev=images.get(x.previousImageId);assert(prev&&prev.foodId===x.foodId&&prev.type===x.type,'Ungültige Bildhistorie');}}
+ for(const x of images.values()){if(photoTypes.includes(x.type))continue;assert((foods.has(x.foodId)||retained.has(x.id))&&['PROD','NW'].includes(x.type)&&x.blob instanceof Blob&&x.blob.size>0,'Ungültiger Bilddatensatz');if(x.previousImageId!=null){const prev=images.get(x.previousImageId);assert(prev&&prev.foodId===x.foodId&&prev.type===x.type,'Ungültige Bildhistorie');}}
  assert(!maps.settings.has('density')||['compact','standard'].includes(maps.settings.get('density').value),'Unbekannte Darstellungsdichte');
  assert(maxCode===0||(Number.isSafeInteger(maps.settings.get('foodCounter')?.value)&&maps.settings.get('foodCounter').value>=maxCode),'Produktzähler ungültig');
  return {data,manifest:m};

@@ -43,7 +43,23 @@ function ingredientEditor(host,db,row,data,changed){
    const card=add(list,'article');card.className='extra-row';
    thumbnail(card,db,s.productImageId,s.name);
    add(card,'strong',name(s));
-   if(!food)add(card,'p','Produkt fehlt. Bitte ersetzen.');
+   if(!food){
+    add(card,'p','Produkt nicht mehr in der Datenbank').className='muted';
+    const options=data.foods.filter(f=>!f.archived).sort(alphabetical);
+    const select=field(card,'Produkt neu zuordnen','',[['','Gespeicherte Werte behalten'],
+     ...options.map(f=>[f.id,name(f)+' · '+f.code])]);
+    action(card,'Zuordnung prüfen',()=>{
+     const next=byId(options,select.value);
+     if(!next)return;
+     try{
+      const replacement=base(next),unit=diaryUnits(replacement)[0];
+      if(!unit)throw Error('Keine gültige Einheit.');
+      if(!confirm(name(next)+' · '+next.code+' mit seiner Nährwertbasis und seinem Bild für diese Zutat übernehmen? Menge und Einheit bitte neu angeben. Frühere Versionen bleiben erhalten.'))return;
+      item.snapshot=replacement;item.amount='';item.unitId=unit.id;item.archivedAccepted=false;
+      draw();changed();
+     }catch(error){alert(error.message);}
+    });
+   }
    if(food?.archived)field(card,'Archiviertes Produkt bewusst weiterverwenden',item.archivedAccepted,'checkbox',v=>{item.archivedAccepted=v;changed();});
    if(food&&food.nutrientId!==s.nutrientId){
     add(card,'p','Eine neue Nährwertversion ist verfügbar. Bisherige Werte bleiben bis zur Übernahme erhalten.');
@@ -208,7 +224,7 @@ export async function editDraft(host,db,nav,route,day,meal){
     dirty=false;
     const picture=photo.current();
     state.textContent='Entwurf wird gesichert …';
-    const result=await saveDraft(db,structuredClone(row),picture);
+    const result=await saveDraft(db,structuredClone(row),picture,data);
     row.revision=result.revision;row.updatedAt=result.updatedAt;photo.accept(picture);
    }
    state.textContent='Entwurf gespeichert';
@@ -250,11 +266,12 @@ export async function openDraft(db,nav,day,meal,collapsed){
 }
 
 
-export function showIngredients(host,db,s){
+export function showIngredients(host,db,s,foods){
  const list=add(host,'details');add(list,'summary','Zutaten ('+s.ingredients.length+')');
  for(const item of s.ingredients){
   const card=add(list,'div');
   thumbnail(card,db,item.snapshot.productImageId,item.snapshot.name);
+  if(foods&&!byId(foods,item.snapshot.foodId))add(card,'small','Produkt nicht mehr in der Datenbank').className='muted';
   add(card,'span',item.snapshot.name+' · '+item.amount+' '+diaryUnits(item.snapshot).find(u=>u.id===item.unitId)?.label);
  }
 }
@@ -270,7 +287,7 @@ export async function chooseRecipe(host,db,nav,day,meal,collapsed){
    action(box,(r.favorite?'★ ':'')+r.name,async()=>{
     host.inert=true;
     try{
-     const row=await saveDraft(db,fromRecipe(day.date,meal.id,r,data.categories));
+     const row=await saveDraft(db,fromRecipe(day.date,meal.id,r,data.categories),null,data);
      nav.visit({page:'today',date:day.date,mealId:meal.id,view:'draft',id:row.id,collapsed});
     }catch(e){alert(e.message);}finally{host.inert=false;}
    });

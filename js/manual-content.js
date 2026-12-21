@@ -9,7 +9,7 @@ export const chapters=[
  ['Navigation und Darstellung',[
   ['navigation','Ansichten und Verlauf',
    'Heute öffnet das Tagebuch, Produkte die Lebensmittelliste und Rezepte die Vorlagen. Statistik wertet Buchungen aus. Unter Menü erreichst du die weiteren Funktionen. Tippe auf Zurück oder Vor, um zwischen bereits besuchten Ansichten zu wechseln.',
-   'Zurück und Vor wechseln die Ansicht. Im Tagebuch stehen die abgerundete Marke für die Aufnahme und der schmale Strich für das Ziel. Das i öffnet Hilfe zur aktuellen Aufgabe. Schließen führt zur unveränderten Ansicht zurück. Bestätige das Verwerfen nur, wenn du deine Eingaben tatsächlich aufgeben willst. Bei laufenden Speichervorgängen warte auf die Rückmeldung.'],
+   'Neue Ansichten beginnen oben. Zurück und Vor stellen die vorherige Position wieder her. Nach der Bearbeitung kommst du zur bisherigen Stelle oder Mahlzeit zurück. Im Tagebuch stehen die abgerundete Marke für die Aufnahme und der schmale Strich für das Ziel. Das i öffnet Hilfe zur aktuellen Aufgabe. Schließen führt zur unveränderten Ansicht zurück. Bestätige das Verwerfen nur, wenn du deine Eingaben tatsächlich aufgeben willst. Bei laufenden Speichervorgängen warte auf die Rückmeldung.'],
   ['menu','Menü und Suche',
    'Suche zum Beispiel nach „Bilder“ oder „ZIP“. Die Treffer zeigen den Weg zur Funktion. Über die Einträge im Menüpfad kommst du zurück. Unter Einstellungen findest du Erscheinungsbild und App-Informationen.'],
   ['manual','Benutzerhandbuch verwenden',
@@ -17,7 +17,11 @@ export const chapters=[
  ]],
  ['Lebensmittelverwaltung',[
   ['foods','Produkte finden',
-   'Suche nach Name, Marke, Kategorie oder Kennung. Nutze Filter etwa für Favoriten, fehlende Bilder oder mögliche Duplikate. Sortiere alphabetisch oder nach Änderungen. Über Bearbeiten öffnest du das Produkt. Archivierte Produkte findest du über den Filter oder unter Menü im Archiv.'],
+   'Suche nach Name, Marke, Kategorie oder Kennung. Nutze Filter etwa für Favoriten, fehlende Bilder oder mögliche Duplikate. Sortiere alphabetisch oder nach Änderungen. Über Bearbeiten öffnest du das Produkt. Archivierte Produkte findest du über den Filter oder unter Menü im Archiv.',
+   'Unter Verwalten markierst du Produkte einzeln oder über Alle sichtbaren Treffer auswählen. Die Auswahl bleibt beim Filtern bestehen. Achte auf ausgeblendete Produkte. Auswahl aufheben entfernt alle Haken.',
+   'Mit Kategorie kannst du eine vorhandene Kategorie wählen, einen eigenen Namen eingeben oder die Zuordnung entfernen. Prüfe je Produkt die bisherige und neue Kategorie und bestätige einmal. Andere Produkte behalten ihre Kategorien.',
+   'Mögliche Duplikate sind Vergleichsgruppen. Vergleiche Marke, Variante, Kennung, Packung, Bilder, Bezugsbasis, Werte und Einheiten. Entscheide selbst, welche Produkte du behältst. Es gibt keine automatische Zusammenführung.',
+   'Löschen zeigt dir die Auswahl vor der Bestätigung. Bei mehreren Produkten ist eine geprüfte externe Vollsicherung nötig. Bei Konflikten bleibt der Bestand erhalten. Prüfe die Auswahl erneut.'],
   ['product','Produkt erfassen und ändern',
    'Wähle + Lebensmittel oder in der Auswahl + Neues Produkt erfassen. Der Produktname ist Pflicht. Nutze Marke, Variante und Kategorie zur Unterscheidung. Packungsgröße und Notizen sind optionaler Text. Favorit erleichtert die spätere Auswahl.',
    'Prüfe Nährwertbasis und Werte vor dem Speichern. Fotos und KI sind optional. Prüfe bei einer Duplikatwarnung, ob es wirklich ein anderes Produkt ist. Geänderte Nährwerte gelten für neue Auswahlen. Bereits gebuchte Angaben bleiben erhalten.',
@@ -50,7 +54,7 @@ export const chapters=[
   ['pick','Produkt wählen',
    'Suche das Lebensmittel oder begrenze die Liste auf Favoriten. Bei fehlendem Treffer öffnet + Neues Produkt erfassen den vollständigen Editor. Die Auswahl allein erzeugt keine Buchung.'],
   ['entry','Verzehr eintragen oder ändern',
-   'Trage eine positive Menge, passende Einheit und gültige Uhrzeit ein. Eine Notiz ist optional. Prüfe die Vorschau und wähle Hinzufügen. Mit Hinzufügen & weiteres Lebensmittel gelangst du danach zur Auswahl zurück.',
+   'Trage eine positive Menge, passende Einheit und gültige Uhrzeit ein. Eine Notiz ist optional. Nutze Speichern neben der Notiz oder die Schaltfläche unter der Vorschau. Beide prüfen und speichern denselben Eintrag. Mit Hinzufügen & weiteres Lebensmittel gelangst du danach zur Auswahl zurück.',
    'Beim Bearbeiten kannst du Verzehrdatum und Mahlzeit prüfen und ändern. Grundlage bleibt der gespeicherte Stand. Bei älteren Einträgen kann eine ausdrücklich aktuelle Bildvorschau erscheinen. Sie belegt kein historisches Foto.']
  ]],
  ['Küchengefäße',[
@@ -61,7 +65,7 @@ export const chapters=[
  ['Gerichtszubereitung und Verzehrerfassung',[
   ['draft','Zubereitung und Zutaten',
    'Starte bei der Mahlzeit ein neues Gericht oder wähle eine Vorlage. Gib einen Namen ein. Öffne Zutat hinzufügen, suche ein Produkt und trage Menge und Einheit ein. Nutze bei Bedarf Favoriten, zuletzt verwendete Produkte oder + Neues Produkt erfassen. Prüfe bei jeder Zutat den Bezugszustand, etwa roh oder gekocht.',
-   'Bei einer neuen Nährwertversion kannst du die gespeicherte Grundlage behalten oder nach Bestätigung wechseln und die Menge neu angeben. Bestätige archivierte Zutaten nur bei beabsichtigter Weiterverwendung. Ersetze fehlende Zutaten.',
+   'Bei einer neuen Nährwertversion kannst du die gespeicherte Grundlage behalten oder nach Bestätigung wechseln und die Menge neu angeben. Bestätige archivierte Zutaten nur bei beabsichtigter Weiterverwendung. Bei „Produkt nicht mehr in der Datenbank“ bleibt die Berechnung mit den gespeicherten Werten möglich. Optional wählst du ein anderes Produkt unter Produkt neu zuordnen. Erst nach Bestätigung gelten dessen Werte für diese Zutat. Gib Menge und Einheit neu an. Frühere Buchungen bleiben erhalten.',
    'Entwürfe werden während der Eingabe gespeichert. Achte auf „Entwurf gespeichert“. Über offene Entwürfe setzt du die Arbeit fort. Bei einem Speicherfehler bleibe in der Ansicht und prüfe die Meldung. Entwurf verwerfen führt zur geschützten Löschfunktion.'],
   ['serving','Wiegen, Portionen und Buchung',
    'Für Gewicht gib das fertige Netto- oder Bruttogewicht korrekt zum Gefäß an. Prüfe bei Vorlagen das tatsächliche Endgewicht und bestätige es, wenn gefordert. Bei Portionen sind Gesamtzahl und eigener Anteil maßgeblich. Alle verwendeten Mengen müssen positiv sein.',
@@ -89,7 +93,7 @@ export const chapters=[
   ['stats','Zeiträume und Auswertung',
    'Statistik beginnt mit dem laufenden Monat. Wähle eine Berichtsart und ein Datum im gewünschten Zeitraum. Eine Kalenderwoche reicht von Montag bis Sonntag und kann zum benachbarten Wochenjahr gehören. Für einen Sammelbericht merke mit + Weiteren Zeitraum wählen den aktuellen Abschnitt vor und stelle anschließend den nächsten ein.',
    'Tages-, Wochen- und Monatsberichte zeigen Energie in kcal sowie Eiweiß, Fett, Kohlenhydrate, Ballaststoffe und Salz in Gramm. Schalte Diagramme und den Anhang mit Lebensmitteln, Gerichten und Verzehrmengen nach Bedarf zu. Der Anhang gliedert die Einträge nach Datum und Mahlzeiten.',
-   'Ein Gedankenstrich steht für einen fehlenden Wert. Das Größer-gleich-Zeichen kennzeichnet einen bekannten Mindestwert. Die Spalte Tage im Mittel zeigt, wie viele Tage zu einem Tagesmittel beitragen. Diagramme lassen Tage ohne vollständigen Wert frei. Zielwerte und Toleranzen erscheinen gemäß der gespeicherten Zuordnung zum jeweiligen Tag.'],
+   'Ein Gedankenstrich steht für einen fehlenden Wert. Das Größer-gleich-Zeichen kennzeichnet einen bekannten Mindestwert. Die Spalte Tage im Mittel zeigt, wie viele Tage zu einem Tagesmittel beitragen. Diagramme und Tagesmittel enthalten auch bekannte Mengen bei fehlenden Einzelangaben. Für jeden Nährwert zählen nur Tage mit mindestens einer Angabe, auch einer echten Null. Tage ohne Angabe bleiben frei. Zielwerte und Toleranzen erscheinen gemäß der gespeicherten Zuordnung zum jeweiligen Tag.'],
   ['pdf','PDF sichern, teilen oder drucken',
    'Erstelle die PDF und tippe auf PDF sichern. Mit PDF öffnen und drucken öffnest du die Vorschau. Auf dem iPhone wähle über Teilen die Aktion In Dateien sichern oder Drucken. PDF teilen erscheint direkt, wenn dein Gerät die Dateifreigabe unterstützt.',
    'Die App erzeugt die Datei lokal. Speichere sie vor dem Verlassen der Ansicht. Sie gehört nicht zur Datensicherung. Prüfe vor der Weitergabe, ob der Empfänger deine persönlichen Angaben sehen darf. Bei Platzproblemen wähle weniger Zeiträume oder weniger Details.']
@@ -123,7 +127,7 @@ export const chapters=[
  ]],
  ['Datensicherung und Wiederherstellung',[
   ['backup','Datensicherung erstellen',
-   'Wähle im Menü Datensicherung und Datensicherung erstellen. Sichere die vollständige, unverschlüsselte ZIP geschützt außerhalb der App. Sie enthält auch Bilder, Historien, Entwürfe und persönliche Einstellungen. Separate interne Sicherungsarchive sind nicht rekursiv enthalten. Prüfe, dass die Datei am gewünschten Ort tatsächlich lesbar ist.',
+   'Wähle im Menü Datensicherung und Datensicherung erstellen. Sichere die vollständige, unverschlüsselte ZIP geschützt außerhalb der App. Sie enthält auch Bilder, Historien, Entwürfe und persönliche Einstellungen. Benötigte Bilder gelöschter Produkte zählen zur Historie und werden nicht erneut optimiert. Separate interne Sicherungsarchive sind nicht rekursiv enthalten. Prüfe, dass die Datei am gewünschten Ort tatsächlich lesbar ist.',
    'Unter Sicherungsstatus siehst du den letzten vermerkten Export und eine Schätzung. Das bestätigt keine externe Ablage. Für ZIP und entpackte Daten gelten jeweils 512 MiB.'],
   ['restore','Daten wiederherstellen',
    'Schließe weitere Fenster. Wähle Daten wiederherstellen und die vollständige ZIP. Prüfe Quelle, Zeitpunkt und Anzahl der Datensätze. Bei einer Warnung zur Umgebung kläre die Herkunft vor dem Fortfahren. Verwende nur vertrauenswürdige Sicherungen.',
@@ -132,7 +136,7 @@ export const chapters=[
  ]],
  ['Archivierung und Löschfunktionen',[
   ['archive','Archiv und Reaktivierung',
-   'Archiviere selten benötigte Produkte, Vorlagen und Zielprofile, wenn du sie behalten möchtest. Unter Archiv kannst du Details prüfen und Einträge reaktivieren. Auch eine archivierte Vorlage kann Zutaten und Bilder benötigen.'],
+   'Archiviere selten benötigte Produkte, Vorlagen und Zielprofile, wenn du sie behalten möchtest. Unter Archiv kannst du Details prüfen und Einträge reaktivieren. Löschen entfernt das Produkt endgültig aus der Liste. Eigenständig gespeicherte Zutaten, Buchungen und benötigte Bildhistorien bleiben erhalten. Bei einer unsicheren Berechnungsgrundlage sperrt die App die Löschung.'],
   ['reset','Daten zurücksetzen',
    'Öffne unter Speicherverwaltung den gewünschten Bereich. Prüfe vor dem Löschen Produkte, Zeiträume im Tagebuch, Historien, Zielprofile oder einzelne Küchendaten. Bei Einstellungen prüfe genau die gewählte Option und gegebenenfalls das Ersatzziel. Umfang prüfen zeigt Auswirkungen und Sicherheitsstufe.',
    'Je nach Umfang sind Bestätigung, extern geprüfte Vollsicherung und die Eingabe des angezeigten Wortes erforderlich. Bei Unsicherheit brich ab. Benötigte Bilder, offene Entwürfe oder unklare Abhängigkeiten können den Vorgang sperren. Lösche keine Daten, um eine Sperre zu umgehen.'],
@@ -150,7 +154,7 @@ export const chapters=[
  ]],
  ['Häufig gestellte Fragen',[
   ['faq','Was tun, wenn etwas fehlt?',
-   'Keine Einheit auswählbar? Prüfe im Produkt die positive Menge passend zur Nährwertbasis. Kein Tagesmittel? Prüfe, ob vollständige Werte erfasst wurden. Kein Gericht in der Bilanz? Sieh unter den offenen Entwürfen nach.',
+   'Keine Einheit auswählbar? Prüfe im Produkt die positive Menge passend zur Nährwertbasis. Kein Tagesmittel? Prüfe, ob für den Nährwert überhaupt eine Menge erfasst wurde. Kein Gericht in der Bilanz? Sieh unter den offenen Entwürfen nach.',
    'Cloud-Datei nicht erreichbar? Prüfe die Verbindung und lade die Datei lokal. Eine Cloud-Meldung allein belegt keinen Defekt der Sicherung. Bei einem Prüfungsfehler behalte das Original und notiere die Meldung.',
    'Daten nach einem Wechsel scheinbar leer? Prüfe Adresse, Browser und Installation. Starte keine Wiederherstellung auf Verdacht. Bei widersprüchlichen Änderungen schließe andere Fenster und öffne die betroffene Ansicht neu.']
  ]]

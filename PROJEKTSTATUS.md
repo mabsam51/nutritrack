@@ -1,5 +1,15 @@
 # NutriTrack – Projektstatus
 
+## 0.4.4-b012 · Lokal geprüfter PROD-Kandidat
+
+[K01 bis K06, technische Entscheidung und Nachweismatrix](docs/0.4.4/B012.md) · [Prüfergebnisse](TESTPLAN.md#nt044-b012)
+
+- DEV-Ausgangsstand auf `develop/0.4.4` ist `6b13408ee3c1b01623c768d05b1e9661a45bdac3`, Tree `d13015ef15ec8ba117ee455cc54148e285fd9190`, 112 Dateien. Kein früherer integrierter b012.
+- PROD weiterhin b011 über `prod-pages` bei `04dd40c425eb087c697c860f279da73ce2b2bf24`. TEST weiterhin b009 bei `0ee56565abc3dd7ca343042b43caed716aa644c5`. Quell-main unverändert bei `d18c23ba59e960c4d6af874d52814f29839891c5`.
+- Externe Sicherung des K04-Nachweises bestätigt, ZIP-SHA-256 `b75a2456d6d3fc083ec1a92181060167e88ee27e85decd0d6306b8c16237c9e3`. Der genehmigte isolierte DB7-Nachweis gelang vor der Umsetzung. Der Kandidat enthält die kontrollierte Migration und alle sechs Maßnahmen. Das b011-Upgrade gelang isoliert. Persönliche Daten wurden nicht geöffnet.
+- Der Auftrag erlaubt nach beiden neuen Sicherungsbestätigungen die Integration und eine direkte Veröffentlichung auf dem bestehenden PROD-Zweig. Die externe Ablage des b012-Komplettpakets samt SHA-256 und die aktuelle persönliche PROD-Vollsicherung sind noch zu bestätigen. Weder Git-Integration noch Veröffentlichung oder native Abnahme von b012 sind hiermit belegt.
+- PS-01 bis PS-15 und MK-01 bis MK-15 gelten weiter. Risikostufe 4 wegen Historien, Datenbankwechsel und Transaktionen. Keine verifizierte Modellkonfiguration oder Kontingentangabe. Frühere offene Gerätepunkte bleiben erhalten.
+
 ## 0.4.4-b011 · In PROD veröffentlicht am 21.12.2026
 
 Vor der Veröffentlichung bestätigte der Auftraggeber die dauerhafte externe Ablage des vollständigen b011-Kandidatenarchivs einschließlich SHA-256-Datei und die vollständige aktuelle externe Sicherung der persönlichen PROD-Daten aus b010. Kandidatenarchiv-SHA-256 `e8ad5ce67329e6b2fa0005dd8182a68deba63aa2ce63d65fada05d86922accff`.

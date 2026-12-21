@@ -24,7 +24,7 @@ const entries = [
  ['optimization', 'Bildoptimierung', 'storage', 'Fotos komprimieren Speicherplatz'],
  ['reset', 'Daten zurücksetzen', 'storage', 'Löschen Daten Werksreset'],
  ['resetDiary', 'Tagebuch', 'reset', 'Löschen Zeitraum Ernährungstagebuch'],
- ['resetFoods', 'Lebensmittel', 'reset', 'Löschen Produkte Nährwerte'],
+ ['resetFoods', 'Lebensmittel', 'reset', 'Löschen Produkte Nährwerte Verwalten Duplikate Produktkategorie'],
  ['resetHistory', 'Historien', 'reset', 'Löschen Bildhistorie Nährwerthistorie'],
  ['resetProfiles', 'Zielprofile', 'reset', 'Löschen Makros'],
  ['resetSettings', 'Einstellungen zurücksetzen', 'reset', 'Löschen Matrix Prompt'],

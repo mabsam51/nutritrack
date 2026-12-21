@@ -1,5 +1,11 @@
 # nutritrack
 
+## 0.4.4-b012 · Lokal geprüft
+
+Produkte → Verwalten bündelt Auswahl, Kategorien und Löschvorschau. Mehrere Produkte lassen sich nach einer gemeinsamen Sicherheitskopie entfernen. Gespeicherte Rezeptgrundlagen und benötigte historische Bilder bleiben erhalten. Unklare Abhängigkeiten blockieren den Vorgang. In der Statistik zählen je Nährwert alle Tage mit mindestens einer bekannten Menge. Beim Erfassen im Tagebuch ist Speichern auch direkt bei der Notiz möglich.
+
+Vor dem Update die Vollsicherung separat aufbewahren. Alte Fenster schließen und regulär aktualisieren. b011 kann die neue DB7 nicht öffnen. Keine Website-Daten löschen. [Nachtrag](docs/0.4.4/B012.md) · [Tatsächlicher Betriebsstand](PROJEKTSTATUS.md)
+
 ## 0.4.4-b009 · In TEST veröffentlicht
 
 Menü → KI-Funktionen bündelt Produkterfassung, Massenerfassung einschließlich Prompt-Einstellungen, Mahlzeitenschätzung, Referenzkarte und Hilfe. Die bisherigen Direkteinstiege bleiben erhalten. Am Kopf zeigt der kreisförmige Pfeil die Aktualisierungsfunktion. Die längliche Marke steht für die Aufnahme, der Strich für das Ziel.
