@@ -1,13 +1,30 @@
 # NutriTrack – Projektstatus
 
-## 0.4.4-b012 · Lokal geprüfter PROD-Kandidat
+## 0.4.4-b012 · In PROD veröffentlicht am 21.12.2026
+
+Die beiden ausstehenden Bestätigungen erfolgten vor Git-Integration und Veröffentlichung. Der Auftraggeber bestätigte die dauerhafte externe Ablage des b012-Komplettpakets einschließlich SHA-256-Datei und die vollständige aktuelle externe Sicherung seines persönlichen PROD-Datenbestands. SHA-256 des bestätigten Pakets `fa75a98f94e9472f470ea19d504a8788f2fd3c30019b2571a2a504c944269449`.
+
+| Bezug | Verifizierter Stand |
+| --- | --- |
+| Implementierung auf develop/0.4.4 | `e417c7fc4e3a309e92c78e1e2686a426dae6d6c0`, Tree `70724d62052e2b7f6a00d6fffb2152e9104f7276`, 115 Dateien |
+| [PROD](https://mabsam51.github.io/nutritrack/) über prod-pages | `22582d56b8c2adab1fcb08c2b6c811cb467fdd0a`, Tree `f56da72f5a7c34aab99b041540c3d4fa572d39d8`, 68 Dateien |
+| Alleiniger Vorgänger der Veröffentlichung | b011, `04dd40c425eb087c697c860f279da73ce2b2bf24` |
+| GitHub Pages | [Lauf 50913382684](https://github.com/mabsam51/nutritrack/actions/runs/50913382684), Build 1490234052, Deployment 8740821013 erfolgreich |
+| TEST | b009, `0ee56565abc3dd7ca343042b43caed716aa644c5` |
+| Quell-main | `d18c23ba59e960c4d6af874d52814f29839891c5` |
+
+Eine direkte Veröffentlichung ohne TEST-Zwischenstand. GitHub bestätigte den geprüften Dateibaum. Der neutrale PROD-Commit enthält nur Anwendungsressourcen, Lizenz und leere .nojekyll. Adresse und Pages-Quelle blieben gleich. [Prüfung und Zugriffsgrenzen](TESTPLAN.md#nt044-b012-prod).
+
+Beim regulären Start der aktualisierten App erfolgt der kontrollierte Wechsel auf DB7. Auf persönliche Daten wurde nicht zugegriffen. Die tatsächliche Migration auf dem Gerät und die praktische Abnahme von b012 sind offen. Die externe Sicherung aus b011 getrennt behalten. Nach der Migration kann b011 den Bestand nicht mehr öffnen. Bei Blockierung alte Fenster schließen, neu starten und bei fortbestehendem Fehler die Meldung sichern. Keine Website-Daten löschen.
+
+### Historischer Stand vor der Veröffentlichung von b012
 
 [K01 bis K06, technische Entscheidung und Nachweismatrix](docs/0.4.4/B012.md) · [Prüfergebnisse](TESTPLAN.md#nt044-b012)
 
 - DEV-Ausgangsstand auf `develop/0.4.4` ist `6b13408ee3c1b01623c768d05b1e9661a45bdac3`, Tree `d13015ef15ec8ba117ee455cc54148e285fd9190`, 112 Dateien. Kein früherer integrierter b012.
-- PROD weiterhin b011 über `prod-pages` bei `04dd40c425eb087c697c860f279da73ce2b2bf24`. TEST weiterhin b009 bei `0ee56565abc3dd7ca343042b43caed716aa644c5`. Quell-main unverändert bei `d18c23ba59e960c4d6af874d52814f29839891c5`.
+- Vor der Freigabe lag PROD auf b011 über `prod-pages` bei `04dd40c425eb087c697c860f279da73ce2b2bf24`. TEST weiterhin b009 bei `0ee56565abc3dd7ca343042b43caed716aa644c5`. Quell-main unverändert bei `d18c23ba59e960c4d6af874d52814f29839891c5`.
 - Externe Sicherung des K04-Nachweises bestätigt, ZIP-SHA-256 `b75a2456d6d3fc083ec1a92181060167e88ee27e85decd0d6306b8c16237c9e3`. Der genehmigte isolierte DB7-Nachweis gelang vor der Umsetzung. Der Kandidat enthält die kontrollierte Migration und alle sechs Maßnahmen. Das b011-Upgrade gelang isoliert. Persönliche Daten wurden nicht geöffnet.
-- Der Auftrag erlaubt nach beiden neuen Sicherungsbestätigungen die Integration und eine direkte Veröffentlichung auf dem bestehenden PROD-Zweig. Die externe Ablage des b012-Komplettpakets samt SHA-256 und die aktuelle persönliche PROD-Vollsicherung sind noch zu bestätigen. Weder Git-Integration noch Veröffentlichung oder native Abnahme von b012 sind hiermit belegt.
+- Der Auftrag erlaubt nach beiden neuen Sicherungsbestätigungen die Integration und eine direkte Veröffentlichung auf dem bestehenden PROD-Zweig. Beide Bestätigungen lagen zum Zeitpunkt der Kandidatenprüfung noch nicht vor und wurden anschließend erteilt.
 - PS-01 bis PS-15 und MK-01 bis MK-15 gelten weiter. Risikostufe 4 wegen Historien, Datenbankwechsel und Transaktionen. Keine verifizierte Modellkonfiguration oder Kontingentangabe. Frühere offene Gerätepunkte bleiben erhalten.
 
 ## 0.4.4-b011 · In PROD veröffentlicht am 21.12.2026

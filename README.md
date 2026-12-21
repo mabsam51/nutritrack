@@ -1,6 +1,6 @@
 # nutritrack
 
-## 0.4.4-b012 · Lokal geprüft
+## 0.4.4-b012 · [In PROD veröffentlicht](https://mabsam51.github.io/nutritrack/)
 
 Produkte → Verwalten bündelt Auswahl, Kategorien und Löschvorschau. Mehrere Produkte lassen sich nach einer gemeinsamen Sicherheitskopie entfernen. Gespeicherte Rezeptgrundlagen und benötigte historische Bilder bleiben erhalten. Unklare Abhängigkeiten blockieren den Vorgang. In der Statistik zählen je Nährwert alle Tage mit mindestens einer bekannten Menge. Beim Erfassen im Tagebuch ist Speichern auch direkt bei der Notiz möglich.
 

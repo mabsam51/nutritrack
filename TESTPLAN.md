@@ -1,9 +1,18 @@
 # Testplan
 
+<a id="nt044-b012-prod"></a>
+## 0.4.4-b012 · PROD-Bereitstellungsprüfung
+
+- PASS · Gesichertes Komplettpaket und lokaler Arbeitsstand stimmen überein. Alle 115 DEV-Dateien und alle 68 PROD-Dateien anhand von Pfaden, Inhalten und Git-Objekten geprüft. Keine privaten Prüfdaten oder internen Projektunterlagen im PROD-Baum. Neutrale Identität für Autor und Committer. Kein zusätzlicher Elterncommit.
+- PASS · GitHub Pages bestätigte [Lauf 50913382684](https://github.com/mabsam51/nutritrack/actions/runs/50913382684), Build 1490234052 und Deployment 8740821013 für `22582d56b8c2adab1fcb08c2b6c811cb467fdd0a`. Status erfolgreich um 22:22:27 UTC. TEST und main unverändert.
+- PASS · Isoliertes Chromium 156.0.8078.79 mit dem exakten PROD-Git-Baum unter lokal nachgebildeter HTTPS-Adresse. b012, PROD-Manifest, ausgeblendetes Umgebungskennzeichen, alle 66 Cachepfade per SHA-256, Offline-Neustart und IndexedDB 7 mit 13 Stores geprüft.
+- Zugriff gesperrt · Der HTTPS-Tunnel für den öffentlichen Abruf meldete HTTP 403. Zu Pages-Artefakt 17485944421 liegen die GitHub-Metadaten vor. Der Download wurde ebenfalls abgewiesen. Keine unabhängige Byteprüfung der live ausgelieferten Antwort oder des Artefakt-ZIP.
+- NOT RUN · Native iPhone-Prüfung von b012, native Wiederherstellung und F-008 unter realer Speicherlast. Die früheren offenen Praxispunkte gelten weiter.
+
 <a id="nt044-b012"></a>
 ## 0.4.4-b012 · Gezielte Abnahme
 
-[Nachweismatrix mit Methoden, Ergebnissen und Prüfgrenzen](docs/0.4.4/B012.md#nachweismatrix). Der isolierte Nachweis vor Implementierung sowie die Gruppen A bis F sind im technischen Prüfumfang bestanden. Getrennt erfasst sind die b011-Negativkontrolle und der korrigierte Testvergleich zur Bildoptimierung. Veröffentlichung und native Abnahme sind offen.
+[Nachweismatrix mit Methoden, Ergebnissen und Prüfgrenzen](docs/0.4.4/B012.md#nachweismatrix). Der isolierte Nachweis vor Implementierung sowie die Gruppen A bis F sind im technischen Prüfumfang bestanden. Getrennt erfasst sind die b011-Negativkontrolle und der korrigierte Testvergleich zur Bildoptimierung. Die Veröffentlichung ist oben belegt. Die native Abnahme steht aus.
 
 Praktisch nach erfolgreichem Update prüfen
 

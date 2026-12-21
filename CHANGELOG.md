@@ -1,8 +1,8 @@
 # Änderungshistorie
 
-## 0.4.4-b012 · Lokal geprüfter Kandidat
+## 0.4.4-b012 · PROD am 21.12.2026
 
-[Nachtrag K01 bis K06](docs/0.4.4/B012.md). Bekannte Mengen in Diagrammen und Tagesmitteln, zusätzlicher Speicherknopf, zentrale Scrollsteuerung, unabhängige Produktlöschung, gruppierte Mehrfachauswahl und gemeinsame Kategorienpflege. Die kontrollierte Migration auf DB7 schützt die neuen historischen Zuordnungen. Direkte PROD-Veröffentlichung nach bestätigten Sicherungen vorgesehen.
+[Nachtrag K01 bis K06](docs/0.4.4/B012.md). Bekannte Mengen in Diagrammen und Tagesmitteln, zusätzlicher Speicherknopf, zentrale Scrollsteuerung, unabhängige Produktlöschung, gruppierte Mehrfachauswahl und gemeinsame Kategorienpflege. Die kontrollierte Migration auf DB7 schützt die neuen historischen Zuordnungen. Nach bestätigten Sicherungen direkt über prod-pages veröffentlicht. [Bereitstellungsprüfung](TESTPLAN.md#nt044-b012-prod). TEST führt weiterhin b009.
 
 ## 0.4.4-b011 · PROD am 21.12.2026
 

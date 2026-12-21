@@ -1,8 +1,8 @@
 # Roadmap
 
-## 0.4.4-b012 · Direkte Veröffentlichung vorgesehen
+## 0.4.4-b012 · In PROD veröffentlicht
 
-K01 bis K06 einschließlich der genehmigten DB7-Migration sind lokal umgesetzt und gezielt geprüft. [Nachweismatrix](docs/0.4.4/B012.md). Vor Git und PROD stehen die beiden Sicherungsbestätigungen aus. TEST bleibt auf b009. Gerätekontrolle folgt nach erfolgreicher Veröffentlichung.
+K01 bis K06 einschließlich der genehmigten DB7-Migration sind lokal umgesetzt und gezielt geprüft. [Nachweismatrix](docs/0.4.4/B012.md). Nach beiden Sicherungsbestätigungen wurde b012 direkt veröffentlicht. TEST bleibt auf b009. Die praktische Gerätekontrolle steht aus.
 
 ## 0.4.4-b011
 
