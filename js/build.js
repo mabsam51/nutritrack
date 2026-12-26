@@ -1,6 +1,6 @@
 (() => {
-  const version = '0.4.4';
-  const build = version + '-b012';
+  const version = '0.4.5';
+  const build = version + '-b001';
   const production = 'https://mabsam51.github.io';
   const testing = 'https://nutritrack-testing.github.io';
   const loopback = ['localhost', '127.0.0.1', '[::1]'];

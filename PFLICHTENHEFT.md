@@ -1,5 +1,20 @@
 # NutriTrack – Pflichtenheft 1.0
 
+<a id="nt045-b001"></a>
+## 0.4.5-b001 · Verbindlicher Nachtrag zur Bedienung
+
+Der Nachtrag präzisiert die Bedienung ab diesem Entwicklungsstand. Die ursprünglichen Festlegungen und ihre Nachweise bleiben historisch erhalten.
+
+| Anforderung | Verbindliches Verhalten |
+| --- | --- |
+| UI-045-01 | Im Tagebuch ersetzt die neue Anordnung die bisherigen Speicherpositionen aus K02. Direkt unter der vollbreiten Notiz stehen vor der Vorschau „Speichern“ und darunter „Hinzufügen & weiteres Lebensmittel“. Beide buchen genau einmal über dieselbe Validierung und Transaktion. Die erste Aktion kehrt zum Tag zurück, die zweite öffnet die Produktauswahl am gleichen Datum zur gleichen Mahlzeit. Beim Bearbeiten aktualisiert nur „Speichern“ die vorhandene ID. |
+| UI-045-02 | Das optionale Rezeptfeld heißt „Gewicht des fertigen Gerichts ohne Gefäß (g)“. Feld, Berechnung, Brutto- und Nettogewicht sowie Tara bleiben bestehen. |
+| UI-045-03 | „Offene Entwürfe“ ist direkt im Menü mit aktueller Anzahl einschließlich null und über die Suche verfügbar. Alle offenen Zubereitungen erscheinen unabhängig vom Tagebuchdatum mit Gericht, Datum, Mahlzeit und letzter Änderung, neueste zuerst. Fortsetzen öffnet denselben Entwurf. Verwerfen bleibt an Umfangsprüfung, Sicherheitsstufen, Bestätigungen und Konfliktschutz gebunden. Beim Aufruf nach Speichern, Buchen oder Verwerfen werden Liste und Zähler neu gelesen. Die Tagebuchübersicht bleibt erhalten. |
+| UI-045-04 | Der untere Reiter heißt „Tagebuch“. „Heute“ im Datumswechsel, Routen, Datumsauswahl und Verlauf bleiben bestehen. |
+| UI-045-05 | Bei der normalen Datensicherung erscheint erst nach erfolgreicher Prüfung genau eine Ausgabe. Mit Dateifreigabe heißt sie „ZIP teilen / in Dateien sichern“, sonst „ZIP speichern“. Abbruch lässt erneutes Teilen zu. Bei einem Fehler bleibt dieselbe Datei zum bewussten Speichern bereit. Kein automatischer Download. Andere ZIP-Wege bleiben getrennt. |
+
+Keine neue Datenhaltung. NutriTrackDB 7, 13 Stores, zwölf exportierte Stores, Format 1 und je 512 MiB für ZIP und entpackten Inhalt bleiben bestehen. [Prüfnachweise](TESTPLAN.md#nt045-b001)
+
 ## 0.4.4-b012 · Genehmigte Änderung der Löschregel
 
 [Der Nachtrag K01 bis K06](docs/0.4.4/B012.md) ist verbindlich. K04 ersetzt die bisherige pauschale Sperre bei Rezeptabhängigkeiten einschließlich G1-E06 ausschließlich für nachweislich eigenständige Grundlagen. Das historische Ergebnis sowie benötigte Bildketten bleiben erhalten. Unklare Zustände sperren die gesamte Löschung. Die nach erfolgreichem isoliertem Nachweis genehmigte DB7 behält alle 13 Stores und Backupformat 1 bei.

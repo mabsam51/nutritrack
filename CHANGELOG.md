@@ -1,5 +1,9 @@
 # Änderungshistorie
 
+## 0.4.5-b001 · Für die direkte Veröffentlichung freigegeben
+
+[UI-045-01 bis UI-045-05](PFLICHTENHEFT.md#nt045-b001) bündeln die Speicheraktionen im Tagebuch, präzisieren das Rezeptgewicht, ergänzen eine zentrale Entwurfsliste, benennen den unteren Reiter um und vereinfachen die Ausgabe der Vollsicherung. Handbuch, Kontexthilfe und PDF verwenden dieselbe aktualisierte Quelle. [Technische Prüfung](TESTPLAN.md#nt045-b001). Direkte Veröffentlichung nach bestätigten Sicherungen genehmigt.
+
 ## 0.4.4-b012 · PROD am 21.12.2026
 
 [Nachtrag K01 bis K06](docs/0.4.4/B012.md). Bekannte Mengen in Diagrammen und Tagesmitteln, zusätzlicher Speicherknopf, zentrale Scrollsteuerung, unabhängige Produktlöschung, gruppierte Mehrfachauswahl und gemeinsame Kategorienpflege. Die kontrollierte Migration auf DB7 schützt die neuen historischen Zuordnungen. Nach bestätigten Sicherungen direkt über prod-pages veröffentlicht. [Bereitstellungsprüfung](TESTPLAN.md#nt044-b012-prod). TEST führt weiterhin b009.
@@ -496,6 +500,12 @@ Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/a
 Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funktionen beschreiben den damaligen Stand. „Entwicklung“ bezeichnet einen belegten Entwicklungsstand, „TEST“ eine Testbereitstellung und „PROD“ eine Produktivveröffentlichung. Fehlt ein verlässliches Datum für das jeweilige Ereignis, bleibt es offen. [Pflege und Prüfung](README.md#versionshistorie-pflegen)
 
 <!-- begin app-history -->
+### 0.4.5-b001 – Tagebuch, Entwürfe und Datensicherung
+PROD
+- **Neu** Das Menü zeigt alle offenen Entwürfe mit ihrer Anzahl. Du kannst einen Entwurf fortsetzen oder nach Prüfung verwerfen.
+- **Verbessert** Im Tagebuch stehen beide Speicheraktionen direkt unter der Notiz. Der untere Reiter heißt „Tagebuch“.
+- **Verbessert** Die Rezeptmaske benennt das fertige Gewicht ohne Gefäß. Für die geprüfte Datensicherung gibt es eine gemeinsame Ausgabe zum Teilen oder Speichern.
+
 ### 0.4.4-b012 – Produkte verwalten und Berichte auswerten
 PROD
 - **Korrigiert** Die sechs Diagramme und Tagesmittel berücksichtigen auch bekannte Mengen bei fehlenden Einzelangaben.

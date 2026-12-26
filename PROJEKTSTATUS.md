@@ -1,5 +1,23 @@
 # NutriTrack – Projektstatus
 
+## 0.4.5-b001 · Freigabe zur direkten Veröffentlichung
+
+Der Auftraggeber hat die dauerhafte externe Ablage des Kandidaten einschließlich SHA-256-Datei bestätigt und die Git-Integration auf `develop/0.4.5` sowie die direkte PROD-Veröffentlichung über `prod-pages` ohne öffentliche TEST-Stufe genehmigt. Auf die gesonderte Frage zur Ablage der aktuellen vollständigen persönlichen PROD-Sicherung als ZIP außerhalb von NutriTrack antwortete er „Ja, gespeichert“. Die persönliche Datei wurde von Codex weder geöffnet noch geprüft.
+
+Das Archiv `NutriTrack_0.4.5-b001_Lokaler_Kandidat.zip` mit SHA-256 `2016230e8886e244bbefd7a8efcc2b886497a3ac509a5e270b45b727cecfe8ae` enthält 115 Projektdateien und 31 Nachweisdateien. 19 Projektdateien unterscheiden sich von der Basis. Der Projektfingerabdruck vor der Freigabedokumentation lautet `1fc1e1c27484b380da842683245121c15715aa61089d1ce6c470222a0601af99`. Der öffentliche Historieneintrag erhält den Status PROD. Die tatsächliche Bereitstellung wird nach der Prüfung gesondert dokumentiert.
+
+### Prüfstand vor Freigabe und externer Sicherungsbestätigung
+
+Am **26.12.2026** hat der Auftraggeber die erfolgreiche praktische Prüfung von **0.4.4-b012** und die Erstellung einer aktuellen Datensicherung bestätigt. Bei der Kandidatenprüfung waren die externe Ablage und eine unabhängige Validierung noch nicht belegt. Frühere Sicherungsbestätigungen bleiben ihrem jeweiligen Stand zugeordnet. Die beim damaligen Release noch offene praktische Prüfung wird durch diese Rückmeldung fortgeschrieben. Es werden keine weiteren Einzelprüfungen abgeleitet.
+
+- DEV-Basis `develop/0.4.4` bei `49e039bd70f3659acb6d9630763b6e00667aab9e`, Tree `586fc407014e62a327bf57e25ce1bbc100806e4f`. Sauberer Arbeitsbaum mit 115 Dateien, SHA-256 `f46f48effac96295c0c06a0e073bae607528e3860f5ba3063361eadc71a4721e`.
+- PROD bleibt auf 0.4.4-b012, `prod-pages` bei `22582d56b8c2adab1fcb08c2b6c811cb467fdd0a`. TEST bleibt auf 0.4.4-b009, `main` im TEST-Repository bei `0ee56565abc3dd7ca343042b43caed716aa644c5`.
+- [UI-045-01 bis UI-045-05](PFLICHTENHEFT.md#nt045-b001) in einer getrennten lokalen Kopie umgesetzt und [technisch geprüft](TESTPLAN.md#nt045-b001). Kein Versionswechsel der Datenbank. Die Zuordnung des neuen Builds zu DB7 ergänzt die bestehende Plausibilitätsprüfung. Keine Änderung des Backupformats. Die genehmigte BLS-4.0-Konzeption und ihre T0-Machbarkeitsprüfung bleiben gesonderte Vorgänge.
+- PS-01 bis PS-15 gelten weiter. Das Übergabearchiv enthält die vollständige Arbeitskopie mit Manifest und getrennten Prüfnachweisen. Bei der Übergabe waren externe Ablage, Git-Integration, Veröffentlichung und praktische Abnahme von b001 noch offen.
+- MK-01 bis MK-15, Stufe 2. Die Eingriffe nutzen vorhandene Bedien-, Prüf- und Speicherwege. Kein Anlass zum Modellwechsel. Die genaue Modellvariante, eingestellte Denkleistung und das Restkontingent sind nicht unabhängig belegt.
+
+### Frühere Veröffentlichung und damaliger Prüfstand
+
 ## 0.4.4-b012 · In PROD veröffentlicht am 21.12.2026
 
 Die beiden ausstehenden Bestätigungen erfolgten vor Git-Integration und Veröffentlichung. Der Auftraggeber bestätigte die dauerhafte externe Ablage des b012-Komplettpakets einschließlich SHA-256-Datei und die vollständige aktuelle externe Sicherung seines persönlichen PROD-Datenbestands. SHA-256 des bestätigten Pakets `fa75a98f94e9472f470ea19d504a8788f2fd3c30019b2571a2a504c944269449`.

@@ -107,19 +107,89 @@ export async function buildBackupFromSnapshot(data,databaseVersion,progress=()=>
   compressionOptions:{level:3},streamFiles:true},m=>progress(m.percent));
  return {blob,name:backupName(source.name,date),counts};
 }
-export function renderBackup(panel,db,buttonLabel='Datensicherung erstellen',{sharedAnalysis=false,ai=false}={}){const root=document.createElement('section');panel.append(root);const make=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;root.append(e);return e};make('h2',ai?'Vollständiger KI-Export':'Datensicherung erstellen');make('p','ZIP mit Datenbank, gespeicherten Bildern und Historien. Nicht verschlüsselt. Sicher außerhalb der App ablegen.');const last=make('p','Letzter erstellter Export: –');const status=make('p','');status.setAttribute('role','status');const progress=make('progress','');progress.max=100;progress.hidden=true;const start=make('button',buttonLabel);start.type='button';start.disabled=!db||busy;const download=make('button','ZIP herunterladen');download.type='button';download.hidden=true;const share=make('button','ZIP teilen / in Dateien sichern');share.type='button';share.hidden=true;let result;
-const capacity=make('p','');
-capacity.hidden=true;
-const showCapacity=estimate=>{
- if(!root.isConnected)return;
- capacity.hidden=!estimate||estimate.ratio<0.7;
- capacity.textContent=capacity.hidden?'':estimate.message+' · Geschätzter entpackter Umfang: '+formatBytes(estimate.bytes)+
-  '. Für die Wiederherstellung gelten 512 MiB jeweils für die tatsächliche ZIP-Größe und den entpackten Inhalt.';
-};
-if(db&&!sharedAnalysis)estimateBackup(db).then(showCapacity).catch(()=>{});
-if(db)getSetting(db,'lastBackupExport').then(v=>{if(v)last.textContent='Letzter erstellter Export: '+new Date(v).toLocaleString('de-DE')}).catch(()=>{});
-start.onclick=async()=>{if(busy)return;busy=true;start.disabled=true;download.hidden=share.hidden=true;result=null;progress.hidden=false;progress.value=0;status.textContent=(ai?'KI-Export':'Datensicherung')+' wird erstellt und geprüft. App geöffnet lassen.';try{const original=await getSetting(db,'lastBackupExport');result=await buildBackup(db,p=>progress.value=p);status.textContent=(ai?'KI-Export bereit: ':'Datensicherung bereit: ')+result.name+' · '+formatBytes(result.blob.size)+'. Bitte außerhalb der App sichern.';download.hidden=false;const file=new File([result.blob],result.name,{type:'application/zip'});share.hidden=!(navigator.share&&navigator.canShare?.({files:[file]}));const now=new Date().toISOString();try{await setSetting(db,'lastBackupExport',now,original);last.textContent='Letzter erstellter Export: '+new Date(now).toLocaleString('de-DE')}catch{} }catch(e){status.textContent=(ai?'KI-Export':'Datensicherung')+' fehlgeschlagen: '+e.message;}finally{busy=false;start.disabled=false;progress.hidden=true;}};
-download.onclick=()=>{if(!result)return;const url=URL.createObjectURL(result.blob),a=document.createElement('a');a.href=url;a.download=result.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent='Download angefordert. Bitte prüfen, ob die ZIP-Datei gespeichert wurde.';};
-share.onclick=async()=>{if(!result)return;try{await navigator.share({files:[new File([result.blob],result.name,{type:'application/zip'})]});status.textContent='Teilen beendet. Bitte Zielordner prüfen.'}catch(e){status.textContent=e.name==='AbortError'?'Teilen abgebrochen. ZIP weiterhin bereit.':'Teilen fehlgeschlagen: '+e.message;}};
-return showCapacity;
+export function renderBackup(panel,db,buttonLabel='Datensicherung erstellen',{sharedAnalysis=false,ai=false}={}){
+ const root=document.createElement('section');panel.append(root);
+ const make=(tag,text)=>{
+  const e=document.createElement(tag);e.textContent=text;root.append(e);return e;
+ };
+ const button=text=>{
+  const e=make('button',text);e.type='button';return e;
+ };
+ make('h2',ai?'Vollständiger KI-Export':'Datensicherung erstellen');
+ make('p','ZIP mit Datenbank, gespeicherten Bildern und Historien. Nicht verschlüsselt. Sicher außerhalb der App ablegen.');
+ const last=make('p','Letzter erstellter Export: –');
+ const status=make('p','');status.setAttribute('role','status');
+ const progress=make('progress','');progress.max=100;progress.hidden=true;
+ const start=button(buttonLabel);start.disabled=!db||busy;
+ const shareLabel='ZIP teilen / in Dateien sichern';
+ // Nur der KI-Export behält zwei unabhängige Ausgabeaktionen.
+ const extraDownload=ai?button('ZIP herunterladen'):null;
+ if(extraDownload)extraDownload.hidden=true;
+ const output=button(shareLabel);output.hidden=true;
+ let result,shareFile;
+ const capacity=make('p','');
+ capacity.hidden=true;
+ const showCapacity=estimate=>{
+  if(!root.isConnected)return;
+  capacity.hidden=!estimate||estimate.ratio<0.7;
+  capacity.textContent=capacity.hidden?'':estimate.message+' · Geschätzter entpackter Umfang: '+formatBytes(estimate.bytes)+
+   '. Für die Wiederherstellung gelten 512 MiB jeweils für die tatsächliche ZIP-Größe und den entpackten Inhalt.';
+ };
+ if(db&&!sharedAnalysis)estimateBackup(db).then(showCapacity).catch(()=>{});
+ if(db)getSetting(db,'lastBackupExport').then(v=>{if(v)last.textContent='Letzter erstellter Export: '+new Date(v).toLocaleString('de-DE')}).catch(()=>{});
+ function fileForSharing({blob,name}){
+  try{
+   if(typeof navigator.share!=='function')return null;
+   const file=new File([blob],name,{type:'application/zip'});
+   return navigator.canShare?.({files:[file]})?file:null;
+  }catch{return null;}
+ }
+ start.onclick=async()=>{
+  if(busy)return;
+  busy=true;start.disabled=true;output.hidden=true;
+  if(extraDownload)extraDownload.hidden=true;
+  result=shareFile=null;progress.hidden=false;progress.value=0;
+  status.textContent=(ai?'KI-Export':'Datensicherung')+' wird erstellt und geprüft. App geöffnet lassen.';
+  try{
+   const original=await getSetting(db,'lastBackupExport');
+   result=await buildBackup(db,p=>progress.value=p);
+   status.textContent=(ai?'KI-Export bereit: ':'Datensicherung bereit: ')+result.name+' · '+formatBytes(result.blob.size)+'. Bitte außerhalb der App sichern.';
+   shareFile=fileForSharing(result);
+   output.textContent=shareFile?shareLabel:'ZIP speichern';
+   const now=new Date().toISOString();
+   try{
+    await setSetting(db,'lastBackupExport',now,original);
+    last.textContent='Letzter erstellter Export: '+new Date(now).toLocaleString('de-DE');
+   }catch{}
+   output.hidden=ai&&!shareFile;
+   if(extraDownload)extraDownload.hidden=false;
+  }catch(e){status.textContent=(ai?'KI-Export':'Datensicherung')+' fehlgeschlagen: '+e.message;}
+  finally{busy=false;start.disabled=false;progress.hidden=true;}
+ };
+ function download(){
+  if(!result)return;
+  const url=URL.createObjectURL(result.blob),a=document.createElement('a');
+  a.href=url;a.download=result.name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  status.textContent='Download angefordert. Bitte prüfen, ob die ZIP-Datei gespeichert wurde.';
+ }
+ if(extraDownload)extraDownload.onclick=download;
+ output.onclick=async()=>{
+  if(!shareFile)return download();
+  if(output.disabled)return;
+  output.disabled=start.disabled=true;
+  try{
+   await navigator.share({files:[shareFile]});
+   status.textContent='Teilen beendet. Bitte Zielordner prüfen.';
+  }catch(e){
+   if(e.name==='AbortError')status.textContent='Teilen abgebrochen. ZIP weiterhin bereit.';
+   else if(ai)status.textContent='Teilen fehlgeschlagen: '+e.message;
+   else{
+    shareFile=null;
+    output.textContent='ZIP speichern';
+    status.textContent='Teilen fehlgeschlagen. Die ZIP ist weiterhin bereit. Zum Herunterladen „ZIP speichern“ wählen.';
+   }
+  }finally{output.disabled=start.disabled=false;}
+ };
+ return showCapacity;
 }

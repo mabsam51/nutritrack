@@ -409,9 +409,6 @@ export async function renderDiary(panel,db,route,nav){
   const now=new Date();
   clock.value=entry?(validTime(entry.time)?entry.time:''):[now.getHours(),now.getMinutes()].map(x=>String(x).padStart(2,'0')).join(':');
   clock.required=true;
-  const noteRow=add(form,'div');noteRow.className='diary-save';
-  const note=field(noteRow,'Notiz','textarea');note.value=entry?.note??'';
-  const quick=add(noteRow,'button','Speichern');quick.type='submit';
   const date=entry&&field(form,'Verzehrdatum','input','date');
   const targetMeal=entry&&field(form,'Mahlzeit','select');
   let destination=day,loading=false,busy=false,dateGeneration=0;
@@ -421,11 +418,13 @@ export async function renderDiary(panel,db,route,nav){
    if(destination.meals.some(m=>m.id===preferred))targetMeal.value=preferred;
   }
   if(entry){date.value=day.date;date.required=true;choices(meal.id);}
+  const noteRow=add(form,'div');noteRow.className='diary-save';
+  const note=field(noteRow,'Notiz','textarea');note.value=entry?.note??'';
+  const save=add(noteRow,'button','Speichern');save.type='submit';
+  let more;
+  if(!entry){more=add(noteRow,'button','Hinzufügen & weiteres Lebensmittel');more.type='submit';}
   const preview=add(form,'section');preview.setAttribute('aria-live','polite');
   const message=add(form,'p');message.setAttribute('role','alert');
-  const save=add(form,'button',entry?'Änderungen speichern':'Hinzufügen');save.type='submit';
-  let more;
-  if(!entry){more=add(form,'button','Hinzufügen & weiteres Lebensmittel');more.type='submit';}
   const fingerprint=()=>JSON.stringify([amount.value,unit.value,clock.value,note.value,date?.value,targetMeal?.value]);
   const initial=fingerprint();
   const pickAgain=()=>visit('pick',meal,{anchor,query:route.query,favorites:route.favorites});
@@ -440,14 +439,14 @@ export async function renderDiary(panel,db,route,nav){
   }
   if(entry)date.onchange=async()=>{
    const generation=++dateGeneration;
-   loading=true;quick.disabled=save.disabled=true;targetMeal.disabled=true;
+   loading=true;save.disabled=true;targetMeal.disabled=true;
    try{
     const rows=await readDiaryStore(db,'diary');
     if(!form.isConnected||generation!==dateGeneration)return;
     destination=date.value===day.date?day:getDiaryDay(rows,date.value);
     choices(meal.id);message.textContent='';
    }catch(e){if(generation===dateGeneration)showError(message,e);}
-   finally{if(generation===dateGeneration){loading=false;quick.disabled=save.disabled=false;targetMeal.disabled=false;}}
+   finally{if(generation===dateGeneration){loading=false;save.disabled=false;targetMeal.disabled=false;}}
   };
   amount.oninput=unit.onchange=redraw;redraw();
   form.onsubmit=async event=>{

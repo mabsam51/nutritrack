@@ -1,5 +1,13 @@
 # nutritrack
 
+## 0.4.5-b001 · Freigegeben für PROD
+
+- **Tagebuch** öffnet die Tagesansicht. Mit **Heute** im Datumswechsel kommst du zum aktuellen Tag. Unter der Notiz speichert **Speichern** einmal und kehrt zum Tag zurück. **Hinzufügen & weiteres Lebensmittel** speichert einmal und öffnet die Auswahl für dieselbe Mahlzeit. Beim Bearbeiten wird die Buchung aktualisiert.
+- **Menü → Offene Entwürfe** zeigt die Anzahl aller offenen Zubereitungen und die zuletzt geänderte zuerst. Wähle **Fortsetzen** oder prüfe vor dem Verwerfen den Löschumfang. Bei Rezepten kannst du das Gewicht des fertigen Gerichts ohne Gefäß in Gramm angeben.
+- **Menü → Datensicherung → Datensicherung erstellen** prüft die ZIP vor der Ausgabe. Nutze **ZIP teilen / in Dateien sichern** oder **ZIP speichern**. Nach Abbruch ist die Datei auf der Seite weiterhin bereit. Schlägt das Teilen fehl, starte den Download bewusst über **ZIP speichern**. Prüfe anschließend die Datei am Zielort.
+
+[Lokaler Prüfstand](TESTPLAN.md#nt045-b001) · [Freigabestand](PROJEKTSTATUS.md)
+
 ## 0.4.4-b012 · [In PROD veröffentlicht](https://mabsam51.github.io/nutritrack/)
 
 Produkte → Verwalten bündelt Auswahl, Kategorien und Löschvorschau. Mehrere Produkte lassen sich nach einer gemeinsamen Sicherheitskopie entfernen. Gespeicherte Rezeptgrundlagen und benötigte historische Bilder bleiben erhalten. Unklare Abhängigkeiten blockieren den Vorgang. In der Statistik zählen je Nährwert alle Tage mit mindestens einer bekannten Menge. Beim Erfassen im Tagebuch ist Speichern auch direkt bei der Notiz möglich.
@@ -65,7 +73,7 @@ Am 17.12.2026 hat der Auftraggeber die Tageszuordnung des Ernährungs- und Train
 
 [Technische Prüfung (4/4)](TESTPLAN.md#lokale-prüfungen-042-b004) · [Bereitstellung (3/3) und Anwenderabnahme](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b004) · [Planung für b005](ROADMAP.md#planung-für-042-b005)
 
-- **Ernährungsziel für einen Tag ändern.** Wähle unter **Heute** das Datum und öffne in der Tagesbilanz **Ernährungsziel zuordnen**. Wähle das gewünschte Ziel, tippe auf **Für diesen Tag übernehmen**, prüfe Datum und Auswahl und bestätige mit **Übernehmen**. Das funktioniert auch für frühere und künftige Tage. Standardziel, Nährwertzielprofil und Lebensmittel bleiben unverändert.
+- **Ernährungsziel für einen Tag ändern.** Wähle unter **Tagebuch** das Datum und öffne in der Tagesbilanz **Ernährungsziel zuordnen**. Wähle das gewünschte Ziel, tippe auf **Für diesen Tag übernehmen**, prüfe Datum und Auswahl und bestätige mit **Übernehmen**. Das funktioniert auch für frühere und künftige Tage. Standardziel, Nährwertzielprofil und Lebensmittel bleiben unverändert.
 - **Eigene Grenzen übernehmen.** Bei „Individuell“ kopiert die App die unter **Menü → Einstellungen → Ernährungs- und Trainingsziel** gespeicherten Grenzen. Du kannst dieselbe Auswahl erneut bestätigen, um zwischenzeitlich geänderte Grenzen für diesen Tag zu übernehmen. „Ohne Toleranzbewertung“ schaltet die Bewertung nur für das gewählte Datum aus.
 - **Versionshistorie durchsuchen.** Unter **Menü → Einstellungen → Versionshistorie** steht der installierte Build oben. Suche nach Version, Build, Titel, Kategorie oder Änderung. Die Schaltflächen zum Auf- und Zuklappen wirken auf die Treffer. Die Historie ist nach erfolgreicher Installation offline verfügbar.
 
@@ -74,7 +82,7 @@ Am 17.12.2026 hat der Auftraggeber die Tageszuordnung des Ernährungs- und Train
 Am 16.12.2026 bestätigte der Anwender auf seinem iPhone in der öffentlichen TEST-Anwendung **44/44 Prüfpunkte in allen fünf Bereichen**. Die Abnahme ist abgeschlossen. Es gibt keine offenen Anwenderprüfpunkte, neu gemeldeten Fehler oder blockierenden Befunde. **PROD bleibt auf `0.4.1-b005`**. Die Produktivfreigabe für 0.4.2 steht aus.
 
 - Unter **Menü → Einstellungen → Ernährungs- und Trainingsziel** gilt zunächst **Body Recomposition**. Zur Wahl stehen auch Körperfettabbau, Muskelaufbau, Gewichtserhaltung, Individuell und Ohne Toleranzbewertung. Für individuelle Grenzen lässt sich eine Vorlage übernehmen. Gespeicherte eigene Werte bleiben beim Wechsel erhalten.
-- **Heute → Tagesbilanz** zeigt das Ernährungsziel und das Nährwertzielprofil getrennt. Das Profil liefert die manuell festgelegten Mengen. Das Ernährungsziel liefert nur die prozentualen Toleranzen. Ohne absolute Vorgabe gibt es keine Bewertung.
+- **Tagebuch → Tagesbilanz** zeigt das Ernährungsziel und das Nährwertzielprofil getrennt. Das Profil liefert die manuell festgelegten Mengen. Das Ernährungsziel liefert nur die prozentualen Toleranzen. Ohne absolute Vorgabe gibt es keine Bewertung.
 - Der erste gespeicherte Eintrag oder eine ausdrückliche Profilzuordnung hält das Ernährungsziel für den neuen Tag fest. Das gilt auch ohne Profil. Ein späterer Profilwechsel ändert nur die absoluten Vorgaben. Das Öffnen eines Tages speichert nichts. Altdaten behalten ihre bisherige Auswertung.
 - Im Energiering und in den drei Makrobalken markieren Punkt und Strich die Aufnahme und das genaue Ziel. Grün bedeutet optimal, Gelb tolerierbar und Rot deutliche Abweichung. Die App nennt den Status auch in Worten. Bei einer Mindestmenge von 200 g Eiweiß können 195 g im optimalen Bereich liegen und dennoch 5 g fehlen. Die Bereiche sind anwendungsspezifische Regeln und keine medizinischen Empfehlungen.
 - Das Design lässt sich unter **Menü → Einstellungen → Erscheinungsbild** umschalten. Die Wahl bleibt gespeichert. Der zusätzliche Schalter in der Kopfzeile entfällt.
@@ -86,7 +94,7 @@ Am 16.12.2026 bestätigte der Anwender auf seinem iPhone in der öffentlichen TE
 Am 16.12.2026 schloss der Anwender die Abnahme in der installierten TEST-PWA auf dem iPhone ab. **47/49 Prüfpunkte bestanden.** Die beiden Abweichungen bei der Navigation hat der Anwender ausdrücklich akzeptiert. Es gibt keine blockierenden Fehler. PROD bleibt auf `0.4.1-b005`.
 
 - **Menü** öffnet Nährwertziele, Datensicherung, Speicherverwaltung, Archiv oder Einstellungen jeweils auf einer eigenen Seite.
-- Die untere Hauptnavigation mit **Heute, Produkte, Rezepte, Statistik und Menü** bleibt beim Scrollen dauerhaft fixiert.
+- Die untere Hauptnavigation mit **Tagebuch, Produkte, Rezepte, Statistik und Menü** bleibt beim Scrollen dauerhaft fixiert.
 - **Zurück** und **Vor** wechseln zwischen besuchten Ansichten. Seitliche Wischgesten stehen dafür in der installierten iPhone-PWA nicht zur Verfügung. Ungespeicherte Änderungen bleiben geschützt. Der Verlauf endet beim vollständigen Neustart. Gespeicherte Änderungen bleiben bestehen.
 - **Menü → Speicherverwaltung → Bildoptimierung → Gespeicherte Bilder optimieren** trennt die Vorschau von der tatsächlichen Übernahme. Die Abschlussübersicht bleibt bis zur Bestätigung sichtbar.
 - **Menü → Archiv** zeigt archivierte Lebensmittel und Zielprofile. Nach Auswahl eines Datensatzes sind Reaktivierung oder endgültiges Löschen möglich.
@@ -100,7 +108,7 @@ Das bei Texteingaben gemeldete Flackern trat beim erneuten iPhone-Test kaum noch
 
 Am 16.12.2026 bestätigte der Anwender in der installierten TEST-PWA auf dem iPhone **58/58 Prüfpunkte**. Alle 16 Anforderungen NZ-001 bis NZ-016 an die individuellen Nährwertziele sind umgesetzt und abgenommen. [TEST-Bereitstellung und Abnahme](TESTPLAN.md#test-bereitstellung-und-abnahme-042-b001)
 
-Unter **Menü → Nährwertziele** lassen sich Profile anlegen, bearbeiten, duplizieren, archivieren und als Standard festlegen. Unter **Heute → Tagesbilanz → Profil zuordnen** gilt die Auswahl nur für das angezeigte Datum. Eine erneute Zuordnung übernimmt auf Wunsch eine geänderte Profilfassung. Ohne Zuordnung bleibt das Tagebuch nutzbar.
+Unter **Menü → Nährwertziele** lassen sich Profile anlegen, bearbeiten, duplizieren, archivieren und als Standard festlegen. Unter **Tagebuch → Tagesbilanz → Profil zuordnen** gilt die Auswahl nur für das angezeigte Datum. Eine erneute Zuordnung übernimmt auf Wunsch eine geänderte Profilfassung. Ohne Zuordnung bleibt das Tagebuch nutzbar.
 
 Eine Standardvorschau wird erst mit dem ersten Eintrag festgeschrieben. Die Anzeige unterscheidet unbekannte Werte, Teilsummen und bekannte Nullwerte. [Anforderungen und Speicherung](PFLICHTENHEFT.md#individuelle-nährwertziele-042-b001) · [Lokale Prüfungen](TESTPLAN.md#technische-prüfungen-042-b001)
 

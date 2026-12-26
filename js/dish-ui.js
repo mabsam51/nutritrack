@@ -125,7 +125,7 @@ export function compositionEditor(host,db,nav,data,row,changed,block){
    add(host,'p','Das frühere Gefäß ist nicht mehr verfügbar.');row.vesselId=null;
   }
   field(host,'Bevorzugtes Gefäß',row.vesselId??'',options,v=>{row.vesselId=v||null;changed();});
-  bind(host,row,'net','Fertiges Referenzgewicht (g)','decimal');
+  bind(host,row,'net','Gewicht des fertigen Gerichts ohne Gefäß (g)','decimal');
   bind(host,row,'portions','Gesamtportionen','decimal');
   return {photo};
  }
@@ -258,7 +258,7 @@ export async function editDraft(host,db,nav,route,day,meal){
   }catch(e){error.textContent=e.message;}finally{block(false);}
  });
  action(host,'Zur Tagesübersicht',back);
- action(host,'Entwurf verwerfen',()=>nav.visit({page:'menu',view:'resetKitchen',id:row.id})).className='danger-action';
+ action(host,'Entwurf verwerfen',()=>nav.visit({page:'menu',view:'resetKitchen',id:row.id,fromDrafts:route.fromDrafts,draftRevision:row.revision})).className='danger-action';
 }
 export async function openDraft(db,nav,day,meal,collapsed){
  const row=await saveDraft(db,newDraft(day.date,meal.id));

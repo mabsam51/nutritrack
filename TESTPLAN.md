@@ -1,5 +1,29 @@
 # Testplan
 
+## 0.4.5-b001 · Abschlussprüfung vor der Veröffentlichung
+
+PASS · Die Archivprüfsumme, alle Einzelprüfsummen, beide Inventare, 115 Projektdateien, 19 Änderungen und 31 Nachweise stimmen mit der gesicherten Arbeitskopie überein. Die Nachweise für UI-045-01 bis UI-045-05, geschütztes Verwerfen, Datensicherung, Restore, b012-Update, Bildintegrität und Offline-Neustart wurden erneut ausgewertet. Keine erneute Vollprüfung unveränderter Funktionen. Die externe Sicherung der persönlichen Daten ist eine Bestätigung des Auftraggebers.
+
+<a id="nt045-b001"></a>
+## 0.4.5-b001 · Änderungsbezogene Nachweise
+
+Isolierte Chromium-Kontexte 156.0.8078.79 über Playwright auf lokaler DEV-Adresse, ausschließlich synthetische Daten. Mobile Ansichten mit 375 und 390 CSS-Pixeln, hell und dunkel, Standard und Kompakt. Die Skripte und Protokolle liegen im Nachweisbereich des Übergabearchivs.
+
+| Anforderung | Erwartung und tatsächlicher Nachweis | Ergebnis |
+| --- | --- | --- |
+| UI-045-01 | Vollbreite Notiz, zwei Aktionen untereinander vor der Vorschau. Ungültige Menge gesperrt. Jeweils drei unmittelbar ausgelöste Klicks ergaben pro Aktion eine Buchung. Im selben Frühstück am 04.04.2026 wurden 120 g und 30 g mit 240 und 60 kcal gebucht. Frische Mengeneingabe, leere Notiz. Bearbeitung behielt IDs und Anzahl. Hilfe erhielt Eingaben. | PASS |
+| UI-045-02 | Neues Feld im Rezepteditor mit exaktem Wortlaut, leer und optional. Kontexthilfe aufgerufen. Vergleich der Bindung und Berechnung mit b012, keine Änderung an Netto-, Brutto- und Taralogik. | PASS |
+| UI-045-03 | Menü einschließlich null und Suche, zwei Tage, Standardmahlzeit und eigener Brunch, Sortierung nach automatischer Speicherung, bestehende Tagebuchliste und Hilfe. Fortgesetzt und einmal mit 120 kcal gebucht. Zähler von zwei auf eins, nach bewusstem Verwerfen auf null. Abbruch sowie parallele Änderungen vor und nach der Vorschau ließen den jeweiligen Vergleichsbestand unverändert. Bei einem Foto sperrte Stufe 3 die Ausführung ohne Sicherheitskopie. | PASS |
+| UI-045-04 | Reiter „Tagebuch“, Datumsauswahl, Schritt vom 01.03. zum 28.02.2026 und zurück, Zurück und Vor im Verlauf sowie Sprung auf den aktuellen Tag mit „Heute“. | PASS |
+| UI-045-05 | Keine Ausgabe vor erfolgreicher Validierung oder bei defektem Entwurf. Genau eine reguläre Ausgabe. Echter Browserdownload ohne Dateifreigabe. Simulierte Web-Share-API für Erfolg, Abbruch, erneutes Teilen derselben Datei, Fähigkeitsfehler und Freigabefehler. Kein selbsttätiger Download. Bewusster Ersatzdownload mit identischem Namen und Inhalt. Getrennte Ausgabe für die KI-Massenerfassung weiterhin verfügbar. | PASS |
+| Sicherung und Restore | Tatsächliche ZIP, CRC, zwölf exportierte Stores, Format 1, DB7. Kontrollierte Änderung eines Testwerts und Wiederherstellung über den bestehenden Prüfer, Sicherheitskopie und Worker. Nutzdaten einschließlich Bildbytes identisch, lokaler technischer Generationssatz vom Nutzdatenvergleich ausgenommen. | PASS |
+| Aktualisierung | Reguläre Updateprüfung von b012 auf derselben lokalen Origin, neuer Cache `nutritrack-shell-0.4.5-b001`, 66 von 66 Cachepfaden mit SHA-256 gegen die Quellen geprüft. Offline-Neustart. Vor und nach dem Update DB7 und Inhalt aller 13 Stores einschließlich Historien und Bildprüfsummen gleich. Mit b012 erstellte ZIP auch unter b001 validiert. | PASS |
+| Hilfe und Historie | Kontextziele und Handbuch offline, PDF mit 19 Seiten aus gemeinsamer Quelle, Textvergleich einschließlich Sichtkontrolle der vier als Bild gesetzten Menüpfade. 17 Kapitel, 43 Abschnitte. Generierte Versionshistorie mit 71 Einträgen. | PASS |
+
+**FAIL** – kein offener Funktionsfehler in diesen Prüfungen.
+
+**NOT RUN** – native iPhone-/Safari-Bedienung einschließlich Teilen in „Dateien“, native Wiederherstellung und F-008 unter realer Speicherlast nahe 512 MiB. Frühere offene Einzelprüfungen bleiben ohne konkrete Rückmeldung offen. Die Anwenderbestätigung vom 26.12.2026 betrifft b012, nicht b001. Keine Tests an persönlichen Daten.
+
 <a id="nt044-b012-prod"></a>
 ## 0.4.4-b012 · PROD-Bereitstellungsprüfung
 
