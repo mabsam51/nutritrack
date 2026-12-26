@@ -77,6 +77,12 @@ function listPicker(host,inventory,initial=[]){
 function selectionUI(host,before,route){
  const {view,id}=route;
  if(view==='resetKitchen'){
+  if(route.fromDrafts){
+   const draft=before.preparations.find(d=>d.kind==='preparation-draft-v1'&&d.id===id);
+   if(!draft||draft.revision!==route.draftRevision)throw Error('Der Entwurf wurde inzwischen geändert oder entfernt. Bitte die Übersicht erneut öffnen.');
+   node(host,'p','Entwurf verwerfen · '+draft.date+' · '+(draft.name||'Ohne Titel'));
+   return ()=>({area:'kitchen',id});
+  }
   const items=before.categories.filter(row=>['vessel','recipe-category'].includes(row.kind));
   for(const r of before.recipes)if(r.kind==='recipe-v1'&&(!r.archived||id===r.id))items.push(r);
   for(const d of before.preparations)if(d.kind==='preparation-draft-v1')items.push({...d,name:d.date+' · '+(d.name||'Ohne Titel')});
@@ -320,6 +326,7 @@ export async function renderDataReset(panel,db,route,nav){
    nav.guard(()=>{});
    try{
     await workerRequest({operation:'apply',generation,before,after:plan.after,reset:plan.reset});
+    if(route.fromDrafts){nav.guard(null);nav.fallback({page:'menu',view:'drafts'});return;}
     if(route.list){nav.guard(null);backToProducts(true);return;}
     const bytes=plan.changes.flatMap(item=>item.removed).reduce((sum,row)=>sum+(row.blob instanceof Blob?row.blob.size:0),0);
     review.replaceChildren();
@@ -336,6 +343,7 @@ export async function renderDataReset(panel,db,route,nav){
   });
   const abort=button(review,'Auswahl ändern / abbrechen',()=>{
    if(pending)return;
+   if(route.fromDrafts)return nav.fallback({page:'menu',view:'drafts'});
    if(route.list)return backToProducts(false);
    review.replaceChildren();
    check.disabled=controls.disabled=false;

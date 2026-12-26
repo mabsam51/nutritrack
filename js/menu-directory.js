@@ -1,4 +1,5 @@
 const entries = [
+ ['drafts','Offene Entwürfe',null,'Gerichte Zubereitungen fortsetzen verwerfen Tagebuch'],
  ['manage','Verwaltung',null,'Küche'],
  ['vessels','Küchengefäße','manage','Töpfe Pfanne Schüssel Tara Leergewicht'],
  ['resetKitchen','Küchendaten','reset','Gefäße Kategorien löschen'],

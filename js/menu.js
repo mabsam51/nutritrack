@@ -1,4 +1,5 @@
 import {renderProductImport,renderProductExport} from './product-exchange.js';
+import {draftKind,checkDraftMeal,dayId,emptyDay} from './meal-reference.js';
 import {field,action} from './kitchen-ui.js';
 import {calendarDate,localDate,getDiaryDay,readDiaryStore} from './diary-data.js';
 import {previewReference,referenceCardActions} from './pdf.js';
@@ -26,6 +27,44 @@ function add(parent,tag,text){
  parent.append(node);
  return node;
 }
+// Entwürfe und zugehörige Mahlzeiten aus demselben Lesestand.
+function openDrafts(db){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(['preparations','diary'],'readonly');
+  const request=tx.objectStore('preparations').getAll();
+  const days=new Map();
+  let drafts;
+  request.onsuccess=()=>{
+   drafts=request.result.filter(row=>row.kind===draftKind);
+   for(const {date} of drafts){
+    if(days.has(date))continue;
+    days.set(date,tx.objectStore('diary').get(dayId(date)));
+   }
+  };
+  tx.onabort=()=>reject(Error('Offene Entwürfe konnten nicht geladen werden.'));
+  tx.oncomplete=()=>resolve({drafts,days});
+ });
+}
+
+async function renderDrafts(panel,db,nav){
+ const {drafts,days}=await openDrafts(db);
+ add(panel,'h2','Offene Entwürfe ('+drafts.length+')');
+ if(!drafts.length)add(panel,'p','Keine offenen Zubereitungen.');
+ for(const d of drafts.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt))){
+  const card=add(panel,'article');card.className='food-card';
+  add(card,'h3',d.name||'Ohne Titel');
+  const day=days.get(d.date).result;
+  try{checkDraftMeal(d,day);}catch(error){add(card,'p',error.message);continue;}
+  const meal=(day??emptyDay(d.date)).meals.find(m=>m.id===d.mealId);
+  add(card,'p',calendarDate(d.date).toLocaleDateString('de-DE')+' · '+meal.name);
+  add(card,'p','Zuletzt geändert am '+new Date(d.updatedAt).toLocaleString('de-DE'));
+  action(card,'Fortsetzen',()=>nav.visit({page:'today',date:d.date,mealId:d.mealId,id:d.id,
+   view:'draft',collapsed:new Map(),fromDrafts:true}));
+  action(card,'Entwurf verwerfen',()=>nav.visit({page:'menu',view:'resetKitchen',id:d.id,
+   fromDrafts:true,draftRevision:d.revision})).className='danger-action';
+ }
+}
+
 export async function renderMenu(panel,db,route,nav,app){
  panel.classList.add('management');
  const {view}=route;
@@ -52,10 +91,12 @@ export async function renderMenu(panel,db,route,nav,app){
    }
   });
  }
+ let count='…';
  function link(entry,host=panel,withPath=false){
   const button=add(host,'button',entry.label);
   button.type='button';
   button.className='menu-link';
+  if(entry.view==='drafts')add(button,'span',' ('+count+')').className='draft-count';
   button.onclick=()=>open(entry.view);
   if(withPath){
    button.classList.add('menu-search-result');
@@ -79,6 +120,13 @@ export async function renderMenu(panel,db,route,nav,app){
   };
   input.oninput=draw;
   draw();
+  try{
+   count=(await readDiaryStore(db,'preparations')).filter(d=>d.kind===draftKind).length;
+  }catch{count='nicht verfügbar';}
+  const badge=results.querySelector('.draft-count');
+  if(badge)badge.textContent=' ('+count+')';
+ }else if(view==='drafts'){
+  await renderDrafts(panel,db,nav);
  }else if(view==='productExport'){
   await renderProductExport(panel,db);
  }else if(view==='productImport'){

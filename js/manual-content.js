@@ -3,12 +3,12 @@ export const chapters=[
  ['Einführung und erste Schritte',[
   ['start','Deine Daten auf diesem Gerät',
    'NutriTrack speichert deine Daten im Browser der jeweiligen Installation. Warte nach dem ersten Online-Aufruf, bis die lokale Datenbank bereit und die App vollständig geladen ist. Öffne sie danach einmal ohne Netz. Lokale Erfassung, Statistik und Hilfe funktionieren offline.',
-   'Lege unter Produkte ein Lebensmittel an. Öffne Heute, prüfe das Datum und tippe bei einer Mahlzeit auf das Plus. Wähle das Produkt, prüfe Menge und Einheit und tippe auf Hinzufügen. In der Tagesbilanz siehst du die gebuchten Werte.',
+   'Lege unter Produkte ein Lebensmittel an. Öffne das Tagebuch, prüfe das Datum und tippe bei einer Mahlzeit auf das Plus. Wähle das Produkt, prüfe Menge und Einheit und tippe auf Speichern. In der Tagesbilanz siehst du die gebuchten Werte.',
    'Sichere deine Daten regelmäßig außerhalb der App. Ein anderer Browser, ein anderes Gerät oder eine andere Adresse kann einen eigenen, leeren Bestand zeigen. Lösche bei Problemen keine Websitedaten.']
  ]],
  ['Navigation und Darstellung',[
   ['navigation','Ansichten und Verlauf',
-   'Heute öffnet das Tagebuch, Produkte die Lebensmittelliste und Rezepte die Vorlagen. Statistik wertet Buchungen aus. Unter Menü erreichst du die weiteren Funktionen. Tippe auf Zurück oder Vor, um zwischen bereits besuchten Ansichten zu wechseln.',
+   'Tagebuch öffnet die Tagesansicht, Produkte die Lebensmittelliste und Rezepte die Vorlagen. Statistik wertet Buchungen aus. Unter Menü erreichst du die weiteren Funktionen. Tippe auf Zurück oder Vor, um zwischen bereits besuchten Ansichten zu wechseln.',
    'Neue Ansichten beginnen oben. Zurück und Vor stellen die vorherige Position wieder her. Nach der Bearbeitung kommst du zur bisherigen Stelle oder Mahlzeit zurück. Im Tagebuch stehen die abgerundete Marke für die Aufnahme und der schmale Strich für das Ziel. Das i öffnet Hilfe zur aktuellen Aufgabe. Schließen führt zur unveränderten Ansicht zurück. Bestätige das Verwerfen nur, wenn du deine Eingaben tatsächlich aufgeben willst. Bei laufenden Speichervorgängen warte auf die Rückmeldung.'],
   ['menu','Menü und Suche',
    'Suche zum Beispiel nach „Bilder“ oder „ZIP“. Die Treffer zeigen den Weg zur Funktion. Über die Einträge im Menüpfad kommst du zurück. Unter Einstellungen findest du Erscheinungsbild und App-Informationen.'],
@@ -54,7 +54,7 @@ export const chapters=[
   ['pick','Produkt wählen',
    'Suche das Lebensmittel oder begrenze die Liste auf Favoriten. Bei fehlendem Treffer öffnet + Neues Produkt erfassen den vollständigen Editor. Die Auswahl allein erzeugt keine Buchung.'],
   ['entry','Verzehr eintragen oder ändern',
-   'Trage eine positive Menge, passende Einheit und gültige Uhrzeit ein. Eine Notiz ist optional. Nutze Speichern neben der Notiz oder die Schaltfläche unter der Vorschau. Beide prüfen und speichern denselben Eintrag. Mit Hinzufügen & weiteres Lebensmittel gelangst du danach zur Auswahl zurück.',
+   'Trage eine positive Menge, passende Einheit und gültige Uhrzeit ein. Eine Notiz ist optional. Unter der Notiz speichert „Speichern“ den Eintrag und öffnet das Tagebuch. Bei einer neuen Buchung kannst du stattdessen „Hinzufügen & weiteres Lebensmittel“ wählen. Damit speicherst du einmal und wählst das nächste Produkt für dieselbe Mahlzeit am selben Tag aus. Beim Bearbeiten aktualisiert „Speichern“ den vorhandenen Eintrag.',
    'Beim Bearbeiten kannst du Verzehrdatum und Mahlzeit prüfen und ändern. Grundlage bleibt der gespeicherte Stand. Bei älteren Einträgen kann eine ausdrücklich aktuelle Bildvorschau erscheinen. Sie belegt kein historisches Foto.']
  ]],
  ['Küchengefäße',[
@@ -63,6 +63,9 @@ export const chapters=[
    'Bei 1.500 g Gesamtgewicht und 500 g Tara bleiben 1.000 g Gericht. Bei einem bereits ohne Gefäß gewogenen Gericht wähle Ohne Gefäß. Prüfe beim Bearbeiten eines Gerichts die für diese Buchung angezeigte Tara.']
  ]],
  ['Gerichtszubereitung und Verzehrerfassung',[
+  ['drafts','Offene Entwürfe',
+   'Unter Menü → Offene Entwürfe siehst du die Anzahl aller offenen Zubereitungen, auch für andere Tage. Der zuletzt geänderte Entwurf steht oben. Prüfe Gericht, Datum, Mahlzeit und letzte Änderung. Mit Fortsetzen öffnest du die Zubereitung. Auch im Tagebuch findest du die offenen Entwürfe.',
+   'Erst Verzehr buchen übernimmt das Gericht ins Tagebuch. Mit Entwurf verwerfen öffnest du die Löschprüfung. Prüfe den Umfang und bestätige nur, wenn du den Entwurf wirklich entfernen möchtest.'],
   ['draft','Zubereitung und Zutaten',
    'Starte bei der Mahlzeit ein neues Gericht oder wähle eine Vorlage. Gib einen Namen ein. Öffne Zutat hinzufügen, suche ein Produkt und trage Menge und Einheit ein. Nutze bei Bedarf Favoriten, zuletzt verwendete Produkte oder + Neues Produkt erfassen. Prüfe bei jeder Zutat den Bezugszustand, etwa roh oder gekocht.',
    'Bei einer neuen Nährwertversion kannst du die gespeicherte Grundlage behalten oder nach Bestätigung wechseln und die Menge neu angeben. Bestätige archivierte Zutaten nur bei beabsichtigter Weiterverwendung. Bei „Produkt nicht mehr in der Datenbank“ bleibt die Berechnung mit den gespeicherten Werten möglich. Optional wählst du ein anderes Produkt unter Produkt neu zuordnen. Erst nach Bestätigung gelten dessen Werte für diese Zutat. Gib Menge und Einheit neu an. Frühere Buchungen bleiben erhalten.',
@@ -76,7 +79,7 @@ export const chapters=[
   ['recipes','Vorlagen suchen und verwenden',
    'Unter Rezepte findest du aktive Vorlagen. Filtere nach Favorit oder Kategorie und wähle die Sortierung. Öffne Details für Zutaten, Nährwerte und Bearbeitung. Starte eine Zubereitung im Tagebuch über das Plus und Gespeichertes Gericht/Rezept auswählen.'],
   ['recipe','Vorlage speichern und versionieren',
-   'Über + Gericht oder Rezept legst du eine Vorlage mit Bezeichnung und mindestens einer gültigen Zutat samt Menge und Einheit an. Fertiges Referenzgewicht und Gesamtportionen sind optional. Sie ermöglichen die Vorschau je 100 g beziehungsweise je Portion. Gefäß, Kategorie, Anleitung, Notizen und Bilder sind optional.',
+   'Über + Gericht oder Rezept legst du eine Vorlage mit Bezeichnung und mindestens einer gültigen Zutat samt Menge und Einheit an. Die Felder „Gewicht des fertigen Gerichts ohne Gefäß (g)“ und „Gesamtportionen“ sind optional. Trage das Gewicht ohne Topf oder Schüssel ein. Sie ermöglichen die Vorschau je 100 g beziehungsweise je Portion. Gefäß, Kategorie, Anleitung, Notizen und Bilder sind optional.',
    'Beim Buchen eines neuen Gerichts kannst du Als Rezept speichern wählen. Bei einer Vorlage belässt Nur diese Zubereitung das Rezept unverändert. Rezept aktualisieren speichert nach Bestätigung eine neue Version. Als neue Variante speichert eine eigene Vorlage. Alte Verzehre behalten ihre Berechnungsgrundlage.'],
   ['categories','Rezeptkategorien',
    'Öffne Kategorien verwalten und lege über + Kategorie eine Bezeichnung an. Ordne sie in der Vorlage unter Kategorie, Anleitung und Notizen zu. Löse vor dem Löschen noch benötigte Zuordnungen.']
@@ -127,7 +130,7 @@ export const chapters=[
  ]],
  ['Datensicherung und Wiederherstellung',[
   ['backup','Datensicherung erstellen',
-   'Wähle im Menü Datensicherung und Datensicherung erstellen. Sichere die vollständige, unverschlüsselte ZIP geschützt außerhalb der App. Sie enthält auch Bilder, Historien, Entwürfe und persönliche Einstellungen. Benötigte Bilder gelöschter Produkte zählen zur Historie und werden nicht erneut optimiert. Separate interne Sicherungsarchive sind nicht rekursiv enthalten. Prüfe, dass die Datei am gewünschten Ort tatsächlich lesbar ist.',
+   'Wähle im Menü Datensicherung und Datensicherung erstellen. Nach erfolgreicher Prüfung wähle „ZIP teilen / in Dateien sichern“ oder, wenn Teilen nicht unterstützt wird, „ZIP speichern“. Nach Abbruch kannst du das Teilen auf dieser Seite erneut versuchen. Schlägt es fehl, wähle „ZIP speichern“ für den Download. Sichere die vollständige, unverschlüsselte ZIP geschützt außerhalb der App. Sie enthält auch Bilder, Historien, Entwürfe und persönliche Einstellungen. Benötigte Bilder gelöschter Produkte zählen zur Historie und werden nicht erneut optimiert. Separate interne Sicherungsarchive sind nicht rekursiv enthalten. Prüfe, dass die Datei am gewünschten Ort tatsächlich lesbar ist.',
    'Unter Sicherungsstatus siehst du den letzten vermerkten Export und eine Schätzung. Das bestätigt keine externe Ablage. Für ZIP und entpackte Daten gelten jeweils 512 MiB.'],
   ['restore','Daten wiederherstellen',
    'Schließe weitere Fenster. Wähle Daten wiederherstellen und die vollständige ZIP. Prüfe Quelle, Zeitpunkt und Anzahl der Datensätze. Bei einer Warnung zur Umgebung kläre die Herkunft vor dem Fortfahren. Verwende nur vertrauenswürdige Sicherungen.',

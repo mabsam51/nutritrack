@@ -1,5 +1,24 @@
 [
   {
+    "version": "0.4.5-b001",
+    "title": "Tagebuch, Entwürfe und Datensicherung",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Das Menü zeigt alle offenen Entwürfe mit ihrer Anzahl. Du kannst einen Entwurf fortsetzen oder nach Prüfung verwerfen."
+      },
+      {
+        "category": "Verbessert",
+        "text": "Im Tagebuch stehen beide Speicheraktionen direkt unter der Notiz. Der untere Reiter heißt „Tagebuch“."
+      },
+      {
+        "category": "Verbessert",
+        "text": "Die Rezeptmaske benennt das fertige Gewicht ohne Gefäß. Für die geprüfte Datensicherung gibt es eine gemeinsame Ausgabe zum Teilen oder Speichern."
+      }
+    ],
+    "stage": "PROD"
+  },
+  {
     "version": "0.4.4-b012",
     "title": "Produkte verwalten und Berichte auswerten",
     "changes": [
