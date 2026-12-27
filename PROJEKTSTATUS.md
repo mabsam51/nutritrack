@@ -1,10 +1,24 @@
 # NutriTrack – Projektstatus
 
-## 0.4.5-b001 · Freigabe zur direkten Veröffentlichung
+## 0.4.5-b001 · In PROD veröffentlicht
+
+GitHub Pages hat die direkte Veröffentlichung am 27.12.2026 um 00:59:18 MEZ bestätigt (26.12.2026, 23:59:18 UTC). Keine öffentliche TEST-Zwischenstufe. [Bereitstellungsprüfung und Zugriffsgrenzen](TESTPLAN.md#nt045-prod). Die praktische Abnahme von b001 ist offen.
+
+| Bezug | Geprüfter Stand |
+| --- | --- |
+| Integration auf `develop/0.4.5` | `e17b69ea68718d77bdf5d47f3b9a857469495f5b`, Tree `4ddca11303d37f24a0900558c62e9807aca223d2`, 115 Dateien |
+| [PROD](https://mabsam51.github.io/nutritrack/) auf `prod-pages` | `f4f588ee7d9167ff6718cbf6437760206f886e78`, Tree `9ca5a9a54843341eb28acff701520d831bf59058`, 68 Dateien |
+| Einziger PROD-Vorgänger | `22582d56b8c2adab1fcb08c2b6c811cb467fdd0a` |
+| [GitHub Pages](https://github.com/mabsam51/nutritrack/actions/runs/52028304023) | Lauf 52028304023, Build 1508436815, Deployment 8871507154, Status erfolgreich |
+| Unverändert | `develop/0.4.4` bei `49e039bd70f3659acb6d9630763b6e00667aab9e`, Quell-main bei `d18c23ba59e960c4d6af874d52814f29839891c5`, TEST b009 bei `0ee56565abc3dd7ca343042b43caed716aa644c5` |
+
+Die Abschlussdokumentation folgt ausschließlich auf dem Entwicklungsbranch. Die Commit-ID dieses Nachtrags und die Inventare stehen im gesonderten PROD-Abschlussarchiv. Dessen dauerhafte externe Ablage samt SHA-256-Datei ist noch zu bestätigen. Keine Migration und keine BLS-Integration.
+
+### Freigabe zur direkten Veröffentlichung
 
 Der Auftraggeber hat die dauerhafte externe Ablage des Kandidaten einschließlich SHA-256-Datei bestätigt und die Git-Integration auf `develop/0.4.5` sowie die direkte PROD-Veröffentlichung über `prod-pages` ohne öffentliche TEST-Stufe genehmigt. Auf die gesonderte Frage zur Ablage der aktuellen vollständigen persönlichen PROD-Sicherung als ZIP außerhalb von NutriTrack antwortete er „Ja, gespeichert“. Die persönliche Datei wurde von Codex weder geöffnet noch geprüft.
 
-Das Archiv `NutriTrack_0.4.5-b001_Lokaler_Kandidat.zip` mit SHA-256 `2016230e8886e244bbefd7a8efcc2b886497a3ac509a5e270b45b727cecfe8ae` enthält 115 Projektdateien und 31 Nachweisdateien. 19 Projektdateien unterscheiden sich von der Basis. Der Projektfingerabdruck vor der Freigabedokumentation lautet `1fc1e1c27484b380da842683245121c15715aa61089d1ce6c470222a0601af99`. Der öffentliche Historieneintrag erhält den Status PROD. Die tatsächliche Bereitstellung wird nach der Prüfung gesondert dokumentiert.
+Das Archiv `NutriTrack_0.4.5-b001_Lokaler_Kandidat.zip` mit SHA-256 `2016230e8886e244bbefd7a8efcc2b886497a3ac509a5e270b45b727cecfe8ae` enthält 115 Projektdateien und 31 Nachweisdateien. 19 Projektdateien unterscheiden sich von der Basis. Der Projektfingerabdruck vor der Freigabedokumentation lautet `1fc1e1c27484b380da842683245121c15715aa61089d1ce6c470222a0601af99`. Gegenüber dem gesicherten Stand änderten sich nur die Freigabe- und Abschlussdokumentation sowie die Statusangabe der generierten Versionshistorie von Entwicklung auf PROD.
 
 ### Prüfstand vor Freigabe und externer Sicherungsbestätigung
 

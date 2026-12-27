@@ -1,5 +1,15 @@
 # Testplan
 
+<a id="nt045-prod"></a>
+## 0.4.5-b001 · PROD-Bereitstellungsprüfung
+
+- PASS · Die GitHub-Bäume stimmen mit den lokalen Dateien überein. 115 Entwicklungsdateien und 68 Veröffentlichungsdateien. Neutrale Veröffentlichungsidentität, nur der vorherige PROD-Commit als Elterncommit. Die bisherigen 66 Cachepfade einschließlich Startadresse und Indexdatei, Service Worker, Lizenz und leere `.nojekyll` ergeben 68 verschiedene Dateien. Der Standardprompt gehört zum Offline-Umfang. Keine internen Unterlagen, Prüfdaten, privaten Sicherungen oder neuen personenbezogenen Angaben im Veröffentlichungsbaum.
+- PASS · [Workflow 52028304023](https://github.com/mabsam51/nutritrack/actions/runs/52028304023), Pages-Build 1508436815 und Deployment 8871507154 bestätigen `f4f588ee7d9167ff6718cbf6437760206f886e78`. Origin, Pages-Quelle, TEST, Quell-main und `develop/0.4.4` unverändert.
+- PASS · Das über die GitHub-Verbindung abgerufene Workflow-Artefakt 17943241270 hat den bestätigten SHA-256-Wert `3c219523211626ef5339a797c2f89b38a5e14868142a8d243b07381c435fa5c1`. ZIP-Prüfung und Bytevergleich aller 68 enthaltenen Dateien gegen den PROD-Git-Baum erfolgreich.
+- PASS · Isoliertes Chromium 156.0.8078.79 auf lokal nachgebildeter PROD-HTTPS-Adresse mit den exakten Veröffentlichungsdateien. Frischer Start und reguläres Update von 0.4.4-b012, Status PROD, Manifest, Tagebuch, Versionshistorie, neuer Cache, alle 66 Cache-Antworten per SHA-256 geprüft, Offline-Neustart, IndexedDB 7 und 13 Stores. Die früheren synthetischen Inhalts- und Restoreprüfungen decken den unveränderten Anwendungscode ab.
+- NICHT VERIFIZIERBAR · Direkter öffentlicher HTTPS-Abruf aus der Ausführungsumgebung durch HTTP 403 beim Tunnelaufbau gesperrt. Kein unabhängig bestätigter Live-Abruf vom öffentlichen Server. Das Deployment und sein heruntergeladenes Artefakt wurden separat geprüft.
+- NOT RUN · Native iPhone-/Safari-Prüfung von b001 einschließlich der Teilen-Funktion, native Wiederherstellung und F-008 unter tatsächlicher Speicherlast. Empfohlene Gerätestichprobe nach regulärem Update: Build und Offline-Start prüfen, Teilen einer neuen Sicherung abbrechen, danach dieselbe ZIP in „Dateien“ sichern und am Ziel prüfen. Keine Wiederherstellung auf dem Produktivbestand.
+
 ## 0.4.5-b001 · Abschlussprüfung vor der Veröffentlichung
 
 PASS · Die Archivprüfsumme, alle Einzelprüfsummen, beide Inventare, 115 Projektdateien, 19 Änderungen und 31 Nachweise stimmen mit der gesicherten Arbeitskopie überein. Die Nachweise für UI-045-01 bis UI-045-05, geschütztes Verwerfen, Datensicherung, Restore, b012-Update, Bildintegrität und Offline-Neustart wurden erneut ausgewertet. Keine erneute Vollprüfung unveränderter Funktionen. Die externe Sicherung der persönlichen Daten ist eine Bestätigung des Auftraggebers.

@@ -1,12 +1,12 @@
 # nutritrack
 
-## 0.4.5-b001 · Freigegeben für PROD
+## 0.4.5-b001 · [In PROD veröffentlicht](https://mabsam51.github.io/nutritrack/)
 
 - **Tagebuch** öffnet die Tagesansicht. Mit **Heute** im Datumswechsel kommst du zum aktuellen Tag. Unter der Notiz speichert **Speichern** einmal und kehrt zum Tag zurück. **Hinzufügen & weiteres Lebensmittel** speichert einmal und öffnet die Auswahl für dieselbe Mahlzeit. Beim Bearbeiten wird die Buchung aktualisiert.
 - **Menü → Offene Entwürfe** zeigt die Anzahl aller offenen Zubereitungen und die zuletzt geänderte zuerst. Wähle **Fortsetzen** oder prüfe vor dem Verwerfen den Löschumfang. Bei Rezepten kannst du das Gewicht des fertigen Gerichts ohne Gefäß in Gramm angeben.
 - **Menü → Datensicherung → Datensicherung erstellen** prüft die ZIP vor der Ausgabe. Nutze **ZIP teilen / in Dateien sichern** oder **ZIP speichern**. Nach Abbruch ist die Datei auf der Seite weiterhin bereit. Schlägt das Teilen fehl, starte den Download bewusst über **ZIP speichern**. Prüfe anschließend die Datei am Zielort.
 
-[Lokaler Prüfstand](TESTPLAN.md#nt045-b001) · [Freigabestand](PROJEKTSTATUS.md)
+[Technische Prüfung](TESTPLAN.md#nt045-b001) · [Bereitstellung](TESTPLAN.md#nt045-prod) · [Freigabestand](PROJEKTSTATUS.md)
 
 ## 0.4.4-b012 · [In PROD veröffentlicht](https://mabsam51.github.io/nutritrack/)
 

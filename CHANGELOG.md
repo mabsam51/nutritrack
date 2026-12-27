@@ -1,8 +1,8 @@
 # Änderungshistorie
 
-## 0.4.5-b001 · Für die direkte Veröffentlichung freigegeben
+## 0.4.5-b001 · PROD am 27.12.2026 (MEZ)
 
-[UI-045-01 bis UI-045-05](PFLICHTENHEFT.md#nt045-b001) bündeln die Speicheraktionen im Tagebuch, präzisieren das Rezeptgewicht, ergänzen eine zentrale Entwurfsliste, benennen den unteren Reiter um und vereinfachen die Ausgabe der Vollsicherung. Handbuch, Kontexthilfe und PDF verwenden dieselbe aktualisierte Quelle. [Technische Prüfung](TESTPLAN.md#nt045-b001). Direkte Veröffentlichung nach bestätigten Sicherungen genehmigt.
+[UI-045-01 bis UI-045-05](PFLICHTENHEFT.md#nt045-b001) bündeln die Speicheraktionen im Tagebuch, präzisieren das Rezeptgewicht, ergänzen eine zentrale Entwurfsliste, benennen den unteren Reiter um und vereinfachen die Ausgabe der Vollsicherung. Handbuch, Kontexthilfe und PDF verwenden dieselbe aktualisierte Quelle. [Technische Prüfung](TESTPLAN.md#nt045-b001). Nach bestätigten Sicherungen über prod-pages veröffentlicht. [Bereitstellungsprüfung](TESTPLAN.md#nt045-prod).
 
 ## 0.4.4-b012 · PROD am 21.12.2026
 

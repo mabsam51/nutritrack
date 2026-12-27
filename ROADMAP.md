@@ -1,8 +1,8 @@
 # Roadmap
 
-## 0.4.5-b001 · Direkte Veröffentlichung genehmigt
+## 0.4.5-b001 · In PROD veröffentlicht
 
-Die fünf [Bedienänderungen](PFLICHTENHEFT.md#nt045-b001) für Tagebuch, Rezeptgewicht, offene Entwürfe, Navigation und Datensicherung sind umgesetzt und [gezielt geprüft](TESTPLAN.md#nt045-b001). Die Rückmeldung vom 26.12.2026 zur praktischen Prüfung gilt für b012 der Version 0.4.4. Der Auftraggeber hat die direkte Veröffentlichung ohne öffentliche TEST-Stufe freigegeben. BLS 4.0 einschließlich T0 wird separat behandelt.
+Die fünf [Bedienänderungen](PFLICHTENHEFT.md#nt045-b001) für Tagebuch, Rezeptgewicht, offene Entwürfe, Navigation und Datensicherung sind umgesetzt und [gezielt geprüft](TESTPLAN.md#nt045-b001). Die Rückmeldung vom 26.12.2026 zur praktischen Prüfung gilt für b012 der Version 0.4.4. Die [direkte Veröffentlichung](TESTPLAN.md#nt045-prod) ist erfolgt. TEST bleibt auf 0.4.4-b009. Die praktische Rückmeldung zu b001 steht aus. BLS 4.0 einschließlich T0 wird separat behandelt.
 
 ## 0.4.4-b012 · In PROD veröffentlicht
 
