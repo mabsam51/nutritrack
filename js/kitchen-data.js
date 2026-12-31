@@ -1,3 +1,4 @@
+import {verifyTree} from './bls.js';
 import {guardedWrite} from './database.js';
 import {parseQuantity} from './diary-data.js';
 
@@ -72,7 +73,7 @@ export function kitchenWrite(db,names,apply,keys={}){
   tx.oncomplete=()=>resolve(result);
   function ready(){
    if(--pending)return;
-   try{result=apply(data,tx);}
+   try{verifyTree(data);result=apply(data,tx);}
    catch(e){error=e;tx.abort();}
   }
   for(const name of names){

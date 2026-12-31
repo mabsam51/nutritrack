@@ -1,5 +1,5 @@
 (() => {
-  const version = '0.4.5';
+  const version = '0.4.6';
   const build = version + '-b001';
   const production = 'https://mabsam51.github.io';
   const testing = 'https://nutritrack-testing.github.io';
@@ -13,7 +13,7 @@
         if (origin === production) return {name: 'PROD', address: production + '/nutritrack/'};
         if (origin === testing) return {name: 'TEST', address: testing + '/nutritrack/'};
       }
-      if (protocol === 'http:' && port === '3000' && loopback.includes(hostname) &&
+      if (protocol === 'http:' && ['3000','48080'].includes(port) && loopback.includes(hostname) &&
           ['/', '/index.html'].includes(pathname)) {
         return {name: 'DEV', address: origin + '/'};
       }

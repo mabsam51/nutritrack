@@ -34,7 +34,7 @@ export function renderBatchImport(panel, db, back, setEditorGuard, backLabel='Zu
   renderBackup(backup, db, 'Daten für KI exportieren', {ai:true});
 
   const prompt = step('2. KI-Prompt');
-  add(prompt, 'p', 'Integrierter Standardprompt: Version 1.3');
+  add(prompt, 'p', 'Integrierter Standardprompt: Version 2.0');
   const status = add(prompt, 'p', 'Prompt wird geladen …');
   status.setAttribute('role', 'status');
   const source = add(prompt, 'p');
@@ -82,7 +82,7 @@ export function renderBatchImport(panel, db, back, setEditorGuard, backLabel='Zu
     'Erzeugtes ZIP-Backup herunterladen.',
     'KI-Ergebnis importieren und den angezeigten Inhalt prüfen.'
   ]) add(instructions, 'li', instruction);
-  add(guide, 'p', 'Der frühere Arbeitsablauf wurde mit ChatGPT und Claude erprobt. Für Version 1.3 muss die externe KI Bilddateien dekodieren, SHA-256 berechnen sowie ZIP-Dateien erzeugen und prüfen können. Ohne geeignete Optimierung kann sie gültige Originale übernehmen. Produktbilder und Nährwertbilder sind unabhängig voneinander optional. Originalbilder müssen nicht umbenannt werden.');
+  add(guide, 'p', 'Der frühere Arbeitsablauf wurde mit ChatGPT und Claude erprobt. Für Version 2.0 muss die externe KI Bilddateien dekodieren, SHA-256 berechnen sowie ZIP-Dateien erzeugen und prüfen können. Ohne geeignete Optimierung kann sie gültige Originale übernehmen. Produktbilder und Nährwertbilder sind unabhängig voneinander optional. Originalbilder müssen nicht umbenannt werden.');
   add(guide, 'p', 'TEST und PROD getrennt halten. Das Backup enthält den vollständigen Datenbestand. Ändere den Bestand möglichst erst nach der externen Verarbeitung. Falls sich der Bestand inzwischen geändert hat, verwende ein aktuelles Backup als neue Grundlage.');
   add(guide, 'p', 'Die Importgrenze beträgt 512 MiB für die komprimierte und für die entpackte Gesamtgröße.');
 
@@ -139,7 +139,7 @@ export function renderBatchImport(panel, db, back, setEditorGuard, backLabel='Zu
     save.disabled = cancel.disabled = saving;
     area.value = active() ?? '';
     details.querySelector('.batch-copy-fallback')?.remove();
-    source.textContent = ready ? (custom == null ? 'Aktiv: Standardprompt' : 'Aktiv: individuell angepasster Prompt. Der Standard in Version 1.3 enthält die Ermittlung konkreter Maßeinheiten und kann bei Bedarf wiederhergestellt werden.') : '';
+    source.textContent = ready ? (custom == null ? 'Aktiv: Standardprompt' : 'Aktiv: individuell angepasster Prompt. Der Standard in Version 2.0 enthält die Ermittlung konkreter Maßeinheiten und kann bei Bedarf wiederhergestellt werden.') : '';
     updateUnloadGuard();
   }
   async function persist(value) {

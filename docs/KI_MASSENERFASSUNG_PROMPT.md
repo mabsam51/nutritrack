@@ -1,13 +1,16 @@
 NutriTrack – Universal AI Food Batch Import
 
-Prompt version: 1.3
-Reference application: NutriTrack 0.4.1-b003
-Backup format: NutriTrackBackup, formatVersion 1
-Database: NutriTrackDB, source databaseVersion 1, 2, 3, 4, 5, 6 or 7. Preserve the supported input databaseVersion in the output manifest.
+Prompt version: 2.0
+Reference application: NutriTrack 0.4.6-b001. Keep the actual input build identity.
+Backup format: NutriTrackBackup, formatVersion 1 for DB1–7 or 2 for DB8
+Database: NutriTrackDB, source databaseVersion 1, 2, 3, 4, 5, 6, 7 or 8. Preserve the supported input databaseVersion in the output manifest.
 
-For DB7 preserve deletedFood: history records in settings, retained product image chains and independent ingredient snapshots exactly. Do not treat them as current products or recreate deleted products.
+Use single-disk classic ZIP only (no ZIP64, no encryption, max 65534 entries including directories, STORE or DEFLATE, safe unique paths, no extra files). Maximum archive size and total expanded size are each 536870912 bytes inclusive. Reject unknown, contradictory or mismatching environments. Never move data between DEV, TEST and PROD.
+Binding layout rule. Detect the input layout first. For format 2, only nt2/manifest.json and nt2/stores/<store>.json are valid for metadata and records. Never add root manifest.json or data/ entries, create a mixed archive or downgrade an archive. Each of the 12 store documents must be an object with exactly two properties: "store" (the exact store name) and "rows" (the full array, possibly empty). Preserve images/ and all original binary references. Verify the input digests before processing. For every store, digests[store] in the manifest is the lowercase SHA-256 hexadecimal digest over the exact stored UTF-8 JSON bytes without BOM after decompression. Use a real local ZIP/JSON and hashing tool. Preserve the format, build, source, versions, JSON property order within BLS source objects and all existing provenance. Do not generate any BLS records, edit or remove blsOrigin, edit a BLS foundation, convert BLS values, or replace unknown qualifiers. Do not change any previous nutrition version. Preserve all unrelated files byte-for-byte. Update relevant counts, binary metadata, originalBinaryBytes, permitted counters and the digests of changed store documents only. Reopen, verify and compare with the original input. If reliable processing or verification is unavailable, stop and do not supply a ZIP.
 
-Compatibility note for 0.4.3: Preserve all typed kitchen records in categories, recipes, recipeVersions and preparations, every diary snapshot, and display density unchanged. GEF (vessel) and GER (dish) are existing non-food photos in images/other/ with ownerId and shared historical references. Preserve their bytes, identifiers, chains, metadata and manifest entries exactly. Never interpret them as food images or require foodId for them. For DB6, preserve MAHL meal photos in images/other/ and the corresponding estimated-meal snapshot photoId unchanged. The ownerId is the diary entry ID. Do not assign such photos to products. The food image rules below apply only to PROD and NW.
+For DB7 and DB8 preserve deletedFood: history records in settings, retained product image chains and independent ingredient snapshots exactly. Do not treat them as current products or recreate deleted products.
+
+Compatibility note for 0.4.3: Preserve all typed kitchen records in categories, recipes, recipeVersions and preparations, every diary snapshot, and display density unchanged. GEF (vessel) and GER (dish) are existing non-food photos in images/other/ with ownerId and shared historical references. Preserve their bytes, identifiers, chains, metadata and manifest entries exactly. Never interpret them as food images or require foodId for them. For DB6 through DB8, preserve MAHL meal photos in images/other/ and the corresponding estimated-meal snapshot photoId unchanged. The ownerId is the diary entry ID. Do not assign such photos to products. The food image rules below apply only to PROD and NW.
 
 1. MANDATORY EXECUTION COMMAND
 
@@ -75,7 +78,7 @@ Recognized environments:
 
 * PROD: https://mabsam51.github.io/nutritrack/
 * TEST: https://nutritrack-testing.github.io/nutritrack/
-* DEV: http://localhost:3000/, http://127.0.0.1:3000/ or http://[::1]:3000/
+* DEV: http://localhost:3000/, http://127.0.0.1:3000/, http://[::1]:3000/ or the corresponding loopback address on port 48080
 * UNKNOWN: unverified or inconsistent origin.
 
 The manifest fields are sourceEnvironment and sourceAddress.
@@ -433,7 +436,7 @@ Do not generate the final backup before approval.
 
 13. EXACT BACKUP STRUCTURE
 
-The archive contains:
+Format 1 only. Format 2 uses the mandatory layout rules above for these same twelve store names. The format 1 archive contains:
 
 * manifest.json
 * data/categories.json
@@ -456,9 +459,9 @@ Binary files may be stored in:
 * images/imports/
 * images/other/
 
-Every data file contains a JSON array.
+Every format 1 data file contains a JSON array.
 
-Empty stores must remain present as [].
+Empty format 1 stores must remain present as [].
 
 Do not export the internal backups store.
 
@@ -766,7 +769,7 @@ Preserve all unrelated settings, including theme and lastBackupExport.
 
 19. MANIFEST
 
-The manifest uses the following structure.
+The following historical manifest example is format 1 only. Never copy it into a format 2 archive.
 
 This is a synthetic example containing one food and one image:
 
@@ -823,7 +826,7 @@ Use the current UTC ISO 8601 timestamp for manifest.createdAt.
 
 Retain the verified sourceEnvironment and sourceAddress.
 
-For a confirmed unknown origin, omit sourceAddress and use UNKNOWN. Never invent a known origin.
+Stop if the origin is UNKNOWN. Never invent a known origin.
 
 20. BACKUP FILENAME
 
@@ -873,8 +876,8 @@ The actual NutriTrack restore validator requires:
 * Valid CRC32 checksums.
 * Safe archive paths.
 * Exact format name NutriTrackBackup.
-* formatVersion 1.
-* databaseVersion matches the input manifest and is the integer 1, 2, 3, 4, 5, 6 or 7. The historical example uses 1. Reject contradictory source versions. Never insert a local database generation into the archive.
+* Exactly the input formatVersion. Require 1 for DB1 to DB7 and 2 for DB8.
+* databaseVersion matches the input manifest and is the integer 1, 2, 3, 4, 5, 6, 7 or 8. The historical example uses 1. Reject contradictory source versions. Never insert a local database generation into the archive.
 * Exactly twelve exported store arrays.
 * Matching manifest counts.
 * Nonempty unique string IDs within each store.

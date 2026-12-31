@@ -13,7 +13,7 @@ const fail=line=>{throw Error('Ungültiger Eintrag in der Versionshistorie – '
 for(const line of sections[2].trim().split(/\r?\n/)){
  if(!line)continue;
  if(/[<>@/\\]|https?:|github_pat_|ghp_|\b[a-f0-9]{32,}\b/i.test(line))fail(line);
- const heading=line.match(/^### (\d+\.\d+\.\d+(?:\.\d+)?(?:-b\d{3}| \(Update \d+\))?) – (.+)$/);
+ const heading=line.match(/^### (\d+\.\d+\.\d+(?:\.\d+)?(?:-T3-lokal|-b\d{3}| \(Update \d+\))?) – (.+)$/);
  const current=entries.at(-1);
  if(heading){
   const [,version,title]=heading;

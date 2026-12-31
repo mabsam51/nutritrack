@@ -421,3 +421,20 @@ button.manual-info::after {inset:50% auto auto 50%;transform:translate(-50%,-50%
 .category-review button {margin:.3rem}
 .category-review::backdrop {background:#0007}
 .category-review [hidden],.product-tools [hidden],.product-choices[hidden] {display:none!important}
+
+/* Quellenauswahl und Originalwerte */
+.bls-dialog{width:min(94vw,36rem);max-height:88dvh;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);padding:0 16px 16px;overflow-wrap:anywhere;overscroll-behavior:contain}
+.bls-dialog::backdrop{background:#071d2288}
+.bls-bar{position:sticky;top:0;display:flex;align-items:center;gap:8px;padding:12px 0;background:var(--panel);z-index:2}
+.bls-bar strong{margin-right:auto;color:var(--accent);font-size:1.12em}
+.bls-dialog button,.bls-badge{width:auto;min-height:44px;margin:0;font:inherit;font-weight:600}
+.bls-dialog input{width:100%;font-size:16px}
+.bls-dialog article{border-top:1px solid var(--line);padding:14px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bls-dialog article strong,.bls-dialog article small{width:100%}
+.bls-dialog small,.bls-dialog p{color:var(--muted);font-size:.9em}
+button.bls-badge{display:inline-flex;align-items:center;gap:.45em;font-size:.81rem;border:1px solid var(--line);border-radius:12px;color:var(--accent);background:var(--bg);padding:6px 9px;white-space:normal}
+button.bls-badge::before{content:'i';border:1px solid;border-radius:50%;line-height:1.2em;min-width:1.2em;text-align:center}
+.bls-dialog .bls-use{background:var(--accent);color:var(--panel)}
+.bls-dialog dl{display:grid;grid-template-columns: minmax(0,1.5fr) minmax(0,1fr);font-size:.9em}
+.bls-dialog dt,.bls-dialog dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line)}
+.bls-dialog dd{text-align:right;font-variant-numeric:tabular-nums}

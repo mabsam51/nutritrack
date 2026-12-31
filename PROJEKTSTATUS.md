@@ -1,5 +1,21 @@
 # NutriTrack – Projektstatus
 
+## 0.4.6-b001 · Lokale Vorbereitung am 31.12.2026
+
+T3 einschließlich F01 wurde im nachgewiesenen Umfang unter Vorbehalt der dokumentierten offenen Punkte abgenommen. T3-E01 bis T3-E12 und T4 einschließlich T4-F01 sind genehmigt. Lokaler Stand 0.4.6-b001. PS-04 für T3 offen, nur der Download ist bestätigt. Private dauerhafte Rücklesung fehlt. Der lokale T4-Arbeitsstand wird separat gesichert. Git und TEST sind bis zur Erfüllung der Bedingungen gesperrt. Keine Veröffentlichung oder praktische Freigabe. Quellstand und PROD weiterhin 0.4.5-b001, TEST weiterhin 0.4.4-b009 laut GitHub. Kein unabhängiger Live-Nachweis. Vor dem Wechsel aktuelle TEST-Daten schützen.
+
+Der am 31.12.2026 eingereichte vollständige Markdown-Auftrag ist im folgenden Verweis bytegenau hinterlegt. Seine SHA-256-Prüfsumme lautet `916bf5896c2c9a53026b45dfcfbe7f2e940821932b951e303d47f1d7f901d339`. Das Verbot der Umschreibung der Git-Historie gilt gemäß Abschnitt 12.4. Der Auftrag enthält keine externe Kontrollbestätigung. Die erneute Verbindungsprüfung scheiterte vor TLS mit HTTP 403. GitHub meldet weiterhin den bisherigen TEST-Build 1487878072.
+
+[Auftrag und Entscheidungen](docs/BLS/T4-Auftrag.md) · [Prüfstatus, Katalog und Rückfallplan](docs/BLS/T4.md)
+
+## 27.12.2026 · T3-F01 · 0.4.5-T3-lokal
+
+Der führende lokale Stand enthält die genehmigten Arbeitspakete T3-01 bis T3-09. T2 wurde im nachgewiesenen Umfang mit offenen Befunden abgenommen. [Entscheidungen T2-E01 bis T2-E10 und technische Festlegungen](docs/BLS/T3.md). [Nachweismatrix und offene Prüfungen](docs/BLS/Nachweise.md). Fortsetzung nach HTTP 502 aus dem gesicherten Arbeitsbereich. CONDITIONAL GO zur gesonderten Bewertung. Keine Abnahme des Kandidaten, keine Freigabe für Git, TEST, PROD oder öffentliche Bereitstellung des Katalogs.
+
+Die unveränderten Referenzen sind DEV develop/0.4.5 auf 673e3cbd4c83f64144b1e1e0de205fdea1311f44, Implementation e17b69ea68718d77bdf5d47f3b9a857469495f5b, PROD prod-pages auf f4f588ee7d9167ff6718cbf6437760206f886e78, beide b001. TEST bleibt 0.4.4-b009 auf 0ee56565abc3dd7ca343042b43caed716aa644c5. Der Projektinhaber bestätigte die externe Ablage des b001-PROD-Abschlusses. Native b001-Abnahme bleibt separat offen.
+
+PS-04 für T3 offen. Keine autorisierte private Dauerablage nachgewiesen. Vor dem nächsten Integrationsschritt den verifizierten Wiederherstellungsstand in einer dauerhaft verfügbaren privaten Ablage sichern und bestätigen. F-008 separat weiterführen. Für die spätere Freigabe Versionszuordnung, Zugriff auf den externen Katalog, Datenschutz und reale Safari-/PWA-Prüfung klären. Der folgende Status beschreibt frühere Veröffentlichungen.
+
 ## 0.4.5-b001 · In PROD veröffentlicht
 
 GitHub Pages hat die direkte Veröffentlichung am 27.12.2026 um 00:59:18 MEZ bestätigt (26.12.2026, 23:59:18 UTC). Keine öffentliche TEST-Zwischenstufe. [Bereitstellungsprüfung und Zugriffsgrenzen](TESTPLAN.md#nt045-prod). Die praktische Abnahme von b001 ist offen.

@@ -1,3 +1,5 @@
+import {sourceBadge,searchBLS} from './bls-ui.js';
+import {isBLS,validBLS} from './bls.js';
 import {estimateKind,fraction} from './estimated-meal-data.js';
 import {editEstimate} from './estimated-meal-ui.js';
 import {helpButton} from './manual.js';
@@ -212,10 +214,11 @@ export async function renderDiary(panel,db,route,nav){
     const snapshot=entry.snapshot;
     const estimated=snapshot.kind===estimateKind;
     const currentFoodId=!dish&&!Object.hasOwn(snapshot,'productImageId')?snapshot.foodId:undefined;
-    if(!estimated||snapshot.photoId)thumbnail(card,db,dish||estimated?snapshot.photoId:snapshot.productImageId,snapshot.name,undefined,{currentFoodId});
-    add(card,'strong',(estimated?'KI-Schätzung · ':dish?'Gericht · ':'Produkt · ')+productName(entry.snapshot));
+    sourceBadge(card,snapshot);
+    if(!isBLS(snapshot)&&(!estimated||snapshot.photoId))thumbnail(card,db,dish||estimated?snapshot.photoId:snapshot.productImageId,snapshot.name,undefined,{currentFoodId});
+    add(card,'strong',(estimated?'KI-Schätzung · ':dish?'Gericht · ':isBLS(snapshot)?'':'Produkt · ')+productName(entry.snapshot));
     if(dish)showIngredients(card,db,entry.snapshot,foods);
-    if(!dish&&!estimated&&!foods.some(f=>f.id===snapshot.foodId))add(card,'small','Produkt nicht mehr in der Datenbank').className='muted';
+    if(!isBLS(snapshot)&&!dish&&!estimated&&!foods.some(f=>f.id===snapshot.foodId))add(card,'small','Produkt nicht mehr in der Datenbank').className='muted';
     if(estimated){
      const parts=add(card,'details');
      add(parts,'summary','Bestandteile und Verzehranteile');
@@ -343,6 +346,9 @@ export async function renderDiary(panel,db,route,nav){
   add(content,'p',heading.format(calendarDate(day.date)));
   const search=field(content,'Lebensmittel suchen','input','search');
   const favorites=field(content,'Nur Favoriten','input','checkbox');
+  button(content,'Im BLS suchen',()=>searchBLS(db,search.value,(bls,food)=>{
+   if(current===view&&content.isConnected)visit('entry',meal,{bls,foodId:food?.id,anchor,query:search.value,favorites:favorites.checked});
+  }));
   button(content,'+ Neues Produkt erfassen',()=>createProduct(db,food=>{
    search.value='';favorites.checked=false;
    visit('entry',meal,{foodId:food.id,anchor});
@@ -369,6 +375,7 @@ export async function renderDiary(panel,db,route,nav){
       catch(error){choice.title=error.message;alert(error.message);}
      });
      choice.className='diary-food';
+     if(food.blsOrigin)choice.append(' · BLS / '+food.blsOrigin.origin.version+' · persönlich');
      if(food.productImageId)loadPreview(choice,food.productImageId);
     }
    }
@@ -395,6 +402,7 @@ export async function renderDiary(panel,db,route,nav){
   add(content,'h2',entry?'Tagebucheintrag bearbeiten':'Lebensmittel hinzufügen');
   add(content,'p',productName(snapshot)+' · '+meal.name+' · '+heading.format(calendarDate(day.date)));
   const form=add(content,'form');
+  sourceBadge(content,snapshot);
   const amount=field(form,'Menge');amount.inputMode='decimal';amount.value=entry?String(entry.amount).replace('.',','):'1';
   const unit=field(form,'Einheit','select');
   const unavailable=[];
@@ -503,6 +511,9 @@ export async function renderDiary(panel,db,route,nav){
   if(entry.snapshot.kind==='dish-v1')await editServing(content,db,nav,day,entry,()=>showDay(day.date,route.anchor));
   else if(entry.snapshot.kind===estimateKind)estimateEditor(day,meal,entry);
   else editEntry(day,meal,entry.snapshot,entry,null,route.anchor);
+ }else if(route.bls){
+  if(!validBLS(route.bls))return fallback();
+  editEntry(day,meal,route.bls,null,null,route.anchor);
  }else{
   const [foods,nutrients]=await Promise.all(['foods','nutrients'].map(store=>readDiaryStore(db,store)));
   if(!panel.isConnected)return;

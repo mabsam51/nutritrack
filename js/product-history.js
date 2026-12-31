@@ -31,7 +31,7 @@ export function checkHistory(data,source=7){
  const settings=new Map(data.settings.map(s=>[s.id,s.value]));
  for(const row of data.settings.filter(isHistory)){
   const id=row.id.slice(prefix.length),v=row.value;
-  if(source!==7||!validHistory(row)||owners.has(id)||codes.has(v.code)||
+  if(![7,8].includes(source)||!validHistory(row)||owners.has(id)||codes.has(v.code)||
     !(Number(v.code.slice(2))<=settings.get('foodCounter')))throw Error('Ungültiger Herkunftsnachweis für gelöschtes Produkt.');
   codes.add(v.code);
   for(const item of v.bases){
@@ -82,12 +82,12 @@ export function detachProducts(before,after,foods){
    if(diary&&!equal(result.calculated,item.calculated))throw Error();
    if(n){
     const original=createSnapshot(f,n);
-    if(!version(n.version)||!['values','additional','basis'].every(k=>equal(source[k],original[k])))throw Error();
+    if(!version(n.version)||!['blsOrigin','values','additional','basis'].every(k=>equal(source[k],original[k])))throw Error();
    }
   }catch{throw Error('Löschung gesperrt: '+f.name+' · '+label+' – Menge, Einheit oder historische Nährwertgrundlage nicht eindeutig.');}
   if(!evidence.has(f.id))evidence.set(f.id,{code:f.code,name:f.name,bases:[],pictures:[]});
   const proof=evidence.get(f.id);
-  if(!diary&&!proof.bases.some(x=>equal(x.snapshot,s)))proof.bases.push({snapshot:s,version:n?.version??null});
+  if((!diary||s.blsOrigin)&&!proof.bases.some(x=>equal(x.snapshot,s)))proof.bases.push({snapshot:s,version:n?.version??null});
   let id=s.productImageId;
   while(id!=null&&!retained.has(id)){
    const image=pictures.get(id);

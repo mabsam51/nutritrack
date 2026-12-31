@@ -1,4 +1,6 @@
-// Backup format 1: JSON records plus original binary files, no recursive backups.
+import {verifyTree} from './bls.js';
+import {sha256} from '../vendor/noble/sha2.js';
+export const seal=text=>Array.from(sha256(new TextEncoder().encode(text)),n=>n.toString(16).padStart(2,'0')).join('');
 import {getSetting,setSetting,isGenerationRecord,checkContext} from './database.js';
 import {formatBytes} from './image-optimization.js';
 let loading,busy=false;
@@ -30,7 +32,7 @@ export function captureBackup(db,{includeInternal=false}={}){
     }catch(cause){error=cause;tx.abort();}
    };
   }
-  tx.oncomplete=()=>resolve({data,revision});
+  tx.oncomplete=()=>{try{verifyTree(data);resolve({data,revision})}catch(e){reject(e)}};
   tx.onabort=()=>reject(error||tx.error||Error('Datenbank konnte nicht gelesen werden'));
  });
 }
@@ -40,7 +42,8 @@ export async function readBackupSnapshot(db,options){
 }
 const safe=s=>String(s).replace(/[^a-zA-Z0-9._-]/g,'_').replace(/^\.+/,'_')||'file';
 function encodeBackup(data,databaseVersion,date,source,writeEntry){
- const counts={},binary=[];
+ if(databaseVersion!==8)throw Error('Sicherungsformat 2 erfordert DB8');
+ const counts={},binary=[],digests={};
  let originalBinaryBytes=0;
  function encode(value,store,record,path=[]){
   if(value instanceof Blob){
@@ -57,9 +60,11 @@ function encodeBackup(data,databaseVersion,date,source,writeEntry){
  }
  for(const [store,rows] of Object.entries(data)){
   counts[store]=rows.length;
-  writeEntry('data/'+store+'.json',JSON.stringify(rows.map(row=>encode(row,store,row)),null,2));
+  const text=JSON.stringify({store,rows:rows.map(row=>encode(row,store,row))});
+  digests[store]=seal(text);
+  writeEntry('nt2/stores/'+store+'.json',text);
  }
- writeEntry('manifest.json',JSON.stringify({format:'NutriTrackBackup',formatVersion:1,appVersion:version,buildId:build,
+ writeEntry('nt2/manifest.json',JSON.stringify({format:'NutriTrackBackup',formatVersion:2,digests,appVersion:version,buildId:build,
   sourceEnvironment:source.name,...(source.address?{sourceAddress:source.address}:{}),databaseVersion,
   createdAt:date.toISOString(),counts,binary,originalBinaryBytes,excludedStores:['backups']},null,2));
  return counts;
@@ -99,12 +104,17 @@ export async function buildBackup(db,progress=()=>{}){
 
 export async function buildBackupFromSnapshot(data,databaseVersion,progress=()=>{}){
  const Zip=await zipEngine(),zip=new Zip(),date=new Date(),source=detectEnvironment(location.href);
+ let bytes=0;const encoder=new TextEncoder();
  const counts=encodeBackup(data,databaseVersion,date,source,(name,value)=>{
+  bytes+=value instanceof Blob?value.size:encoder.encode(value).byteLength;
+  if(bytes>backupLimit)throw Error('Entpackte Daten größer als 512 MiB.');
   if(value instanceof Blob)zip.file(name,value,{compression:'STORE'});
   else zip.file(name,value);
  });
+ if(Object.keys(zip.files).length>=65535)throw Error('Zu viele Einträge für Standard-ZIP ohne ZIP64.');
  const blob=await zip.generateAsync({type:'blob',mimeType:'application/zip',compression:'DEFLATE',
   compressionOptions:{level:3},streamFiles:true},m=>progress(m.percent));
+ if(blob.size>backupLimit)throw Error('ZIP größer als 512 MiB.');
  return {blob,name:backupName(source.name,date),counts};
 }
 export function renderBackup(panel,db,buttonLabel='Datensicherung erstellen',{sharedAnalysis=false,ai=false}={}){

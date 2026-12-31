@@ -1,5 +1,17 @@
 # Technische Datenspezifikation zur externen KI-Massenerfassung 0.3.5.1
 
+## Ergänzung 0.4.6-b001
+
+Der Standardprompt 2.0 bewahrt das tatsächliche Eingabeformat und die vollständige Herkunft. Für DB8 sind die Paare 0.4.6-b001 mit 0.4.6 und 0.4.5-T3-lokal mit 0.4.5 zugelassen. Kein Umschreiben auf die aktuelle Version. [T4-Prüfstand und Regeln](BLS/T4.md).
+
+## Verbindliche Ergänzung für den lokalen T3-Stand
+
+[Standardprompt 2.0](KI_MASSENERFASSUNG_PROMPT.md) verwendet die [verbindliche Formatbeschreibung](BLS/T3.md). Bei abweichenden Angaben im historischen Format-1-Teil gilt dieser Nachtrag. Quelldatei vorab vollständig prüfen. DB1 bis DB7 behalten Format 1 und die Array-Dateien. DB8 behält Format 2, nt2/manifest.json und die zwölf Pakete aus store und rows. Weder Versionen noch Umgebung, Quelladresse oder Build umschreiben. Keine Vermischung von DEV, TEST und PROD. Ohne eindeutige Herkunft keine KI-Erweiterung.
+
+Nur freigegebene persönliche Produkte und zugehörige Ergänzungen einarbeiten. Bestehende Versionen behalten, Nährwertänderungen über neue Version und korrekten Zähler führen. Alte Bildinhalte und Referenzen, alle übrigen Daten sowie blsOrigin einschließlich Reihenfolge der Quellfelder erhalten. Keine amtlichen Daten ergänzen oder raten. Betroffene Zähler, Anzahlen und Bildzuordnungen anpassen, in Format 2 SHA-256 nur betroffener Tabellen über die exakten entpackten Bytes neu bilden. Bei jedem Format erneut öffnen, Referenzen, Integrität und Umfang mit Eingabe vergleichen. Nur nach Freigabe und Sicherheitskopie einspielen. Der individuelle Prompt wird nicht automatisch ersetzt.
+
+## Historische Format-1-Referenz
+
 Historischer Referenzstand der ursprünglichen Quellcodeanalyse ist `mabsam51/nutritrack`, `main` auf `c0fa19da091ad90f0304e04ca8f6987be1c05a96`, Anwendung `0.3.4.20-b001`. Der geprüfte Dateibaum hat die Git-Tree-ID `832247c19f8f06d80e307644e6215a9992850bbb`. Diese Fassung übernimmt den technischen Bericht zur Quellcodeanalyse in die Projektdokumentation. Die aktuelle Arbeitsanweisung steht im [universellen KI-Prompt 1.3](KI_MASSENERFASSUNG_PROMPT.md).
 
 ## Zusammenfassung
@@ -77,7 +89,7 @@ Der externe Dialog trennt Marke und Hersteller, wählt bevorzugt die Marke vor u
 
 ### Abgrenzung zum nativen KI-Einzelimport
 
-Der aktuelle Einzelprodukt-Prompt 1.4 und sein Parser verwenden ein eigenes Austauschformat. Der universelle Massenerfassungsprompt hat die Version 1.3. `parseAI` akzeptiert Text bis 250.000 Zeichen mit optionalem umschließendem Markdown-Codeblock. Das Objekt verlangt genau `schema_version:1`, `type:"food_product"`, `source:"AI_LABEL_EXTRACTION"`, die Identitätstexte `name`, `brand`, `manufacturer`, `variant` als String oder `null`, sowie `package`, `basis`, `nutrients`, `additional_nutrients`, `qualified_values`, `warnings` und optional `units`. Schema-Version 1 bleibt erhalten. Ältere JSON-Ausgaben dürfen `units` weglassen. Pro vorgeschlagener Einheit verlangt der Import `name`, `grams`, `ml`, `gramsSource`, `mlSource`. Mindestens eine Menge ist positiv und endlich. Quellen für bekannte KI-Mengen sind `manufacturer` oder `ai_estimate`. Für eine unbekannte Menge stehen Wert und Quelle auf `null`. Namen sind normalisiert eindeutig. Die KI-Übernahme schützt vorhandene Mengen pro Dimension. Manuell geänderte Mengen erhalten `manual`. Bestehende Datensätze ohne Herkunft behalten ihre bisherigen Felder. Bei einer reinen Ergänzung von Maßeinheiten im Massenbackup bleibt `nutrientId` unverändert und es entsteht keine Nährwertversion.
+Der aktuelle Einzelprodukt-Prompt 1.4 und sein Parser verwenden ein eigenes Austauschformat. Der frühere universelle Massenerfassungsprompt hatte die Version 1.3. `parseAI` akzeptiert Text bis 250.000 Zeichen mit optionalem umschließendem Markdown-Codeblock. Das Objekt verlangt genau `schema_version:1`, `type:"food_product"`, `source:"AI_LABEL_EXTRACTION"`, die Identitätstexte `name`, `brand`, `manufacturer`, `variant` als String oder `null`, sowie `package`, `basis`, `nutrients`, `additional_nutrients`, `qualified_values`, `warnings` und optional `units`. Schema-Version 1 bleibt erhalten. Ältere JSON-Ausgaben dürfen `units` weglassen. Pro vorgeschlagener Einheit verlangt der Import `name`, `grams`, `ml`, `gramsSource`, `mlSource`. Mindestens eine Menge ist positiv und endlich. Quellen für bekannte KI-Mengen sind `manufacturer` oder `ai_estimate`. Für eine unbekannte Menge stehen Wert und Quelle auf `null`. Namen sind normalisiert eindeutig. Die KI-Übernahme schützt vorhandene Mengen pro Dimension. Manuell geänderte Mengen erhalten `manual`. Bestehende Datensätze ohne Herkunft behalten ihre bisherigen Felder. Bei einer reinen Ergänzung von Maßeinheiten im Massenbackup bleibt `nutrientId` unverändert und es entsteht keine Nährwertversion.
 
 - `package`: `weight_g`, `volume_ml`, `quantity`, `unit_weight_g`, `servings_per_package`, `serving_weight_g` als nichtnegative endliche Zahlen oder `null`. Die letzten drei Schlüssel dürfen fehlen. `quantity` beschreibt physische Stücke.
 - `basis`: `type`, `grams`, `milliliters`, `serving_description`, `product_state`. `type` darf beim Parsen auch `null` sein, bei der Übernahme nicht. Gramm und Milliliter sind nichtnegative Zahlen oder `null`. Beschreibungen sind String oder `null`, `product_state` darf fehlen.

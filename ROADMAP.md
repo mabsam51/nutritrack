@@ -1,5 +1,31 @@
 # Roadmap
 
+## 0.4.6-b001 · Lokale Vorbereitung am 31.12.2026
+
+Lokaler T4-Stand 0.4.6-b001 vorbereitet. Nächste Schritte sind private Sicherung, kontrollierte Integration, TEST und Geräteprüfung unter den genehmigten Schutzbedingungen. Die offenen Vorhaben F-008 und Speicherverwaltung einschließlich der noch erforderlichen Entscheidung zur Sicherheitskopie bleiben unverändert. Keine Implementierung der Speicherverwaltung.
+
+[Auftrag und Entscheidungen](docs/BLS/T4-Auftrag.md) · [Prüfstatus, Katalog und Rückfallplan](docs/BLS/T4.md)
+
+## BLS 4.0 · Lokaler Stand nach T3
+
+[Integrationskandidat](docs/BLS/T3.md) zur Abnahme vorgelegt. Nächste Schritte erst nach gesonderter Entscheidung über Integration, dauerhafte Sicherung, Katalogbereitstellung und native Tests.
+
+## F-008 · Eigenständiges technisches Vorhaben
+
+Wiederherstellbarkeit großer zulässiger Sicherungen für Safari und die installierte iPhone-PWA untersuchen. Gerätespeicher und Browserquote getrennt dokumentieren. Große Blobs, Speicherbedarf von Sicherheitskopie und Worker sowie transaktionalen Binärvergleich unter realer Last prüfen. T1- und T2-Abbrüche sowie erfolgreiche persistente Proben aus T2 und T3 erhalten. Beide Grenzen und F-007 bleiben verbindlich. Vor jeder Freigabe das verbleibende Risiko benennen.
+
+## Roadmap · Speicherverwaltung und gezielte Datenbereinigung
+
+Eigenständiges künftiges Vorhaben, noch ohne Implementierungsfreigabe. Zweck ist eine langfristig vom Anwender steuerbare Bestandsgröße bei zwei getrennten Obergrenzen von je 536.870.912 Byte. Die Diagramme beziehen sich auf die Sicherung, nicht auf den verfügbaren Gerätespeicher. Tatsächlicher freier Gerätespeicher und Browserquote wären getrennt anzugeben, soweit messbar.
+
+- Je Grenze einen Kreis oder Ring mit Prozentwert, belegter und verbleibender Kapazität anzeigen. Für die Übersicht bestimmt die höhere Auslastung die Warnstufe. Unter 75 % grün, ab 75 % gelb, ab 90 % rot, ab 100 % zusätzlich „Kapazitätsgrenze erreicht“. Exakt 512 MiB bleiben zulässig, sofern auch die zweite Grenze eingehalten wird und die Integritätsprüfung gelingt. Schätzungen sichtbar als solche kennzeichnen.
+- Nach Produkt- und Nährwertbildern, Lebensmitteln und Nährwertversionen, Ernährungstagebuch, Gerichten und Rezepten sowie übrigen Daten aufschlüsseln. Gemeinsame Bildbytes nur einmal zählen. ZIP-Overhead und Kompression berücksichtigen. Keine Zusage, dass eine rechnerisch passende Sicherung auf jedem Gerät wiederherstellbar ist.
+- Gezielte Auswahl von Tagebucheinträgen in frei bestimmbaren Zeiträumen, seit 3, 6, 12 oder 24 Monaten nicht verwendeten Lebensmitteln, archivierten Lebensmitteln, entbehrlichen historischen Produktbildern und Nährwertversionen sowie nicht mehr verwendeten Gerichten und Rezepten.
+- Vorab Datensätze, Nutzung, Sperren, Abhängigkeiten und voraussichtliche Ersparnis anzeigen. Keine automatische Löschung. Bewusste Auswahl und Bestätigung, erneute Prüfung im atomaren Schreibvorgang. Historische Berechnungen, Vorschriften zur Datensicherung, Bildketten und Referenzen schützen. Interne Sicherungen ausschließlich nach gesonderten Schutzregeln behandeln.
+- Bei Überschreitung kein unzulässiges Archiv erstellen oder anbieten. Betroffene Grenze verständlich benennen, gezielte Bereinigung anbieten, anschließend neu prüfen. Offene Sicherheitsentscheidung für die spätere Fachkonzeption: Ist schon keine vollständige Sicherheitskopie mehr möglich, bleiben kopiepflichtige Löschvorgänge gesperrt, bis ein separat genehmigter sicherer Weg besteht. Keine stillschweigende Ausnahme von der Sicherungspflicht.
+
+Die spätere Konfliktlösung für eine bereits überschrittene Sicherungsgrenze bedarf eigener fachlicher Freigabe. Keine Teilsicherung oder Umgehung des Löschschutzes. In T3 wurde keine Speicherverwaltung implementiert.
+
 ## 0.4.5-b001 · In PROD veröffentlicht
 
 Die fünf [Bedienänderungen](PFLICHTENHEFT.md#nt045-b001) für Tagebuch, Rezeptgewicht, offene Entwürfe, Navigation und Datensicherung sind umgesetzt und [gezielt geprüft](TESTPLAN.md#nt045-b001). Die Rückmeldung vom 26.12.2026 zur praktischen Prüfung gilt für b012 der Version 0.4.4. Die [direkte Veröffentlichung](TESTPLAN.md#nt045-prod) ist erfolgt. TEST bleibt auf 0.4.4-b009. Die praktische Rückmeldung zu b001 steht aus. BLS 4.0 einschließlich T0 wird separat behandelt.

@@ -1,3 +1,4 @@
+import {guard} from './schutz.js';
 import {equal} from './snapshot-equality.js';
 import {guardedWrite,isGenerationRecord,openDatabase} from './database.js';
 const stores=['foods','nutrients','images','recipes','recipeVersions','preparations','mealTemplates','diary','targets','categories','settings','importQueue'];
@@ -11,6 +12,7 @@ self.onmessage=async({data:{baseline,replacements,generation}})=>{
   send({error:'Die Sicherung enthält nicht alle vorgesehenen Tabellen.'});
   return;
  }
+ try{guard(baseline);guard(replacements)}catch(e){send({error:e.message});return}
  let db;
  try{db=await openDatabase({allowUpgrade:false});}
  catch{send({error:'Die Datenbank konnte für die sichere Übernahme nicht geöffnet werden.'});return;}

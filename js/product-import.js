@@ -17,7 +17,7 @@ function describe(rows,hashes){
  for(const i of rows.images)if(Object.hasOwn(refs,i.type))groups.get(i.foodId)?.[i.type].push(i);
  return [...groups.values()].map(g=>{
   const f=g.food;
-  const master={...Object.fromEntries(masterKeys.map(k=>[k,f[k]??''])),units:f.units??[],
+  const master={blsOrigin:f.blsOrigin??null,...Object.fromEntries(masterKeys.map(k=>[k,f[k]??''])),units:f.units??[],
    portionWeightG:f.portionWeightG??null,archived:!!f.archived};
   const signature={master};
   for(const kind of series){
@@ -49,14 +49,15 @@ function review(incoming,local,before){
  const ids=new Set(['foods','nutrients','images'].flatMap(k=>before[k].map(r=>r.id)));
  return incoming.map((g,i)=>{
   const f=g.food;
+  const sameOrigin=l=>!!f.blsOrigin&&same(f.blsOrigin,l.food.blsOrigin);
   const matches=local.filter(l=>norm(l.food.name)===norm(f.name));
   const imageHashes=new Set([...g.signature.PROD,...g.signature.NW].map(r=>r.sha));
   const related=local.filter(l=>norm(l.food.name)!==norm(f.name)&&
-   (l.food.id===f.id||[...l.signature.PROD,...l.signature.NW].some(img=>imageHashes.has(img.sha))));
+   (sameOrigin(l)||l.food.id===f.id||[...l.signature.PROD,...l.signature.NW].some(img=>imageHashes.has(img.sha))));
   const identical=matches.find(l=>same(g.signature,l.signature));
   const collision=[f,...series.flatMap(k=>g[k])].some(r=>ids.has(r.id));
   const sameTitle=matches.filter(l=>['brand','variant','pack'].every(k=>norm(f[k])===norm(l.food[k])));
-  const previous=incoming.slice(0,i).filter(l=>norm(l.food.name)===norm(f.name));
+  const previous=incoming.slice(0,i).filter(l=>sameOrigin(l)||norm(l.food.name)===norm(f.name));
   const labels=[];
   if(identical)labels.push('Identisch · wird übersprungen');
   else if(matches.length){
@@ -67,6 +68,7 @@ function review(incoming,local,before){
     labels.push('Weitere oder andere Bilder');
   }else if(related.length)labels.push('Möglicher Treffer mit anderem Namen');
   else if(!previous.length)labels.push('Neu');
+  if(!identical&&local.some(sameOrigin))labels.push('Gleiche BLS-Grundlage · persönliche Varianten prüfen');
   if(previous.length)labels.push('Mehrfach im Paket');
   if(collision)labels.push('Kennung lokal belegt');
   const extend=!identical&&matches.length===1&&extendsHistory(g,matches[0])?matches[0]:null;

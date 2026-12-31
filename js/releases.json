@@ -1,5 +1,37 @@
 [
   {
+    "version": "0.4.6-b001",
+    "title": "BLS-Katalog und Datensicherung",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Suche im Bundeslebensmittelschlüssel 4.0 und verwende die Lebensmittel direkt oder übernimm sie als eigene Produkte."
+      },
+      {
+        "category": "Kompatibilität",
+        "text": "Sichere vor dem Wechsel deine Daten außerhalb der App. Neue Sicherungen verwenden Format 2. Bisherige kompatible Sicherungen bleiben lesbar."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "31.12.2026"
+  },
+  {
+    "version": "0.4.5-T3-lokal",
+    "title": "Bundeslebensmittelschlüssel 4.0",
+    "changes": [
+      {
+        "category": "Neu",
+        "text": "Suche Lebensmittel im BLS und verwende sie direkt im Tagebuch, in Gerichten und Rezepten. Auf Wunsch kannst du eigene Produkte daraus anlegen."
+      },
+      {
+        "category": "Verbessert",
+        "text": "Gespeicherte Quellen bleiben offline prüfbar. Die neue ZIP-Sicherung schützt vor einer Verwechslung mit früheren Formaten."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "27.12.2026"
+  },
+  {
     "version": "0.4.5-b001",
     "title": "Tagebuch, Entwürfe und Datensicherung",
     "changes": [

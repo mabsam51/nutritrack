@@ -1,3 +1,4 @@
+import {isBLS,validBLS} from './bls.js';
 import {isHistory,validHistory,checkHistory,detachProducts,usages} from './product-history.js';
 import {validRecipe,validVersion,validDraft,checkDishes} from './dish-data.js';
 import {checkEstimatePhotos,estimateKind,mealPhotoType} from './estimated-meal-data.js';
@@ -44,7 +45,7 @@ const matrix=shape(Object.fromEntries(toleranceNutrients.map(key=>[key,matrixRow
 const optimizationProfile=shape({maxEdge:number,quality:number});
 const optimization=shape({enabled:bool,PROD:optimizationProfile,NW:optimizationProfile});
 const tolerance=shape({mode:text,matrixVersion:number,customMatrix:matrix,revision:token});
-const knownFood=shape({
+const knownFood=shape({blsOrigin:validBLS,
  id:text,code:text,name:text,brand:token,variant:token,category:token,pack:token,notes:token,
  favorite:bool,archived:bool,portionWeightG:number,basis,additional:extra,
  units:list(shape({name:text,grams:number,ml:number,gramsSource:token,mlSource:token})),
@@ -180,6 +181,10 @@ function historicalChanges(before,after,selection){
  const eligible=eligibleHistory(before,type);
  const rows=selected(eligible,selection.ids,selection.all);
  const ids=new Set(rows.map(row=>row.id));
+ if(name==='nutrients')for(const {item} of usages(before)){
+  const s=item.snapshot;
+  if(s.blsOrigin&&ids.has(s.nutrientId))throw Error('Diese BLS-Nährwertversion wird noch benötigt: '+s.name);
+ }
  if(name==='images'){
   protectPhotos(before,ids);
   const pictures=new Map(before.images.map(i=>[i.id,i]));

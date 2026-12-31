@@ -1,3 +1,6 @@
+import {directory,verifyZip} from './zip-guard.js';
+import {isBLS,validBLS,verifyTree} from './bls.js';
+import {verifyLinks} from './schutz.js';
 import {checkHistory} from './product-history.js';
 import {checkEstimateArchive,checkEstimatePhotos,estimateKind} from './estimated-meal-data.js';
 import {isDiaryDay} from './diary-data.js';
@@ -6,16 +9,30 @@ import {checkDishes} from './dish-data.js';
 import {checkKitchen,photoTypes} from './kitchen-data.js';
 import {databaseVersion,writeContext} from './database.js';
 import {workerRequest} from './safety-worker-client.js';
-import {captureBackup,buildBackupFromSnapshot,zipEngine} from './backup.js';
+import {seal,captureBackup,buildBackupFromSnapshot,zipEngine} from './backup.js';
 const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const idOK=v=>typeof v==='string'&&v.length>0;
 const LIMIT=512*1024*1024;
 // Build metadata is optional in format 1. Reject contradictions for known
 // releases without inferring a database version for an unknown producer.
-function compatibleVersions(m){
+function validSource(m){
+ if(m.sourceEnvironment==='UNKNOWN')return !Object.hasOwn(m,'sourceAddress');
+ try{
+  const src=NutriTrackBuild.detectEnvironment(m.sourceAddress);
+  return !!src.address&&src.address===m.sourceAddress&&src.name===m.sourceEnvironment;
+ }catch{return false}
+}
+function compatibleVersions(m,v2){
+ if(v2)return object(m)&&m.format==='NutriTrackBackup'&&m.formatVersion===2&&m.databaseVersion===8&&
+ ((m.buildId==='0.4.6-b001'&&m.appVersion==='0.4.6')||
+  (m.buildId==='0.4.5-T3-lokal'&&m.appVersion==='0.4.5'))&&
+ typeof m.createdAt==='string'&&Number.isFinite(Date.parse(m.createdAt))&&
+ validSource(m)&&object(m.digests)&&Object.keys(m.digests).length===12&&
+ Array.isArray(m.excludedStores)&&m.excludedStores.length===1&&m.excludedStores[0]==='backups';
  if(!object(m)||m.format!=='NutriTrackBackup'||m.formatVersion!==1||
     ![1,2,3,4,5,6,7].includes(m.databaseVersion))return false;
+ if(['0.4.6-b001','0.4.5-T3-lokal','BLS-T1-Labor','BLS-T2-Labor'].includes(m.buildId))return false;
  const known=new Map([
   ...Array.from({length:4},(_,i)=>['0.4.4-b00'+(i+6),5]), ...Array.from({length:5},(_,i)=>['0.4.4-b00'+(i+1),4]),
   ['0.4.4-b010',5],['0.4.4-b011',6],['0.4.4-b012',7],['0.4.5-b001',7],['0.3.4.20-b001',1],['0.4.1-b005',1],
@@ -27,19 +44,37 @@ function compatibleVersions(m){
 }
 export async function inspectBackup(db,file,progress=()=>{}){
  assert(file.size>0&&file.size<=LIMIT,'ZIP leer oder größer als 512 MiB');
- const Zip=await zipEngine(),zip=await Zip.loadAsync(await file.arrayBuffer());
+ const Zip=await zipEngine(),raw=new Uint8Array(await file.arrayBuffer()),list=directory(raw,LIMIT),zip=await Zip.loadAsync(raw);
+ const v2=!!zip.file('nt2/manifest.json');
+ assert(![...list.keys()].some(path=>v2?(path==='manifest.json'||path.startsWith('data/')):path.startsWith('nt2/')),'Gemischter Container');
  const files=Object.values(zip.files).filter(e=>!e.dir);
- let total=0;for(const e of files){assert(!e.unsafeOriginalName||e.unsafeOriginalName===e.name,'Unsicherer ZIP-Pfad');const n=e._data?.uncompressedSize;assert(Number.isSafeInteger(n)&&n>=0,'ZIP-Größe nicht prüfbar');total+=n;assert(total<=LIMIT,'Entpackte Daten größer als 512 MiB');}
- const checked=await Zip.loadAsync(await file.arrayBuffer(),{checkCRC32:true});
- const read=async p=>{const e=checked.file(p);assert(e,'Datei fehlt: '+p);return JSON.parse(await e.async('string'))};
- const m=await read('manifest.json'),names=Array.from(db.objectStoreNames).filter(n=>n!=='backups');
- assert(db.version===databaseVersion&&compatibleVersions(m),'Unbekanntes oder inkompatibles Sicherungsformat');
+ await verifyZip(zip,list);
+ const checked=zip;
+ const read=async p=>{const e=checked.file(p);assert(e,'Datei fehlt: '+p);return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await e.async('uint8array')))};
+ const m=await read(v2?'nt2/manifest.json':'manifest.json'),names=Array.from(db.objectStoreNames).filter(n=>n!=='backups');
+ assert(db.version===databaseVersion&&compatibleVersions(m,v2),'Unbekanntes oder inkompatibles Sicherungsformat');
  assert(object(m.counts)&&Array.isArray(m.binary)&&Object.keys(m.counts).length===names.length&&names.every(n=>Object.hasOwn(m.counts,n)),'Datenbanktabellen unvollständig');
  const data={},maps={},used=new Set(),paths=new Map();
  for(const b of m.binary){assert(object(b)&&typeof b.path==='string'&&/^images\/(products|nutrition|imports|other)\/[a-zA-Z0-9._-]+$/.test(b.path)&&!paths.has(b.path)&&names.includes(b.store)&&idOK(b.recordId)&&Array.isArray(b.field)&&Number.isSafeInteger(b.size)&&b.size>=0&&typeof b.mime==='string','Ungültiger Bildverweis');paths.set(b.path,b);}
- async function decode(v,store,id,field=[]){if(Array.isArray(v))return Promise.all(v.map((x,i)=>decode(x,store,id,[...field,i])));if(object(v)){if(Object.hasOwn(v,'$nutritrackBlob')){const p=v.$nutritrackBlob,b=paths.get(p);assert(Object.keys(v).length===1&&b&&!used.has(p)&&b.store===store&&b.recordId===id&&JSON.stringify(b.field)===JSON.stringify(field),'Bildzuordnung ungültig');const e=checked.file(p);assert(e,'Bild fehlt: '+p);const a=await e.async('uint8array');assert(a.length===b.size,'Bildgröße stimmt nicht');used.add(p);return new Blob([a],{type:b.mime});}return Object.fromEntries(await Promise.all(Object.entries(v).map(async ([k,x])=>[k,await decode(x,store,id,[...field,k])])));}return v;}
- for(const n of names){const rows=await read('data/'+n+'.json');assert(Array.isArray(rows)&&rows.length===m.counts[n],'Anzahl stimmt nicht: '+n);const map=new Map();for(const row of rows){assert(object(row)&&idOK(row.id)&&!map.has(row.id),'Ungültige oder doppelte ID: '+n);map.set(row.id,await decode(row,n,row.id));}maps[n]=map;data[n]=Array.from(map.values());progress(n);}
+ async function decode(v,store,id,field=[]){if(Array.isArray(v))return Promise.all(v.map((x,i)=>decode(x,store,id,[...field,i])));if(object(v)){if(Object.hasOwn(v,'$nutritrackBlob')){const p=v.$nutritrackBlob,b=paths.get(p);assert(Object.keys(v).length===1&&b&&!used.has(p)&&b.store===store&&b.recordId===id&&JSON.stringify(b.field)===JSON.stringify(field),'Bildzuordnung ungültig');const e=checked.file(p);assert(e,'Bild fehlt: '+p);const span=e._data?.compressedContent;
+ if(e._data?.compression?.magic==='\0\0'&&span instanceof Uint8Array&&span.buffer===raw.buffer&&span.byteLength===b.size&&e._data.uncompressedSize===b.size&&!(file instanceof File)){
+  used.add(p);return file.slice(span.byteOffset,span.byteOffset+b.size,b.mime);
+ }
+ const a=await e.async('uint8array');assert(a.length===b.size,'Bildgröße stimmt nicht');used.add(p);return new Blob([a],{type:b.mime});}return Object.fromEntries(await Promise.all(Object.entries(v).map(async ([k,x])=>[k,await decode(x,store,id,[...field,k])])));}return v;}
+ for(const n of names){let rows;
+ if(v2){
+  const part=checked.file('nt2/stores/'+n+'.json');assert(part,'Tabelle fehlt');
+  const bytes=await part.async('uint8array');
+  assert(!(bytes[0]===239&&bytes[1]===187&&bytes[2]===191),'UTF-8 ohne BOM erforderlich');
+  const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+  assert(seal(text)===m.digests[n],'Tabellenprüfsumme');
+  const packet=JSON.parse(text);
+  assert(object(packet)&&Object.keys(packet).length===2&&packet.store===n,'Fehlerhafter Tabellenkopf');
+  rows=packet.rows;
+ }else rows=await read('data/'+n+'.json');assert(Array.isArray(rows)&&rows.length===m.counts[n],'Anzahl stimmt nicht: '+n);const map=new Map();for(const row of rows){assert(object(row)&&idOK(row.id)&&!map.has(row.id),'Ungültige oder doppelte ID: '+n);map.set(row.id,await decode(row,n,row.id));}maps[n]=map;data[n]=Array.from(map.values());progress(n);}
  assert(used.size===paths.size&&files.length===1+names.length+paths.size,'Unerwartete oder ungenutzte Dateien');
+ if(v2)assert(m.originalBinaryBytes===m.binary.reduce((sum,b)=>sum+b.size,0),'Binärsumme');
+ await verifyTree(data,m.databaseVersion);
  const foods=maps.foods,ns=maps.nutrients,images=maps.images,codes=new Set();let maxCode=0;
  for(const f of foods.values()){assert(typeof f.name==='string'&&typeof f.code==='string'&&/^LM\d+$/.test(f.code)&&!codes.has(f.code)&&ns.get(f.nutrientId)?.foodId===f.id,'Ungültiges Lebensmittel oder Nährwertverweis');codes.add(f.code);maxCode=Math.max(maxCode,Number(f.code.slice(2)));for(const [k,t] of [['productImageId','PROD'],['nutritionImageId','NW']])if(f[k]!=null){const x=images.get(f[k]);assert(x&&x.foodId===f.id&&x.type===t,'Ungültige Bildzuordnung');}}
  for(const n of ns.values()){assert(foods.has(n.foodId)&&object(n.values)&&object(n.basis)&&['100g','100ml','portion'].includes(n.basis.type)&&Object.values(n.values).every(v=>v===null||(typeof v==='number'&&Number.isFinite(v)&&v>=0)),'Ungültige Nährwertversion');}
@@ -47,6 +82,9 @@ export async function inspectBackup(db,file,progress=()=>{}){
  for(const day of data.diary)if(day.entries?.some?.(entry=>entry?.snapshot?.kind===estimateKind))
   assert(isDiaryDay(day),'Ungültiger Tagebuchtag mit Mahlzeitenschätzung.');
  const retained=checkHistory(data,m.databaseVersion);
+ if(v2)verifyLinks(data);
+ for(const day of data.diary)if((m.databaseVersion===8&&day.kind==='diary-day-v1')||day.entries?.some?.(e=>isBLS(e?.snapshot)))assert(isDiaryDay(day),'Ungültige BLS-Buchung');
+ for(const f of data.foods)if(Object.hasOwn(f,'blsOrigin'))assert(validBLS(f.blsOrigin),'Ungültiger BLS-Ursprung');
  checkKitchen(data);checkDishes(data);checkEstimatePhotos(data,m.databaseVersion);
  for(const image of images.values())if(photoTypes.includes(image.type)){
   assert(await detectImageMime(image.blob)===image.mime,'Bildformat eines Küchenfotos stimmt nicht.');
@@ -99,11 +137,11 @@ export async function createSafetyBackup(db,progress){
  return {...archive,before,revision,generation:writeContext(db)};
 }
 
-export function replaceBackupData(db,data,safety){
+export function replaceBackupData(db,data,safety,ai=false){
  if(!safety?.before||safety.generation!==writeContext(db))
   return Promise.reject(Error('Bitte zuerst die aktuellen Daten erneut sichern.'));
  const {generation,revision,before}=safety;
- return workerRequest({operation:'restore',generation,revision,before,after:data});
+ return workerRequest({operation:'restore',ai,generation,revision,before,after:data});
 }
 
 export function renderRestore(panel,db,{ai=false,beforeRestore,beforeReload,onRestoreError}={}){
@@ -134,7 +172,12 @@ export function renderRestore(panel,db,{ai=false,beforeRestore,beforeReload,onRe
  function draw(){check.disabled=working||!backup;input.disabled=working||!db;two.hidden=!candidate;three.hidden=!candidate||!backup||!check.checked;options.hidden=!backup;share.hidden=!canShare;summary.hidden=!candidate;safety.disabled=working||!candidate;download.disabled=share.disabled=working;apply.disabled=working||!candidate||!backup||!check.checked;h1.textContent=(candidate?'✓ ':'')+'1. '+fileLabel+' auswählen';h2.textContent=(backup&&check.checked?'✓ ':'')+'2. Aktuelle Daten vorsorglich sichern';}
  function reset(){candidate=backup=null;canShare=false;check.checked=false;summary.textContent=filename.textContent='';draw();}
  reset();status.textContent='Schritt 1: Bitte '+fileLabel+' auswählen.';
- input.onchange=async()=>{reset();const f=input.files?.[0];if(!f){status.textContent='Schritt 1: Bitte '+fileLabel+' auswählen.';return;}working=true;draw();status.textContent=fileLabel+' wird geprüft …';try{candidate=await inspectBackup(db,f,n=>status.textContent='Prüfe '+n+' …');const m=candidate.manifest;candidate.origin=describeOrigin(m,f.name);summary.textContent='Datei: '+f.name+'\nSicherung: '+new Date(m.createdAt).toLocaleString('de-DE')+'\n'+candidate.origin+'\nApp-Version: '+m.appVersion+'\n'+Object.entries(m.counts).map(([k,v])=>({foods:'Lebensmittel',nutrients:'Nährwertversionen',images:'Bilder',settings:'Einstellungen',recipes:'Rezepte',recipeVersions:'Rezeptversionen',preparations:'Zubereitungen',mealTemplates:'Mahlzeitenvorlagen',diary:'Tagebucheinträge',targets:'Ziele',categories:'Kategorien',importQueue:'Importwarteschlange'}[k]||k)+': '+v).join('\n');status.textContent=fileLabel+' erfolgreich geprüft. Weiter mit Schritt 2: aktuelle Daten sichern.';}catch(e){status.textContent=fileLabel+' abgelehnt: '+e.message;}finally{working=false;draw();}};
+ input.onchange=async()=>{reset();const f=input.files?.[0];if(!f){status.textContent='Schritt 1: Bitte '+fileLabel+' auswählen.';return;}working=true;draw();status.textContent=fileLabel+' wird geprüft …';try{candidate=await inspectBackup(db,f,n=>status.textContent='Prüfe '+n+' …');const m=candidate.manifest;
+ if(ai&&(!validSource(m)||m.sourceEnvironment==='UNKNOWN'||NutriTrackBuild.detectEnvironment(location.href).name!==m.sourceEnvironment||
+  (/^NutriTrack_(PROD|TEST|DEV|UNKNOWN)_/.exec(f.name)?.[1]??m.sourceEnvironment)!==m.sourceEnvironment)){
+  candidate=null;throw Error('KI-Ergebnis benötigt eine eindeutige, zur App passende Quellumgebung.');
+ }
+ candidate.origin=describeOrigin(m,f.name);summary.textContent='Datei: '+f.name+'\nSicherung: '+new Date(m.createdAt).toLocaleString('de-DE')+'\n'+candidate.origin+'\nApp-Version: '+m.appVersion+'\n'+Object.entries(m.counts).map(([k,v])=>({foods:'Lebensmittel',nutrients:'Nährwertversionen',images:'Bilder',settings:'Einstellungen',recipes:'Rezepte',recipeVersions:'Rezeptversionen',preparations:'Zubereitungen',mealTemplates:'Mahlzeitenvorlagen',diary:'Tagebucheinträge',targets:'Ziele',categories:'Kategorien',importQueue:'Importwarteschlange'}[k]||k)+': '+v).join('\n');status.textContent=fileLabel+' erfolgreich geprüft. Weiter mit Schritt 2: aktuelle Daten sichern.';}catch(e){status.textContent=fileLabel+' abgelehnt: '+e.message;}finally{working=false;draw();}};
  safety.onclick=async()=>{backup=null;canShare=false;check.checked=false;working=true;draw();try{backup=await createSafetyBackup(db,p=>status.textContent='Sicherheitsbackup wird erstellt: '+Math.round(p)+' %');filename.textContent=backup.name;try{canShare=Boolean(navigator.share&&navigator.canShare?.({files:[new File([backup.blob],backup.name,{type:'application/zip'})]}));}catch{canShare=false;}status.textContent='Sicherheitsbackup bereit. Bitte herunterladen oder in Dateien sichern und anschließend das Kästchen bestätigen.';}catch(e){backup=null;status.textContent='Sicherheitsbackup fehlgeschlagen: '+e.message;}finally{working=false;draw();}};
  download.onclick=()=>{if(!backup)return;const u=URL.createObjectURL(backup.blob),a=document.createElement('a');a.href=u;a.download=backup.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);status.textContent='Download angefordert. Bitte gespeicherte Datei prüfen und das Kästchen bestätigen.';};
  share.onclick=async()=>{if(!backup)return;working=true;draw();try{await navigator.share({files:[new File([backup.blob],backup.name,{type:'application/zip'})]});status.textContent='Bitte Ablage prüfen und das Kästchen bestätigen.';}catch(e){status.textContent=e.name==='AbortError'?'Teilen abgebrochen. Sicherheitsbackup bleibt bereit.':'Teilen fehlgeschlagen: '+e.message;}finally{working=false;draw();}};
@@ -146,7 +189,7 @@ export function renderRestore(panel,db,{ai=false,beforeRestore,beforeReload,onRe
   draw();
   status.textContent='Sicherungsstand wird verglichen. '+title+' …';
   try{
-   await replaceBackupData(db,candidate.data,backup);
+   await replaceBackupData(db,candidate.data,backup,ai);
   }catch(error){
    working=false;
    backup=null;

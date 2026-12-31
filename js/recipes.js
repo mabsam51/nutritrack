@@ -1,3 +1,4 @@
+import {isBLS} from './bls.js';
 import {add,action,field,protect,fmt,categories} from './kitchen-ui.js';
 import {favorites,alphabetical,byId,requireThat} from './kitchen-data.js';
 import {blankRecipe,recipeKind,flagRecipe,saveRecipe,totals,recipeFromBooking} from './dish-data.js';
@@ -91,7 +92,7 @@ export async function renderRecipes(panel,db,route,nav){
   showIngredients(host,db,row);
   for(const i of row.ingredients){
    const f=byId(data.foods,i.snapshot.foodId);
-   if(!f||f.archived)add(host,'p',i.snapshot.name+(f?' ist archiviert.':' · Produkt nicht mehr in der Datenbank'));
+   if(!isBLS(i.snapshot)&&(!f||f.archived))add(host,'p',i.snapshot.name+(f?' ist archiviert.':' · Produkt nicht mehr in der Datenbank'));
    if(f&&f.nutrientId!==i.snapshot.nutrientId)add(host,'p',f.name+': Neue Nährwertversion verfügbar. Übernahme unter Bearbeiten.');
   }
   quantities(add(host,'section'),row);

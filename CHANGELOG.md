@@ -1,5 +1,15 @@
 # Änderungshistorie
 
+## 0.4.6-b001 · Lokale Vorbereitung am 31.12.2026
+
+Reguläre Buildkennung und Format-2-Zuordnung für 0.4.6-b001. BLS-Katalogpfad an die vorhandene Projektadresse angepasst, Handbuch und Standardprompt aktualisiert. Der alte T3-Lesepfad bleibt erhalten. Lokale Integrationsprüfung erfolgreich. Kein TEST- oder PROD-Release.
+
+[Auftrag und Entscheidungen](docs/BLS/T4-Auftrag.md) · [Prüfstatus, Katalog und Rückfallplan](docs/BLS/T4.md)
+
+## 0.4.5-T3-lokal · 27.12.2026 · Unveröffentlichter Stand
+
+BLS 4.0 mit externer Suche, lokaler Quellenprüfung und freiwilliger persönlicher Übernahme. DB8, getrenntes Sicherungsformat 2, Lesekompatibilität mit Format 1 und KI-Standardprompt 2.0. Nach Wiederaufnahme historische Referenzen, ZIP-Prüfung, Altzutaten und Handbuchausgabe abgesichert. [Änderungsumfang und Prüfnachweise](docs/BLS/Nachweise.md).
+
 ## 0.4.5-b001 · PROD am 27.12.2026 (MEZ)
 
 [UI-045-01 bis UI-045-05](PFLICHTENHEFT.md#nt045-b001) bündeln die Speicheraktionen im Tagebuch, präzisieren das Rezeptgewicht, ergänzen eine zentrale Entwurfsliste, benennen den unteren Reiter um und vereinfachen die Ausgabe der Vollsicherung. Handbuch, Kontexthilfe und PDF verwenden dieselbe aktualisierte Quelle. [Technische Prüfung](TESTPLAN.md#nt045-b001). Nach bestätigten Sicherungen über prod-pages veröffentlicht. [Bereitstellungsprüfung](TESTPLAN.md#nt045-prod).
@@ -500,6 +510,16 @@ Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/a
 Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funktionen beschreiben den damaligen Stand. „Entwicklung“ bezeichnet einen belegten Entwicklungsstand, „TEST“ eine Testbereitstellung und „PROD“ eine Produktivveröffentlichung. Fehlt ein verlässliches Datum für das jeweilige Ereignis, bleibt es offen. [Pflege und Prüfung](README.md#versionshistorie-pflegen)
 
 <!-- begin app-history -->
+### 0.4.6-b001 – BLS-Katalog und Datensicherung
+Entwicklung · 31.12.2026
+- **Neu** Suche im Bundeslebensmittelschlüssel 4.0 und verwende die Lebensmittel direkt oder übernimm sie als eigene Produkte.
+- **Kompatibilität** Sichere vor dem Wechsel deine Daten außerhalb der App. Neue Sicherungen verwenden Format 2. Bisherige kompatible Sicherungen bleiben lesbar.
+
+### 0.4.5-T3-lokal – Bundeslebensmittelschlüssel 4.0
+Entwicklung · 27.12.2026
+- **Neu** Suche Lebensmittel im BLS und verwende sie direkt im Tagebuch, in Gerichten und Rezepten. Auf Wunsch kannst du eigene Produkte daraus anlegen.
+- **Verbessert** Gespeicherte Quellen bleiben offline prüfbar. Die neue ZIP-Sicherung schützt vor einer Verwechslung mit früheren Formaten.
+
 ### 0.4.5-b001 – Tagebuch, Entwürfe und Datensicherung
 PROD
 - **Neu** Das Menü zeigt alle offenen Entwürfe mit ihrer Anzahl. Du kannst einen Entwurf fortsetzen oder nach Prüfung verwerfen.

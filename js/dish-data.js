@@ -1,3 +1,4 @@
+import {isBLS,validBLS} from './bls.js';
 import {historyKey,provenIngredient} from './product-history.js';
 import {calculate,calendarDate,createSnapshot,diaryUnits,getDiaryDay,parseQuantity,sumEntries,validIngredientBase,localDate,isDiaryDay} from './diary-data.js';
 import {byId,fields,kitchenWrite,expectRevision,writeRow,writePhoto,checkKitchen,netWeight,named,positive,requireThat,text,uuid,validPhotos} from './kitchen-data.js';
@@ -63,6 +64,11 @@ export function validDraft(r){
 function checkIngredients(data,row,final=false){
  for(const i of row.ingredients){
   const s=i.snapshot,food=byId(data.foods,s.foodId);
+  if(isBLS(s)){
+   requireThat(validBLS(s)&&['g','kg'].includes(i.unitId),'BLS-Zutat ungültig.');
+   if(final)calculate(s,parseQuantity(i.amount),i.unitId);
+   continue;
+  }
   if(!food&&provenIngredient(data,s)){
    calculate(s,parseQuantity(i.amount),i.unitId);
    checkProductPhoto(data,s);
@@ -71,7 +77,7 @@ function checkIngredients(data,row,final=false){
   requireThat(food&&byId(data.nutrients,s.nutrientId)?.foodId===food.id,
    'Das Produkt oder die Nährwertversion wird benötigt: '+s.name+' ('+(row.name||'Entwurf')+').');
   const source=createSnapshot(food,byId(data.nutrients,s.nutrientId));
-  requireThat(equal(source.values,s.values)&&equal(source.basis,s.basis)&&equal(source.additional,s.additional),
+  requireThat(equal(source.blsOrigin,s.blsOrigin)&&equal(source.values,s.values)&&equal(source.basis,s.basis)&&equal(source.additional,s.additional),
    'Nährwertversion und gespeicherte Berechnungsgrundlage widersprechen sich: '+s.name);
   if(final&&food.archived)requireThat(i.archivedAccepted,'Archivierte Zutat bestätigen oder ersetzen: '+s.name);
   checkProductPhoto(data,s);

@@ -8,8 +8,12 @@ export function equal(left,right,reader){
    if(!(left instanceof File&&right instanceof File)||left.name!==right.name||left.lastModified!==right.lastModified)return false;
   }
   for(let offset=0;offset<left.size;offset+=chunkSize){
-   const a=new Uint8Array(reader.readAsArrayBuffer(left.slice(offset,offset+chunkSize)));
-   const b=new Uint8Array(reader.readAsArrayBuffer(right.slice(offset,offset+chunkSize)));
+   function part(blob,side){
+    try{return new Uint8Array(reader.readAsArrayBuffer(blob.slice(offset,offset+chunkSize)))}
+    catch(e){throw Error(side+' @'+offset+' '+e.message)}
+   }
+   const a=part(left,'Ist');
+   const b=part(right,'Soll');
    if(a.some((value,i)=>value!==b[i]))return false;
   }
   return true;

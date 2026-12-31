@@ -4,7 +4,7 @@ export function createNavigation(render,setGuard,currentGuard){
  const stack=[];
  let cursor=-1,renderId=0,interaction=0;
  for(const name of ['pointerdown','wheel','touchstart','keydown'])window.addEventListener(name,()=>interaction++,{passive:true,capture:true});
- const key=({page,view,date,id,mealId,foodId,copy})=>JSON.stringify([page,view,date,id,mealId,foodId,copy]);
+ const key=({page,view,date,id,mealId,foodId,copy,bls})=>JSON.stringify([page,view,date,id,mealId,foodId,copy,bls?.origin.row.code]);
  function draw(){
   back.disabled=cursor<=0;
   forward.disabled=cursor>=stack.length-1;

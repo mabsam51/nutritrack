@@ -4,6 +4,7 @@ import {knownFood,knownNutrient,knownImage} from './data-reset-plan.js';
 import {detectImageMime} from './image-optimization.js';
 import {equal} from './snapshot-equality.js';
 
+import {verifyTree} from './bls.js';
 const format='NutriTrackProducts';
 const encoder=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
 const nonempty=v=>typeof v==='string'&&v.trim().length>0;
@@ -136,6 +137,7 @@ export async function readPackage(file){
   rows.images[i]={...meta,blob};
   hashes.set(meta.id,sha256);
  }
+ await verifyTree(rows);
  validate(rows);
  return {rows,hashes};
 }
@@ -150,6 +152,7 @@ export async function exportPackage(data,selection){
   return {...n,extraction:{source,basis,imported,product_state}};
  });
  const images=data.images.filter(x=>selected(x)&&['NW','PROD'].includes(x.type)).map(({originalName,filename,ocr,...image})=>image);
+ await verifyTree(foods);
  validate({foods,nutrients,images});
  const Zip=await zipEngine(),zip=new Zip();
  const meta=[];

@@ -1,3 +1,4 @@
+import {verifyTree,isBLS,validBLS} from './bls.js';
 import {estimateKind,validEstimateEntry,checkEstimatePhotos} from './estimated-meal-data.js';
 import {calendarDate,dayId,emptyDay,localDate,draftKind} from './meal-reference.js';
 export {calendarDate,emptyDay,localDate};
@@ -15,13 +16,16 @@ const known=value=>Number.isFinite(value)&&value>=0;
 const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const only=(value,keys)=>Object.keys(value).every(key=>keys.includes(key));
 const plainList=rows=>Object.keys(rows).length===rows.length&&Object.keys(rows).every((key,index)=>key===String(index));
-const snapshotKeys=['productImageId','foodId','nutrientId','name','brand','variant','basis','portionWeightG','units','values','additional'];
+const snapshotKeys=['blsOrigin','productImageId','foodId','nutrientId','name','brand','variant','basis','portionWeightG','units','values','additional'];
 const entryKeys=['id','mealId','amount','unitId','unitLabel','time','note','snapshot','calculated','createdAt','updatedAt'];
 const validValues=values=>record(values)&&Object.keys(standard).every(key=>Object.hasOwn(values,key))&&
  Object.values(values).every(value=>value===null||known(value));
 const validAdditional=rows=>Array.isArray(rows)&&rows.every(row=>record(row)&&text(row.name)&&text(row.unit)&&
  (row.value===null||known(row.value)));
+import {equal} from './snapshot-equality.js';
 export function validIngredientBase(s){
+ if(isBLS(s))return validBLS(s);
+ if(s&&Object.hasOwn(s,'blsOrigin')&&!validBLS(s.blsOrigin))return false;
  return record(s)&&only(s,snapshotKeys)&&[s.foodId,s.nutrientId,s.name,s.brand,s.variant].every(text)&&
   (s.productImageId==null||text(s.productImageId))&&record(s.basis)&&only(s.basis,['type','grams'])&&
   ['100g','100ml','portion'].includes(s.basis.type)&&(s.basis.grams===null||positive(s.basis.grams))&&
@@ -34,6 +38,16 @@ function validEntry(entry){
   !(entry.time==null||text(entry.time))||
   !positive(entry.amount))return false;
  const s=entry.snapshot,c=entry.calculated;
+ if(isBLS(s)){
+  if(!validBLS(s)||!only(entry,entryKeys)||!['g','kg'].includes(entry.unitId))return false;
+  const proof=calculate(s,entry.amount,entry.unitId);
+  return entry.unitLabel===proof.unitLabel&&equal(proof.calculated,c);
+ }
+ if(s&&Object.hasOwn(s,'blsOrigin')){
+  if(!validIngredientBase(s))return false;
+  const proof=calculate(s,entry.amount,entry.unitId);
+  return entry.unitLabel===proof.unitLabel&&equal(proof.calculated,c);
+ }
  if(s?.kind===estimateKind)return validEstimateEntry(entry);
  if(s?.kind==='dish-v1')return text(s.name)&&Array.isArray(s.ingredients)&&positive(s.total)&&
   record(c)&&validValues(c.values)&&validAdditional(c.additional)&&Array.isArray(c.partial);
@@ -56,6 +70,7 @@ export function isIndependentDiaryDay(row){
   plainList(row.meals)&&plainList(row.entries)&&
   row.meals.every(m=>only(m,['id','name']))&&row.entries.every(e=>{
    const s=e.snapshot,c=e.calculated;
+   if(isBLS(s))return only(e,entryKeys);
    if(s.kind===estimateKind)return only(e,entryKeys);
    if(s.kind==='dish-v1')return only(e,entryKeys);
    return (s.productImageId==null||text(s.productImageId))&&text(e.time)&&only(e,entryKeys)&&only(s,snapshotKeys)&&only(s.basis,['type','grams'])&&
@@ -73,6 +88,7 @@ export function getDiaryDay(rows,date){
  return row;
 }
 export function createSnapshot(food,nutrient){
+ verifyTree(food);
  if(!nutrient||nutrient.foodId!==food.id||!['100g','100ml','portion'].includes(nutrient.basis?.type)){
   throw Error('Für dieses Lebensmittel fehlt eine gültige Nährwertbasis.');
  }
@@ -82,7 +98,7 @@ export function createSnapshot(food,nutrient){
   .map(({name,value,unit})=>({name,value:known(value)?value:null,unit}));
  const units=(Array.isArray(food.units)?food.units:[]).filter(u=>text(u?.name)&&u.name.trim()&&(positive(u.grams)||positive(u.ml)))
   .map(({name,grams,ml})=>({name,grams:positive(grams)?grams:null,ml:positive(ml)?ml:null}));
- return {productImageId:food.productImageId??null,foodId:food.id,nutrientId:nutrient.id,name:food.name,brand:food.brand??'',variant:food.variant??'',
+ return {...(Object.hasOwn(food,'blsOrigin')?{blsOrigin:structuredClone(food.blsOrigin)}:{}),productImageId:food.productImageId??null,foodId:food.id,nutrientId:nutrient.id,name:food.name,brand:food.brand??'',variant:food.variant??'',
   basis:{type:nutrient.basis.type,grams:positive(nutrient.basis.grams)?nutrient.basis.grams:null},
   portionWeightG:positive(food.portionWeightG)?food.portionWeightG:null,units,values,additional};
 }
@@ -125,6 +141,7 @@ export function parseQuantity(raw){
  return Number(value.replace(',','.'));
 }
 export function calculate(snapshot,amount,unitId){
+ if((isBLS(snapshot)||Object.hasOwn(snapshot,'blsOrigin'))&&!validIngredientBase(snapshot))throw Error('BLS-Quelle ungeprüft');
  const unit=diaryUnits(snapshot).find(candidate=>candidate.id===unitId);
  if(!unit||!positive(amount)||!positive(amount*unit.factor))throw Error('Diese Menge oder Einheit kann nicht umgerechnet werden.');
  const scale=value=>{
@@ -137,6 +154,7 @@ export function calculate(snapshot,amount,unitId){
   additional:snapshot.additional.map(row=>({...row,value:scale(row.value)}))}};
 }
 export function sumEntries(entries){
+ for(const e of entries)if(e.snapshot&&(isBLS(e.snapshot)||Object.hasOwn(e.snapshot,'blsOrigin'))&&!validEntry(e))throw Error('BLS-Buchung ungeprüft');
  const sums=new Map();
  function add(key,label,value){
   if(!sums.has(key))sums.set(key,{label,total:0,count:0,missing:false,seen:new Set()});
@@ -161,7 +179,7 @@ export function sumEntries(entries){
 export function readDiaryStore(db,store){
  return new Promise((resolve,reject)=>{
   const request=db.transaction(store).objectStore(store).getAll();
-  request.onsuccess=()=>resolve(request.result);
+  request.onsuccess=()=>{try{verifyTree(request.result);resolve(request.result)}catch(e){reject(e)}};
   request.onerror=()=>reject(request.error);
  });
 }
@@ -188,6 +206,7 @@ export function changeDiary(db,expected,mutate,{food,snapshot,mealPhoto}={}){
     const empty=[...days.values()].filter(day=>!day.entries.length);
     const prior=[...days.values()].flatMap(d=>d.meals.map(m=>[d.date,m.id]));
     mutate(days);
+    for(const d of days.values())if(d.entries.some(e=>isBLS(e.snapshot)||e.snapshot?.blsOrigin)&&!isDiaryDay({...d,revision:'Prüfung'}))throw Error('Ungültiger BLS-Tag');
     if(mealPhoto){
      const {previous,replacement}=mealPhoto;
      const imageStore=tx.objectStore('images');

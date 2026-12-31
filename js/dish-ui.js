@@ -1,3 +1,5 @@
+import {sourceBadge,searchBLS} from './bls-ui.js';
+import {isBLS} from './bls.js';
 import {createProduct} from './foods.js';
 import {add,action,field,protect,fmt,photoPicker,vesselOptions} from './kitchen-ui.js';
 import {thumbnail} from './thumb.js';
@@ -22,6 +24,11 @@ function ingredientEditor(host,db,row,data,changed){
  const picker=add(host,'details');add(picker,'summary','Zutat hinzufügen');
  const query=field(picker,'Produkt suchen','','search');
  const filter=field(picker,'Produktauswahl','all',[['all','Alle'],['favorite','Favoriten'],['recent','Zuletzt verwendet']]);
+ action(picker,'Im BLS suchen',()=>searchBLS(db,query.value,(direct,food,nutrient)=>{
+  if(!picker.isConnected)return;
+  if(food){data.foods.push(food);data.nutrients.push(nutrient)}
+  select(food,direct);
+ }));
  const matches=add(picker,'div');
  action(picker,'+ Neues Produkt erfassen',()=>createProduct(db,(food,nutrient)=>{
   data.foods.push(food);
@@ -41,9 +48,10 @@ function ingredientEditor(host,db,row,data,changed){
   for(const item of row.ingredients){
    const s=item.snapshot,food=byId(data.foods,s.foodId);
    const card=add(list,'article');card.className='extra-row';
-   thumbnail(card,db,s.productImageId,s.name);
+   sourceBadge(card,s);
+   if(!isBLS(s))thumbnail(card,db,s.productImageId,s.name);
    add(card,'strong',name(s));
-   if(!food){
+   if(!food&&!isBLS(s)){
     add(card,'p','Produkt nicht mehr in der Datenbank').className='muted';
     const options=data.foods.filter(f=>!f.archived).sort(alphabetical);
     const select=field(card,'Produkt neu zuordnen','',[['','Gespeicherte Werte behalten'],
@@ -82,11 +90,11 @@ function ingredientEditor(host,db,row,data,changed){
    (filter.value==='all'||(filter.value==='favorite'?f.favorite:recent.has(f.id))));
   items.sort(filter.value==='recent'?(a,b)=>recent.get(b.id).localeCompare(recent.get(a.id)):favorites);
   if(!items.length)add(matches,'p','Keine passenden Produkte.');
-  for(const food of items)action(matches,(food.favorite?'★ ':'')+name(food),()=>select(food));
+  for(const food of items)action(matches,(food.blsOrigin?'BLS / '+food.blsOrigin.origin.version+' · persönlich · ':'')+(food.favorite?'★ ':'')+name(food),()=>select(food));
  }
- function select(food){
+ function select(food,direct){
   try{
-   const snapshot=base(food);
+   const snapshot=direct??base(food);
    const unitId=diaryUnits(snapshot)[0].id;
    row.ingredients.push({snapshot,amount:'',unitId,archivedAccepted:false});
    picker.open=false;query.value='';filter.value='all';draw();changed();
@@ -270,8 +278,9 @@ export function showIngredients(host,db,s,foods){
  const list=add(host,'details');add(list,'summary','Zutaten ('+s.ingredients.length+')');
  for(const item of s.ingredients){
   const card=add(list,'div');
-  thumbnail(card,db,item.snapshot.productImageId,item.snapshot.name);
-  if(foods&&!byId(foods,item.snapshot.foodId))add(card,'small','Produkt nicht mehr in der Datenbank').className='muted';
+  sourceBadge(card,item.snapshot);
+  if(!isBLS(item.snapshot))thumbnail(card,db,item.snapshot.productImageId,item.snapshot.name);
+  if(foods&&!isBLS(item.snapshot)&&!byId(foods,item.snapshot.foodId))add(card,'small','Produkt nicht mehr in der Datenbank').className='muted';
   add(card,'span',item.snapshot.name+' · '+item.amount+' '+diaryUnits(item.snapshot).find(u=>u.id===item.unitId)?.label);
  }
 }

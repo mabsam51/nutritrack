@@ -1,3 +1,4 @@
+import {verifyTree} from './bls.js';
 import {guardedWrite} from './database.js';
 import {equal} from './snapshot-equality.js';
 import {add,action,field} from './kitchen-ui.js';
@@ -16,6 +17,7 @@ export function changeCategories(db,originals,category){
     const read=store.get(expected.id);
     read.onsuccess=()=>{
      try{
+      verifyTree(expected);
       if(!equal(read.result,expected))throw Error('Produkt inzwischen geändert: '+expected.code+'. Bitte erneut prüfen.');
       if((expected.category??'')!==category)store.put({...expected,category,updatedAt:stamp});
      }catch(error){reason=error;tx.abort();}

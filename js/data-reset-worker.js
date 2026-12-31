@@ -46,7 +46,7 @@ function verifyTransaction(tx,expected,reader,names,done,fail,live){
      if(wanted.size)throw Error('Inhaltsabweichung in '+name+'.');
      if(--left===0)done();
     }
-   }catch(error){fail(error);}
+    }catch(error){fail(Error(name+' · '+error.message));}
   };
  }
 }
@@ -102,7 +102,54 @@ function apply(db,generation,before,after,reset,reader){
 
 // Full restore replaces only export stores. Unlike reset it must preserve the
 // local generation and compare every setting, including backup bookkeeping.
-function restore(db,{generation,revision,before,after},reader){
+// KI-Erweiterungen dürfen keine BLS-Grundlagen oder historischen Bestände austauschen.
+function checkAI(before,after,reader){
+ const settings=new Map(after.settings.map(s=>[s.id,s.value]));
+ const priorFood=indexed(before.foods),priorN=indexed(before.nutrients),priorI=indexed(before.images);
+ const versions=indexed(after.nutrients),images=indexed(after.images);
+ const current=indexed(after.foods);
+ for(const n of versions.values())if(!priorN.has(n.id)&&current.get(n.foodId)?.nutrientId!==n.id)
+  throw Error('Neue Nährwertversion ist nicht zugeordnet.');
+ for(const i of images.values())if(!priorI.has(i.id)&&current.get(i.foodId)?.[i.type==='PROD'?'productImageId':'nutritionImageId']!==i.id)
+  throw Error('Neues Bild ist nicht zugeordnet.');
+ for(const f of after.foods){
+  const was=priorFood.get(f.id);
+  if(was&&['code','archived','favorite','createdAt'].some(k=>!equal(was[k],f[k],reader)))throw Error('Unzulässige Änderung von Produktkennungen oder Status.');
+  if(f.nutrientId!==was?.nutrientId){
+   const n=versions.get(f.nutrientId),counter=settings.get('nutrientVersion:'+f.id);
+   if(!n||priorN.has(n.id)||n.foodId!==f.id||!Number.isSafeInteger(n.version)||n.version<1||counter!==n.version||
+    before.nutrients.some(old=>old.foodId===f.id&&old.version>=n.version))throw Error('Neue Nährwertversion oder Zähler fehlt.');
+  }
+  for(const [key,type] of [['productImageId','PROD'],['nutritionImageId','NW']]){
+   const id=f[key]??null,old=was?.[key]??null;
+   if(id===old)continue;
+   const i=images.get(id);
+   if(!i||priorI.has(id)||i.foodId!==f.id||i.type!==type||(i.previousImageId??null)!==old||
+    !Number.isSafeInteger(i.version)||i.version<1||settings.get('imageVersion:'+f.id+':'+type)!==i.version||
+    before.images.some(x=>x.foodId===f.id&&x.type===type&&x.version>=i.version))throw Error('Bildhistorie oder Bildzähler ungültig.');
+  }
+ }
+ for(const name of Object.keys(before)){
+  const old=indexed(before[name]),next=indexed(after[name]);
+  if(!['foods','nutrients','images','settings'].includes(name)){check(before[name],after[name],reader,name);continue}
+  for(const [id,left] of old){
+   const right=next.get(id);
+   if(!right)throw Error('KI-Ergebnis entfernt Daten');
+   if(name==='foods'){
+    if(!equal(left.blsOrigin,right.blsOrigin,reader))throw Error('BLS-Herkunft geändert');
+   }else if(name==='settings'&&/^(foodCounter|nutrientVersion:.+|imageVersion:.+:(PROD|NW))$/.test(id)){
+    if(!Number.isSafeInteger(right.value)||right.value<left.value)throw Error('Zählerkonflikt');
+   }else if(!equal(left,right,reader))throw Error('Geänderte Historie: '+name);
+  }
+  for(const [id,row] of next)if(!old.has(id)){
+   if(name==='foods'&&Object.hasOwn(row,'blsOrigin'))throw Error('BLS-Import erfordert bewusste Auswahl');
+   if(name==='settings'&&(!/^(foodCounter|nutrientVersion:.+|imageVersion:.+:(PROD|NW))$/.test(id)||!Number.isSafeInteger(row.value)||row.value<1))throw Error('Unbekannter Zähler');
+   if(name==='images'&&!['PROD','NW'].includes(row.type))throw Error('Kein Produktbild');
+  }
+ }
+}
+function restore(db,{generation,revision,before,after,ai},reader){
+ if(ai)checkAI(before,after,reader);
  const names=stores.filter(name=>name!=='backups');
  for(const data of [before,after]){
   if(!data||Object.keys(data).length!==names.length)throw Error('Sicherungsdaten unvollständig.');
@@ -117,11 +164,12 @@ function restore(db,{generation,revision,before,after},reader){
   guardedWrite(db,names,(tx,previous,next)=>{
    if((previous.writeId??null)!==revision)throw Error('Seit der Sicherung wurden Daten geändert.');
    let reason;
-   const fail=error=>{reason=error;tx.abort();};
+   let phase='Vergleich';
+   const fail=error=>{reason=Error(phase+' '+error.message);tx.abort();};
    tx.onabort=()=>reject(reason||tx.error||Error('Wiederherstellung abgebrochen.'));
    tx.oncomplete=resolve;
    verifyTransaction(tx,before,reader,names,()=>{
-    const local={...next,restoreId:crypto.randomUUID()};
+    phase='Nachprüfung';const local={...next,restoreId:crypto.randomUUID()};
     for(const name of names){
      const store=tx.objectStore(name);
      store.clear();
@@ -172,11 +220,13 @@ function exchange(db,{generation,revision,before,after},reader){
  });
 }
 
+import {guard} from './schutz.js';
 self.onmessage=async({data:request})=>{
  let db;
  try{
   if(typeof FileReaderSync!=='function')throw Error('Dieser Browser unterstützt den sicheren Inhaltsvergleich nicht.');
   const reader=new FileReaderSync();
+  for(const data of [request.before,request.after,request.backup])if(data)guard(data);
   if(request.operation==='compare'){
    for(const name of stores){
     if(name==='backups')continue;
@@ -187,6 +237,7 @@ self.onmessage=async({data:request})=>{
    check(request.before,request.backup,reader,'backups');
   }else if(request.operation==='exchange'||request.operation==='apply'||request.operation==='restore'){
    if(!request.generation)throw Error('Schreibkontext fehlt.');
+   
    db=await openDatabase({allowUpgrade:false});
    if(request.operation==='restore')await restore(db,request,reader);
    else if(request.operation==='exchange')await exchange(db,request,reader);

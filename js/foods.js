@@ -1,3 +1,5 @@
+import {sourceBadge,searchBLS} from './bls-ui.js';
+import {verifyTree} from './bls.js';
 import {management,duplicateGroups} from './product-management.js';
 import {helpButton} from './manual.js';
 import {equal} from './snapshot-equality.js';
@@ -27,7 +29,7 @@ const decimalDisplay=v=>typeof v==='number'?String(v).replace('.',','):v??'';
 const num=s=>{if(!String(s).trim())return null;const n=Number(String(s).trim().replace(',','.'));if(!Number.isFinite(n)||n<0)throw Error('Bitte gültige, nichtnegative Zahlen eingeben.');return n};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function cleanExtraction(p){const {warnings,qualified_values,...rest}=p;return rest;}
-function save(db,old,data,values,pictures={},provenance=null){
+export function save(db,old,data,values,pictures={},provenance=null){
  return new Promise((resolve,reject)=>{
   guardedWrite(db,['foods','nutrients','settings','images'],tx=>{
    const foods=tx.objectStore('foods'),nutrients=tx.objectStore('nutrients');
@@ -48,6 +50,7 @@ function save(db,old,data,values,pictures={},provenance=null){
     const allNutrients=nutrients.getAll();
     allNutrients.onsuccess=()=>{
      try{
+      verifyTree(current);
       const history=normalizeHistory({...current,...data,id,code},sourceImages.result);
       for(const row of history){
        const stored=sourceImages.result.find(item=>item.id===row.id);
@@ -150,6 +153,7 @@ export function archive(db,f,archived){
     tx.abort();
     return;
    }
+   try{verifyTree(current)}catch(cause){error=cause;tx.abort();return}
    store.put({...current,archived,updatedAt:new Date().toISOString()});
   };
   tx.oncomplete=resolve;
@@ -196,6 +200,10 @@ if(!db){panel.textContent='Lokale Datenbank noch nicht bereit.';return}try{const
  nav.visit({page:'foods',view,id,list:{...listState,query,filter,sort,scroll:window.scrollY}});
 }
 button(toolbar,'+ Lebensmittel',()=>open('product'));
+button(toolbar,'Im BLS suchen',()=>searchBLS(db,search.value,(_,food,nutrient)=>{
+ foods.push(food);nutrients.push(nutrient);byId.set(nutrient.id,nutrient);duplicates=null;
+ search.value=listState.query=query=food.code;select.value=listState.filter=filter='all';draw();
+},true));
 button(toolbar,'KI-Massenerfassung',()=>open('batch'));
 const search=el('input',undefined,toolbar);search.placeholder='Name, Marke / Hersteller, Kategorie, ID';search.type='search';search.setAttribute('aria-label','Lebensmittel suchen');const select=el('select',undefined,toolbar);select.setAttribute('aria-label','Filter');for(const [v,t] of Object.entries({all:'Alle aktiven Produkte',favorite:'Favoriten',brand:'Marke / Hersteller fehlt',category:'Kategorie fehlt',incomplete:'Grundnährwerte fehlen',productImage:'Produktbild fehlt',nutritionImage:'Nährwertbild fehlt',duplicates:'Mögliche Duplikate',archived:'Archiviert'})){const o=el('option',t,select);o.value=v}const order=el('select',undefined,toolbar);order.setAttribute('aria-label','Sortierung');for(const [v,t] of [['name','A–Z'],['recent','Zuletzt geändert']])el('option',t,order).value=v;const list=el('div',undefined,panel);const similar=(f,n)=>foods.filter(x=>x.id!==f?.id&&!x.archived&&((norm(x.name)===norm(f?.name)&&norm(x.brand)===norm(f?.brand))||(()=>{const a=byId.get(x.nutrientId);const keys=['energy_kcal','protein_g','fat_g','carbohydrates_g'];return a&&n&&same(a.basis,n.basis)&&keys.every(k=>a.values[k]!=null&&n.values[k]!=null&&Math.abs(a.values[k]-n.values[k])<= (k==='energy_kcal'?5:0.5))})()));function readImage(id){return new Promise((resolve,reject)=>{const req=db.transaction('images').objectStore('images').get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});}
 async function loadThumb(host){try{if(!host.isConnected)return;const record=await readImage(host.dataset.imageId);if(!host.isConnected||record?.type!==host.dataset.type||!(record.blob instanceof Blob))return;const url=URL.createObjectURL(record.blob);try{const img=new Image();img.src=url;await img.decode();if(!host.isConnected)return;const canvas=document.createElement('canvas');canvas.width=canvas.height=144;const scale=Math.min(144/img.naturalWidth,144/img.naturalHeight);const w=img.naturalWidth*scale,h=img.naturalHeight*scale;canvas.getContext('2d').drawImage(img,(144-w)/2,(144-h)/2,w,h);const preview=el('img');preview.alt=record.type==='NW'?'Nährwertbild':'Produktbild';preview.src=canvas.toDataURL('image/png');host.replaceChildren(preview);}finally{URL.revokeObjectURL(url)}}catch{/* Unlesbare Bilder behalten den Platzhalter. */}}
@@ -256,6 +264,7 @@ function renderCard(f,parent){
  picture(head,f.productImageId,'Produktbild','PROD');
  const details=el('div',undefined,head);details.className='food-card-details';
  el('strong',(f.favorite?'★ ':'')+f.name,details);
+ sourceBadge(details,f);
  el('p',[f.code,f.brand,f.variant,f.category].filter(Boolean).join(' · '),details).className='muted';
  el('p',n?(decimalDisplay(n.values.energy_kcal??'–')+' kcal · '+decimalDisplay(n.values.protein_g??'–')+' g Eiweiß / '+basisLabel(n.basis)):'Keine Nährwerte',details);
  if(filter==='duplicates'){
@@ -299,6 +308,7 @@ helpButton(form.querySelector('.image-picker h2'),'pictures');
 const aiArea=form.querySelector('[aria-label="KI JSON Antwort"]');
 if(aiArea)helpButton(aiArea.parentElement.querySelector('h3'),'single');
 helpButton(el('h2','Nährwerte',form),'nutrients');
+sourceBadge(form,f);
 const bl=el('label','Nährwertbasis',form),bs=el('select',undefined,bl);for(const [v,t] of [['100g','100 g'],['100ml','100 ml'],['portion','Portion']])el('option',t,bs).value=v;bs.value=n?.basis.type||'100g';const pg=input(form,'Gewicht je Portion (g, optional)',f&&Object.hasOwn(f,'portionWeightG')?f.portionWeightG:n?.basis.grams??f?.units?.find(u=>norm(u.name)==='portion')?.grams);pg.inputMode='decimal';const grid=el('div',undefined,form);grid.className='nutrient-grid';const inputs={};for(const [k,t] of Object.entries(fields)){inputs[k]=input(grid,t,n?.values[k]);inputs[k].inputMode='decimal';inputs[k].placeholder='Unbekannt'}el('h2','Weitere Nährstoffe',form);const extra=el('div',undefined,form),extras=[];function addExtra(a={}){const row=el('div',undefined,extra);row.className='extra-row';const x={name:input(row,'Nährstoff',a.name),value:input(row,'Menge',a.value),unit:input(row,'Einheit (z. B. mg)',a.unit),row};x.value.inputMode='decimal';extras.push(x);button(row,'Entfernen',()=>{row.remove();extras.splice(extras.indexOf(x),1)});return x;}for(const a of n?.additional||[])addExtra(a);button(form,'+ Nährstoff',()=>addExtra());helpButton(el('h2','Eigene Maßeinheiten',form),'units');const units=el('div',undefined,form),unitRows=[];function unitData(x,read=num){
  const result={...x.original,name:x.name.value.trim()};
  for(const key of ['grams','ml']){

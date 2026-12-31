@@ -1,5 +1,15 @@
 # Testplan
 
+## 0.4.6-b001 · Lokale Vorbereitung am 31.12.2026
+
+Gezielte DB7-Prüfung und zusätzlicher DB5-Wechsel vom tatsächlichen TEST-Vorgänger, Versions- und ZIP-Prüfung, Katalogfehler, F-007, Offlinebetrieb, Produktaustausch, synthetische KI und Handbuch lokal bestanden. Praktische Geräteliste in Abschnitt 15 des Auftrags. Native Wiederherstellung, F-008 und alle drei praktischen KI-Prüfungen offen.
+
+[Auftrag und Entscheidungen](docs/BLS/T4-Auftrag.md) · [Prüfstatus, Katalog und Rückfallplan](docs/BLS/T4.md)
+
+## T3 · Lokale Prüfung und native Folgetests
+
+Die [verbindliche Matrix](docs/BLS/Nachweise.md) ordnet T3-01 bis T3-09 den Testfällen, Fehlversuchen und Nachweisen zu. PASS bezieht sich auf den dokumentierten Umfang. Tests mit separaten Browserprofilen, lokalen Servern und synthetischen persönlichen Daten ausführen. Für externe Anbieter und reale Geräte bleiben die dort benannten Prüfungen offen. T3 verändert keine zulässige Größenobergrenze und enthält keine Freigabe für einen Test mit echten Anwenderdaten.
+
 <a id="nt045-prod"></a>
 ## 0.4.5-b001 · PROD-Bereitstellungsprüfung
 

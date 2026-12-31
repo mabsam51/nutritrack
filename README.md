@@ -1,5 +1,17 @@
 # nutritrack
 
+## 0.4.6-b001 · Lokale Vorbereitung am 31.12.2026
+
+0.4.6-b001 ist lokal vorbereitet. Für den lokalen Betrieb im privaten Prüfstand python3 lokal.py mit einem isolierten, leeren Profil verwenden. Die neue App öffnet NutriTrackDB 8. Vor jedem späteren Wechsel den Altbestand extern sichern. Die Versionsangaben in den älteren Abschnitten beschreiben frühere Projektstände.
+
+[Auftrag und Entscheidungen](docs/BLS/T4-Auftrag.md) · [Prüfstatus, Katalog und Rückfallplan](docs/BLS/T4.md)
+
+## Lokaler BLS-Integrationskandidat 0.4.5-T3-lokal
+
+Für die lokale Prüfung im entpackten Wiederherstellungsstand `python3 lokal.py` ausführen und in einem separaten, leeren Browserprofil http://127.0.0.1:48080/ öffnen. Die Katalogressourcen liegen auf Loopback-Port 48081. Nur synthetische Daten verwenden. Das Öffnen aktualisiert die dort vorhandene Datenbank auf Version 8. Keine produktive Adresse für den Katalog eingerichtet.
+
+Über **Im BLS suchen** lassen sich Lebensmittel direkt verwenden. Die gesonderte Übernahme in eigene Produkte ist freiwillig. Für gespeicherte Grundlagen ist anschließend kein Katalogzugriff erforderlich. Neue Sicherungen verwenden Format 2. [Spezifikation](docs/BLS/T3.md) · [Prüfstatus](docs/BLS/Nachweise.md). Die nachstehenden Veröffentlichungsangaben gelten für frühere Stände.
+
 ## 0.4.5-b001 · [In PROD veröffentlicht](https://mabsam51.github.io/nutritrack/)
 
 - **Tagebuch** öffnet die Tagesansicht. Mit **Heute** im Datumswechsel kommst du zum aktuellen Tag. Unter der Notiz speichert **Speichern** einmal und kehrt zum Tag zurück. **Hinzufügen & weiteres Lebensmittel** speichert einmal und öffnet die Auswahl für dieselbe Mahlzeit. Beim Bearbeiten wird die Buchung aktualisiert.

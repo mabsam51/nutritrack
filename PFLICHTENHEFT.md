@@ -1,5 +1,17 @@
 # NutriTrack – Pflichtenheft 1.0
 
+## 0.4.6-b001 · Lokale Vorbereitung am 31.12.2026
+
+Die Entscheidungen T3-E01 bis T3-E12 und alle Schutzgrenzen des konsolidierten Auftrags sind verbindlich. Format 2 wird unter 0.4.6-b001 mit appVersion 0.4.6 ausgegeben. DB8, Altlesbarkeit, Herkunftsprüfung, beide Grenzen und F-007 bleiben gemäß der T3-Spezifikation erhalten. Veröffentlichung und tatsächliche Abnahme getrennt führen.
+
+[Auftrag und Entscheidungen](docs/BLS/T4-Auftrag.md) · [Prüfstatus, Katalog und Rückfallplan](docs/BLS/T4.md)
+
+## Verbindlicher lokaler Nachtrag T3 · BLS 4.0
+
+Es gelten [BLS-01–07](docs/BLS40_Fachkonzeption_20261226.md), [T2-E01–10 und die Schnittstellen von T3](docs/BLS/T3.md) sowie die [Abnahmekriterien](docs/BLS/Nachweise.md). Direkte Nutzung ohne Produktpflicht, getrennte persönliche Fassungen und dauerhaft prüfbare Historien gelten für Tagebuch, Zubereitung, Rezepte und Entwürfe. Originalwerte, Qualifikationen, Bilder und bekannte Nullwerte erhalten. Keine ungefragte Übernahme oder Aktualisierung.
+
+Für diesen lokalen Kandidaten ersetzen DB8 und Schreibformat 2 die bisherigen Versionsvorgaben. Format 1 bleibt Lesepfad für kompatible DB1–7-Archive. G1 bis G4, F-007, 13 Stores, zwölf exportierte Tabellen, beide unabhängigen 512-MiB-Grenzen, UI-045-01 bis -05 und der separate Produktaustausch bleiben verbindlich. Vor einer produktiven Nutzung ist eine eigene Freigabe erforderlich.
+
 <a id="nt045-b001"></a>
 ## 0.4.5-b001 · Verbindlicher Nachtrag zur Bedienung
 
