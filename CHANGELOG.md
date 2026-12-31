@@ -1,8 +1,8 @@
 # Änderungshistorie
 
-## 0.4.6-b001 · Lokale Vorbereitung am 31.12.2026
+## 0.4.6-b001 · TEST-Bereitstellung am 31.12.2026
 
-Reguläre Buildkennung und Format-2-Zuordnung für 0.4.6-b001. BLS-Katalogpfad an die vorhandene Projektadresse angepasst, Handbuch und Standardprompt aktualisiert. Der alte T3-Lesepfad bleibt erhalten. Lokale Integrationsprüfung erfolgreich. Kein TEST- oder PROD-Release.
+BLS 4.0 für die direkte Verwendung und die freiwillige persönliche Übernahme auf develop/0.4.6 integriert. DB8, Sicherungsformat 2 mit Leser für kompatible ältere Sicherungen, Standardprompt 2.0, Offline-Quellenprüfung und Handbuch in TEST bereitgestellt. GitHub Pages bestätigte das Deployment. Die praktische Abnahme steht aus. PROD bleibt unverändert.
 
 [Auftrag und Entscheidungen](docs/BLS/T4-Auftrag.md) · [Prüfstatus, Katalog und Rückfallplan](docs/BLS/T4.md)
 

@@ -1,8 +1,8 @@
 # Roadmap
 
-## 0.4.6-b001 · Lokale Vorbereitung am 31.12.2026
+## 0.4.6-b001 · TEST-Bereitstellung am 31.12.2026
 
-Lokaler T4-Stand 0.4.6-b001 vorbereitet. Nächste Schritte sind private Sicherung, kontrollierte Integration, TEST und Geräteprüfung unter den genehmigten Schutzbedingungen. Die offenen Vorhaben F-008 und Speicherverwaltung einschließlich der noch erforderlichen Entscheidung zur Sicherheitskopie bleiben unverändert. Keine Implementierung der Speicherverwaltung.
+T4 technisch integriert und über GitHub Pages in TEST bereitgestellt. Als Nächstes öffentliche Auslieferung kontrollieren und die praktischen Schritte T4-07 und T4-08 mit der Projektleitung durchführen. T4-09 erst nach Bewertung der Ergebnisse und Sicherungen abschließen. F-008 sowie Speicherverwaltung und gezielte Datenbereinigung bleiben eigenständige Vorhaben. Beide Sicherungsgrenzen und die offene Entscheidung zum Löschschutz gelten weiter.
 
 [Auftrag und Entscheidungen](docs/BLS/T4-Auftrag.md) · [Prüfstatus, Katalog und Rückfallplan](docs/BLS/T4.md)
 

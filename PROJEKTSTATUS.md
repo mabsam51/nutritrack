@@ -1,10 +1,12 @@
 # NutriTrack – Projektstatus
 
-## 0.4.6-b001 · Lokale Vorbereitung am 31.12.2026
+## 0.4.6-b001 · TEST-Bereitstellung am 31.12.2026
 
-T3 einschließlich F01 wurde im nachgewiesenen Umfang unter Vorbehalt der dokumentierten offenen Punkte abgenommen. T3-E01 bis T3-E12 und T4 einschließlich T4-F01 sind genehmigt. Lokaler Stand 0.4.6-b001. PS-04 für T3 offen, nur der Download ist bestätigt. Private dauerhafte Rücklesung fehlt. Der lokale T4-Arbeitsstand wird separat gesichert. Git und TEST sind bis zur Erfüllung der Bedingungen gesperrt. Keine Veröffentlichung oder praktische Freigabe. Quellstand und PROD weiterhin 0.4.5-b001, TEST weiterhin 0.4.4-b009 laut GitHub. Kein unabhängiger Live-Nachweis. Vor dem Wechsel aktuelle TEST-Daten schützen.
+T3 einschließlich F01 im nachgewiesenen Umfang mit offenen Punkten abgenommen. Entscheidungen T3-E01 bis T3-E12 und T4 einschließlich T4-F01 genehmigt. Der Auftraggeber bestätigte vor der Integration die dauerhafte externe private Sicherung und erfolgreiche Prüfsummenkontrolle der T3- und T4-Ausgangsarchive, den Schutz vorhandener TEST-Daten und den Snapshot auf main ausschließlich im separaten TEST-Repository. PS-04 für die Ausgangsarchive erfüllt. Die externe Sicherung des neuen Abschlussstands steht gesondert aus.
 
-Der am 31.12.2026 eingereichte vollständige Markdown-Auftrag ist im folgenden Verweis bytegenau hinterlegt. Seine SHA-256-Prüfsumme lautet `916bf5896c2c9a53026b45dfcfbe7f2e940821932b951e303d47f1d7f901d339`. Das Verbot der Umschreibung der Git-Historie gilt gemäß Abschnitt 12.4. Der Auftrag enthält keine externe Kontrollbestätigung. Die erneute Verbindungsprüfung scheiterte vor TLS mit HTTP 403. GitHub meldet weiterhin den bisherigen TEST-Build 1487878072.
+DEV auf develop/0.4.6 integriert. GitHub meldet für [TEST](https://nutritrack-testing.github.io/nutritrack/) ein erfolgreiches Deployment von 0.4.6-b001 einschließlich BLS 4.0. Alle 359 Artefaktdateien stimmen mit dem freigegebenen TEST-Baum überein. Öffentlicher HTTPS-Abruf aus der Prüfumgebung vor TLS gesperrt. Bedingter Beginn der isolierten Abnahme nach Sichtkontrolle von TEST, Build und Katalog. Native Abnahme, praktische KI-Prüfung, F-008 und die frühere praktische Abnahme von 0.4.5-b001 sind offen. PROD bleibt auf 0.4.5-b001. Keine Produktivfreigabe.
+
+Der am 31.12.2026 eingereichte Markdown-Auftrag hat die SHA-256-Prüfsumme `916bf5896c2c9a53026b45dfcfbe7f2e940821932b951e303d47f1d7f901d339`. Die späteren Bestätigungen sind in diesem Status und im Bereitstellungsnachweis festgehalten.
 
 [Auftrag und Entscheidungen](docs/BLS/T4-Auftrag.md) · [Prüfstatus, Katalog und Rückfallplan](docs/BLS/T4.md)
 

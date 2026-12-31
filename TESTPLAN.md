@@ -1,8 +1,10 @@
 # Testplan
 
-## 0.4.6-b001 · Lokale Vorbereitung am 31.12.2026
+## 0.4.6-b001 · TEST-Bereitstellung am 31.12.2026
 
-Gezielte DB7-Prüfung und zusätzlicher DB5-Wechsel vom tatsächlichen TEST-Vorgänger, Versions- und ZIP-Prüfung, Katalogfehler, F-007, Offlinebetrieb, Produktaustausch, synthetische KI und Handbuch lokal bestanden. Praktische Geräteliste in Abschnitt 15 des Auftrags. Native Wiederherstellung, F-008 und alle drei praktischen KI-Prüfungen offen.
+PASS für den exakten Snapshot im isolierten Chromium-Test mit regulärem Wechsel von 0.4.4-b009, DB5 auf DB8, 13 Stores, 77 Cache-Einträgen, TEST-Manifest, Katalogausfall, fehlerhaften und gültigen Detaildaten, Wiederherstellung sowie Offline-Neustart. Die geprüften Laufzeitdateien stimmen mit dem Pages-Artefakt überein. DB7, Altclient-Schutz, historische ZIP-Dateien, F-007, Austausch, synthetische KI, Handbuch und Negativkontrollen gemäß T4 weiter gültig.
+
+BLOCKED für öffentliche HTTP-Antworten, MIME und CORS aus der Prüfumgebung. Vor der praktischen Prüfung die ausgelieferte TEST-Version und den Katalog kontrollieren. Abschnitte 15 und 16 des Auftrags in isolierter Umgebung durchführen. Ergebnisse je Gerät und Anbieter getrennt festhalten. Native Wiederherstellung und F-008 bleiben offen.
 
 [Auftrag und Entscheidungen](docs/BLS/T4-Auftrag.md) · [Prüfstatus, Katalog und Rückfallplan](docs/BLS/T4.md)
 

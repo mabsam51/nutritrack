@@ -1,8 +1,10 @@
 # nutritrack
 
-## 0.4.6-b001 · Lokale Vorbereitung am 31.12.2026
+## 0.4.6-b001 · TEST-Bereitstellung am 31.12.2026
 
-0.4.6-b001 ist lokal vorbereitet. Für den lokalen Betrieb im privaten Prüfstand python3 lokal.py mit einem isolierten, leeren Profil verwenden. Die neue App öffnet NutriTrackDB 8. Vor jedem späteren Wechsel den Altbestand extern sichern. Die Versionsangaben in den älteren Abschnitten beschreiben frühere Projektstände.
+[TEST öffnen](https://nutritrack-testing.github.io/nutritrack/) · [BLS-Manifest 4.0-s1](https://nutritrack-testing.github.io/nutritrack/4.0-s1/manifest.json). Nur zur getrennten Prüfung. Vor dem ersten Start bestehende TEST-Daten extern sichern. Nach einem Wechsel auf DB8 keine ältere App auf derselben Datenbank einsetzen. Vor der Eingabe TEST, 0.4.6-b001 und die Suche nach F503100 kontrollieren. GitHub bestätigt die Bereitstellung. Die öffentliche Auslieferung muss noch aus einem zugelassenen Netz geprüft werden. Keine PROD-Freigabe.
+
+Im Entwicklungsbranch liegt der Katalog als eigener versionierter Ordner 4.0-s1 neben der Anwendung. Die lokale Prüfung mit einem frischen Profil ist über einen statischen Server auf 127.0.0.1, Port 3000 möglich. Die nachfolgenden historischen Abschnitte beschreiben frühere Stände.
 
 [Auftrag und Entscheidungen](docs/BLS/T4-Auftrag.md) · [Prüfstatus, Katalog und Rückfallplan](docs/BLS/T4.md)
 

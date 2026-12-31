@@ -1,8 +1,8 @@
 # NutriTrack – Pflichtenheft 1.0
 
-## 0.4.6-b001 · Lokale Vorbereitung am 31.12.2026
+## 0.4.6-b001 · TEST-Bereitstellung am 31.12.2026
 
-Die Entscheidungen T3-E01 bis T3-E12 und alle Schutzgrenzen des konsolidierten Auftrags sind verbindlich. Format 2 wird unter 0.4.6-b001 mit appVersion 0.4.6 ausgegeben. DB8, Altlesbarkeit, Herkunftsprüfung, beide Grenzen und F-007 bleiben gemäß der T3-Spezifikation erhalten. Veröffentlichung und tatsächliche Abnahme getrennt führen.
+Die Entscheidungen T3-E01 bis T3-E12 und alle Schutzgrenzen des konsolidierten Auftrags sind verbindlich. Format 2 wird unter 0.4.6-b001 mit appVersion 0.4.6 ausgegeben. DB8, Altlesbarkeit, Herkunftsprüfung, beide Grenzen und F-007 bleiben gemäß der T3-Spezifikation erhalten. Der in TEST bereitgestellte Stand ist praktisch noch abzunehmen.
 
 [Auftrag und Entscheidungen](docs/BLS/T4-Auftrag.md) · [Prüfstatus, Katalog und Rückfallplan](docs/BLS/T4.md)
 
