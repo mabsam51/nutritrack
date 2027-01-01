@@ -1,5 +1,11 @@
 # Testplan
 
+## 0.4.6-b002 · Auslieferung nach T4-OPT-F01
+
+PASS für [GitHub Pages](https://github.com/nutritrack-testing/nutritrack/actions/runs/53117827888) und die 359 bytegleichen Dateien. SHA-256 der Artefakt-ZIP `af7fe0cf12f82f074ce1d00f0b697db1b1c648ce242bb56ab36b5f5bec22055d`. PASS am entpackten Artefakt mit lokal nachgebildetem HTTPS-Ursprung in Chromium. TEST, 0.4.6-b002, DB8, aktivierter Service Worker, 77 Cache-Einträge mit Einzelprüfsummen, Katalogsuche, Platzhalter, 12 Standardwerte, persönliche Übernahme mit 138 Quellenwerten und 150 g Banane mit 118,5 kcal. Neuer Offline-Aufruf mit identischem Bestand.
+
+BLOCKED für den direkten HTTPS-Abruf aus der Prüfumgebung. Native Prüfung NOT RUN. Auf dem iPhone in TEST den Versionswechsel, Platzhalter und eigenes Bild, unverändertes Speichern und eine gezielte persönliche Änderung mit historischem Vergleich prüfen. Flugmodus und Neustart kontrollieren. Bestehende offene b001-Prüfpunkte, F-008 und externe KI-Prüfung gesondert weiterführen.
+
 ## 0.4.6-b002 · Nachprüfung T4-OPT-F01 am 01.01.2027
 
 Der erste Chromium-Lauf des übergebenen Kandidaten ergab FAIL für den Start und die erneute Übernahme von 126 BLS-Zusatzwerten in Version 2. Nach Korrektur wurden die folgenden Fälle in Chromium 156.0.8078.79 mit synthetischen Daten geprüft. Frühere NOT-RUN-Angaben zur Browserprüfung beziehen sich auf den vorherigen Arbeitsstand.

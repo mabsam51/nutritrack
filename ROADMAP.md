@@ -1,5 +1,9 @@
 # Roadmap
 
+## 0.4.6-b002 · TEST-Bereitstellung am 01.01.2027
+
+[GitHub Pages](https://github.com/nutritrack-testing/nutritrack/actions/runs/53117827888) erfolgreich. Als Nächstes praktische Prüfung der beiden Korrekturen auf dem iPhone und Fortsetzung der offenen T4-Abnahme. F-008 bleibt eigenständig. Keine Produktivfreigabe.
+
 ## 0.4.6-b001 · TEST-Bereitstellung am 31.12.2026
 
 T4 technisch integriert und über GitHub Pages in TEST bereitgestellt. Als Nächstes öffentliche Auslieferung kontrollieren und die praktischen Schritte T4-07 und T4-08 mit der Projektleitung durchführen. T4-09 erst nach Bewertung der Ergebnisse und Sicherungen abschließen. F-008 sowie Speicherverwaltung und gezielte Datenbereinigung bleiben eigenständige Vorhaben. Beide Sicherungsgrenzen und die offene Entscheidung zum Löschschutz gelten weiter.

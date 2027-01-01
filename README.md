@@ -1,5 +1,9 @@
 # nutritrack
 
+## 0.4.6-b002 · TEST bereitgestellt
+
+[TEST öffnen](https://nutritrack-testing.github.io/nutritrack/) und vor dem Prüfen TEST sowie 0.4.6-b002 kontrollieren. [Deployment](https://github.com/nutritrack-testing/nutritrack/actions/runs/53117827888) und [technische Prüfgrenzen](TESTPLAN.md).
+
 ## 0.4.6-b002 · BLS-Korrektur für TEST
 
 [TEST öffnen](https://nutritrack-testing.github.io/nutritrack/). Vor der Prüfung die Kennzeichnungen TEST und 0.4.6-b002 kontrollieren. Für die Wiederherstellung einer b002-Sicherung die aktualisierte Version verwenden. Keine Produktivfreigabe. [Prüfumfang](TESTPLAN.md).

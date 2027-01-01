@@ -1,5 +1,9 @@
 # Änderungshistorie
 
+## 0.4.6-b002 · Veröffentlichung ausschließlich in TEST am 01.01.2027
+
+[GitHub Pages](https://github.com/nutritrack-testing/nutritrack/actions/runs/53117827888) hat die Korrekturen F01 und F02 nach erfolgreicher technischer Nachprüfung bereitgestellt. Die praktische iPhone-Abnahme steht aus.
+
 ## 0.4.6-b002 · T4-OPT-F01
 
 - Die Anwendung startet mit der korrekten Buildkennung. Dateien aus unterschiedlichen Ständen bleiben gesperrt.

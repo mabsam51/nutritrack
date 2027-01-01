@@ -1,5 +1,14 @@
 # NutriTrack – Projektstatus
 
+## 0.4.6-b002 · TEST bereitgestellt · 01.01.2027
+
+T4-OPT-F01 technisch abgeschlossen. GitHub Pages meldet die erfolgreiche Bereitstellung am 01.01.2027 um 09:14:29 UTC. [TEST öffnen](https://nutritrack-testing.github.io/nutritrack/). Native Abnahme ausstehend.
+
+- Entwicklung auf develop/0.4.6 mit Commit `ed43d67169a039c25a6b5e2d4511d69e00310ee8` und Tree `1fd2550ced99ba3b5363e871449748a093663234`.
+- TEST auf nutritrack-testing/nutritrack main mit Commit `bd0d1abd84ca977b6e43926e835c42639fe6d7ae` und Tree `2aad54ee55e6f1d9c7ee8f23964447e84943e2a6`. Einziger Unterschied zum Integrationsstand ist die AP05-Anonymisierung. Neutrale Identitäten überprüft.
+- [Workflow 53117827888](https://github.com/nutritrack-testing/nutritrack/actions/runs/53117827888), Pages-Build 1527919340 und Deployment 9002518827 erfolgreich. Alle 359 Dateien im Artefakt 18391639467 stimmen mit TEST überein. Direkter öffentlicher Abruf aus der technischen Prüfumgebung durch HTTP 403 beim Aufbau des HTTPS-Tunnels blockiert. Die Prüfung am Gerät beginnt mit der Kontrolle von TEST und 0.4.6-b002.
+- Keine Änderung an prod-pages oder Quell-main. Bei Fehlern Daten erhalten, keine Rückstufung und kein Löschen. Keine PROD-Freigabe. Die externe Sicherung der neuen privaten Nachweise ist noch zu bestätigen.
+
 ## 0.4.6-b002 · T4-OPT-F01 · 01.01.2027
 
 Der Auftraggeber hat die beiden nachgewiesenen Fehler zur Korrektur freigegeben, einschließlich neutraler Commits auf develop/0.4.6 und eines Snapshots im separaten TEST-Repository. Der fehlerhafte Übergabestand wurde nicht veröffentlicht.
