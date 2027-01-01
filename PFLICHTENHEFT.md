@@ -1,5 +1,18 @@
 # NutriTrack – Pflichtenheft 1.0
 
+## 0.4.6-b002 · Verbindliche Präzisierung T4-OPT-F01
+
+F01 verlangt die Übereinstimmung der Buildkennung mit der Startprüfung. Kompatible ältere Sicherungen bleiben lesbar. F02 verlangt, bei unverändertem Speichern auch bei anderer Feldreihenfolge keine neue Version zu erzeugen. Wird für ein persönliches BLS-Produkt eine neue Version benötigt, dürfen die 126 zusätzlichen automatisch übernommenen BLS-Werte aus dem Altbestand nicht mitkopiert werden. Eigene Ergänzungen, historische Versionen, Buchungen und die gesondert prüfbare Quelle mit 138 Werten bleiben erhalten.
+
+## 0.4.6-b002 · BLS-Anzeigepräzisierung
+
+| Anforderung | Verbindliches Verhalten |
+| --- | --- |
+| OPT-01 | Bei BLS-Produkten ohne persönliches Produktbild einheitlicher, als BLS gekennzeichneter Platzhalter in Suche, Detailansicht, Produktliste, Tagebuch und Zutaten; echte Bilder haben Vorrang. |
+| OPT-02 | BLS-Originalansicht, Tagebuch, Gerichte und Zielübersicht auf die zwölf NutriTrack-Standardnährwerte beschränken. Keine redundante Übernahme der übrigen 126 Komponenten in neue persönliche Nährwertversionen. Bereits gespeicherte Grundlagen und Historien unverändert erhalten; amtliche 138-Komponenten-Grundlage samt Integritätsprüfung erhalten. Individuell erfasste weitere Nährstoffe außerhalb der automatisch generierten BLS-Schlüssel bleiben möglich. |
+
+Kein Datenbankschema- oder Backupformatwechsel. Beide Sicherungsgrenzen sowie F-007 bleiben verbindlich.
+
 ## 0.4.6-b001 · TEST-Bereitstellung am 31.12.2026
 
 Die Entscheidungen T3-E01 bis T3-E12 und alle Schutzgrenzen des konsolidierten Auftrags sind verbindlich. Format 2 wird unter 0.4.6-b001 mit appVersion 0.4.6 ausgegeben. DB8, Altlesbarkeit, Herkunftsprüfung, beide Grenzen und F-007 bleiben gemäß der T3-Spezifikation erhalten. Der in TEST bereitgestellte Stand ist praktisch noch abzunehmen.

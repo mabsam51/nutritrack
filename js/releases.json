@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.4.6-b002",
+    "title": "Übersichtliche BLS-Anzeige",
+    "changes": [
+      {
+        "category": "Korrigiert",
+        "text": "Lebensmittel ohne eigenes Bild erhalten ein einheitliches BLS-Platzhaltersymbol."
+      },
+      {
+        "category": "Verbessert",
+        "text": "Die BLS-Anzeige enthält zwölf Standardnährwerte. Neue Nährwertversionen behalten eigene Ergänzungen. Die amtliche Quelle und historische Berechnungen bleiben erhalten."
+      }
+    ],
+    "stage": "Entwicklung",
+    "date": "01.01.2027"
+  },
+  {
     "version": "0.4.6-b001",
     "title": "BLS-Katalog und Datensicherung",
     "changes": [

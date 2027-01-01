@@ -16,15 +16,27 @@ function readCurrentProductImage(db,foodId,draw){
  };
 }
 
-export function thumbnail(parent,db,id,label,blob,{currentFoodId}={}){
+export function blsPlaceholder(parent,version='4.0',{prepend=false}={}){
+ const badge=document.createElement('span');
+ badge.className='bls-placeholder';
+ badge.setAttribute('role','img');
+ badge.setAttribute('aria-label','BLS '+version+' – kein Produktbild');
+ const title=document.createElement('b'),edition=document.createElement('span');
+ title.textContent='BLS';edition.textContent=version;
+ badge.append(title,edition);
+ if(prepend)parent.prepend(badge);else parent.append(badge);
+ return badge;
+}
+
+export function thumbnail(parent,db,id,label,blob,{currentFoodId,blsVersion}={}){
  const current=typeof currentFoodId==='string'&&Boolean(currentFoodId.trim());
  const imageLabel=current?'Aktuelle Produktvorschau: '+label:label;
  const tile=document.createElement('button');
  tile.type='button';
  tile.className='thumb';
- tile.textContent='◇';
+ if(blsVersion)blsPlaceholder(tile,blsVersion);else tile.textContent='◇';
  tile.disabled=true;
- tile.setAttribute('aria-label','Kein Bild: '+label);
+ tile.setAttribute('aria-label',(blsVersion?'BLS '+blsVersion+' – kein Bild: ':'Kein Bild: ')+label);
  parent.append(tile);
  function draw(source){
   if(!(source instanceof Blob))return;

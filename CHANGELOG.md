@@ -1,5 +1,15 @@
 # Änderungshistorie
 
+## 0.4.6-b002 · T4-OPT-F01
+
+- Die Anwendung startet mit der korrekten Buildkennung. Dateien aus unterschiedlichen Ständen bleiben gesperrt.
+- Beim Speichern einer neuen persönlichen BLS-Nährwertversion werden alte automatisch übernommene Zusatzwerte nicht erneut kopiert. Eigene Ergänzungen bleiben erhalten. Unverändertes Speichern erzeugt keine neue Version.
+- Keine Bereinigung historischer Datensätze, keine Migration und keine Änderung am Sicherungsformat.
+
+## 0.4.6-b002 · Korrekturen aus der TEST-Anwenderabnahme
+
+OPT-01: Einheitlicher BLS-Platzhalter für Lebensmittel ohne eigenes Bild in Suche, persönlichen Produkten, Tagebuch und direkten Zutaten. OPT-02: Zwölf Standardnährwerte statt 138 BLS-Komponenten in der Bedienoberfläche; Original- und historische Daten bleiben vollständig prüfbar. Neue persönliche Übernahmen erzeugen keine redundanten Zusatznährstoffe. DB8, Format 2 und beide Sicherungsgrenzen bleiben unverändert.
+
 ## 0.4.6-b001 · TEST-Bereitstellung am 31.12.2026
 
 BLS 4.0 für die direkte Verwendung und die freiwillige persönliche Übernahme auf develop/0.4.6 integriert. DB8, Sicherungsformat 2 mit Leser für kompatible ältere Sicherungen, Standardprompt 2.0, Offline-Quellenprüfung und Handbuch in TEST bereitgestellt. GitHub Pages bestätigte das Deployment. Die praktische Abnahme steht aus. PROD bleibt unverändert.
@@ -510,6 +520,11 @@ Der [GitHub-Pages-Workflow 47645221075](https://github.com/mabsam51/nutritrack/a
 Nur der markierte Abschnitt dient als Quelle für die Anzeige. Historische Funktionen beschreiben den damaligen Stand. „Entwicklung“ bezeichnet einen belegten Entwicklungsstand, „TEST“ eine Testbereitstellung und „PROD“ eine Produktivveröffentlichung. Fehlt ein verlässliches Datum für das jeweilige Ereignis, bleibt es offen. [Pflege und Prüfung](README.md#versionshistorie-pflegen)
 
 <!-- begin app-history -->
+### 0.4.6-b002 – Übersichtliche BLS-Anzeige
+Entwicklung · 01.01.2027
+- **Korrigiert** Lebensmittel ohne eigenes Bild erhalten ein einheitliches BLS-Platzhaltersymbol.
+- **Verbessert** Die BLS-Anzeige ist auf die zwölf Standardnährwerte beschränkt; die amtliche Quelle und historische Berechnungen bleiben erhalten.
+
 ### 0.4.6-b001 – BLS-Katalog und Datensicherung
 Entwicklung · 31.12.2026
 - **Neu** Suche im Bundeslebensmittelschlüssel 4.0 und verwende die Lebensmittel direkt oder übernimm sie als eigene Produkte.

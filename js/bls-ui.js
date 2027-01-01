@@ -1,5 +1,6 @@
 import {connect,prove,validBLS,isBLS,check} from './bls.js';
 import {definition} from './anker.js';
+import {blsPlaceholder} from './thumb.js';
 import {helpButton} from './manual.js';
 import {kitchenWrite} from './kitchen-data.js';
 import {readDiaryStore} from './diary-data.js';
@@ -25,10 +26,13 @@ function details(x){
  const host=box('BLS-Originalwerte');
  if(!validBLS(x)){add(host,'p','Diese Quelle kann nicht bestätigt werden.');return}
  const {row,license}=x.origin;
- add(host,'small',label(x));add(host,'h2',x.name);
+ const head=add(host,'div');head.className='bls-result-head';
+ blsPlaceholder(head,x.origin.version);add(head,'h2',x.name);add(host,'small',label(x));
  add(host,'p','Je 100 g essbarer Anteil · ursprünglicher Zustand laut Bezeichnung. Persönliche Änderungen sind hier nicht enthalten.');
  const list=add(host,'dl');
+ const shown=new Set(Object.values(definition.mapping));
  definition.components.forEach(([,code,name,,unit],i)=>{
+  if(!shown.has(code))return;
   add(list,'dt',name+' · '+code);
   const marker=row.qual[code];
   const value=row.values[i]===null?({'TR':'Spur','<LOD':'unter Nachweisgrenze','<LOQ':'unter Bestimmungsgrenze','<LOD or <LOQ':'unter Nachweis- oder Bestimmungsgrenze'}[marker]??'unbekannt'):decimal(row.values[i])+' '+unit;
@@ -66,7 +70,7 @@ async function take(db,x){
   const id=crypto.randomUUID(),nutrientId=crypto.randomUUID(),createdAt=new Date().toISOString();
   const food={id,code:'LM'+String(value).padStart(6,'0'),name:x.name,nutrientId,createdAt,updatedAt:createdAt,units:[],blsOrigin:x,
    brand:'',variant:'',category:'',pack:'',notes:'',favorite:false,archived:false,portionWeightG:null,basis:x.basis,productImageId:null,nutritionImageId:null};
-  const nutrient={id:nutrientId,foodId:id,version:1,values:x.values,basis:x.basis,additional:x.additional,createdAt};
+  const nutrient={id:nutrientId,foodId:id,version:1,values:x.values,basis:x.basis,additional:[],createdAt};
   tx.objectStore('foods').add(food);
   tx.objectStore('nutrients').add(nutrient);
   tx.objectStore('settings').put({id:'foodCounter',value});
@@ -94,7 +98,9 @@ export async function searchBLS(db,term,choose,importOnly=false){
   status.textContent=rows.length?rows.length+' Treffer · '+(start+1)+'–'+(start+subset.length)+' · je 100 g':'Keine Treffer. Versuche ein kürzeres Wort.';
   const group=new Map();
   for(const [code,name] of subset){
-   const item=add(results,'article');add(item,'strong',name);
+   const item=add(results,'article');
+   const head=add(item,'div');head.className='bls-result-head';
+   blsPlaceholder(head);add(head,'strong',name);
    const desc=add(item,'small','Werte werden geprüft …');
    index.detail(code,group).then(prove).then(x=>{
     if(run!==sequence||!dlg.open)return;

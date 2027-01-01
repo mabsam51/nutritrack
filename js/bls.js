@@ -4,6 +4,14 @@ export const pin='5ef235e66ce1a82f86f2d648629bd15a8eeeffc6206552fbb1cdd12f8d1657
 export const isBLS=s=>s?.kind==='bls-v1'||Object.hasOwn(s??{},'origin');
 export function check(ok,msg){if(!ok)throw Error(msg)}
 export const sha=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
+// UI projection only: the complete verified source and historical calculation stay unchanged.
+const additionalCodes=new Set(Object.values(definition.mapping));
+const catalogAdditionalKeys=new Set(definition.components
+ .filter(([,code])=>!additionalCodes.has(code))
+ .map(([,code,name,,unit])=>JSON.stringify([(name+' ['+code+']').trim().toLowerCase(),unit.trim()])));
+export const isBLSAdditionalKey=key=>catalogAdditionalKeys.has(key);
+export const isBLSAdditional=({name,unit})=>typeof name==='string'&&typeof unit==='string'&&
+ isBLSAdditionalKey(JSON.stringify([name.trim().toLowerCase(),unit.trim()]));
 export function make(row,schema=definition){
  check(equal(schema,definition)&&verifiedRow(row),'Ungeprüfte Zeile');
  const keys=Object.entries(schema.mapping),values={},additional=[];

@@ -25,14 +25,14 @@ function validSource(m){
 }
 function compatibleVersions(m,v2){
  if(v2)return object(m)&&m.format==='NutriTrackBackup'&&m.formatVersion===2&&m.databaseVersion===8&&
- ((m.buildId==='0.4.6-b001'&&m.appVersion==='0.4.6')||
+ ((['0.4.6-b001','0.4.6-b002'].includes(m.buildId)&&m.appVersion==='0.4.6')||
   (m.buildId==='0.4.5-T3-lokal'&&m.appVersion==='0.4.5'))&&
  typeof m.createdAt==='string'&&Number.isFinite(Date.parse(m.createdAt))&&
  validSource(m)&&object(m.digests)&&Object.keys(m.digests).length===12&&
  Array.isArray(m.excludedStores)&&m.excludedStores.length===1&&m.excludedStores[0]==='backups';
  if(!object(m)||m.format!=='NutriTrackBackup'||m.formatVersion!==1||
     ![1,2,3,4,5,6,7].includes(m.databaseVersion))return false;
- if(['0.4.6-b001','0.4.5-T3-lokal','BLS-T1-Labor','BLS-T2-Labor'].includes(m.buildId))return false;
+ if(['0.4.6-b001','0.4.6-b002','0.4.5-T3-lokal','BLS-T1-Labor','BLS-T2-Labor'].includes(m.buildId))return false;
  const known=new Map([
   ...Array.from({length:4},(_,i)=>['0.4.4-b00'+(i+6),5]), ...Array.from({length:5},(_,i)=>['0.4.4-b00'+(i+1),4]),
   ['0.4.4-b010',5],['0.4.4-b011',6],['0.4.4-b012',7],['0.4.5-b001',7],['0.3.4.20-b001',1],['0.4.1-b005',1],

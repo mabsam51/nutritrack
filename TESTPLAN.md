@@ -1,5 +1,32 @@
 # Testplan
 
+## 0.4.6-b002 · Nachprüfung T4-OPT-F01 am 01.01.2027
+
+Der erste Chromium-Lauf des übergebenen Kandidaten ergab FAIL für den Start und die erneute Übernahme von 126 BLS-Zusatzwerten in Version 2. Nach Korrektur wurden die folgenden Fälle in Chromium 156.0.8078.79 mit synthetischen Daten geprüft. Frühere NOT-RUN-Angaben zur Browserprüfung beziehen sich auf den vorherigen Arbeitsstand.
+
+| Bereich | Ergebnis | Ausführung und Nachweis |
+| --- | --- | --- |
+| Start und Aktualisierung | PASS | Lokale HTTPS-Nachbildung des TEST-Ursprungs. Erststart, b001 auf b002, TEST-Manifest, Aktivierung, 77 Cache-Einträge ohne Vollkatalog, neuer Offline-Aufruf. Alle 13 Stores einschließlich Schema und Inhalt vor und nach Wechsel verglichen. |
+| Versionsschutz | PASS | b001-Builddatei mit b002-Startmodul vor Öffnung der DB abgewiesen. |
+| F02 | PASS | F503100 im b001-Editor und Tagebuch. Bei 79 auf 80 kcal je 100 g blieben Version 1 mit 126 Zusatzwerten, 138 Quellenwerte und 118,5 kcal für 150 g erhalten. Version 2 enthält keine automatischen Zusatzwerte. |
+| Mischbestand | PASS | b001-Editor mit 126 automatischen und einem eigenen Zusatzwert. Unverändertes Speichern unter b002 ohne Versionierung. Bei Energieänderung blieb nur der eigene Wert in der neuen Version. Beide Vorgängerversionen unverändert. |
+| Oberfläche | PASS | Tagebuch und Liste mit Platzhalter. Isolierte Browserprüfung der Module für BLS-Suche, zwölf Detailwerte, Übernahme, persönliches Bild, Kontexthilfe und vollständige Handbuch-PDF mit Versionskennung und Korrekturtext. |
+| Sicherungen | PASS | Format 2 aus b001 und b002 im isolierten Browser über die echten Sicherungs- und Wiederherstellungsmodule eingelesen. Zwölf Tabellen und Bildbytes verglichen. Je eine synthetische Format-1-Datei aus DB1 bis DB7 im Prüflauf ohne Rückschreiben gelesen. |
+| Grenzen | NOT RUN | Native Safari- und iPhone-Prüfung, erneute große Lastprüfung und praktische externe KI-Anbieter. F-008 bleibt offen. |
+
+Keine erneute Vollregression. Die Integritäts- und Sicherheitsanforderungen bleiben verbindlich.
+
+## 0.4.6-b002 · Gezielte BLS-Korrektur
+
+Anwender-Rückmeldung zu b001: T4-07-00 4 PASS, A 5 PASS, B 7 PASS, C 5 PASS und 3 NOT RUN (Dubletten, persönliches Bild, Mengeneinheit). Zwei Beanstandungen (OPT-01/02) werden in b002 korrigiert, nicht als bereits praktisch abgenommen ausgewiesen.
+
+Gezielte technische Ausführung unter Node.js mit den tatsächlichen Anwendungsmodulen, Original-Katalogdateien und minimalem DOM-Prüfadapter:
+- PASS · BLS-Code F503100 identisch zu b001: 138 Quellwerte, 12 Standardwerte, bekannte Energie 79 kcal/100 g.
+- PASS · Originaldetail und Suche erzeugen den BLS-Platzhalter; exakt zwölf Originalwert-Zeilen. Gemeinsame bildlose Miniatur erzeugt den BLS-Platzhalter.
+- PASS · 150 g und 0,15 kg ergeben 118,5 kcal; historischer Zusatzwertbestand bleibt intern erhalten, Anzeigeprojektion enthält zwölf Werte; Gerichtssumme gleich.
+- PASS · Tatsächlicher Format-2-ZIP-Export mit synthetischem Tagebucheintrag, inhaltlich identische Rücklesung; b001-Manifestkontrolle akzeptiert, unbekannte Buildkennung abgewiesen.
+- NOT RUN · Vollständige erneute Chromium-UI-Prüfung und IndexedDB-Transaktionen (Browserprogramm fehlt in der aktuellen Ausführungsumgebung). Native Safari-/iPhone-Prüfung, F-008 und praktische Anbieterprüfung bleiben offen. Die technischen Vorbefunde aus T4 gelten im unveränderten Umfang.
+
 ## 0.4.6-b001 · TEST-Bereitstellung am 31.12.2026
 
 PASS für den exakten Snapshot im isolierten Chromium-Test mit regulärem Wechsel von 0.4.4-b009, DB5 auf DB8, 13 Stores, 77 Cache-Einträgen, TEST-Manifest, Katalogausfall, fehlerhaften und gültigen Detaildaten, Wiederherstellung sowie Offline-Neustart. Die geprüften Laufzeitdateien stimmen mit dem Pages-Artefakt überein. DB7, Altclient-Schutz, historische ZIP-Dateien, F-007, Austausch, synthetische KI, Handbuch und Negativkontrollen gemäß T4 weiter gültig.

@@ -1,3 +1,4 @@
+import {isBLSAdditional,isBLSAdditionalKey} from './bls.js';
 import {modes,nutrients as main,toleranceRange,assessTolerance} from './tolerance.js';
 import {localDate,standard,readDiaryStore,sumEntries} from './diary-data.js';
 import {readTargets,targetState,saveProfile,assignDay,assignNutrition,parseGoal,format,macroHint,evaluateGoal} from './target-data.js';
@@ -30,6 +31,7 @@ function catalog(nutrients,goals){
  for(const row of nutrients){
   if(!Array.isArray(row.additional))continue;
   for(const item of row.additional){
+   if(isBLSAdditional(item))continue;
    const name=typeof item?.name==='string'&&item.name.trim();
    const unit=typeof item?.unit==='string'&&item.unit.trim();
    if(!name||!unit)continue;
@@ -315,7 +317,7 @@ export function targetOverview(parent,db,day,{state,nutrition},reload,guard){
   }
  }
  for(const key of main)display(root,key);
- const rest=[...new Set([...goals.keys(),...sums.keys()])].filter(key=>!main.includes(key));
+ const rest=[...new Set([...goals.keys(),...sums.keys()])].filter(key=>!main.includes(key)&&!isBLSAdditionalKey(key));
  if(rest.length){
   const more=add(root,'details');
   add(more,'summary','Weitere Nährwerte');

@@ -1,8 +1,8 @@
 import {sourceBadge,searchBLS} from './bls-ui.js';
-import {isBLS} from './bls.js';
+import {isBLS,isBLSAdditional} from './bls.js';
 import {createProduct} from './foods.js';
 import {add,action,field,protect,fmt,photoPicker,vesselOptions} from './kitchen-ui.js';
-import {thumbnail} from './thumb.js';
+import {thumbnail,blsPlaceholder} from './thumb.js';
 import {favorites,alphabetical,byId,netWeight,requireThat} from './kitchen-data.js';
 import {draftKind,newDraft,saveDraft,vesselSnapshot,totals,share,book,fromBooking,recipeNotes,updateBooking,recipeKind,fromRecipe} from './dish-data.js';
 import {readDiaryStore,createSnapshot,diaryUnits,standard,parseQuantity} from './diary-data.js';
@@ -16,7 +16,7 @@ export function nutrition(host,label,calculated){
   add(div,'dt',name);add(div,'dd',fmt(value)+(calculated.partial.includes(key)?' (unvollständig)':''));
  };
  for(const [key,value] of Object.entries(calculated.values))line(key,standard[key]??key,value);
- for(const a of calculated.additional)line(JSON.stringify([a.name.trim().toLowerCase(),a.unit.trim()]),a.name+' ('+a.unit+')',a.value);
+ for(const a of calculated.additional)if(!isBLSAdditional(a))line(JSON.stringify([a.name.trim().toLowerCase(),a.unit.trim()]),a.name+' ('+a.unit+')',a.value);
 }
 function ingredientEditor(host,db,row,data,changed){
  add(host,'h3','Zutaten');
@@ -49,7 +49,7 @@ function ingredientEditor(host,db,row,data,changed){
    const s=item.snapshot,food=byId(data.foods,s.foodId);
    const card=add(list,'article');card.className='extra-row';
    sourceBadge(card,s);
-   if(!isBLS(s))thumbnail(card,db,s.productImageId,s.name);
+   thumbnail(card,db,s.productImageId,s.name,undefined,{blsVersion:isBLS(s)?s.origin.version:s.blsOrigin?.origin.version});
    add(card,'strong',name(s));
    if(!food&&!isBLS(s)){
     add(card,'p','Produkt nicht mehr in der Datenbank').className='muted';
@@ -90,7 +90,10 @@ function ingredientEditor(host,db,row,data,changed){
    (filter.value==='all'||(filter.value==='favorite'?f.favorite:recent.has(f.id))));
   items.sort(filter.value==='recent'?(a,b)=>recent.get(b.id).localeCompare(recent.get(a.id)):favorites);
   if(!items.length)add(matches,'p','Keine passenden Produkte.');
-  for(const food of items)action(matches,(food.blsOrigin?'BLS / '+food.blsOrigin.origin.version+' · persönlich · ':'')+(food.favorite?'★ ':'')+name(food),()=>select(food));
+  for(const food of items){
+   const choice=action(matches,(food.blsOrigin?'BLS / '+food.blsOrigin.origin.version+' · persönlich · ':'')+(food.favorite?'★ ':'')+name(food),()=>select(food));
+   if(food.blsOrigin&&!food.productImageId){choice.classList.add('diary-food');blsPlaceholder(choice,food.blsOrigin.origin.version,{prepend:true});}
+  }
  }
  function select(food,direct){
   try{
@@ -279,7 +282,7 @@ export function showIngredients(host,db,s,foods){
  for(const item of s.ingredients){
   const card=add(list,'div');
   sourceBadge(card,item.snapshot);
-  if(!isBLS(item.snapshot))thumbnail(card,db,item.snapshot.productImageId,item.snapshot.name);
+  thumbnail(card,db,item.snapshot.productImageId,item.snapshot.name,undefined,{blsVersion:isBLS(item.snapshot)?item.snapshot.origin.version:item.snapshot.blsOrigin?.origin.version});
   if(foods&&!isBLS(item.snapshot)&&!byId(foods,item.snapshot.foodId))add(card,'small','Produkt nicht mehr in der Datenbank').className='muted';
   add(card,'span',item.snapshot.name+' · '+item.amount+' '+diaryUnits(item.snapshot).find(u=>u.id===item.unitId)?.label);
  }

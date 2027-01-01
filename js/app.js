@@ -154,5 +154,5 @@ for(const button of document.querySelectorAll('nav button')){
 }
 navigation.visit({page:'today',date:localDate()});
 try{
- if(build!=='0.4.6-b001')throw Error('Anwendungsdateien stammen aus verschiedenen Ständen. Bitte alle Fenster schließen und Aktualisierung prüfen.');
+ if(build!=='0.4.6-b002')throw Error('Anwendungsdateien stammen aus verschiedenen Ständen. Bitte alle Fenster schließen und Aktualisierung prüfen.');
  db=await openDatabase();document.documentElement.dataset.density=(await getSetting(db,'density'))==='compact'?'compact':'standard';storedTheme=await getSetting(db,'theme');theme=storedTheme==='dark'?'dark':'light';syncTheme();status.textContent='DB bereit';navigation.refresh()}catch(e){status.textContent='Lokaler Speicher nicht verfügbar. '+e.message;console.error(e)}if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(e=>{console.error(e);status.textContent+=' · Offline-Einrichtung fehlgeschlagen'})}

@@ -1,12 +1,12 @@
 import {sourceBadge,searchBLS} from './bls-ui.js';
-import {isBLS,validBLS} from './bls.js';
+import {isBLS,validBLS,isBLSAdditionalKey} from './bls.js';
 import {estimateKind,fraction} from './estimated-meal-data.js';
 import {editEstimate} from './estimated-meal-ui.js';
 import {helpButton} from './manual.js';
 import {createProduct} from './foods.js';
 import {draftKind} from './dish-data.js';
 import {chooseRecipe,editServing,showIngredients,draftsList,openDraft,editDraft} from './dish-ui.js';
-import {thumbnail} from './thumb.js';
+import {thumbnail,blsPlaceholder} from './thumb.js';
 import {readDayTargets} from './target-data.js';
 import {targetOverview} from './targets.js';
 import {calendarDate,localDate,getDiaryDay,readDiaryStore,changeDiary,createSnapshot,diaryUnits,
@@ -53,6 +53,7 @@ function balances(parent,entries,keys){
  const sums=sumEntries(entries),list=add(parent,'dl');
  list.className='diary-balance';
  for(const key of keys){
+  if(isBLSAdditionalKey(key))continue;
   const item=sums.get(key);
   if(!item)continue;
   const row=add(list,'div');
@@ -215,7 +216,7 @@ export async function renderDiary(panel,db,route,nav){
     const estimated=snapshot.kind===estimateKind;
     const currentFoodId=!dish&&!Object.hasOwn(snapshot,'productImageId')?snapshot.foodId:undefined;
     sourceBadge(card,snapshot);
-    if(!isBLS(snapshot)&&(!estimated||snapshot.photoId))thumbnail(card,db,dish||estimated?snapshot.photoId:snapshot.productImageId,snapshot.name,undefined,{currentFoodId});
+    if(!estimated||snapshot.photoId)thumbnail(card,db,dish||estimated?snapshot.photoId:snapshot.productImageId,snapshot.name,undefined,{currentFoodId,blsVersion:isBLS(snapshot)?snapshot.origin.version:snapshot.blsOrigin?.origin.version});
     add(card,'strong',(estimated?'KI-Schätzung · ':dish?'Gericht · ':isBLS(snapshot)?'':'Produkt · ')+productName(entry.snapshot));
     if(dish)showIngredients(card,db,entry.snapshot,foods);
     if(!isBLS(snapshot)&&!dish&&!estimated&&!foods.some(f=>f.id===snapshot.foodId))add(card,'small','Produkt nicht mehr in der Datenbank').className='muted';
@@ -377,6 +378,7 @@ export async function renderDiary(panel,db,route,nav){
      choice.className='diary-food';
      if(food.blsOrigin)choice.append(' · BLS / '+food.blsOrigin.origin.version+' · persönlich');
      if(food.productImageId)loadPreview(choice,food.productImageId);
+     else if(food.blsOrigin)blsPlaceholder(choice,food.blsOrigin.origin.version,{prepend:true});
     }
    }
    search.value=route.query??'';
@@ -403,6 +405,7 @@ export async function renderDiary(panel,db,route,nav){
   add(content,'p',productName(snapshot)+' · '+meal.name+' · '+heading.format(calendarDate(day.date)));
   const form=add(content,'form');
   sourceBadge(content,snapshot);
+  if(isBLS(snapshot)||snapshot.blsOrigin)thumbnail(content,db,snapshot.productImageId,snapshot.name,undefined,{blsVersion:isBLS(snapshot)?snapshot.origin.version:snapshot.blsOrigin.origin.version});
   const amount=field(form,'Menge');amount.inputMode='decimal';amount.value=entry?String(entry.amount).replace('.',','):'1';
   const unit=field(form,'Einheit','select');
   const unavailable=[];

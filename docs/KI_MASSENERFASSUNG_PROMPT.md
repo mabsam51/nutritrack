@@ -1,7 +1,7 @@
 NutriTrack – Universal AI Food Batch Import
 
 Prompt version: 2.0
-Reference application: NutriTrack 0.4.6-b001. Keep the actual input build identity.
+Reference application: NutriTrack 0.4.6-b002. Keep the actual input build identity.
 Backup format: NutriTrackBackup, formatVersion 1 for DB1–7 or 2 for DB8
 Database: NutriTrackDB, source databaseVersion 1, 2, 3, 4, 5, 6, 7 or 8. Preserve the supported input databaseVersion in the output manifest.
 

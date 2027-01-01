@@ -1,5 +1,9 @@
 # nutritrack
 
+## 0.4.6-b002 · BLS-Korrektur für TEST
+
+[TEST öffnen](https://nutritrack-testing.github.io/nutritrack/). Vor der Prüfung die Kennzeichnungen TEST und 0.4.6-b002 kontrollieren. Für die Wiederherstellung einer b002-Sicherung die aktualisierte Version verwenden. Keine Produktivfreigabe. [Prüfumfang](TESTPLAN.md).
+
 ## 0.4.6-b001 · TEST-Bereitstellung am 31.12.2026
 
 [TEST öffnen](https://nutritrack-testing.github.io/nutritrack/) · [BLS-Manifest 4.0-s1](https://nutritrack-testing.github.io/nutritrack/4.0-s1/manifest.json). Nur zur getrennten Prüfung. Vor dem ersten Start bestehende TEST-Daten extern sichern. Nach einem Wechsel auf DB8 keine ältere App auf derselben Datenbank einsetzen. Vor der Eingabe TEST, 0.4.6-b001 und die Suche nach F503100 kontrollieren. GitHub bestätigt die Bereitstellung. Die öffentliche Auslieferung muss noch aus einem zugelassenen Netz geprüft werden. Keine PROD-Freigabe.

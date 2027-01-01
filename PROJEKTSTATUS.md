@@ -1,5 +1,23 @@
 # NutriTrack – Projektstatus
 
+## 0.4.6-b002 · T4-OPT-F01 · 01.01.2027
+
+Der Auftraggeber hat die beiden nachgewiesenen Fehler zur Korrektur freigegeben, einschließlich neutraler Commits auf develop/0.4.6 und eines Snapshots im separaten TEST-Repository. Der fehlerhafte Übergabestand wurde nicht veröffentlicht.
+
+F01 behoben. Die Startprüfung erwartet exakt b002. F02 behoben. Der Produkteditor behandelt frühere automatische BLS-Zusatzwerte als historische Daten. Nur die tatsächlich bearbeiteten Nährwerte und eigenen Ergänzungen gehen in eine neue Version ein. Die vollständige amtliche Herkunft bleibt erhalten.
+
+Gezielte Chromium-Prüfung bestanden, siehe [Testplan](TESTPLAN.md). Technischer Stand vor dem TEST-Push. Native Abnahme, praktische KI-Prüfung und F-008 bleiben offen. PROD unverändert auf 0.4.5-b001.
+
+## 0.4.6-b002 · BLS-Korrektur für TEST · 01.01.2027
+
+Ausdrücklicher Auftrag zur Korrektur der beiden Beanstandungen aus T4-07 und Veröffentlichung auf GitHub. Ziel ausschließlich DEV und das separate TEST-Repository; PROD bleibt 0.4.5-b001.
+
+- T4-07-00: 4 PASS; T4-07-A: 5 PASS; T4-07-B: 7 PASS; T4-07-C: 5 PASS, 3 NOT RUN (Dubletten, eigenes Bild, eigene Einheit). Die gemeldeten Beanstandungen betreffen die Darstellung. Die amtliche Banane bleibt bei 79 kcal/100 g, die historische Buchung bei 118,5 kcal.
+- OPT-01: BLS-Platzhalter für direkte und persönliche BLS-Produkte ohne eigenes Bild in Suche, Detailansicht, Produktliste, Tagebuch und Zutaten. Eigene Produktbilder haben Vorrang.
+- OPT-02: Anzeige und Auswertung der zwölf vorhandenen Standardnährwerte, keine zusätzlichen amtlichen BLS-Komponenten in der Bedienoberfläche. Neu übernommene persönliche Produkte erhalten keine redundanten 126 Zusatzwerte. Vollständige amtliche Grundlage (138 Komponenten) bleibt separat verifizierbar; keine rückwirkende Datenbereinigung oder Neuberechnung historischer Werte.
+- Unverändert: DB8, Backupformat 2, beide 512-MiB-Grenzen, Katalog 4.0-s1, Herkunftsschutz und historische Berechnungen. Der Validator akzeptiert b001 und b002; für b002-Sicherungen den aktualisierten Stand verwenden.
+- Technische Prüfung siehe TESTPLAN.md. Browserprüfung gemäß Nachtrag oben. Native Geräteprüfungen, F-008 und praktische externe KI-Prüfung bleiben offen. Keine PROD-Freigabe.
+
 ## 0.4.6-b001 · TEST-Bereitstellung am 31.12.2026
 
 T3 einschließlich F01 im nachgewiesenen Umfang mit offenen Punkten abgenommen. Entscheidungen T3-E01 bis T3-E12 und T4 einschließlich T4-F01 genehmigt. Der Auftraggeber bestätigte vor der Integration die dauerhafte externe private Sicherung und erfolgreiche Prüfsummenkontrolle der T3- und T4-Ausgangsarchive, den Schutz vorhandener TEST-Daten und den Snapshot auf main ausschließlich im separaten TEST-Repository. PS-04 für die Ausgangsarchive erfüllt. Die externe Sicherung des neuen Abschlussstands steht gesondert aus.
